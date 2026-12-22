@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# SkyGlide Privacy Protection
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+
+# Sensitive user data
+recordings/
+screenshots/
+audio/
+videos/
+private_data/
+user_memory/
+sessions/
+logs/
+*.log
+
+# Model weights and datasets
+models/
+datasets/
+checkpoints/
+*.safetensors
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
