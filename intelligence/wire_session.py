@@ -340,6 +340,20 @@ class WireSession:
     def snapshot(self):
         return self._task.snapshot()
 
+    def in_flight_identity(self):
+        """Minimal wire identity for a trusted host cancellation hook.
+
+        A may have settled by the time the request arrives: its hook must
+        match this exact action and never cancel a different task/action.
+        No raw values, slots, or screen data leave this method.
+        """
+        with self._lock:
+            if self._inflight is None:
+                return None
+            msg=self._inflight[1]
+            return {key:msg[key] for key in ("session_id","task_id","window_id",
+                        "action_id","intent_revision","plan_revision")}
+
     def stop(self):
         self._task.stop()
         with self._lock:
