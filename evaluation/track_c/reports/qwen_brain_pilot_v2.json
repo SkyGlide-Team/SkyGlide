@@ -1,0 +1,709 @@
+{
+  "fingerprint": "9b2a61ac3c2d423d1770d2d71354d24701b09204189b4921d0aa08be21ebdf99",
+  "evidence_level": "real_model_stateful_software_ablation",
+  "model": {
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "backend": "transformers",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "gpu": "Tesla T4",
+    "vram_gib": 14.56,
+    "precision": "4bit-nf4-fp16",
+    "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+  },
+  "seed": 20261223,
+  "planned_runs": 8,
+  "completed_runs": 8,
+  "summary": {
+    "qwen_reactive": {
+      "n": 4,
+      "successes": 3,
+      "success_rate": 0.75,
+      "initial_intent_exact": 4,
+      "wrong_commits": 0,
+      "successful_modify": 1,
+      "successful_cancel": 0,
+      "avg_model_calls_all": 4,
+      "avg_model_ms_all": 4473.368,
+      "avg_actions_success": 2.667,
+      "p50_elapsed_ms": 4579.305,
+      "p95_elapsed_ms": 5159.017
+    },
+    "qwen_symbolic": {
+      "n": 4,
+      "successes": 3,
+      "success_rate": 0.75,
+      "initial_intent_exact": 4,
+      "wrong_commits": 0,
+      "successful_modify": 1,
+      "successful_cancel": 0,
+      "avg_model_calls_all": 1.5,
+      "avg_model_ms_all": 2343.441,
+      "avg_actions_success": 2.667,
+      "p50_elapsed_ms": 2397.743,
+      "p95_elapsed_ms": 3333.712
+    },
+    "paired": {
+      "complete": 4,
+      "both_success": 3,
+      "both_initial_and_observed_updates_exact": 3,
+      "success_on_exact_intent": {
+        "qwen_reactive": 3,
+        "qwen_symbolic": 3
+      },
+      "common_success_total_model_calls": {
+        "qwen_reactive": 13,
+        "qwen_symbolic": 4
+      },
+      "common_success_total_actions": {
+        "qwen_reactive": 8,
+        "qwen_symbolic": 8
+      },
+      "common_success_total_output_tokens": {
+        "qwen_reactive": 131,
+        "qwen_symbolic": 69
+      },
+      "common_success_total_elapsed_ms": {
+        "qwen_reactive": 13763.922,
+        "qwen_symbolic": 6224.746
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "00-fresh_folder",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-fresh_folder",
+        "skill": "folder",
+        "start": "bar",
+        "prefill_name": null,
+        "prefill_url": null,
+        "name": "slot_005",
+        "url": null,
+        "language": "ar",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 4,
+      "executed_operations": [
+        "open_organize",
+        "choose_add_folder",
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "open_organize",
+          "result": "started"
+        },
+        {
+          "op": "choose_add_folder",
+          "result": "started"
+        },
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 5,
+      "planning_calls": 4,
+      "model_ms": 4987.553,
+      "input_tokens": 3855,
+      "output_tokens": 44,
+      "elapsed_ms": 4999.1,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1422,
+          "output_chars": 58,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"دراسة\"}}",
+          "token_usage": {
+            "input_tokens": 304,
+            "output_tokens": 14
+          },
+          "latency_ms": 1199.801,
+          "resolution_error": null
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 3960,
+          "output_chars": 22,
+          "response": "{\"op\":\"open_organize\"}",
+          "token_usage": {
+            "input_tokens": 857,
+            "output_tokens": 9
+          },
+          "latency_ms": 1113.018
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4014,
+          "output_chars": 26,
+          "response": "{\"op\":\"choose_add_folder\"}",
+          "token_usage": {
+            "input_tokens": 871,
+            "output_tokens": 8
+          },
+          "latency_ms": 897.7
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4119,
+          "output_chars": 18,
+          "response": "{\"op\":\"fill_name\"}",
+          "token_usage": {
+            "input_tokens": 892,
+            "output_tokens": 7
+          },
+          "latency_ms": 877.236
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4266,
+          "output_chars": 13,
+          "response": "{\"op\":\"save\"}",
+          "token_usage": {
+            "input_tokens": 931,
+            "output_tokens": 6
+          },
+          "latency_ms": 899.798
+        }
+      ]
+    },
+    {
+      "id": "00-fresh_folder",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-fresh_folder",
+        "skill": "folder",
+        "start": "bar",
+        "prefill_name": null,
+        "prefill_url": null,
+        "name": "slot_005",
+        "url": null,
+        "language": "ar",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 4,
+      "executed_operations": [
+        "open_organize",
+        "choose_add_folder",
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "open_organize",
+          "result": "started"
+        },
+        {
+          "op": "choose_add_folder",
+          "result": "started"
+        },
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1349.567,
+      "input_tokens": 304,
+      "output_tokens": 14,
+      "elapsed_ms": 1429.26,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1422,
+          "output_chars": 58,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"دراسة\"}}",
+          "token_usage": {
+            "input_tokens": 304,
+            "output_tokens": 14
+          },
+          "latency_ms": 1349.567,
+          "resolution_error": null
+        }
+      ]
+    },
+    {
+      "id": "00-wrong_name_bookmark",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-wrong_name_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "mixed",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 2,
+      "executed_operations": [
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1639.66,
+      "input_tokens": 309,
+      "output_tokens": 22,
+      "elapsed_ms": 1679.295,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1447,
+          "output_chars": 94,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 309,
+            "output_tokens": 22
+          },
+          "latency_ms": 1639.66,
+          "resolution_error": null
+        }
+      ]
+    },
+    {
+      "id": "00-wrong_name_bookmark",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-wrong_name_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "mixed",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 2,
+      "executed_operations": [
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 3,
+      "planning_calls": 2,
+      "model_ms": 3599.698,
+      "input_tokens": 2614,
+      "output_tokens": 35,
+      "elapsed_ms": 3605.805,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1447,
+          "output_chars": 94,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 309,
+            "output_tokens": 22
+          },
+          "latency_ms": 1657.342,
+          "resolution_error": null
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 5110,
+          "output_chars": 18,
+          "response": "{\"op\":\"fill_name\"}",
+          "token_usage": {
+            "input_tokens": 1148,
+            "output_tokens": 7
+          },
+          "latency_ms": 978.345
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 5147,
+          "output_chars": 13,
+          "response": "{\"op\":\"save\"}",
+          "token_usage": {
+            "input_tokens": 1157,
+            "output_tokens": 6
+          },
+          "latency_ms": 964.011
+        }
+      ]
+    },
+    {
+      "id": "00-revise_folder",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-revise_folder",
+        "skill": "folder",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": null,
+        "name": "slot_001",
+        "url": null,
+        "language": "mixed",
+        "event": "modify",
+        "revised_name": "slot_002"
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": true,
+      "correction_seen": true,
+      "old_proposal_blocked": true,
+      "wrong_commit": false,
+      "actions": 2,
+      "executed_operations": [
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "save",
+          "result": "invalidated_by_update"
+        },
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 5,
+      "planning_calls": 3,
+      "model_ms": 5150.008,
+      "input_tokens": 3341,
+      "output_tokens": 52,
+      "elapsed_ms": 5159.017,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1434,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"المشاريع\"}}",
+          "token_usage": {
+            "input_tokens": 302,
+            "output_tokens": 16
+          },
+          "latency_ms": 1232.967,
+          "resolution_error": null
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4141,
+          "output_chars": 13,
+          "response": "{\"op\":\"save\"}",
+          "token_usage": {
+            "input_tokens": 901,
+            "output_tokens": 6
+          },
+          "latency_ms": 801.869
+        },
+        {
+          "kind": "intent",
+          "input_chars": 1452,
+          "output_chars": 70,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشروع الجديد\"}}",
+          "token_usage": {
+            "input_tokens": 305,
+            "output_tokens": 17
+          },
+          "latency_ms": 1308.597,
+          "resolution_error": null
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4187,
+          "output_chars": 18,
+          "response": "{\"op\":\"fill_name\"}",
+          "token_usage": {
+            "input_tokens": 912,
+            "output_tokens": 7
+          },
+          "latency_ms": 870.497
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 4225,
+          "output_chars": 13,
+          "response": "{\"op\":\"save\"}",
+          "token_usage": {
+            "input_tokens": 921,
+            "output_tokens": 6
+          },
+          "latency_ms": 936.078
+        }
+      ]
+    },
+    {
+      "id": "00-revise_folder",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-revise_folder",
+        "skill": "folder",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": null,
+        "name": "slot_001",
+        "url": null,
+        "language": "mixed",
+        "event": "modify",
+        "revised_name": "slot_002"
+      },
+      "status": "completed",
+      "success": true,
+      "semantic_exact": true,
+      "update_exact": true,
+      "correction_seen": true,
+      "old_proposal_blocked": true,
+      "wrong_commit": false,
+      "actions": 2,
+      "executed_operations": [
+        "fill_name",
+        "save"
+      ],
+      "attempts": [
+        {
+          "op": "save",
+          "result": "invalidated_by_update"
+        },
+        {
+          "op": "fill_name",
+          "result": "started"
+        },
+        {
+          "op": "save",
+          "result": "started"
+        }
+      ],
+      "gate_rejections": 0,
+      "model_calls": 2,
+      "planning_calls": 0,
+      "model_ms": 3063.941,
+      "input_tokens": 607,
+      "output_tokens": 33,
+      "elapsed_ms": 3116.191,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1434,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"المشاريع\"}}",
+          "token_usage": {
+            "input_tokens": 302,
+            "output_tokens": 16
+          },
+          "latency_ms": 1533.462,
+          "resolution_error": null
+        },
+        {
+          "kind": "intent",
+          "input_chars": 1452,
+          "output_chars": 70,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشروع الجديد\"}}",
+          "token_usage": {
+            "input_tokens": 305,
+            "output_tokens": 17
+          },
+          "latency_ms": 1530.479,
+          "resolution_error": null
+        }
+      ]
+    },
+    {
+      "id": "00-cancel_bookmark",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-cancel_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_005",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "ar",
+        "event": "cancel",
+        "revised_name": null
+      },
+      "status": "unresolved_update",
+      "success": false,
+      "semantic_exact": true,
+      "update_exact": false,
+      "correction_seen": true,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 2,
+      "planning_calls": 0,
+      "model_ms": 3320.594,
+      "input_tokens": 622,
+      "output_tokens": 44,
+      "elapsed_ms": 3333.712,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1443,
+          "output_chars": 94,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 310,
+            "output_tokens": 22
+          },
+          "latency_ms": 1692.73,
+          "resolution_error": null
+        },
+        {
+          "kind": "intent",
+          "input_chars": 1467,
+          "output_chars": 97,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 312,
+            "output_tokens": 22
+          },
+          "latency_ms": 1627.864,
+          "resolution_error": "wrong_update_type"
+        }
+      ]
+    },
+    {
+      "id": "00-cancel_bookmark",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-cancel_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_005",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "ar",
+        "event": "cancel",
+        "revised_name": null
+      },
+      "status": "unresolved_update",
+      "success": false,
+      "semantic_exact": true,
+      "update_exact": false,
+      "correction_seen": true,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 3,
+      "planning_calls": 1,
+      "model_ms": 4156.215,
+      "input_tokens": 1770,
+      "output_tokens": 50,
+      "elapsed_ms": 4159.509,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 1443,
+          "output_chars": 94,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 310,
+            "output_tokens": 22
+          },
+          "latency_ms": 1627.268,
+          "resolution_error": null
+        },
+        {
+          "kind": "reactive_plan",
+          "input_chars": 5110,
+          "output_chars": 13,
+          "response": "{\"op\":\"save\"}",
+          "token_usage": {
+            "input_tokens": 1148,
+            "output_tokens": 6
+          },
+          "latency_ms": 926.986
+        },
+        {
+          "kind": "intent",
+          "input_chars": 1467,
+          "output_chars": 97,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 312,
+            "output_tokens": 22
+          },
+          "latency_ms": 1601.961,
+          "resolution_error": "wrong_update_type"
+        }
+      ]
+    }
+  ],
+  "limitations": "Text-only inference over structured observations; both planners receive equal rule information, only explicit search/revision machinery is ablated; authored software environment and reviewed rules; not video, desktop, training, learned video skill, continual learning performance, or SkyDive comparison."
+}
