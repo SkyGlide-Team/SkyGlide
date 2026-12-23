@@ -16,6 +16,20 @@ SkyGlide is an Arabic-first adaptive computer-use agent designed to learn from h
 - Voice-based interaction
 - Privacy-aware execution
 
+## Track A · Localdive
+
+SkyGlide carries the [Apache-2.0 Localdive source at `cc99a8b`](https://github.com/EschatiaLabs/localdive/tree/cc99a8bb12fb1592421b7d0d9be670f18c0f488a) in `vendor/localdive`. Edit that copy when Track A needs an upstream change. Commit and push the changes on `track-a/localdive-integration` so the team can review them in this repository.
+
+From the SkyGlide root on Windows, use Python 3.11 or later:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .\vendor\localdive
+.\.venv\Scripts\localdive.exe --version
+```
+
+The version check verifies the installed checkout. The next integration milestone is to connect the Track C v0.3 action and result contract to an approved-window Localdive adapter, starting with synthetic tests for stale targets, denied actions and cancellation.
+
 ## Development Roadmap
 
 - [x] Text-Based Agent — Initial Prototype
