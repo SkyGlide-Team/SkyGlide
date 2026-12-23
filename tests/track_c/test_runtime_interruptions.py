@@ -219,6 +219,23 @@ class InterruptTests(unittest.TestCase):
         self.assertEqual(d.tick().status,"cancelled")
         self.assertEqual(h.env.history,["fill_name"])
 
+    def test_unchanged_and_abandoned_revisions_return_invalid_and_stay_gated(self):
+        h,p,d=self.make()
+        d.tick()
+        epoch=d.begin_input()
+        msg=self.message(h,"modify",{"folder_name":"slot_001"},ident="intent_ca15")
+        receipt=d.submit_intent(msg,input_epoch=epoch)
+        self.assertEqual(receipt.decision.status,"invalid")
+        self.assertEqual(d.tick().status,"grounding_intent")
+        epoch=d.begin_input()
+        msg=self.message(h,"modify",{"folder_name":"slot_002"},ident="intent_ca16")
+        self.assertEqual(d.submit_intent(msg,input_epoch=epoch).decision.status,"accepted_fixture")
+        epoch=d.begin_input()
+        msg=self.message(h,"modify",{"folder_name":"slot_001"},ident="intent_ca17")
+        self.assertEqual(d.submit_intent(msg,input_epoch=epoch).decision.status,"invalid")
+        self.assertEqual(d.tick().status,"grounding_intent")
+        self.assertEqual(h.env.history,[])
+
     def test_invalid_capture_closes_gate(self):
         h,p,d=self.make()
         p.capture=lambda:{"bad":"json"}
