@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 from .models import Transition
+from .experience import Experience, EvidenceSummary, summarize
 
 
 class KnowledgeStore:
@@ -15,6 +16,23 @@ class KnowledgeStore:
                 revision INTEGER NOT NULL,
                 payload TEXT NOT NULL,
                 PRIMARY KEY (transition_id, revision)
+            )
+        """)
+        self._db.execute("""
+            CREATE TABLE IF NOT EXISTS experiences (
+                application TEXT NOT NULL, scope_id TEXT NOT NULL, window_id TEXT NOT NULL,
+                action_id TEXT NOT NULL, before_id TEXT NOT NULL, after_id TEXT NOT NULL,
+                pattern_id TEXT NOT NULL, payload TEXT NOT NULL,
+                PRIMARY KEY (application, scope_id, action_id),
+                UNIQUE(application, scope_id, window_id, before_id, after_id)
+            )
+        """)
+        self._db.execute("""
+            CREATE INDEX IF NOT EXISTS experiences_pattern ON experiences(pattern_id)
+        """)
+        self._db.execute("""
+            CREATE TABLE IF NOT EXISTS learned_patterns (
+                transition_id TEXT PRIMARY KEY, pattern_id TEXT NOT NULL
             )
         """)
         self._db.commit()
@@ -41,6 +59,8 @@ class KnowledgeStore:
         # The trusted caller must apply local redaction/storage policy upstream.
         if not approved_for_storage:
             raise PermissionError("knowledge payload not authorized for persistence")
+        if candidate.transition_id.startswith("exp_"):
+            raise ValueError("experience candidates must use publish_experience_candidate")
         if candidate.status != "candidate" or candidate.revision != 1:
             raise ValueError("only a new candidate can be inserted")
         with self._db:
@@ -67,6 +87,16 @@ class KnowledgeStore:
             current = self.get(transition_id)
             if current.revision != expected_revision:
                 raise ValueError("concurrent revision changed; reload before review")
+            linked = self._db.execute("SELECT pattern_id FROM learned_patterns WHERE transition_id=?",
+                                      (transition_id,)).fetchone()
+            if approve and transition_id.startswith("exp_"):
+                if not linked:
+                    raise ValueError("experience provenance missing")
+                summary = self.experience_summary(linked[0])
+                if summary.candidate is None or summary.candidate.transition_id != transition_id:
+                    raise ValueError("experience lacks consistent support; review rejected")
+                if not set(reviewed_evidence_refs) <= set(summary.evidence_refs):
+                    raise ValueError("review must reference recorded supporting evidence")
             if current.status == "retired":
                 raise ValueError("retired operator cannot be silently reactivated")
             updated = Transition.model_validate({
@@ -88,5 +118,71 @@ class KnowledgeStore:
             ORDER BY t.transition_id
         """).fetchall()
         items = (Transition.model_validate_json(row[0]) for row in rows)
-        return tuple(t for t in items if t.status == "approved" and
-                      t.application == application and t.scope_id == scope_id)
+        approved = []
+        for t in items:
+            if t.status != "approved" or (t.application, t.scope_id) != (application, scope_id):
+                continue
+            if t.transition_id.startswith("exp_"):
+                linked = self._db.execute("SELECT pattern_id FROM learned_patterns WHERE transition_id=?",
+                                          (t.transition_id,)).fetchone()
+                if not linked:
+                    continue
+                summary = self.experience_summary(linked[0])
+                if summary.candidate is None or summary.candidate.transition_id != t.transition_id:
+                    # Suspend contradictory learned rules; do not erase their history.
+                    continue
+            approved.append(t)
+        return tuple(approved)
+
+    def record_experience(self, experience: Experience, *,
+                          approved_for_storage: bool) -> EvidenceSummary:
+        """Idempotent evidence ingestion. Replay cannot inflate support."""
+        if not approved_for_storage:
+            raise PermissionError("experience payload not authorized for persistence")
+        experience = Experience.model_validate_json(experience.model_dump_json())
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            existing = self._db.execute(
+                "SELECT payload FROM experiences WHERE application=? AND scope_id=? AND action_id=?",
+                (experience.application, experience.scope_id, experience.action_id),
+            ).fetchone()
+            if existing:
+                if Experience.model_validate_json(existing[0]).model_dump_json() != experience.model_dump_json():
+                    raise ValueError("action ID reused with different evidence")
+            else:
+                try:
+                    self._db.execute("INSERT INTO experiences VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                                     (experience.application, experience.scope_id, experience.window_id,
+                                      experience.action_id, experience.before_id, experience.after_id,
+                                      experience.pattern_id, experience.model_dump_json()))
+                except sqlite3.IntegrityError as exc:
+                    raise ValueError("same observation pair already recorded") from exc
+            return self.experience_summary(experience.pattern_id)
+
+    def experience_summary(self, pattern_id: str) -> EvidenceSummary:
+        rows = self._db.execute("SELECT payload FROM experiences WHERE pattern_id=? ORDER BY action_id",
+                                (pattern_id,)).fetchall()
+        if not rows:
+            raise KeyError(pattern_id)
+        return summarize(tuple(Experience.model_validate_json(row[0]) for row in rows))
+
+    def publish_experience_candidate(self, pattern_id: str, *,
+                                     approved_for_storage: bool) -> Transition:
+        """Materialize evidence as a candidate, never auto-approve."""
+        if not approved_for_storage:
+            raise PermissionError("candidate payload not authorized for persistence")
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            summary = self.experience_summary(pattern_id)
+            candidate = summary.candidate
+            if candidate is None:
+                raise ValueError("experience is inconsistent, unchanged or insufficient")
+            try:
+                return self.get(candidate.transition_id)
+            except KeyError:
+                self._db.execute("INSERT INTO transition_versions VALUES (?, ?, ?)",
+                                 (candidate.transition_id, 1, candidate.model_dump_json()))
+                self._db.execute("INSERT INTO learned_patterns VALUES (?, ?)",
+                                 (candidate.transition_id, pattern_id))
+                return candidate
+

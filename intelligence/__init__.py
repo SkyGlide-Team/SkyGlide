@@ -9,3 +9,6 @@ from .learning import propose_transition
 from .intent_adapter import GoalDelta, IntentEvent, parse_intent_update
 from .adaptive import ActionLease, AdaptiveEngine, TaskSnapshot
 from .goal_grounding import GroundingResult, goal_catalog, ground_intent
+from .experience import Experience, EvidenceSummary, make_experience
+from .brain import SkyGlideBrain, TaskBrain
+from .local_model import LocalChatModel

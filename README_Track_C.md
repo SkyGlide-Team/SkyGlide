@@ -203,3 +203,103 @@ semantic targets and approved transitions must be enforced by the shared
 policy layer. The controller does not train weights or autonomously approve
 new transition hypotheses, and cannot interrupt an external action that
 has already started. No comparison to SkyDive is claimed.
+
+## Checkpoint 3 — Shared Brain & Continual Symbolic Learning
+
+### Composition root (recommended for the team)
+
+Instead of four independent agents, use a single `SkyGlideBrain` object in
+the desktop application's backend. It owns one scoped local knowledge DB,
+one shared model-provider interface, and one adaptive controller per task.
+The same window cannot be scheduled by two brain sessions in the same process.
+A still owns desktop capture, grounding and physical execution, B owns
+demonstration/skill extraction, D owns multimodal input/interaction. C owns
+task state, decisions, planning, learning and verification.
+
+```python
+from intelligence import SkyGlideBrain, LocalChatModel
+
+# Replace YOUR_LOADED_MODEL_ID with the exact configured model ID.
+# Use an already-running approved loopback inference server, not a cloud API.
+model = LocalChatModel("http://127.0.0.1:8000/v1", "YOUR_LOADED_MODEL_ID")
+brain = SkyGlideBrain("private_world.sqlite", generate_json=model)
+task = brain.create_task(task_id="unique-task", application="Reports",
+                         scope_id="authorized-account-and-app", window_id="runtime-window-id")
+
+# A captures/grounds, B supplies versioned skill candidates, D sends intents.
+# task.begin_input() -> task.submit_intent(...) -> task.observe(...)
+# -> task.next_action() -> task.dispatch(...) -> task.finish_action(...)
+# C only proposes actions; runtime independently checks permissions.
+```
+
+Use task methods rather than bypassing the facade and running an independent
+planner or queue in A/D. `brain.release_task(task_id)` closes the session and
+rejects release until the in-flight action settles. Persist a final task
+snapshot in the application's own task history before release. The window
+registry is process-local; the desktop app must enforce single backend
+ownership of the real desktop across processes. Local file permissions,
+private database directory and retention/deletion controls belong to the app.
+Do not commit the SQLite DB, model secrets, or user recordings.
+
+### Continual symbolic learning
+
+1. From a completed, settled action, use allowlisted independently observed
+   before/after facts plus the semantic action to form a context fingerprint.
+   Unknown/inferred facts are ignored, not treated as negative evidence.
+2. Record evidence once per action and per window observation pair; replays
+   do not increase support. No-change attempts count as possible counterevidence
+   in the same represented context.
+3. Two consistent distinct recorded attempts (minimum engineering threshold,
+   **not** statistical confidence or proof of causality) with no contradiction
+   can yield a candidate. Stable identity excludes observation IDs.
+4. `brain.materialize_learning(pattern_id, approved_for_storage=True)` saves that
+   candidate. It is NOT executable yet. A trusted reviewer explicitly approves
+   the transition with actual supporting evidence via `brain.review_knowledge`.
+5. Future tasks retrieve approved rules from the same DB. A contradictory
+   observed outcome suspends the affected **experience-derived** rule from
+   the active planner without erasing prior evidence or approving a replacement.
+   Resolve the context/evidence conflict with review. Existing demonstration
+   rules from B retain their separately reviewed lifecycle.
+
+Call `task.finish_action(..., approved_for_learning_storage=True,
+learnable_facts=frozenset({"report.status"}), context_facts=frozenset(...))`
+only for privacy-approved, independently grounded values. Learning is
+opt-in; its failure is reported separately from action settlement, avoiding
+a duplicate action retry. The shared policy must authorize both selected
+fact values and action arguments (not merely the field names). A task can
+learn from a completed action with a mismatched predicted result, but its
+controller still requires a trusted review before executing further actions.
+This is a continual update of symbolic knowledge, not retraining Qwen weights.
+Distinct recordings can still be correlated; the candidate threshold is
+conservative and should be evaluated with real tasks and context variations.
+
+### Run the real-model intent regression independently
+
+No teammate's runtime code is needed for the following evaluation. Start an
+approved local Qwen-compatible chat server on your Mac or remote GPU host and
+run the command on that host (or securely forward its port to loopback). Use the
+actual model identifier configured in the server; this repo does not download
+models or provision GPUs.
+
+```bash
+python -m evaluation.track_c.eval_intent \
+  --base-url http://127.0.0.1:8000/v1 \
+  --model YOUR_LOADED_MODEL_ID \
+  --output intent_eval_results.json
+```
+
+The adapter enforces loopback URLs, disables proxies and redirects, and
+never falls back to cloud. JSON response mode is requested; if the installed
+backend only supports prompted JSON, use `--plain-prompt` and record that setting.
+Use a private trusted inference server (loopback does not prove offline storage
+or telemetry behavior). The tests use synthetic inputs only.
+
+The suite has 16 synthetic text cases (10 Saudi Arabic/code-switching, 6 English),
+including task changes, constraints, ambiguity and unsupported goals.
+It reports exact **pipeline** intent-match accuracy by language, error counts,
+and mean model-plus-grounding latency. It assesses the whole bounded grounding
+pipeline, not uncensored model-only accuracy. These known regression cases
+must not be reused as an unseen test after prompt tuning; build held-out cases
+and an agreed baseline for capstone evaluation. No audio/video or real desktop
+inference is assessed by this command. Actual model results are not claimed
+until it has been run against loaded weights.

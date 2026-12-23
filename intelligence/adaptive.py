@@ -317,6 +317,13 @@ class AdaptiveEngine:
                 self._refresh()
             return started
 
+    def in_flight_evidence(self) -> tuple[ActionLease, WorldState] | None:
+        """Trusted C integration only: snapshot for post-settlement learning."""
+        with self._lock:
+            if self._flight is None:
+                return None
+            return tuple(item.model_copy(deep=True) for item in self._flight)
+
     def finish_action(self, *, action_id: str, intent_revision: int, plan_revision: int,
                       status: Literal["completed", "failed", "cancelled"],
                       after: WorldState) -> Outcome:
