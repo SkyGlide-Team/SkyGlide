@@ -196,7 +196,9 @@ def safe_intent(self, *args, **kwargs):
 Harness.intent = safe_intent
 ```
 
-الـ checkpoint الجزئي محفوظ؛ لا نغيّر أو نستبعد نتائج الحالات التي انتهت. هذا إصلاح في تسجيل نتيجة رفض معروف، وليس تحسين فهم النية أو إعادة تشغيل خفية. Full v2 لم يكتمل بعد.
+الـ checkpoint الجزئي محفوظ؛ لا نغيّر أو نستبعد نتائج الحالات التي انتهت. هذا إصلاح في تسجيل نتيجة رفض معروف، وليس تحسين فهم النية أو إعادة تشغيل خفية. Full v2 اكتمل بعد الاستئناف؛ انظري النتيجة أدناه.
+
+**Full v2 — 56/56 تشغيلًا فعليًا (23 ديسمبر):** [Raw report](evaluation/track_c/reports/qwen_brain_full_v2.json) · [تحليل مفصل + D handoff](docs/track_c/QWEN_BRAIN_FULL_V2.md). نجاح 18/28 (64.3%) مقابل 17/28 (60.7%)؛ 22/28 initial intent لكل ذراع؛ wrong commits 0 مقابل 2. في الحالات المشتركة الناجحة الـ17: calls 68→21 (−69.1%)، output tokens 673→354 (−47.4%)، elapsed 75.107→27.847 ثانية (−62.9%، 2.70×)، actions 40→40. من الـ18 حالة ذات النية والتحديثات الصحيحة في المسارين: 18/18 symbolic و17/18 reactive، نتيجة شرطية لا نسبة نجاح كاملة. 10 إخفاقات symbolic كلها من resolver النصي: 6 URL، 2 cancel، 2 modify. تدعم النتائج الكفاءة ضمن هذا النطاق، ولا تثبت تفوقًا عامًا أو دقة desktop/فيديو أو continual learning. ننتقل لتكامل A/B/D، ولا نضبط النموذج على حالات التقييم ثم نعرضها كحالات محجوبة.
 
 للتقييم اللغوي المنفصل مع Qwen3-VL-4B افتحي [Track_C_Qwen_Catalog_T4.ipynb](notebooks/Track_C_Qwen_Catalog_T4.ipynb) في Colab T4. يغطي النص/اللهجة على كتالوج D، **لا** تقييم فيديو أو desktop أو أداء مساهمة C وحدها. هذا التشغيل لم ينفذ فعليًا في بيئة C حتى الآن. لا تُحمّلي محتوى مؤسسيًا إلى Colab.
 
@@ -212,8 +214,8 @@ Harness.intent = safe_intent
 | Interrupt Handler | إغلاق gate + exact-action cancel request + reconciliation + حماية capture race منفذة، 11 اختبارات لمسار interrupt | ربط A/D واختبار المقاطعة الفعلية وزمنها؛ ليس إصلاحًا لدقة Qwen |
 | Dynamic Skill Registry (internal) | منفذ داخل Brain؛ حفظ ومراجعة مستقلة واكتشاف بإصدار محدد | ربط سجل المهارات مع B/D ومراجعة القدرات الفعلية |
 | Dynamic skill interoperability (wire) | **مقترح**؛ لا dispatch مباشر من السجل | اتفاق الفريق على العقد وربط A وتحقق حقيقي |
-| Qwen + Brain ablation | Pilot v2 فعلي: 3/4 لكل مسار؛ 4/4 initial intent؛ خفض زمن الحالات المشتركة 54.8% | تشغيل full v2 دون تغيير evaluator ثم تقييم desktop |
-| Qwen + Arabic inference داخل C | Pilot v2: 4/4 initial intent؛ فشل تصنيف الإلغاء العربي في المسارين | تقييم سعودي/إنجليزي مستقل ومسار إيقاف موثوق |
+| Qwen + Brain ablation | Full v2 حقيقي 56/56؛ 18/28 مقابل 17/28، خفض زمن الحالات المشتركة 62.9% | تقييم desktop مع A/B/D، لا استنتاج تفوق عام |
+| Qwen + Arabic inference داخل C | Full v2: 22/28 initial intent، تعثر URL في 6، الإلغاء 2، تعديل الاسم 2 لكل مسار | ربط D واختبار نوايا محجوبة وإيقاف فعلي |
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
