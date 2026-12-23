@@ -7,6 +7,8 @@
 
 [Track A — Computer Use](#track-a) · [Track B — Skill Learning](#track-b) · [Track D — Intent & Privacy](#track-d) · [Shared Brain](#shared-brain) · [Integration](#integration) · [Status & Evaluation](#status)
 
+**متابعة التسليمات:** [Integration Tracker (A/B/D/C)](docs/track_c/INTEGRATION_TRACKER.md) — ما وصل، ما ننتظره، ومعايير استلام كل تراك. يشمل واجهة Interrupt Handler الحالية.
+
 ## 1. ما الذي نبنيه؟
 
 SkyGlide يتعلم مهارة من فيديو المستخدم، يفهم هدفه بالعربية أو بالإنجليزية، ثم يختار خطوات التنفيذ وفق الحالة الحقيقية للتطبيق. إذا تغير الهدف أو الواجهة أثناء العمل، يعيد التخطيط بدل إعادة تشغيل تسجيل أو تنفيذ قائمة ثابتة. المعرفة المكتسبة تخضع للمراجعة قبل إعادة استخدامها.
@@ -65,7 +67,7 @@ flowchart TD
 | `IntentUpdate` | D → C | نية جديدة، تعديل أو إلغاء، ومعاملات كـ slot references | JSON v0.3 |
 | `ApprovalDecision` | D → C (ثم A عند البدء) | قبول أو رفض الإجراء المحدد | JSON v0.3 + مصادقة حقيقية |
 | `TaskState` / clarification | C → D / UI | حالة المهمة، التقدم، المراجعات، الإجراء المعلق | TaskState v0.3؛ السؤال/التفاصيل عبر API التطبيق |
-| Input onset / stop | D → C، C/A | إغلاق بوابة الإجراءات التالية فور بدء مدخل أو إيقاف | `begin_input()` / `stop()` داخليًا؛ لا يوجد Cancel/Stop message مستقل في v0.3 |
+| Input onset / stop | D → C، C → A | إغلاق بوابة الإجراءات التالية فور بدء مدخل أو إيقاف، وطلب مقاطعة الإجراء الجاري بهويته | `driver.begin_input()` / `driver.stop()` + A `request_cancel(identity)`؛ ليس JSON جديدًا |
 | Sanitization / policy / slot authority | D + A → C/A | تنقية البيانات، التحقق من التطبيق والموافقة وملكية المرجع | خدمة موثوقة في التطبيق؛ لا يكفي flag في JSON |
 
 > لا ترسلي بيانات شاشة خام أو بيانات حساسة إلى المستودع. لا تسجلي قيم الموظفين أو مراجع slots الخاصة بالمهمة في الذاكرة الدائمة. مشاركة الملفات الرسمية عبر مستودع الفريق، والبيانات الفعلية داخل البيئة المصرح بها.
@@ -89,6 +91,8 @@ flowchart TD
 - ترتيب الهدف لا يعتمد على إحداثيات ثابتة. يجب إعادة تحديد العنصر المفعّل والفريد في النافذة الحالية؛ الدعم العام خارج عناصر v0.3 يحتاج التوسعة المشتركة.
 - `authorize_and_start` يجب أن يبدأ الإجراء المصرح المحدد فورًا؛ لا يضعه في طابور مستقل. False يعني لم يبدأ أي أثر. لا تعيدي المحاولة آليًا إذا كانت النتيجة مجهولة.
 - `RuntimeDriver.tick()` يديره worker واحد، وليس UI thread أثناء inference أو عدة schedulers متنافسة.
+
+**تحديث الإيقاف:** A يوفر `request_cancel(identity) -> bool` غير حاجب، scoped للإجراء نفسه؛ True يعني استلام الطلب، وليس إثبات الإلغاء. بعده `poll_result()` مع ملاحظة فعلية؛ أثناء انتظارها تظهر الحالة Stopping / reconciling. [التفاصيل](docs/track_c/INTEGRATION_TRACKER.md#new-interruption-handoff--c-side-compatible-with-v03).
 
 **أول تسليم إلى C:** رابط branch/commit + طريقة تشغيل A على macOS/Windows + adapter entry point + مثال حقيقي من نافذة Chrome مع بيانات غير حساسة + ActionResult وملاحظة بعده + آلية الإيقاف. نبدأ على أول نظام متاح ثم نعيد التشغيل على الآخر.
 
@@ -134,6 +138,8 @@ flowchart TD
 - في أمر «سوها نفس طريقتي، لا خلها باسم ثاني»، D يفهم النية/التصحيح ويصدر تحديثًا؛ C يبطل الخطة والإذن القديمين ويتحقق من واقع الشاشة قبل التنفيذ.
 - الإلغاء أثناء الإجراء لا يمحو أثر إجراء بدأ قبل الإلغاء؛ A يبلّغ بنتيجته وD يعرض الوضع الحقيقي.
 - C لا يمنح صلاحية استخدام البيانات أو التنفيذ. يلزم مصادقة من التطبيق، وسياسة مستقلة، وتأكيد المستخدم عند الحاجة. حتى loopback لا يثبت عدم التخزين/telemetry.
+
+**تحديث المقاطعة:** D/UI يستدعي `epoch=driver.begin_input()` قبل inference، ثم `driver.submit_intent(payload,input_epoch=epoch)`. الإيقاف الصريح من UI يذهب مباشرة إلى `driver.stop()`. لا نضيف pause/resume إلى wire v0.3 منفردًا. إصلاح تصنيف الإلغاء باللغة العربية ما زال مطلوبًا من D.
 
 **أول تسليم إلى C:** رابط branch + طريقة استدعاء D + رسالة IntentUpdate جديدة ثم modify/cancel من inference فعلي (بقيم غير حساسة) + خدمة slot/approval authority ونداء input onset. قيّمي فهم العربية واللهجة وcode-switching، لا مجرد صحة JSON.
 
@@ -184,6 +190,7 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | Shared Brain + knowledge store | منفذ داخل C | اعتماد composition root في التطبيق |
 | Continual Learning | تخزين/مراجعة/تعليق التناقضات منفذ برمجيًا | تعلم من تشغيل حقيقي وتعميم مستقل |
 | B/D v0.3 adapters + RuntimeDriver | منفذ لنطاق browser fixture فقط | A/D runtime/policy حقيقيان وبيانات B فعلية |
+| Interrupt Handler | إغلاق gate + exact-action cancel request + reconciliation + حماية capture race منفذة، 10 اختبارات جديدة | ربط A/D واختبار المقاطعة الفعلية وزمنها؛ ليس إصلاحًا لدقة Qwen |
 | Dynamic Skill Registry (internal) | منفذ داخل Brain؛ حفظ ومراجعة مستقلة واكتشاف بإصدار محدد | ربط سجل المهارات مع B/D ومراجعة القدرات الفعلية |
 | Dynamic skill interoperability (wire) | **مقترح**؛ لا dispatch مباشر من السجل | اتفاق الفريق على العقد وربط A وتحقق حقيقي |
 | Qwen + Brain ablation | Pilot v2 فعلي: 3/4 لكل مسار؛ 4/4 initial intent؛ خفض زمن الحالات المشتركة 54.8% | تشغيل full v2 دون تغيير evaluator ثم تقييم desktop |
@@ -191,7 +198,7 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
-**آخر تحقق محلي:** 101 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
+**آخر تحقق محلي:** 111 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
 
 | Metric | كيف نقيسه في المنتج |
 |---|---|
