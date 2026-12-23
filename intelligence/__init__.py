@@ -17,3 +17,5 @@ from .catalog_session import CatalogSession, CatalogDecision
 from .wire_v03 import WireContract, SkillProfile
 from .wire_session import WireSession
 from .runtime_driver import RuntimeDriver, RuntimePort
+
+from .dynamic_registry import DynamicSkillRegistry, SkillTemplate, SkillRecord
