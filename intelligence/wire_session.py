@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from threading import RLock
 from uuid import uuid4
 
-from .catalog_session import CatalogSession
+from .catalog_session import CatalogSession, CatalogDecision
 from .logic import holds_all
 from .models import Condition
 from .wire_v03 import WireContract, SkillProfile, decode_observation, utc, stamp
@@ -139,11 +139,11 @@ class WireSession:
             # All parameters are complete (not a patch). Previously abandoned
             # handles cannot reappear across later revisions as fresh values.
             if old and event["update_type"]=="modify" and event["parameters"]==old["parameters"]:
-                raise ValueError("unchanged modification")
+                return CatalogDecision(status="invalid",skill_id=event["skill_id"])
             if old and event["update_type"]=="modify" and any(
                 value!=old["parameters"].get(key) and value in self._used_slots
                 for key,value in event["parameters"].items()):
-                raise ValueError("abandoned handle cannot be reused")
+                return CatalogDecision(status="invalid",skill_id=event["skill_id"])
             verdict=self._session.submit(event,input_epoch=input_epoch)
             if verdict.status in {"accepted_fixture","cancelled"}:
                 self._intent=event
