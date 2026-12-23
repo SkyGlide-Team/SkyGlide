@@ -73,3 +73,17 @@ The full skill must include enough reviewed operators for the goal; this deliber
 - Compare with and without the symbolic component using the same model/runtime, tasks and budget; separately measure induction and language quality. Passing a schema unit test is NOT end-to-end success.
 
 **Immediate parallel work:** first real desktop slice from A; real Qwen inference using non-sensitive data on approved hardware; actual extracted Skill from B; final-language IntentUpdate plus secure slot/approval service from D. C can integrate these as soon as first outputs arrive. Adopt this RFC only after agreement, with a new implementation and tests specific to that agreed contract.
+
+
+<a id="internal-registry-implementation"></a>
+## Internal registry implementation — available, not wired to production
+
+The Brain now exposes `brain.dynamic_skills` ([implementation](../../intelligence/dynamic_registry.py)). This is a schema-neutral internal repository of normalized templates, **not** an adoption of the example JSON above and not a dispatcher.
+
+- `SkillTemplate`: skill ID/version, scope/application, reusable aliases, typed parameter declarations, goal predicates, compiled **candidate** transitions; validates ownership, declared parameter uses, no prior task slot references in action/predicate values.
+- `register(template, storage_authority=...)`: digest-addressed immutable version, persistent SQLite, candidate only. Idempotent same content; conflicting content at the same version rejected.
+- `decide(..., digest=..., reviewer=..., decision=..., evidence_refs=..., review_authority=..., capability_authority=...)`: exact digest review, independent authority required, compare-and-set status, candidate → reviewed/rejected; reviewed → retired. No old version rollback or silent reactivation.
+- `available(scope_id=..., application=..., capability_authority=...)`: latest reviewed release only, filtered by current capability checks, no fallback to older retired releases. This is a discovery snapshot, not consent; re-check revision/digest/current capabilities at binding and dispatch.
+- No entry is inserted automatically into the active operator store; v0.3 cannot invoke this registry dynamically. Future shared adapter must implement the agreed wire mapping, authenticated review and policy, A capability grounding, D retrieval/slots and scoped runtime binding through the existing Brain execution gate. Do not implement a side scheduler.
+
+Tests: [test_dynamic_registry.py](../../tests/track_c/test_dynamic_registry.py) uses actual SQLite persistence/reopen, new IDs, scoped discovery, retirement, rejection, revision conflicts and opaque parameter validation; inputs are authored test templates, NOT extracted videos. 6 new tests, 97 total passed on 2026-12-23. No model/desktop results claimed.
