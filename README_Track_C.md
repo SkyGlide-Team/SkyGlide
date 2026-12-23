@@ -1,6 +1,6 @@
-# SkyGlide — Track C foundation
+# SkyGlide — Track C: Symbolic World Model & Adaptive Intelligence
 
-First implementation checkpoint for the internal symbolic reasoning core. It
+Implementation checkpoints for the internal symbolic reasoning and adaptive execution core. It
 does not modify the shared wire schemas, A's runtime, B's skill library, or D's
 interaction layer. The agreed example JSON is accepted as input by an adapter.
 
@@ -23,6 +23,9 @@ python -m unittest discover -s tests/track_c -v
 - `planner.py`: bounded state-space search using only approved operators; predictions do not mutate actual state.
 - `verification.py`: checks expected effects against a newer actual same-window observation.
 - `learning.py`: proposes transition hypotheses from allowlisted observed state changes.
+- `intent_adapter.py`: reads the control fields of the shared draft IntentUpdate and applies typed goal deltas.
+- `goal_grounding.py`: constrains semantic intent resolution to approved goal facts/values via an injected model adapter.
+- `adaptive.py`: task lifecycle, intent/plan revisions, input epochs, observation tokens, single-action dispatch leases, replanning and post-action verification.
 
 ## Integration
 
@@ -40,9 +43,10 @@ python -m unittest discover -s tests/track_c -v
 4. The planner returns a predicted sequence. In the integrated product, only the next
    freshly grounded, authorized action is sent to A. After the action, C must observe
    and verify again; a predicted goal is NOT task success.
-5. D sends an IntentUpdate once the integration exists. The next checkpoint will
-   implement intent/plan revisions, state machine, cancellation, policy, action envelope,
-   and a shared dispatch gate with A; this first checkpoint cannot control a desktop.
+5. D calls the input gate immediately at voice/text input onset. C resolves the intent,
+   applies the update, invalidates old proposals, and waits for a new observation.
+   A must invoke the single-action dispatch gate and return independently observed
+   results. See the integration guide below.
 
 ## Privacy boundary
 
@@ -60,10 +64,142 @@ causal claim is made from a single before/after pair.
 Synthetic fixtures are deliberately isolated in `tests/track_c`; they are not a
 computer-use benchmark or real model evaluation. They check planner logic, unknown
 facts, approved knowledge only, reuse of finished work, scope isolation, persistence,
-Arabic parameter preservation, and observed verification.
+Arabic parameter preservation, observed verification, mid-execution changes,
+late model responses, concurrent search cancellation, stale captures, action/result
+identity, bounded grounding and failed-action review. The grounding tests use a
+fake structured-output model, so they do NOT measure understanding of Arabic.
 
 ## Merge plan
 
 This checkpoint is isolated in `track-c/intelligence`. Review the shared contracts
 and integration adapters with the team before merging. The A, B and D runtime
 components have not been integrated or tested end to end.
+
+## Adaptive execution: integration guide
+
+### Architectural ownership
+
+| Track | Must provide to C | C returns |
+|---|---|---|
+| A — runtime | Sanitized observation, grounded facts/evidence or UI metadata, same-window settled action outcome; trusted start callback | Next semantic action lease, task status and revisions |
+| B — skills | Versioned skill with grounded preconditions/effects and reviewed operator evidence | Candidate/approved symbolic transitions and available goal catalog |
+| D — interaction | Immediate input-start signal; finalized IntentUpdate; sanitized semantic payload from Arabic/English/video/audio grounding | Interpreted goal, clarification, current status |
+| Shared privacy | Input and persistence authorization, scoped execution policy and user approval | Proposal and state metadata; C does not grant execution permission |
+
+No additional cross-team wire fields are required by this checkpoint. The internal
+`ActionLease`, `GoalDelta`, and `TaskSnapshot` are NOT new shared schemas.
+The adapter follows the recovered v0.1 draft field names
+(`intent_id`, `task_id`, `update_type`, `base_intent_revision`); verify
+with D against the actual shared file before final integration.
+
+### Wiring order
+
+1. Construct one `AdaptiveEngine` per task and approved application/account/window scope.
+   Supply a callable returning current approved operators, not a permanent snapshot of retired
+   knowledge. For cross-thread access, use a thread-safe provider or a separate SQLite
+   connection per caller. Do not share a default SQLite connection across threads.
+2. On the actual input start (not the end of ASR), call `epoch = engine.begin_input()`.
+   Pause scheduling immediately. Retain that token with the async grounding request.
+   Emergency stop calls `engine.emergency_stop()` directly; A also requests cancellation
+   of any in-flight action if supported. Already externalized effects cannot be undone.
+3. Read the finalized team's intent via `parse_intent_update(payload)`. For cancel/pause/resume,
+   call `engine.apply_intent(event, input_epoch=epoch)` directly. For new/modify/replace/clarify,
+   resolve the goal as below. Use the latest snapshot revision when constructing an event.
+4. For a valid resolution, call
+   `engine.apply_intent(event, input_epoch=epoch, resolution=result.delta)`.
+   If it returns False or resolution requests clarification, show the question or error
+   and keep the execution gate closed. Re-ask through a new input event. Goals are patched
+   by fact key for modify/clarify; replacement resets the goal. Blocked user targets persist
+   for this task; the independent enterprise policy is never weakened.
+5. Get `capture_token = engine.observation_token()` **before** capturing a fresh permitted
+   frame and grounding facts. Build a WorldState via `build_world_state`, then call
+   `engine.observe(world, capture_token=capture_token)`. A stale token/window is rejected.
+   All observations in a task need a consistent monotonic timestamp source. Gate timestamps
+   do not prove a frame is live: A must not reuse buffered old evidence.
+6. `lease = engine.next_action()` returns only the next proposal, or None.
+   A grounds its semantic target against that observation; maps the action to the shared
+   Action fields (`action_id`, `task_id`, `intent_revision`, `plan_revision`,
+   `observation_id`, `action_type`, `target`, `parameters`, `expected_effects`);
+   policy/approval fields belong to the actual runtime. Collect approvals outside the lock
+   and revalidate them against the exact lease at action start.
+7. Dispatch **only** through
+   `engine.dispatch(lease, start_authorized=runtime_start)`. The callback must recheck
+   focus/window, observation freshness, grounding, privacy, action permission, exact
+   approval and start one action before returning. It may return False only if no action
+   has started. It must be fast, synchronous and non-reentrant, NOT a queued action,
+   long model call or entire multi-step task. An already started action may finish after
+   a user interrupt; the shared gate prevents subsequent stale starts after input is accepted.
+8. After that specific action has settled and A has captured new evidence, call
+   `engine.finish_action(action_id=..., intent_revision=..., plan_revision=...,
+   status=..., after=world)`. Map the team's actual ActionResult status to
+   completed/failed/cancelled. Echo the action's original revisions, not the latest revisions.
+   The engine verifies independent observed effects, not the runtime success flag. An
+   old-intent outcome never restores the old plan. If the action is ambiguous/failed, the
+   engine waits for trusted reconciliation and `acknowledge_review()` before further planning.
+   No automatic rollback or replay of uncertain side effects.
+9. Plan again from current observed facts. Only goal satisfaction in actual observed
+   state can succeed. Facts that represent an exported/sent artifact must describe
+   the relevant output, parameters and provenance rather than a generic success flag.
+
+### Model boundary (D and C)
+
+```python
+from intelligence import parse_intent_update, ground_intent
+
+# epoch = engine.begin_input()  # called earlier, on input onset
+event = parse_intent_update(payload)
+
+result = ground_intent(
+    event,
+    sanitized_payload={
+        "goal": payload["goal"],
+        "parameters": payload.get("parameters", {}),
+        "references": payload.get("references", []),
+        "language": payload["language"],
+    },
+    current_goals=engine.snapshot().goals,
+    operators=approved_operators(),
+    application="Reports",
+    scope_id=authorized_scope,
+    generate_json=local_llm_generate_json,  # supplied by D/shared model provider
+    approved_for_model=privacy_decision,
+)
+if result.status == "resolved":
+    accepted = engine.apply_intent(event, input_epoch=epoch, resolution=result.delta)
+else:
+    # Display result.question; old plan stays invalid.
+    pass
+```
+
+`local_llm_generate_json(system_prompt, user_json, response_schema) -> str`
+is a narrow injectable interface. This avoids binding C to a particular GPU,
+Qwen version or hosted API. The model receives only approved structured
+semantic input, not raw audio/video or the unfiltered screen. Integration
+must supply a real local model and privacy decisions. The catalog is derived
+from approved operator effects; novel parameter values need approved,
+parameterized skills from B and cannot be hallucinated into existence.
+Typed validation does not prove the user's meaning was correctly understood.
+Do not treat model confidence as a permission or as a substitute for user confirmation.
+
+### Definition of done for integration
+
+- User changes "صدّر CSV" to "لا خله PDF" after a verified refresh;
+  the old export is rejected and the refresh is not repeated.
+- An input during model inference invalidates its late response;
+  an input during action execution waits for the observed outcome.
+- An ambiguous change keeps the gate closed until clarification.
+- Stale observation/action/approval identifiers cannot trigger a click.
+- A cancels subsequent work even if one action has already begun.
+- Actual Arabic and English model inference, actual desktop control on both
+  operating systems, policy integration, and benchmark comparison remain
+  separate acceptance tests with A/B/D. These have not yet been run.
+
+### Limitations
+
+This core is scoped to one application/window per task and grounded finite
+symbolic goals; cross-window navigation and automatically recovering lost
+runtime results require further integration. Goal constraints beyond blocked
+semantic targets and approved transitions must be enforced by the shared
+policy layer. The controller does not train weights or autonomously approve
+new transition hypotheses, and cannot interrupt an external action that
+has already started. No comparison to SkyDive is claimed.

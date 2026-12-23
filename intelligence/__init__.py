@@ -6,3 +6,6 @@ from .knowledge_store import KnowledgeStore
 from .planner import plan
 from .verification import verify_effects
 from .learning import propose_transition
+from .intent_adapter import GoalDelta, IntentEvent, parse_intent_update
+from .adaptive import ActionLease, AdaptiveEngine, TaskSnapshot
+from .goal_grounding import GroundingResult, goal_catalog, ground_intent
