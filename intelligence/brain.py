@@ -10,6 +10,7 @@ from threading import Lock
 from typing import Any, Literal
 
 from .adaptive import AdaptiveEngine, ActionLease, Outcome
+from .dynamic_registry import DynamicSkillRegistry
 from .experience import EvidenceSummary, make_experience
 from .goal_grounding import ground_intent
 from .intent_adapter import GoalDelta, parse_intent_update
@@ -49,6 +50,8 @@ class SkyGlideBrain:
         self._task_lock = Lock()
         with self._store():
             pass
+        # Internal candidate/review registry; does not activate wire execution.
+        self.dynamic_skills = DynamicSkillRegistry(self._path)
 
     def _store(self) -> KnowledgeStore:
         return KnowledgeStore(self._path)
