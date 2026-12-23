@@ -33,15 +33,22 @@ PARAM_IDS = ("slot_001", "slot_002", "slot_005")
 URL_IDS = ("slot_003", "slot_004")
 MODES = ("qwen_reactive", "qwen_symbolic")
 MAX_STEPS = 12
-SYSTEM_INTENT = """Resolve only the requested bookmark action and its parameters.
-The input contains a fictional slot directory. Return the exact slot IDs for
-the literal values requested; never output raw values. For modify, keep the
-existing fields except those changed explicitly. For cancel return an empty
-parameters object. The target skill is already scoped by the application.
-Do not invent values, tools, or inputs. Return one JSON object exactly:
-{"update_type":"new|modify|cancel","parameters":{...}}.
-Use folder_name for a folder, bookmark_name and url for a bookmark.
-If ambiguous, return {"update_type":"clarify","parameters":{}}."""
+SYSTEM_INTENT = """Extract the user's intention for the selected application skill.
+Arabic (including Saudi dialect), English, and mixed-language input are valid.
+The application supplies the exact allowed parameter names and current values.
+If current_parameters is empty and the user requests the skill, update_type is "new".
+If an active task exists and the user changes its values, update_type is "modify".
+For modify, return all required fields; retain unchanged values from current_parameters.
+For a request to stop/cancel, return {"update_type":"cancel","parameters":{}}.
+Copy literal parameter values exactly as written, without translating or normalizing.
+Use ONLY the parameter names in required_parameters. Never add another field.
+If unclear or missing required information, return {"update_type":"clarify","parameters":{}}.
+Return one JSON object with exactly the keys update_type and parameters. No prose.
+Illustration (unrelated skill): with required_parameters=["title"] and no current
+parameters, "Name it Blue" -> {"update_type":"new","parameters":{"title":"Blue"}}.
+With current_parameters={"title":"Blue"}, "Change it to Green" ->
+{"update_type":"modify","parameters":{"title":"Green"}}.
+The local adapter converts literal values to opaque slots after validation.""" 
 SYSTEM_STEP = """You are the reactive next-action planner for a fictional Chrome
 bookmark task. The supplied reviewed operation descriptions and current
 observation are your complete data. Select one operation to move toward the
@@ -173,25 +180,44 @@ def utterance(case, env, update):
 
 
 def resolve(case, h, meter, update, old=None):
-    # The model sees a fictional local vault dictionary, not expected slot labels.
-    data = {"skill": h.env.skill_id, "language": case.language,
-            "current_parameters": old or {}, "utterance": utterance(case,h.env,update),
-            "slot_directory": h.env.slots}
+    """Evaluation-only analogue of D's literal extraction and slot binding.
+
+    The model never sees internal slot IDs. The trusted fixture vault maps
+    exact, unique literals to typed opaque IDs; no fuzzy matching or answer repair.
+    The expected event is used only to score/reject an invalid classification.
+    """
+    allowed = ("folder_name",) if case.skill == "folder" else ("bookmark_name", "url")
+    data = {"skill": "create bookmark folder" if case.skill == "folder" else "add bookmark",
+            "required_parameters": list(allowed), "language": case.language,
+            "current_parameters": {k: h.env.slots[v] for k, v in (old or {}).items()},
+            "utterance": utterance(case,h.env,update)}
     raw = meter.call(SYSTEM_INTENT, data, "intent")
+    def reject(reason):
+        meter.calls[-1]["resolution_error"] = reason
+        return None
     try:
         obj = _strict_json(raw, ("update_type", "parameters"))
-        if obj["update_type"] != update or not isinstance(obj["parameters"], dict):
-            return None
+        if obj["update_type"] != update:
+            return reject("wrong_update_type")
+        if not isinstance(obj["parameters"], dict):
+            return reject("parameters_not_object")
         p = obj["parameters"]
-        keys = set() if update == "cancel" else set(params(case))
+        keys = set() if update == "cancel" else set(allowed)
         if set(p) != keys:
-            return None
+            return reject("wrong_parameter_keys")
+        bound = {}
         for k, v in p.items():
-            if not isinstance(v, str) or v not in (URL_IDS if k == "url" else PARAM_IDS):
-                return None
-        return p
+            if not isinstance(v, str):
+                return reject("non_string_value")
+            pool = URL_IDS if k == "url" else PARAM_IDS
+            matches = [slot for slot in pool if h.env.slots.get(slot) == v]
+            if len(matches) != 1:
+                return reject("unbound_or_ambiguous_literal")
+            bound[k] = matches[0]
+        meter.calls[-1]["resolution_error"] = None
+        return bound
     except (ValueError, TypeError):
-        return None
+        return reject("invalid_json_or_shape")
 
 
 def guarded_start(h, action, consent, current):
