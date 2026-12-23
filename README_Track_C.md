@@ -179,6 +179,25 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 
 **Pilot v2 الحقيقي (Tesla T4، NF4، 23 ديسمبر):** [التقرير](evaluation/track_c/reports/qwen_brain_pilot_v2.json)، [v1 للمراجعة](evaluation/track_c/reports/qwen_brain_pilot_v1.json). تحققنا من تطابق fingerprint مع كود evaluator وأعدنا حساب summary. 8/8 تشغيلات، 3/4 نجاح لكل مسار؛ 4/4 initial intent لكل مسار. ضمن الحالات الثلاث المشتركة الناجحة: model calls 13 → 4 (−69.2%)، output tokens 131 → 69 (−47.3%)، elapsed 13.764s → 6.225s (−54.8%)، actions 8 → 8. نجح تعديل الاسم أثناء التنفيذ في المسارين؛ بوابة C رفضت الإجراء القديم بعد التعديل. فشل الإلغاء العربي في المسارين لأن Qwen صنّفه modify، ولم يحدث حفظ أو إجراء لاحق؛ هذا ليس نجاح إلغاء. لا نستنتج تفوقًا في نجاح المهام، أو مقارنة مع SkyDive، أو نتائج فيديو/سطح المكتب من pilot. الخطوة التالية full v2 (56 تشغيلًا، يتضمن pilot؛ ليس holdout مستقلًا) دون تغيير prompt أو evaluator، ثم تقييم مستقل لإصلاح الإلغاء مع D.
 
+**Full v2 – resume hotfix (23 ديسمبر):** توقف التشغيل الحقيقي عند `00-revise_bookmark/qwen_symbolic` لأن Qwen أعاد نفس المعاملات في modify؛ C رفض عبر ValueError قبل بدء الحفظ. حوّلنا رفضَي unchanged modification / abandoned handle cannot be reused إلى CatalogDecision invalid دون تغيير صلاحيات أو قواعد أو نموذج أو evaluator. مسار C يسجل `revision_rejected` وفشلًا بدل crash. حالة baseline التي حفظت الاسم القديم لا تُحذف ولا تُصلح. أُضيف اختبار regression للحالة، ونجح 113 اختبارًا محليًا. النوتبوك الحالي في GitHub يحوي نفس hotfix الضيق داخل snapshot؛ fingerprint الـ evaluator لم يتغير. لاستئناف نوتبوك v2 المفتوح سابقًا دون إعادة تحميل الأوزان أو حذف checkpoint، شغّل الخلية التالية ثم Full Evaluation:
+
+```python
+from evaluation.track_c.eval_qwen_brain import Harness
+from intelligence.catalog_session import CatalogDecision
+if not hasattr(Harness, "_original_intent"):
+    Harness._original_intent = Harness.intent
+def safe_intent(self, *args, **kwargs):
+    try:
+        return self._original_intent(*args, **kwargs)
+    except ValueError as e:
+        if str(e) in ("unchanged modification", "abandoned handle cannot be reused"):
+            return CatalogDecision(status="invalid")
+        raise
+Harness.intent = safe_intent
+```
+
+الـ checkpoint الجزئي محفوظ؛ لا نغيّر أو نستبعد نتائج الحالات التي انتهت. هذا إصلاح في تسجيل نتيجة رفض معروف، وليس تحسين فهم النية أو إعادة تشغيل خفية. Full v2 لم يكتمل بعد.
+
 للتقييم اللغوي المنفصل مع Qwen3-VL-4B افتحي [Track_C_Qwen_Catalog_T4.ipynb](notebooks/Track_C_Qwen_Catalog_T4.ipynb) في Colab T4. يغطي النص/اللهجة على كتالوج D، **لا** تقييم فيديو أو desktop أو أداء مساهمة C وحدها. هذا التشغيل لم ينفذ فعليًا في بيئة C حتى الآن. لا تُحمّلي محتوى مؤسسيًا إلى Colab.
 
 <a id="status"></a>
@@ -190,7 +209,7 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | Shared Brain + knowledge store | منفذ داخل C | اعتماد composition root في التطبيق |
 | Continual Learning | تخزين/مراجعة/تعليق التناقضات منفذ برمجيًا | تعلم من تشغيل حقيقي وتعميم مستقل |
 | B/D v0.3 adapters + RuntimeDriver | منفذ لنطاق browser fixture فقط | A/D runtime/policy حقيقيان وبيانات B فعلية |
-| Interrupt Handler | إغلاق gate + exact-action cancel request + reconciliation + حماية capture race منفذة، 10 اختبارات جديدة | ربط A/D واختبار المقاطعة الفعلية وزمنها؛ ليس إصلاحًا لدقة Qwen |
+| Interrupt Handler | إغلاق gate + exact-action cancel request + reconciliation + حماية capture race منفذة، 11 اختبارات لمسار interrupt | ربط A/D واختبار المقاطعة الفعلية وزمنها؛ ليس إصلاحًا لدقة Qwen |
 | Dynamic Skill Registry (internal) | منفذ داخل Brain؛ حفظ ومراجعة مستقلة واكتشاف بإصدار محدد | ربط سجل المهارات مع B/D ومراجعة القدرات الفعلية |
 | Dynamic skill interoperability (wire) | **مقترح**؛ لا dispatch مباشر من السجل | اتفاق الفريق على العقد وربط A وتحقق حقيقي |
 | Qwen + Brain ablation | Pilot v2 فعلي: 3/4 لكل مسار؛ 4/4 initial intent؛ خفض زمن الحالات المشتركة 54.8% | تشغيل full v2 دون تغيير evaluator ثم تقييم desktop |
@@ -198,7 +217,7 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
-**آخر تحقق محلي:** 111 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
+**آخر تحقق محلي:** 113 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
 
 | Metric | كيف نقيسه في المنتج |
 |---|---|
