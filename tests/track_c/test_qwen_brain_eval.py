@@ -1,0 +1,45 @@
+"""Evaluator plumbing tests only. Never use deterministic stand-ins as results."""
+import json
+import unittest
+from evaluation.track_c.eval_qwen_brain import cases, run_case, summarize
+
+def stand_in(system,user,schema):
+    p=json.loads(user)
+    if "utterance" in p:
+        text=p["utterance"]
+        old=p["current_parameters"]
+        if "cancel" in text.lower() or "وقف" in text or "Cancel" in text:
+            return '{"update_type":"cancel","parameters":{}}'
+        candidates={k:v for k,v in p["slot_directory"].items() if v in text}
+        name=next(k for k in candidates if not k in ("slot_003","slot_004"))
+        n="folder_name" if "folder" in p["skill"] else "bookmark_name"
+        if old:
+            return json.dumps({"update_type":"modify","parameters":dict(old,**{n:name})})
+        out={n:name}
+        if n=="bookmark_name":out["url"]=next(k for k in candidates if k in ("slot_003","slot_004"))
+        return json.dumps({"update_type":"new","parameters":out})
+    state=p["observed_symbolic_state"]; goal=p["goal_parameters"]
+    for item in p["reviewed_operations"]:
+        conditions=item["preconditions"]
+        def substitute(v):
+            return goal[v[len("$slot."):]] if isinstance(v,str) and v.startswith("$slot.") else v
+        if all(state.get(c["fact"])==substitute(c["value"]) for c in conditions):
+            if not all(state.get(e["fact"])==substitute(e["value"]) for e in item["expected_effects"]):
+                return json.dumps({"op":item["op"]})
+    return '{"op":"stop"}'
+
+class EvalPlumbing(unittest.TestCase):
+    def test_pilot_both_modes(self):
+        rows=[run_case(c,m,stand_in) for c in cases()[:4] for m in ("qwen_reactive","qwen_symbolic")]
+        self.assertTrue(all(r["success"] for r in rows),[(r["id"],r["mode"],r["status"]) for r in rows])
+        self.assertTrue(all(r["model_calls"]>0 for r in rows))
+        self.assertTrue(all(r["planning_calls"]==0 for r in rows if r["mode"]=="qwen_symbolic"))
+        self.assertEqual(summarize(rows)["paired"]["both_success"],4)
+    def test_invalid_model_response_fails_closed(self):
+        for m in ("qwen_reactive","qwen_symbolic"):
+            row=run_case(cases()[0],m,lambda *args:"invalid")
+            self.assertFalse(row["success"])
+            self.assertEqual(row["actions"],0)
+            self.assertEqual(row["status"],"unresolved_intent")
+
+if __name__=="__main__":unittest.main()
