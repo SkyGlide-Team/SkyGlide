@@ -16,6 +16,6 @@ from .catalog_contract import Catalog, IntentUpdateV03, CatalogVerdict, validate
 from .catalog_session import CatalogSession, CatalogDecision
 from .wire_v03 import WireContract, SkillProfile
 from .wire_session import WireSession
-from .runtime_driver import RuntimeDriver, RuntimePort
+from .runtime_driver import RuntimeDriver, RuntimePort, InterruptibleRuntimePort, StopReceipt, IntentReceipt
 
 from .dynamic_registry import DynamicSkillRegistry, SkillTemplate, SkillRecord
