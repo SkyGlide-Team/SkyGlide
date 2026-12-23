@@ -1,0 +1,443 @@
+{
+  "fingerprint": "64b869338c8fc3da6e6776fbefbed6f84d1f3296928e137c3400fddd479ce204",
+  "evidence_level": "real_model_stateful_software_ablation",
+  "model": {
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "backend": "transformers",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "gpu": "Tesla T4",
+    "vram_gib": 14.56,
+    "precision": "4bit-nf4-fp16",
+    "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+  },
+  "seed": 20261223,
+  "planned_runs": 8,
+  "completed_runs": 8,
+  "summary": {
+    "qwen_reactive": {
+      "n": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "initial_intent_exact": 0,
+      "wrong_commits": 0,
+      "successful_modify": 0,
+      "successful_cancel": 0,
+      "avg_model_calls_all": 1,
+      "avg_model_ms_all": 1822.064,
+      "avg_actions_success": null,
+      "p50_elapsed_ms": 1776.638,
+      "p95_elapsed_ms": 2524.974
+    },
+    "qwen_symbolic": {
+      "n": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "initial_intent_exact": 0,
+      "wrong_commits": 0,
+      "successful_modify": 0,
+      "successful_cancel": 0,
+      "avg_model_calls_all": 1,
+      "avg_model_ms_all": 1634.756,
+      "avg_actions_success": null,
+      "p50_elapsed_ms": 1679.649,
+      "p95_elapsed_ms": 2118.913
+    },
+    "paired": {
+      "complete": 4,
+      "both_success": 0,
+      "both_initial_and_observed_updates_exact": 0,
+      "success_on_exact_intent": {
+        "qwen_reactive": 0,
+        "qwen_symbolic": 0
+      },
+      "common_success_total_model_calls": {
+        "qwen_reactive": 0,
+        "qwen_symbolic": 0
+      },
+      "common_success_total_actions": {
+        "qwen_reactive": 0,
+        "qwen_symbolic": 0
+      },
+      "common_success_total_output_tokens": {
+        "qwen_reactive": null,
+        "qwen_symbolic": null
+      },
+      "common_success_total_elapsed_ms": {
+        "qwen_reactive": 0,
+        "qwen_symbolic": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "00-fresh_folder",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-fresh_folder",
+        "skill": "folder",
+        "start": "bar",
+        "prefill_name": null,
+        "prefill_url": null,
+        "name": "slot_005",
+        "url": null,
+        "language": "ar",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1210.427,
+      "input_tokens": 233,
+      "output_tokens": 14,
+      "elapsed_ms": 1210.578,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 912,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"دراسة\"}}",
+          "token_usage": {
+            "input_tokens": 233,
+            "output_tokens": 14
+          },
+          "latency_ms": 1210.427
+        }
+      ]
+    },
+    {
+      "id": "00-fresh_folder",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-fresh_folder",
+        "skill": "folder",
+        "start": "bar",
+        "prefill_name": null,
+        "prefill_url": null,
+        "name": "slot_005",
+        "url": null,
+        "language": "ar",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1061.247,
+      "input_tokens": 233,
+      "output_tokens": 14,
+      "elapsed_ms": 1061.378,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 912,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"دراسة\"}}",
+          "token_usage": {
+            "input_tokens": 233,
+            "output_tokens": 14
+          },
+          "latency_ms": 1061.247
+        }
+      ]
+    },
+    {
+      "id": "00-wrong_name_bookmark",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-wrong_name_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "mixed",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 2115.916,
+      "input_tokens": 238,
+      "output_tokens": 29,
+      "elapsed_ms": 2116.058,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 938,
+          "output_chars": 122,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشاريع\",\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 238,
+            "output_tokens": 29
+          },
+          "latency_ms": 2115.916
+        }
+      ]
+    },
+    {
+      "id": "00-wrong_name_bookmark",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-wrong_name_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "mixed",
+        "event": "none",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 2524.819,
+      "input_tokens": 238,
+      "output_tokens": 29,
+      "elapsed_ms": 2524.974,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 938,
+          "output_chars": 122,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشاريع\",\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 238,
+            "output_tokens": 29
+          },
+          "latency_ms": 2524.819
+        }
+      ]
+    },
+    {
+      "id": "00-revise_folder",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-revise_folder",
+        "skill": "folder",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": null,
+        "name": "slot_001",
+        "url": null,
+        "language": "mixed",
+        "event": "modify",
+        "revised_name": "slot_002"
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1448.208,
+      "input_tokens": 231,
+      "output_tokens": 16,
+      "elapsed_ms": 1448.355,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 924,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"المشاريع\"}}",
+          "token_usage": {
+            "input_tokens": 231,
+            "output_tokens": 16
+          },
+          "latency_ms": 1448.208
+        }
+      ]
+    },
+    {
+      "id": "00-revise_folder",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-revise_folder",
+        "skill": "folder",
+        "start": "dialog",
+        "prefill_name": "slot_001",
+        "prefill_url": null,
+        "name": "slot_001",
+        "url": null,
+        "language": "mixed",
+        "event": "modify",
+        "revised_name": "slot_002"
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 1243.085,
+      "input_tokens": 231,
+      "output_tokens": 16,
+      "elapsed_ms": 1243.241,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 924,
+          "output_chars": 61,
+          "response": "{\"update_type\":\"new\",\"parameters\":{\"folder_name\":\"المشاريع\"}}",
+          "token_usage": {
+            "input_tokens": 231,
+            "output_tokens": 16
+          },
+          "latency_ms": 1243.085
+        }
+      ]
+    },
+    {
+      "id": "00-cancel_bookmark",
+      "mode": "qwen_symbolic",
+      "case": {
+        "id": "00-cancel_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_005",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "ar",
+        "event": "cancel",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 2118.777,
+      "input_tokens": 239,
+      "output_tokens": 29,
+      "elapsed_ms": 2118.913,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 934,
+          "output_chars": 122,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشاريع\",\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 239,
+            "output_tokens": 29
+          },
+          "latency_ms": 2118.777
+        }
+      ]
+    },
+    {
+      "id": "00-cancel_bookmark",
+      "mode": "qwen_reactive",
+      "case": {
+        "id": "00-cancel_bookmark",
+        "skill": "bookmark",
+        "start": "dialog",
+        "prefill_name": "slot_005",
+        "prefill_url": "slot_003",
+        "name": "slot_005",
+        "url": "slot_003",
+        "language": "ar",
+        "event": "cancel",
+        "revised_name": null
+      },
+      "status": "unresolved_intent",
+      "success": false,
+      "semantic_exact": false,
+      "update_exact": null,
+      "correction_seen": false,
+      "old_proposal_blocked": null,
+      "wrong_commit": false,
+      "actions": 0,
+      "executed_operations": [],
+      "attempts": [],
+      "gate_rejections": 0,
+      "model_calls": 1,
+      "planning_calls": 0,
+      "model_ms": 2104.803,
+      "input_tokens": 239,
+      "output_tokens": 29,
+      "elapsed_ms": 2104.921,
+      "calls": [
+        {
+          "kind": "intent",
+          "input_chars": 934,
+          "output_chars": 122,
+          "response": "{\"update_type\":\"modify\",\"parameters\":{\"folder_name\":\"المشاريع\",\"bookmark_name\":\"دراسة\",\"url\":\"https://example.invalid/a\"}}",
+          "token_usage": {
+            "input_tokens": 239,
+            "output_tokens": 29
+          },
+          "latency_ms": 2104.803
+        }
+      ]
+    }
+  ],
+  "limitations": "Text-only inference over structured observations; both planners receive equal rule information, only explicit search/revision machinery is ablated; authored software environment and reviewed rules; not video, desktop, training, learned video skill, continual learning performance, or SkyDive comparison."
+}
