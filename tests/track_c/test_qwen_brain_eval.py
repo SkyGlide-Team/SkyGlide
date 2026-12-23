@@ -10,13 +10,14 @@ def stand_in(system,user,schema):
         old=p["current_parameters"]
         if "cancel" in text.lower() or "وقف" in text or "Cancel" in text:
             return '{"update_type":"cancel","parameters":{}}'
-        candidates={k:v for k,v in p["slot_directory"].items() if v in text}
-        name=next(k for k in candidates if not k in ("slot_003","slot_004"))
+        # Simulated literal extraction, not model-performance evidence.
+        names=("المشروع الجديد", "المشاريع", "دراسة")
+        name=next(v for v in names if v in text)
         n="folder_name" if "folder" in p["skill"] else "bookmark_name"
         if old:
             return json.dumps({"update_type":"modify","parameters":dict(old,**{n:name})})
         out={n:name}
-        if n=="bookmark_name":out["url"]=next(k for k in candidates if k in ("slot_003","slot_004"))
+        if n=="bookmark_name":out["url"]=next(v for v in ("https://example.invalid/a","https://example.invalid/b") if v in text)
         return json.dumps({"update_type":"new","parameters":out})
     state=p["observed_symbolic_state"]; goal=p["goal_parameters"]
     for item in p["reviewed_operations"]:
@@ -41,5 +42,26 @@ class EvalPlumbing(unittest.TestCase):
             self.assertFalse(row["success"])
             self.assertEqual(row["actions"],0)
             self.assertEqual(row["status"],"unresolved_intent")
+
+    def test_literal_binding_and_fail_closed(self):
+        case=cases()[0]
+        # Actual v1 Qwen response: correct literal but incorrect update type.
+        bad=['{"update_type":"modify","parameters":{"folder_name":"دراسة"}}',
+             '{"update_type":"new","parameters":{"folder_name":"slot_005"}}',
+             '{"update_type":"new","parameters":{"folder_name":"دراسة","url":"https://example.invalid/a"}}',
+             '{"update_type":"new","parameters":{"folder_name":"unseen"}}']
+        for raw in bad:
+            row=run_case(case,"qwen_symbolic",lambda *args:raw)
+            self.assertEqual(row["status"],"unresolved_intent")
+            self.assertEqual(row["actions"],0)
+            self.assertIsNotNone(row["calls"][0]["resolution_error"])
+        row=run_case(case,"qwen_symbolic",lambda *args:'{"update_type":"new","parameters":{"folder_name":"دراسة"}}')
+        self.assertTrue(row["success"])
+        self.assertTrue(row["semantic_exact"])
+        self.assertIsNone(row["calls"][0]["resolution_error"])
+
+    def test_all_families_with_standin(self):
+        rows=[run_case(c,m,stand_in) for c in cases(repetitions=2) for m in ("qwen_reactive","qwen_symbolic")]
+        self.assertTrue(all(r["success"] for r in rows),[(r["id"],r["mode"],r["status"]) for r in rows if not r["success"]])
 
 if __name__=="__main__":unittest.main()
