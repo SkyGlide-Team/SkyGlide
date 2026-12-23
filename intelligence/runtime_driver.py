@@ -1,11 +1,14 @@
-"""Nonblocking, host-driven bridge to A/D. No fake desktop, no automatic consent.
+"""Host-driven bridge to A/D, including revision-safe interruption.
 
-WireSession is the only planner/dispatch gate. A supplies a trusted observation
-and authorized immediate start; D supplies authenticated intent and approval.
-Call tick from one local worker, not a UI event thread or multiple schedulers.
+No fake desktop, implicit consent, or model-dependent emergency stop. One
+worker drives tick; trusted UI callbacks may signal input onset or stop.
+The v0.3 JSON contract remains unchanged.
 """
 from dataclasses import dataclass
-from typing import Protocol, Mapping, Any
+from threading import Lock
+from typing import Protocol, Literal, Callable
+
+from .catalog_session import CatalogDecision
 
 
 class RuntimePort(Protocol):
@@ -17,7 +20,17 @@ class RuntimePort(Protocol):
         False guarantees no side effect. On uncertainty raise and reconcile."""
     def poll_result(self) -> tuple[dict, dict] | None:
         """Nonblocking: ActionResult and genuinely fresh after Observation, or None.
-        Even on error/cancel, return an actual observation when reconciled."""
+        Even on error/cancel, return actual observation when reconciled."""
+
+
+class InterruptibleRuntimePort(RuntimePort, Protocol):
+    def request_cancel(self, identity: dict) -> bool:
+        """Nonblocking, idempotent, exact-action cancellation request.
+
+        True = request accepted, NOT proof of interruption or rollback.
+        False = not accepted/already finished. A must never apply an old
+        request to another action. Actual result remains via poll_result().
+        """
 
 
 @dataclass(frozen=True)
@@ -27,19 +40,80 @@ class Tick:
     outcome: str | None = None
 
 
+@dataclass(frozen=True)
+class StopReceipt:
+    gate_closed: bool
+    action_id: str | None
+    runtime_request: Literal["not_needed", "accepted", "refused", "unsupported",
+                             "uncertain", "already_requested"]
+    requires_reconciliation: bool
+
+
+@dataclass(frozen=True)
+class IntentReceipt:
+    decision: CatalogDecision
+    stop: StopReceipt | None = None
+
+
 class RuntimeDriver:
-    """Runtime hooks, compatible with an event loop, no repeated screenshots
-    forced by this module: A can use a recent *new* frame from approved stream.
-    The actual A adapter and v0.3 production authorization remain to integrate.
+    """Runtime hooks for the local application (not its own scheduler).
+
+    A owns the stream and physical action guard. D authenticates user input
+    and approval. All execution remains in WireSession's single dispatch
+    gate. Only a trusted app invokes input/stop, never a model or UI text.
     """
-    def __init__(self, session, runtime: RuntimePort):
+    def __init__(self, session, runtime: RuntimePort,
+                 *, request_cancel: Callable[[dict], bool] | None = None):
         self.session=session
         self.runtime=runtime
+        self._request_cancel=request_cancel
+        self._cancel_lock=Lock()
+        self._cancel_requested: set[str]=set()
+
+    def begin_input(self) -> int:
+        """Trusted input onset; call BEFORE ASR/VLM, not after inference.
+
+        Future dispatches are blocked. In-flight effects are retained and
+        reconciled; ordinary user input is not a claim of physical rollback.
+        """
+        return self.session.begin_input()
+
+    def submit_intent(self, payload: dict, *, input_epoch: int) -> IntentReceipt:
+        """Use the existing v0.3 validation and revision checks.
+
+        A stale/invalid result cannot reopen the gate. A validated semantic
+        cancel follows the same physical-stop request path as the Stop button.
+        """
+        decision=self.session.submit_intent(payload,input_epoch=input_epoch)
+        return IntentReceipt(decision,self.stop() if decision.status=="cancelled" else None)
+
+    def _capture(self) -> Tick:
+        before=self.session.snapshot()
+        try:
+            token=self.session.capture_token()
+            obs=self.runtime.capture()
+            self.session.observe(obs,capture_token=token)
+        except (ValueError,RuntimeError):
+            after=self.session.snapshot()
+            # A fresh capture racing a new input/stop or state generation is
+            # expected. Never reuse its frame or retry execution on that frame.
+            if (before.input_epoch!=after.input_epoch or
+                before.plan_revision!=after.plan_revision or
+                before.intent_revision!=after.intent_revision):
+                return Tick("capture_invalidated")
+            # Invalid evidence or real runtime error is not a benign race:
+            # close the gate and expose the failure for the host.
+            self.session.stop()
+            raise
+        except Exception:
+            self.session.stop()
+            raise
+        return Tick(self.session.snapshot().status)
 
     def tick(self, *, authorize_learning_storage=False) -> Tick:
         s=self.session.snapshot()
-        # Reconcile started effects before doing anything else, including when
-        # a new input was received during execution or stop was pressed.
+        # Even if UI says cancelled/grounding, a started effect must settle
+        # independently. A missing result never means safe to retry.
         if s.in_flight_action_id:
             settled=self.runtime.poll_result()
             if settled is None:
@@ -48,17 +122,16 @@ class RuntimeDriver:
             outcome=self.session.settle(result,after,learning_storage_authorized=authorize_learning_storage)
             return Tick(self.session.snapshot().status,outcome=outcome.outcome)
         if s.status=="awaiting_observation":
-            token=self.session.capture_token()
-            obs=self.runtime.capture()
-            self.session.observe(obs,capture_token=token)
-            return Tick(self.session.snapshot().status)
+            return self._capture()
         if s.status not in {"ready","action_pending"}:
             return Tick(s.status)
         proposal=self.session.propose()
         if proposal is None:
-            # Requires a new evidence capture if still pending or no current
-            # view, not an attempt to bypass the gate or repeat a click.
-            return Tick(self.session.snapshot().status)
+            # Distinguish an expired view / unavailable target from terminal
+            # search results. Host may refresh a fresh stream frame, not
+            # blindly dispatch the old proposal or loop the click.
+            current=self.session.snapshot().status
+            return Tick("observation_refresh_required" if current in {"ready","action_pending"} else current)
         attempted=False
         def start(action, approval):
             nonlocal attempted
@@ -67,18 +140,50 @@ class RuntimeDriver:
         if self.session.dispatch(proposal,authorize_and_start=start):
             return Tick("in_flight",proposal=proposal)
         if attempted:
-            # Runtime refusal can mean policy denial or a changed target; it
-            # is never proof that an automatic retry is permitted.
+            # False guarantees no start; never auto-retry after denial.
             self.session.stop()
             return Tick("runtime_refused")
-        # A denial or stale action never triggers another start in this tick.
-        # If the UI requires consent it displays this exact proposal.
+        current=self.session.snapshot().status
+        if current not in {"ready","action_pending"}:
+            return Tick(current)
         return Tick("approval_or_refresh_required",proposal=proposal)
 
-    def refresh(self):
-        """A observed a change / UI asks to refresh an expired view."""
-        token=self.session.capture_token()
-        self.session.observe(self.runtime.capture(),capture_token=token)
+    def refresh(self) -> Tick:
+        """Request a new frame, not reuse an old or pre-interruption frame."""
+        current=self.session.snapshot()
+        if current.in_flight_action_id or current.status not in {
+                "awaiting_observation","ready","action_pending","no_plan","budget_exhausted"}:
+            return Tick(current.status)
+        return self._capture()
 
-    def stop(self):
+    def stop(self) -> StopReceipt:
+        """Close C immediately; request exact-action interruption from A.
+
+        UI must show stopping/reconciling while requires_reconciliation is
+        true, even though the v0.3 TaskState may already read cancelled.
+        No callback success is evidence that a side effect was prevented.
+        """
         self.session.stop()
+        identity=self.session.in_flight_identity()
+        if identity is None:
+            return StopReceipt(True,None,"not_needed",False)
+        action_id=identity["action_id"]
+        # Optional for backward compatibility: the production host MUST
+        # supply an A adapter. Missing support never reports physical stop.
+        hook=self._request_cancel
+        if hook is None:
+            hook=getattr(self.runtime,"request_cancel",None)
+        if not callable(hook):
+            return StopReceipt(True,action_id,"unsupported",True)
+        with self._cancel_lock:
+            if action_id in self._cancel_requested:
+                return StopReceipt(True,action_id,"already_requested",True)
+            self._cancel_requested.add(action_id)
+        try:
+            accepted=hook(dict(identity))
+            status=("accepted" if accepted is True else "refused" if accepted is False
+                    else "uncertain")
+        except Exception:
+            # Do not retry an uncertain transport request automatically.
+            status="uncertain"
+        return StopReceipt(True,action_id,status,True)
