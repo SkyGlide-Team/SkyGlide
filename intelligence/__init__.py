@@ -12,3 +12,5 @@ from .goal_grounding import GroundingResult, goal_catalog, ground_intent
 from .experience import Experience, EvidenceSummary, make_experience
 from .brain import SkyGlideBrain, TaskBrain
 from .local_model import LocalChatModel
+from .catalog_contract import Catalog, IntentUpdateV03, CatalogVerdict, validate_update
+from .catalog_session import CatalogSession, CatalogDecision

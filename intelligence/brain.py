@@ -108,10 +108,22 @@ class TaskBrain:
         self._brain = brain
         self._settlement_lock = Lock()
         self._application, self._scope_id = application, scope_id
+        self._catalog_skill_id: str | None = None
+        self._catalog_bindings: tuple = ()
         self.controller = AdaptiveEngine(
             task_id=task_id, application=application, scope_id=scope_id, window_id=window_id,
-            operators=lambda: brain.approved_operators(application, scope_id),
+            operators=self._active_operators,
         )
+
+    def _active_operators(self):
+        operators = self._brain.approved_operators(self._application,self._scope_id)
+        if self._catalog_skill_id is not None:
+            # A retired/revised template invalidates its ephemeral binding, even
+            # if the action was already proposed before the review change.
+            active = {op.transition_id:op.model_dump_json() for op in operators}
+            return tuple(bound.model_copy(deep=True) for original,bound in self._catalog_bindings
+                         if active.get(original.transition_id)==original.model_dump_json())
+        return operators
 
     def begin_input(self) -> int:
         return self.controller.begin_input()
@@ -178,7 +190,7 @@ class TaskBrain:
             flight = self.controller.in_flight_evidence()
             outcome = self.controller.finish_action(action_id=action_id, intent_revision=intent_revision,
                                                     plan_revision=plan_revision, status=status, after=after)
-            if (not approved_for_learning_storage or not learnable_facts or status != "completed"
+            if (self._catalog_skill_id is not None or not approved_for_learning_storage or not learnable_facts or status != "completed"
                 or flight is None):
                 return Settlement(outcome=outcome, learning="not_recorded")
             lease, before = flight

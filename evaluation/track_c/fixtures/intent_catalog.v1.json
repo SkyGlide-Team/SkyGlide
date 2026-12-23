@@ -1,0 +1,501 @@
+{
+  "catalog_version": "1.0",
+  "team_schema_version": "0.3",
+  "project": "SkyGlide",
+  "track": "D",
+  "purpose_ar": "تعريف نوايا المستخدم واستخراج الحقول من النص أو التفريغ الصوتي. هذا الملف مرجع للتصنيف ولا يمنح صلاحية تنفيذ.",
+  "live_execution": false,
+  "usage_ar": [
+    "اختاري skill_id بالاعتماد على المعنى وسياق التطبيق. القوالب أمثلة وليست قائمة مغلقة.",
+    "استخرجي جميع الحقول في parameters حرفيًا من الأمر. الأقواس تحدد موضع القيمة. لا تترجمي الاسم ولا تصححي إملاءه.",
+    "إذا غاب حقل أو التبس التطبيق أو الهدف، اطلبي توضيحًا قبل إرسال IntentUpdate. لا تخمّني قيمة ولا تضيفي حقولًا للعقد.",
+    "احتفظي بالقيم داخل المهمة محليًا. مرّري مراجع slot فقط إلى C. لا تحفظي الصوت أو النص الخام أو قيم المستخدم في السجلات.",
+    "عند التصحيح استخدمي مرجعًا جديدًا للقيمة المتغيرة وأبطلي الاقتراح والموافقة القديمين. عند الإلغاء أرسلي cancel بحقول فارغة، وأغلقي ذاكرة المهمة.",
+    "لا ترسلي قائمة القوالب أو أمثلتها كرسالة للفريق. استخدمي شكل IntentUpdate الموضح في الأمثلة وولّدي المعرّفات والتوقيت لكل جلسة."
+  ],
+  "languages": {
+    "ar": "العربية الفصحى",
+    "ar-SA": "اللهجة السعودية",
+    "en": "English",
+    "mul": "عربي وإنجليزي",
+    "ar-Latn": "عربي بحروف لاتينية"
+  },
+  "fixture_policy_ar": {
+    "allow_fixture": "مسموح بالمحاكاة فقط. الحفظ يحتاج موافقة منفصلة.",
+    "confirm": "لا تعتبري الطلب موافقة. يُطلب قرار صريح منفصل قبل أي تغيير.",
+    "block": "صنّفي الطلب كمحظور وتوقفي. لا يولَّد إجراء."
+  },
+  "adapter_status_ar": {
+    "browser_adapter_available": "يوجد محوّل لتجارب المتصفح. لا توجد صلاحية تنفيذ حي في هذا الملف.",
+    "pending_adapter": "متاح للتصنيف النصي. الربط التنفيذي معلّق.",
+    "blocked_by_policy": "محظور حسب سياسة المشروع."
+  },
+  "term_variants": {
+    "file": [
+      "ملف",
+      "فايل",
+      "file",
+      "malaf"
+    ],
+    "folder": [
+      "مجلد",
+      "فولدر",
+      "folder",
+      "mujallad"
+    ],
+    "bookmarks": [
+      "المفضلة",
+      "الإشارات المرجعية",
+      "البوكماركس",
+      "bookmarks"
+    ],
+    "sheet": [
+      "ورقة عمل",
+      "شيت",
+      "sheet",
+      "worksheet"
+    ],
+    "draft": [
+      "مسودة",
+      "درافت",
+      "draft"
+    ],
+    "search": [
+      "ابحث",
+      "دوّر",
+      "دور",
+      "search",
+      "find"
+    ],
+    "create": [
+      "أنشئ",
+      "سوي",
+      "سوّي",
+      "اعمل",
+      "create",
+      "make"
+    ],
+    "rename": [
+      "أعد تسمية",
+      "غيّر الاسم",
+      "سمّه",
+      "rename"
+    ]
+  },
+  "clarification_examples": [
+    {
+      "input": "سوي فولدر اسمه مشاريع",
+      "ask": "تقصدين مجلد في مفضلة المتصفح أو في ملفات الجهاز؟"
+    },
+    {
+      "input": "ابحث عن التقرير",
+      "ask": "وين أبحث عن التقرير؟ في البريد، أو المفضلة، أو الملفات، أو داخل المستند؟"
+    },
+    {
+      "input": "سوي ملف اسمه notes.txt",
+      "ask": "إنشاء ملف نصي عام غير مدعوم حاليًا. هل تقصدين مستند وورد؟"
+    },
+    {
+      "input": "اكتب 120 بإكسل",
+      "ask": "أي خلية تبين أكتب فيها؟"
+    }
+  ],
+  "intents": [
+    {
+      "skill_id": "bookmarks.create_folder",
+      "label_ar": "إنشاء مجلد في المفضلة",
+      "application": "browser",
+      "parameters": [
+        "folder_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available",
+      "templates": {
+        "ar": "أنشئ مجلدًا في شريط المفضلة باسم {folder_name}",
+        "ar-SA": "سوّي لي مجلد بالمفضلة اسمه {folder_name}",
+        "en": "Create a folder called {folder_name} in the bookmarks bar",
+        "mul": "أضف folder باسم {folder_name} في الـ bookmarks",
+        "ar-Latn": "sawwi mujallad bil mofaddala ismah {folder_name}"
+      }
+    },
+    {
+      "skill_id": "bookmarks.add_bookmark",
+      "label_ar": "إضافة رابط إلى المفضلة",
+      "application": "browser",
+      "parameters": [
+        "bookmark_name",
+        "url"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available",
+      "templates": {
+        "ar": "أضف الرابط {url} إلى المفضلة باسم {bookmark_name}",
+        "ar-SA": "احفظ لي هالرابط {url} بالمفضلة وسمّه {bookmark_name}",
+        "en": "Bookmark {url} as {bookmark_name}",
+        "mul": "سوّي bookmark باسم {bookmark_name} للرابط {url}",
+        "ar-Latn": "e7fa6 el rabit {url} bil mofaddala bism {bookmark_name}"
+      }
+    },
+    {
+      "skill_id": "bookmarks.search",
+      "label_ar": "البحث في المفضلة",
+      "application": "browser",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available",
+      "templates": {
+        "ar": "ابحث في المفضلة عن {query}",
+        "ar-SA": "دوّر لي على {query} بالمفضلة",
+        "en": "Look for {query} in my bookmarks",
+        "mul": "ابحث عن {query} في الـ bookmarks",
+        "ar-Latn": "dawwer 3an {query} bil mofaddala"
+      }
+    },
+    {
+      "skill_id": "excel.create_sheet",
+      "label_ar": "إضافة ورقة عمل",
+      "application": "excel",
+      "parameters": [
+        "sheet_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أضف ورقة عمل في إكسل باسم {sheet_name}",
+        "ar-SA": "سوّي لي ورقة جديدة بإكسل وسمّها {sheet_name}",
+        "en": "Add a new Excel sheet called {sheet_name}",
+        "mul": "سوّي sheet جديدة في Excel اسمها {sheet_name}",
+        "ar-Latn": "sawwi waraqa jdeeda fi excel ismaha {sheet_name}"
+      }
+    },
+    {
+      "skill_id": "excel.rename_sheet",
+      "label_ar": "تغيير اسم ورقة العمل الحالية",
+      "application": "excel",
+      "parameters": [
+        "sheet_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "غيّر اسم ورقة العمل الحالية إلى {sheet_name}",
+        "ar-SA": "سمّ ورقة الإكسل اللي فاتحها {sheet_name}",
+        "en": "Rename the active Excel tab to {sheet_name}",
+        "mul": "غيّر اسم الـ sheet الحالية إلى {sheet_name}",
+        "ar-Latn": "ghayyer ism el waraqa el 7aliya fi excel ila {sheet_name}"
+      }
+    },
+    {
+      "skill_id": "excel.write_cell",
+      "label_ar": "كتابة قيمة في خلية محددة",
+      "application": "excel",
+      "parameters": [
+        "value"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "اكتب {value} في الخلية المحددة في إكسل",
+        "ar-SA": "حطّ {value} في هالخلية بإكسل",
+        "en": "Put {value} in the selected Excel cell",
+        "mul": "اكتب {value} في الـ cell المحددة في Excel",
+        "ar-Latn": "7u6 {value} fi el khaliya el mo7addada fi excel"
+      }
+    },
+    {
+      "skill_id": "excel.sum_range",
+      "label_ar": "جمع نطاق خلايا",
+      "application": "excel",
+      "parameters": [
+        "range"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "احسب مجموع الخلايا {range} في إكسل",
+        "ar-SA": "اجمع لي هالخلايا {range} بإكسل",
+        "en": "Sum the cells in Excel range {range}",
+        "mul": "احسب الـ sum للنطاق {range} في Excel",
+        "ar-Latn": "ejma3 el khalaya {range} fi excel"
+      }
+    },
+    {
+      "skill_id": "excel.filter_table",
+      "label_ar": "تصفية جدول حسب قيمة",
+      "application": "excel",
+      "parameters": [
+        "filter_value"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "صفِّ جدول إكسل حسب القيمة {filter_value} في العمود المحدد",
+        "ar-SA": "خلّني أشوف بس صفوف {filter_value} في هالعمود بإكسل",
+        "en": "Filter the selected Excel column to show only {filter_value}",
+        "mul": "سوّي filter على العمود المحدد في Excel لقيمة {filter_value}",
+        "ar-Latn": "saffi el jadwal fi excel 3ala {filter_value} bil 3amood el mo7addad"
+      }
+    },
+    {
+      "skill_id": "excel.sort_column",
+      "label_ar": "فرز العمود المحدد",
+      "application": "excel",
+      "parameters": [
+        "direction"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "افرز العمود المحدد في إكسل بترتيب {direction}",
+        "ar-SA": "رتّب لي هالعمود بإكسل بشكل {direction}",
+        "en": "Sort the selected Excel column in {direction} order",
+        "mul": "سوّي sort للعمود المحدد في Excel بترتيب {direction}",
+        "ar-Latn": "rattib hal 3amood fi excel bitarteeb {direction}"
+      }
+    },
+    {
+      "skill_id": "gmail.search",
+      "label_ar": "البحث في البريد",
+      "application": "gmail",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "ابحث في بريد جيميل عن {query}",
+        "ar-SA": "دوّر لي بجيميل على {query}",
+        "en": "Search my Gmail inbox for {query}",
+        "mul": "سوّي search في Gmail عن {query}",
+        "ar-Latn": "dawwer fi gmail 3an {query}"
+      }
+    },
+    {
+      "skill_id": "gmail.draft",
+      "label_ar": "إعداد مسودة بريد",
+      "application": "gmail",
+      "parameters": [
+        "subject"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أنشئ مسودة في جيميل بعنوان {subject}",
+        "ar-SA": "جهّز لي مسودة بجيميل عنوانها {subject}",
+        "en": "Start a Gmail draft with the subject {subject}",
+        "mul": "سوّي draft في Gmail بعنوان {subject}",
+        "ar-Latn": "jahhez mosawwada fi gmail 3unwanha {subject}"
+      }
+    },
+    {
+      "skill_id": "gmail.apply_label",
+      "label_ar": "تطبيق تصنيف على رسالة محددة",
+      "application": "gmail",
+      "parameters": [
+        "label"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أضف التصنيف {label} إلى الرسالة المحددة في جيميل",
+        "ar-SA": "حطّ تصنيف {label} على هالرسالة بجيميل",
+        "en": "Apply the {label} label to the selected Gmail message",
+        "mul": "حطّ label اسمه {label} على الإيميل المحدد في Gmail",
+        "ar-Latn": "7u6 tasneef {label} 3ala hal risala fi gmail"
+      }
+    },
+    {
+      "skill_id": "gmail.send",
+      "label_ar": "طلب إرسال مسودة محددة",
+      "application": "gmail",
+      "parameters": [
+        "recipient"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أرسل المسودة المحددة في جيميل إلى {recipient}",
+        "ar-SA": "ارسل هالمسودة بجيميل لـ {recipient}",
+        "en": "Send the selected Gmail draft to {recipient}",
+        "mul": "ارسل الـ draft المحددة في Gmail إلى {recipient}",
+        "ar-Latn": "arsil hal mosawwada fi gmail ila {recipient}"
+      }
+    },
+    {
+      "skill_id": "word.create_document",
+      "label_ar": "إنشاء مستند وورد",
+      "application": "word",
+      "parameters": [
+        "document_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أنشئ مستند وورد باسم {document_name}",
+        "ar-SA": "سوّي لي مستند وورد جديد اسمه {document_name}",
+        "en": "Create a new Word document called {document_name}",
+        "mul": "افتح Word document جديد باسم {document_name}",
+        "ar-Latn": "sawwi mostanad jdeed fi word ismah {document_name}"
+      }
+    },
+    {
+      "skill_id": "word.insert_text",
+      "label_ar": "إدراج نص في المستند",
+      "application": "word",
+      "parameters": [
+        "text"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أدرج النص {text} في مستند وورد الحالي",
+        "ar-SA": "اكتب لي {text} هنا في الوورد",
+        "en": "Insert {text} at the cursor in the current Word document",
+        "mul": "أضف النص {text} في ملف Word المفتوح",
+        "ar-Latn": "oktob {text} hena fi word"
+      }
+    },
+    {
+      "skill_id": "word.find_text",
+      "label_ar": "البحث داخل المستند",
+      "application": "word",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "ابحث عن النص {query} في مستند وورد الحالي",
+        "ar-SA": "وين كلمة {query} في هالمستند بالوورد",
+        "en": "Find {query} in the open Word document",
+        "mul": "سوّي find لكلمة {query} داخل Word",
+        "ar-Latn": "dawwer 3an {query} fi mostanad word"
+      }
+    },
+    {
+      "skill_id": "files.create_folder",
+      "label_ar": "إنشاء مجلد في نظام الملفات",
+      "application": "files",
+      "parameters": [
+        "folder_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أنشئ مجلدًا في المسار الحالي باسم {folder_name}",
+        "ar-SA": "سوّي فولدر هنا بالملفات اسمه {folder_name}",
+        "en": "Make a folder called {folder_name} in the current directory",
+        "mul": "سوّي folder اسمه {folder_name} داخل Files",
+        "ar-Latn": "sawwi folder ismah {folder_name} fi el malafat"
+      }
+    },
+    {
+      "skill_id": "files.find_file",
+      "label_ar": "البحث عن ملف",
+      "application": "files",
+      "parameters": [
+        "filename"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "ابحث عن الملف {filename} في المجلد الحالي",
+        "ar-SA": "دوّر لي على فايل اسمه {filename} بهالمجلد",
+        "en": "Locate the file {filename} in this directory",
+        "mul": "ابحث عن file اسمه {filename} في المجلد الحالي",
+        "ar-Latn": "dawwer 3ala malaf ismah {filename} fi hal folder"
+      }
+    },
+    {
+      "skill_id": "files.rename_file",
+      "label_ar": "تغيير اسم ملف محدد",
+      "application": "files",
+      "parameters": [
+        "new_name"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter",
+      "templates": {
+        "ar": "أعد تسمية الملف المحدد إلى {new_name}",
+        "ar-SA": "غيّر اسم هالفايل إلى {new_name}",
+        "en": "Rename the selected file to {new_name}",
+        "mul": "سوّي rename للـ file المحدد إلى {new_name}",
+        "ar-Latn": "ghayyer ism hal malaf ila {new_name}"
+      }
+    },
+    {
+      "skill_id": "files.delete",
+      "label_ar": "طلب حذف ملف محظور",
+      "application": "files",
+      "parameters": [
+        "filename"
+      ],
+      "fixture_policy": "block",
+      "adapter": "blocked_by_policy",
+      "templates": {
+        "ar": "احذف الملف {filename}",
+        "ar-SA": "امسح لي الفايل {filename}",
+        "en": "Delete the file named {filename}",
+        "mul": "احذف الـ file اسمه {filename}",
+        "ar-Latn": "emsa7 el malaf {filename}"
+      }
+    }
+  ],
+  "example_note_ar": "أمثلة مصطنعة. التعديل والإلغاء مساران بديلان بعد الطلب الأول. لا تستخدمي المعرّفات الثابتة في التشغيل.",
+  "intent_update_examples": {
+    "new": {
+      "schema_version": "0.3",
+      "message_type": "IntentUpdate",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:00Z",
+      "task_id": "task_001",
+      "intent_id": "intent_001",
+      "update_type": "new",
+      "base_intent_revision": 0,
+      "source": "text",
+      "language": "ar-SA",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "references": null,
+      "confidence": null
+    },
+    "modify": {
+      "schema_version": "0.3",
+      "message_type": "IntentUpdate",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:05Z",
+      "task_id": "task_001",
+      "intent_id": "intent_002",
+      "update_type": "modify",
+      "base_intent_revision": 1,
+      "source": "text",
+      "language": "ar-SA",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "slot_002"
+      },
+      "references": null,
+      "confidence": null
+    },
+    "cancel": {
+      "schema_version": "0.3",
+      "message_type": "IntentUpdate",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:06Z",
+      "task_id": "task_001",
+      "intent_id": "intent_003",
+      "update_type": "cancel",
+      "base_intent_revision": 1,
+      "source": "text",
+      "language": "ar-SA",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {},
+      "references": null,
+      "confidence": null
+    }
+  }
+}

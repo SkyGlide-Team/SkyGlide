@@ -303,3 +303,84 @@ must not be reused as an unseen test after prompt tuning; build held-out cases
 and an agreed baseline for capstone evaluation. No audio/video or real desktop
 inference is assessed by this command. Actual model results are not claimed
 until it has been run against loaded weights.
+
+## Checkpoint 4 — actual team IntentUpdate v0.3 & Qwen evaluation
+
+The attached file is Track **D**'s `intent_catalog.json`, catalog v1.0, team
+schema 0.3, not B's video-derived Skill definitions. Exact unedited snapshot
+in `evaluation/track_c/fixtures/intent_catalog.v1.json` (SHA-256:
+`1c9bc42546fbe60e2d552e097da2786ec5c1c9118f3e5c53336039fb06a07dc4`).
+Canonical ownership remains with the team. It defines 20 intents, including
+three browser fixture adapters, and explicitly sets `live_execution: false`.
+The other adapters are pending or blocked. No schema or skill was silently
+invented from catalog labels.
+
+**New integration:** `Catalog` / `validate_update` validate version, session,
+skill ID, exact named parameters, slot-reference shape, language, timestamp,
+fixture/confirmation policy. The received `new` maps to the existing internal
+`new_task`, and modify/cancel retain revisions. Non-null references require the
+team's actual reference schema; the current examples only define null. The
+slot format prefix is not proof of ownership; D's local slot authority must
+verify task/session ownership. Cancellation of a task uses the existing
+controller stop gate; D must close/revoke its slot vault after the action
+settles. No raw input belongs in C.
+
+`CatalogSession` connects a TaskBrain to this contract. It rejects real
+desktop dispatch with this fixture-only catalog, rejects blocked/pending
+skills, and requires a real B skill binding and approved scoped transition
+templates before proposing anything. `resolve_binding(event, reviewed_ops)`
+returns the reviewed success predicate template, not generated actions.
+The internal placeholder `$slot.<parameter>` binds in memory to a D-owned
+opaque reference. Every required parameter must occur in success predicates
+and reviewed operators. The concrete bound operators are task-local and
+rechecked against the approved template revision at dispatch; only that skill
+is eligible. No task slot refs are persisted as experience knowledge; this
+requires a later reviewed generalization/redaction adapter. The integration
+fixture tests are software tests, not claims of a real video-extracted skill.
+
+**Needed from B/A:** the actual versioned Skill JSON for the browser workflows
+with action semantics, required parameters, conditions, effects, and evidence
+from demonstrations. A must provide the real sandbox adapter, slot resolution
+at authorized action start, observations and verified outcome. A production
+catalog and approved live runtime policy are separate requirements. Until
+then C returns binding_missing rather than inventing success conditions.
+
+### Full model run (Colab T4 or local Mac server)
+
+Open `notebooks/Track_C_Qwen_Catalog_T4.ipynb` in Colab. The notebook includes
+the exact catalog snapshot and evaluation implementation so no private GitHub
+token is needed. Select T4 GPU, run all cells; default is actual
+`Qwen/Qwen3-VL-4B-Instruct` with 4-bit NF4 and fp16 compute on CUDA.
+Set LOAD_4BIT=False for an FP16 run if memory allows; use a new results file
+for comparisons. The model code follows the official
+[Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct).
+No fake response path or silent cloud fallback. Use fictional data ONLY on
+Colab; production privacy is not established by a Colab run.
+
+The full suite has 122 cases: 100 independently authored paraphrases (all
+20 skills across all five catalog language styles), 12 ambiguity/unsupported
+cases, and 10 modification/cancellation cases. The same model runs two prompt
+configurations (244 real generation calls) by default. Both see the same
+skill IDs/parameters; the enhanced prompt includes contract semantics and
+term variants. Exact match checks skill, update type and literal parameters;
+valid resolved output is converted to opaque fixture slots and passed to
+the real v0.3 validator. Reports include per-language, per-scenario exact
+accuracy, parameter accuracy, clarification behavior, unsafe resolutions,
+policy routing, latency and model/GPU metadata. Checkpoint after each case;
+the report records planned/completed calls. No SkyDive baseline is claimed.
+Use separate unseen human-authored cases for final generalization evaluation.
+
+Mac: with the actual compatible local Qwen model already running, run
+```bash
+python -m evaluation.track_c.eval_catalog_qwen --backend local \
+  --base-url http://127.0.0.1:8000/v1 --model YOUR_LOADED_MODEL_ID \
+  --output catalog_mac_results.json
+```
+or for an approved CUDA GPU:
+```bash
+python -m evaluation.track_c.eval_catalog_qwen --backend cuda --4bit \
+  --output catalog_t4_results.json
+```
+For a full run omit --limit. Model inference results are only valid once an
+actual runtime executes successfully. These are synthetic text prompts,
+not measured desktop, video or speech success.
