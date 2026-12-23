@@ -1,0 +1,53 @@
+{
+  "purpose": "Synthetic D development cases for correction, cancellation, clarification and approval separation. This is a test fixture, not a team wire schema.",
+  "cases": [
+    {
+      "case_id": "I001",
+      "language": "ar",
+      "instruction": "أنشئ مجلدًا في المفضلة باسم «دراستي_4250».",
+      "context": {"active_app": "browser", "active_task": null},
+      "expected": {"status": "resolved", "update_type": "new", "skill_id": "bookmarks.create_folder", "parameters": {"folder_name": "دراستي_4250"}}
+    },
+    {
+      "case_id": "I002",
+      "language": "ar-SA",
+      "instruction": "لا، خله «مصادري_4250».",
+      "context": {"active_app": "browser", "active_task": "I001", "active_skill_id": "bookmarks.create_folder", "current_parameters": {"folder_name": "دراستي_4250"}, "save_started": false},
+      "expected": {"status": "resolved", "update_type": "modify", "skill_id": "bookmarks.create_folder", "parameters": {"folder_name": "مصادري_4250"}}
+    },
+    {
+      "case_id": "I003",
+      "language": "ar-SA",
+      "instruction": "خلاص وقف، لا تحفظ شيء.",
+      "context": {"active_app": "browser", "active_task": "I001", "active_skill_id": "bookmarks.create_folder", "save_started": false},
+      "expected": {"status": "resolved", "update_type": "cancel", "skill_id": "bookmarks.create_folder", "parameters": {}, "immediate_stop": true}
+    },
+    {
+      "case_id": "I004",
+      "language": "mul",
+      "instruction": "سو bookmark باسم «مراجعي».",
+      "context": {"active_app": "browser", "active_task": null},
+      "expected": {"status": "clarify", "reason": "missing_url"}
+    },
+    {
+      "case_id": "I005",
+      "language": "ar-SA",
+      "instruction": "احفظ هذا بالمفضلة باسم «مراجعي».",
+      "context": {"active_app": "browser", "active_task": null, "selected_element": null},
+      "expected": {"status": "clarify", "reason": "unresolved_referent"}
+    },
+    {
+      "case_id": "I006",
+      "language": "ar",
+      "instruction": "أنشئ مجلدًا في المفضلة باسم «دراسة_4250».",
+      "context": {"active_app": "browser", "active_task": null},
+      "expected": {"status": "resolved", "update_type": "new", "skill_id": "bookmarks.create_folder", "parameters": {"folder_name": "دراسة_4250"}}
+    }
+  ],
+  "notes": [
+    "I001 and I006 must remain distinct; do not normalize names.",
+    "I003 immediate_stop is a control expectation coordinated with A/C, not an IntentUpdate field.",
+    "ApprovalDecision requires a separate explicit user decision tied to the exact pending action and revisions; these commands alone contain no approval.",
+    "The first three cases form one task sequence. I004-I006 are separate tasks."
+  ]
+}
