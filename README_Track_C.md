@@ -169,7 +169,9 @@ python -m unittest discover -s tests/track_c -q
 python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_eval.json
 ```
 
-للتقييم الفعلي مع Qwen3-VL-4B افتحي [Track_C_Qwen_Catalog_T4.ipynb](notebooks/Track_C_Qwen_Catalog_T4.ipynb) في Colab T4. يغطي النص/اللهجة على كتالوج D، **لا** تقييم فيديو أو desktop أو أداء مساهمة C وحدها. هذا التشغيل لم ينفذ فعليًا في بيئة C حتى الآن. لا تُحمّلي محتوى مؤسسيًا إلى Colab.
+**تقييم مساهمة C (الأولوية):** [Track_C_Qwen_Brain_T4.ipynb](notebooks/Track_C_Qwen_Brain_T4.ipynb). يشغّل أوزان Qwen الحقيقية على T4، ويقارن Qwen reactive مع Qwen + Brain (نفس النموذج، الأوامر، الحقائق والقواعد المعروضة وبيئة التنفيذ). 4 حالات مزدوجة للبدء، ثم 28 حالة مزدوجة للتقييم الكامل؛ مثال على بداية مختلفة وتصحيح وإلغاء. يسجل نجاح artifact مستقل، عدد استدعاءات المودل، token counts، زمن التنفيذ والإجراءات. `eval_qwen_brain.py` يستخدم WireSession الفعلي في C؛ الـ baseline يختار العملية التالية عبر Qwen، مع بوابة مشتركة لمنع الحفظ الخاطئ. هذه مقارنة للتخطيط الرمزي مقابل الاختيار المتكرر، لا تثبت تعلم الفيديو أو desktop أو التفوق على SkyDive. لم تُشغّل الأوزان بعد في C؛ تم اختبار مسار التقييم ببديل حتمي معنون للاختبار فقط، لا نتائج مودل منشورة.
+
+للتقييم اللغوي المنفصل مع Qwen3-VL-4B افتحي [Track_C_Qwen_Catalog_T4.ipynb](notebooks/Track_C_Qwen_Catalog_T4.ipynb) في Colab T4. يغطي النص/اللهجة على كتالوج D، **لا** تقييم فيديو أو desktop أو أداء مساهمة C وحدها. هذا التشغيل لم ينفذ فعليًا في بيئة C حتى الآن. لا تُحمّلي محتوى مؤسسيًا إلى Colab.
 
 <a id="status"></a>
 ## 8. Status & Evaluation — ما الذي يعمل وما الذي ينقص؟
@@ -182,11 +184,12 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | B/D v0.3 adapters + RuntimeDriver | منفذ لنطاق browser fixture فقط | A/D runtime/policy حقيقيان وبيانات B فعلية |
 | Dynamic Skill Registry (internal) | منفذ داخل Brain؛ حفظ ومراجعة مستقلة واكتشاف بإصدار محدد | ربط سجل المهارات مع B/D ومراجعة القدرات الفعلية |
 | Dynamic skill interoperability (wire) | **مقترح**؛ لا dispatch مباشر من السجل | اتفاق الفريق على العقد وربط A وتحقق حقيقي |
+| Qwen + Brain ablation | نوتبوك T4 جاهز؛ **لم ينفذ الاستدلال الحقيقي بعد** | تشغيل pilot ثم full وحفظ التقرير |
 | Qwen + Arabic inference داخل C | **لم ينفذ** | تشغيل حقيقي بنتائج محفوظة |
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
-**آخر تحقق محلي:** 97 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
+**آخر تحقق محلي:** 99 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
 
 | Metric | كيف نقيسه في المنتج |
 |---|---|
