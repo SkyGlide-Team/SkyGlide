@@ -42,6 +42,7 @@ flowchart TD
 | `TaskBrain` / `AdaptiveEngine` | جلسة لكل مهمة، intent/plan revisions، إبطال الإجراءات القديمة، إدارة إجراء واحد قيد التنفيذ | [brain.py](intelligence/brain.py)، [adaptive.py](intelligence/adaptive.py) |
 | Symbolic World State | الحقائق المؤيدة بملاحظة حالية؛ المجهول ليس صحيحًا ولا خطأً | [world_state.py](intelligence/world_state.py)، [models.py](intelligence/models.py) |
 | Adaptive Planner | بحث محدود الكلفة عبر الانتقالات المعتمدة؛ لا ينفذ النقرة بنفسه | [planner.py](intelligence/planner.py) |
+| Dynamic Skill Registry | حفظ تعريفات مهارات جديدة بإصدارات immutable ومراجعة مرتبطة بـ digest؛ discovery للمصرح بها حسب التطبيق والنطاق والقدرات | [dynamic_registry.py](intelligence/dynamic_registry.py) |
 | Knowledge & Learning | SQLite محلي، مرشحات معرفة، مراجعة الإصدارات، تعليق القواعد عند تناقض الأدلة | [knowledge_store.py](intelligence/knowledge_store.py)، [experience.py](intelligence/experience.py) |
 | Verification | إثبات الأثر من حالة لاحقة مرصودة بدل الاكتفاء بتوقع المخطط | [verification.py](intelligence/verification.py) |
 | Team bridge | التحقق من رسائل v0.3، ربط المهارة، الواجهات الموجهة من التطبيق | [wire_v03.py](intelligence/wire_v03.py)، [wire_session.py](intelligence/wire_session.py)، [runtime_driver.py](intelligence/runtime_driver.py) |
@@ -100,10 +101,10 @@ flowchart TD
 |---|---|---|
 | Reviewable `Skill` | B → C | معرف وإصدار، التطبيق، معاملات متغيرة، خطوات وشروط وآثار مرصودة، ودليل زمني من العرض. |
 | Skill review/evidence | B + المراجع المصرح → C | مراجعة مستقلة لمحتوى المهارة ونسختها؛ لا يكفي `review_status: reviewed` من النموذج. |
-| Registration result | C → B | مرشحات انتقالات رمزية أو مبرر الرفض؛ القواعد المعتمدة قابلة للتخطيط. |
+| Registration result | C → B | `brain.dynamic_skills.register(...)` لتعريف داخلي مرشح؛ مراجعة الإصدار عبر `decide`. ليس بديلًا عن JSON v0.3 أو إذنًا للتنفيذ. |
 | Execution feedback | C → B / UI | نتيجة التحقق والتناقضات لمراجعة إصدار المهارة؛ ليست تحديثًا صامتًا لخطوات B. |
 
-**من C:** [SkillProfile.register](intelligence/wire_v03.py) لدعم مهارات v0.3، و[`compile_skill`](intelligence/skill_adapter.py) للتجارب الداخلية ذات التمثيل الرمزي الأكثر عمومية؛ ليست صيغة wire جديدة متفقًا عليها.
+**من C:** [SkillProfile.register](intelligence/wire_v03.py) لدعم مهارات v0.3، و[`compile_skill`](intelligence/skill_adapter.py) و[DynamicSkillRegistry](intelligence/dynamic_registry.py) للتمثيل الداخلي الأكثر عمومية. السجل الجديد ليس صيغة wire متفقًا عليها، ولا يفعّل المهارة تلقائيًا.
 
 - حزمة B Integration Kit v0.4 ما زالت تستخدم **عقد الفريق v0.3**، الذي يحدد مهارات وخطوات مسبقًا. هذا لا يكفي لإثبات استخراج مهارة غير معروفة من فيديو.
 - لا نريد تحويل الفيديو إلى اختيار خطة من `PLANS[skill_id]` فقط؛ نحتاج مخرجات فعلية تميز الهدف، المعاملات، الخطوات الضرورية، الشروط، الآثار والأدلة. عند الغموض تُراجع المهارة بدل اختراع معلومات.
@@ -152,6 +153,12 @@ flowchart TD
 
 **أين نطور؟** كل تراك يحتفظ بفرعه؛ C على `track-c/intelligence`. لا تعديل على main أو ملفات بقية المسارات إلا باتفاق وPR. استخدموا VS Code/بيئة Python المحلية للتكامل مع desktop، وColab T4 للاستدلال أو التدريب على بيانات اختبار غير حساسة؛ Colab لا يتحكم بسطح مكتب الماك.
 
+### Dynamic Skills — interface داخل Brain (متاح الآن)
+
+من داخل C، `brain.dynamic_skills` هو سجل تعريفات مستقل عن executor. يمكن تسجيل تعريف داخلي `SkillTemplate` بعد تحقق سياسة التخزين، ومراجعة exact digest عبر `decide`، واسترجاع metadata عبر `available(scope_id, application, capability_authority=...)`. النسخة الجديدة غير المعتمدة لا تستبدل النسخة المعتمدة، وإيقاف أحدث نسخة لا يعيد تنشيط نسخة أقدم. المراجع والقدرات والتخزين تحتاج سلطات التطبيق الفعلية، ولا تكفي flags من المودل. [التفاصيل](docs/track_c/DYNAMIC_SKILLS_RFC.md#internal-registry-implementation).
+
+لا تحولوا التنسيق الداخلي إلى wire جديد، ولا تستخدموا السجل كسماح للتنفيذ: حتى المهارة المراجعة لا تتحول تلقائيًا إلى مشغلات معتمدة في planner، ولا يتجاوز التسجيل v0.3 أو سياسة D. نربط العملية بعد اتفاق الفريق.
+
 ### تشغيل اختبارات مسار C
 
 من جذر فرع C، Python 3.11+:
@@ -173,12 +180,13 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 | Shared Brain + knowledge store | منفذ داخل C | اعتماد composition root في التطبيق |
 | Continual Learning | تخزين/مراجعة/تعليق التناقضات منفذ برمجيًا | تعلم من تشغيل حقيقي وتعميم مستقل |
 | B/D v0.3 adapters + RuntimeDriver | منفذ لنطاق browser fixture فقط | A/D runtime/policy حقيقيان وبيانات B فعلية |
-| Dynamic skill interoperability | **مقترح**؛ الداخلي يدعم انتقالات أوسع | اتفاق الفريق على العقد وتكامل المهارة الجديدة |
+| Dynamic Skill Registry (internal) | منفذ داخل Brain؛ حفظ ومراجعة مستقلة واكتشاف بإصدار محدد | ربط سجل المهارات مع B/D ومراجعة القدرات الفعلية |
+| Dynamic skill interoperability (wire) | **مقترح**؛ لا dispatch مباشر من السجل | اتفاق الفريق على العقد وربط A وتحقق حقيقي |
 | Qwen + Arabic inference داخل C | **لم ينفذ** | تشغيل حقيقي بنتائج محفوظة |
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
-**آخر تحقق محلي:** 91 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
+**آخر تحقق محلي:** 97 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
 
 | Metric | كيف نقيسه في المنتج |
 |---|---|
@@ -193,7 +201,7 @@ python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_
 
 ## 9. Contract decision and handoff
 
-المصدر الحالي v0.3 ثابت (نسخته المرجعية للاختبارات [هنا](tests/track_c/fixtures/SkyGlide_Contracts_v0.3.json)). التوسعة مطلوبة لتمثيل skill IDs والخطط والشروط الدلالية الجديدة؛ لا نوسع حقول الصلاحيات أو نثق بخطوات حرة يولدها المودل. اقرأوا [Dynamic Skills RFC](docs/track_c/DYNAMIC_SKILLS_RFC.md) قبل تغيير التكامل.
+المصدر الحالي v0.3 ثابت (نسخته المرجعية للاختبارات [هنا](tests/track_c/fixtures/SkyGlide_Contracts_v0.3.json)). التوسعة مطلوبة لتمثيل skill IDs والخطط والشروط الدلالية الجديدة؛ لا نوسع حقول الصلاحيات أو نثق بخطوات حرة يولدها المودل. تم بناء سجل التعريفات والمراجعات الداخلي، لكن تفعيله في مسار التنفيذ ينتظر اتفاق العقد. اقرأوا [Dynamic Skills RFC](docs/track_c/DYNAMIC_SKILLS_RFC.md) قبل تغيير التكامل.
 
 **Maintainers:** عند كل تغيير لمسار C حدّثوا (1) جدول الواجهات إن تغير شيء، (2) ما المطلوب من A/B/D وما يقدمه C، (3) حالة المكون ونتائج الاختبار بتاريخها، (4) أي قرار أو قيد جديد. لا تستخدموا هذا الجدول لتقديم نتيجة لم تُنفذ فعليًا. أي تفاصيل تقنية موسعة توضع في docs، لا تراكم checkpoints في README الرئيسي.
 
