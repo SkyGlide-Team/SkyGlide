@@ -64,4 +64,21 @@ class EvalPlumbing(unittest.TestCase):
         rows=[run_case(c,m,stand_in) for c in cases(repetitions=2) for m in ("qwen_reactive","qwen_symbolic")]
         self.assertTrue(all(r["success"] for r in rows),[(r["id"],r["mode"],r["status"]) for r in rows if not r["success"]])
 
+    def test_wrong_revision_is_a_scored_failure_not_suite_crash(self):
+        case=next(c for c in cases() if c.id=="00-revise_bookmark")
+        def unchanged(system,user,schema):
+            data=json.loads(user)
+            if "utterance" in data and data["current_parameters"]:
+                return json.dumps({"update_type":"modify","parameters":data["current_parameters"]})
+            return stand_in(system,user,schema)
+        baseline=run_case(case,"qwen_reactive",unchanged)
+        symbolic=run_case(case,"qwen_symbolic",unchanged)
+        self.assertFalse(baseline["success"])
+        self.assertTrue(baseline["wrong_commit"])
+        self.assertFalse(symbolic["success"])
+        self.assertFalse(symbolic["update_exact"])
+        self.assertEqual(symbolic["status"],"revision_rejected")
+        self.assertEqual(symbolic["actions"],0)
+        self.assertFalse(symbolic["wrong_commit"])
+
 if __name__=="__main__":unittest.main()
