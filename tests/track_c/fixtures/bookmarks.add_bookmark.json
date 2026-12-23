@@ -1,0 +1,615 @@
+[
+  {
+    "schema_version": "0.3",
+    "message_type": "Demonstration",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:00Z",
+    "demonstration_id": "demo_002",
+    "application": "browser",
+    "video_ref": "video_001",
+    "audio_ref": null,
+    "frame_count": 12,
+    "mode": "video_only",
+    "events": [],
+    "privacy_reviewed": true
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.add_bookmark",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "bookmark_name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "bookmarks_bar_selected"
+    ],
+    "steps": [
+      {
+        "op": "open_organize",
+        "action_type": "click",
+        "control_id": "organize",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "menu_visible"
+      },
+      {
+        "op": "choose_add_bookmark",
+        "action_type": "click",
+        "control_id": "add_bookmark",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "bookmark_dialog_visible"
+      },
+      {
+        "op": "fill_name",
+        "action_type": "type_text",
+        "control_id": "name_input",
+        "parameter": "bookmark_name",
+        "key": null,
+        "expected_effect": "name_entered"
+      },
+      {
+        "op": "fill_url",
+        "action_type": "type_text",
+        "control_id": "url_input",
+        "parameter": "url",
+        "key": null,
+        "expected_effect": "url_entered"
+      },
+      {
+        "op": "save",
+        "action_type": "click",
+        "control_id": "save",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "bookmark_exact_title_and_url"
+      }
+    ],
+    "expected_effects": [
+      "bookmark_exact_title_and_url"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_002",
+      "frame_indices": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "confidence": null
+    },
+    "review_status": "reviewed"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:02Z",
+    "observation_id": "obs_001",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_001",
+        "control_id": "organize",
+        "role": "button",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [],
+    "capture_scope": "approved_window",
+    "conditions": [
+      "bookmarks_bar_selected"
+    ]
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "IntentUpdate",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:03Z",
+    "task_id": "task_002",
+    "intent_id": "intent_001",
+    "update_type": "new",
+    "base_intent_revision": 0,
+    "source": "text",
+    "language": "ar-SA",
+    "skill_id": "bookmarks.add_bookmark",
+    "parameters": {
+      "bookmark_name": "slot_001",
+      "url": "slot_002"
+    },
+    "references": {
+      "observation_id": "obs_001",
+      "element_id": null
+    },
+    "confidence": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:04Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "status": "executing",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "parameters": {
+      "bookmark_name": "slot_001",
+      "url": "slot_002"
+    },
+    "active_app": "browser",
+    "completed_steps": 0,
+    "total_steps": 5,
+    "success_conditions": [
+      "bookmark_exact_title_and_url"
+    ],
+    "pending_approval": null,
+    "last_observation_id": "obs_001"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:05Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_001",
+    "observation_id": "obs_001",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "step_index": 0,
+    "window_id": "win_001",
+    "target_element_id": "el_001",
+    "op": "open_organize",
+    "action_type": "click",
+    "parameters": {},
+    "key": null,
+    "expected_effect": "menu_visible",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:25Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:06Z",
+    "observation_id": "obs_002",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_002",
+        "control_id": "add_bookmark",
+        "role": "menuitem",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [
+      {
+        "predicate": "menu_visible",
+        "arguments": {}
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:07Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_001",
+    "status": "success",
+    "observation_before": "obs_001",
+    "observation_after": "obs_002",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:08Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_002",
+    "observation_id": "obs_002",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "step_index": 1,
+    "window_id": "win_001",
+    "target_element_id": "el_002",
+    "op": "choose_add_bookmark",
+    "action_type": "click",
+    "parameters": {},
+    "key": null,
+    "expected_effect": "bookmark_dialog_visible",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:28Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:09Z",
+    "observation_id": "obs_003",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_003",
+        "control_id": "name_input",
+        "role": "textbox",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [
+      {
+        "predicate": "bookmark_dialog_visible",
+        "arguments": {}
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:10Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_002",
+    "status": "success",
+    "observation_before": "obs_002",
+    "observation_after": "obs_003",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:11Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_003",
+    "observation_id": "obs_003",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "step_index": 2,
+    "window_id": "win_001",
+    "target_element_id": "el_003",
+    "op": "fill_name",
+    "action_type": "type_text",
+    "parameters": {
+      "bookmark_name": "slot_001"
+    },
+    "key": null,
+    "expected_effect": "name_entered",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:31Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:12Z",
+    "observation_id": "obs_004",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_004",
+        "control_id": "url_input",
+        "role": "textbox",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [
+      {
+        "predicate": "name_entered",
+        "arguments": {
+          "bookmark_name": "slot_001"
+        }
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:13Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_003",
+    "status": "success",
+    "observation_before": "obs_003",
+    "observation_after": "obs_004",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:14Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_004",
+    "observation_id": "obs_004",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "step_index": 3,
+    "window_id": "win_001",
+    "target_element_id": "el_004",
+    "op": "fill_url",
+    "action_type": "type_text",
+    "parameters": {
+      "url": "slot_002"
+    },
+    "key": null,
+    "expected_effect": "url_entered",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:34Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:15Z",
+    "observation_id": "obs_005",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_005",
+        "control_id": "save",
+        "role": "button",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [
+      {
+        "predicate": "url_entered",
+        "arguments": {
+          "url": "slot_002"
+        }
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:16Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_004",
+    "status": "success",
+    "observation_before": "obs_004",
+    "observation_after": "obs_005",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:17Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_005",
+    "observation_id": "obs_005",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "step_index": 4,
+    "window_id": "win_001",
+    "target_element_id": "el_005",
+    "op": "save",
+    "action_type": "click",
+    "parameters": {},
+    "key": null,
+    "expected_effect": "bookmark_exact_title_and_url",
+    "requires_approval": true,
+    "approval_id": "approval_005",
+    "expires_at": "2026-12-23T12:00:37Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:18Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "status": "awaiting_approval",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "parameters": {
+      "bookmark_name": "slot_001",
+      "url": "slot_002"
+    },
+    "active_app": "browser",
+    "completed_steps": 4,
+    "total_steps": 5,
+    "success_conditions": [
+      "bookmark_exact_title_and_url"
+    ],
+    "pending_approval": "approval_005",
+    "last_observation_id": "obs_005"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ApprovalDecision",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:19Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_005",
+    "observation_id": "obs_005",
+    "approval_id": "approval_005",
+    "decision": "approved"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:20Z",
+    "observation_id": "obs_006",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [],
+    "facts": [
+      {
+        "predicate": "bookmark_exact_title_and_url",
+        "arguments": {
+          "bookmark_name": "slot_001",
+          "url": "slot_002"
+        }
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:21Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "action_id": "act_005",
+    "status": "success",
+    "observation_before": "obs_005",
+    "observation_after": "obs_006",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:22Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_002",
+    "status": "completed",
+    "skill_id": "bookmarks.add_bookmark",
+    "skill_version": 1,
+    "parameters": {
+      "bookmark_name": "slot_001",
+      "url": "slot_002"
+    },
+    "active_app": "browser",
+    "completed_steps": 5,
+    "total_steps": 5,
+    "success_conditions": [
+      "bookmark_exact_title_and_url"
+    ],
+    "pending_approval": null,
+    "last_observation_id": "obs_006"
+  }
+]

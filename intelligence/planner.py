@@ -1,6 +1,7 @@
-"""Bounded state-space symbolic search, not an executor or LLM wrapper."""
+"""Bounded cost-aware symbolic search, not an executor or LLM wrapper."""
+import heapq
+import itertools
 import json
-from collections import deque
 from collections.abc import Iterable
 from .logic import holds_all, predict
 from .models import Condition, Plan, Transition, WorldState
@@ -12,10 +13,11 @@ def _key(values: dict) -> str:
 
 def plan(state: WorldState, goal: tuple[Condition, ...], operators: Iterable[Transition],
          *, max_depth: int = 8, max_states: int = 500) -> Plan:
-    """Shortest known action sequence within a bounded search.
+    """Uniform-cost search with delete/unknown effects and strict resource budgets.
 
-    All search effects are predictions. In production execute at most one
-    authorized, freshly grounded action, observe actual outcome, and plan again.
+    Track depth as well as cost: a cheap long path must not prune a shorter
+    path that can still achieve the goal within max_depth. Only observed facts
+    enter search. A rollout never changes the real world or authorizes an action.
     """
     if not goal or max_depth < 1 or max_states < 1:
         raise ValueError("non-empty goal and positive budgets required")
@@ -26,15 +28,19 @@ def plan(state: WorldState, goal: tuple[Condition, ...], operators: Iterable[Tra
     eligible = sorted((t for t in operators if t.status == "approved" and
                        t.application == state.application and t.scope_id == state.scope_id),
                       key=lambda t: t.transition_id)
-    queue = deque([(known, ())])
-    visited = {_key(known)}
-    explored = 0
-    limited = False
+    serial = itertools.count()
+    queue = [(0, 0, next(serial), known, ())]
+    initial = _key(known)
+    best = {(initial, 0): 0}
+    explored, limited = 0, False
     while queue:
+        cost, depth, _, values, path = heapq.heappop(queue)
+        key = _key(values)
+        if best.get((key, depth)) != cost:
+            continue
         if explored >= max_states:
             limited = True
             break
-        values, path = queue.popleft()
         explored += 1
         if holds_all(goal, values):
             return Plan(status="planned", transitions=path, explored_states=explored,
@@ -42,17 +48,21 @@ def plan(state: WorldState, goal: tuple[Condition, ...], operators: Iterable[Tra
         for op in eligible:
             if not holds_all(op.preconditions, values):
                 continue
-            new = predict(values, op.expected_effects)
-            key = _key(new)
-            if key in visited:
+            new = predict(values, op.expected_effects + op.predicted_effects,
+                          invalidates=op.invalidates)
+            new_key = _key(new)
+            if new_key == key:
                 continue
-            if len(path) >= max_depth:
+            new_cost, d = cost + op.planning_cost, depth + 1
+            if any(best.get((new_key, n), float("inf")) <= new_cost for n in range(d + 1)):
+                continue
+            if d > max_depth:
                 limited = True
                 continue
-            if len(visited) >= max_states:
+            if (new_key, d) not in best and len(best) >= max_states:
                 limited = True
                 continue
-            visited.add(key)
-            queue.append((new, (*path, op)))
+            best[(new_key, d)] = new_cost
+            heapq.heappush(queue, (new_cost, d, next(serial), new, (*path, op)))
     return Plan(status="budget_exhausted" if limited else "no_plan",
                 explored_states=explored, based_on_observation_id=obs_id)

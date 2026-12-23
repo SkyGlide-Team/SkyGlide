@@ -35,13 +35,17 @@ class CatalogSession:
     """
     def __init__(self, task, *, catalog: Catalog, session_id: str,
                  fixture_runtime: bool, slot_authority: SlotAuthority,
-                 resolve_binding: BindingResolver):
+                 resolve_binding: BindingResolver,
+                 reference_authority: Callable[[IntentUpdateV03],bool] | None = None,
+                 skill_version: int | None = None):
         self._task = task
         self._catalog = catalog
         self._session_id = session_id
         self._fixture_runtime = fixture_runtime
         self._slot_authority = slot_authority
         self._resolve_binding = resolve_binding
+        self._reference_authority = reference_authority
+        self._skill_version = skill_version
         self._skill_id: str | None = None
         self._lock = Lock()
 
@@ -61,6 +65,9 @@ class CatalogSession:
                 or event.task_id!=snap.task_id or event.base_intent_revision!=snap.intent_revision
                 or input_epoch!=snap.input_epoch):
                 return CatalogDecision(status="stale",skill_id=event.skill_id)
+            if event.references is not None and (self._reference_authority is None or
+                                                 not self._reference_authority(event)):
+                return CatalogDecision(status="invalid",skill_id=event.skill_id)
             if event.update_type=="cancel":
                 if self._skill_id and event.skill_id!=self._skill_id:
                     return CatalogDecision(status="invalid",skill_id=event.skill_id)
@@ -85,7 +92,8 @@ class CatalogSession:
             # Bind only approved, scoped operators derived from this exact skill.
             # No arbitrary fallback to another application's/skill's actions.
             operators = tuple(op for op in self._task._brain.approved_operators(
-                self._task._application,self._task._scope_id) if op.source_skill_id==event.skill_id)
+                self._task._application,self._task._scope_id) if op.source_skill_id==event.skill_id and
+                (self._skill_version is None or op.source_skill_version==self._skill_version))
             if not operators:
                 return CatalogDecision(status="binding_missing",skill_id=event.skill_id)
             goal_template = self._resolve_binding(event,operators)

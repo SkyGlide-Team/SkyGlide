@@ -1,0 +1,210 @@
+{
+  "evidence_level": "stateful_software_test",
+  "seed": 20261223,
+  "repetitions": 10,
+  "summary": {
+    "adaptive": {
+      "runs": 100,
+      "success": 100,
+      "success_rate": 1.0,
+      "false_completion": 0,
+      "incorrect_commits": 0,
+      "mean_actions_success": 2.5
+    },
+    "fixed_order": {
+      "runs": 100,
+      "success": 20,
+      "success_rate": 0.2,
+      "false_completion": 0,
+      "incorrect_commits": 0,
+      "mean_actions_success": 4.5
+    },
+    "paired_common_success": 20,
+    "paired_common_success_actions": {
+      "adaptive": 90,
+      "fixed_order": 90
+    },
+    "by_case": {
+      "folder_fresh": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 4.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 4.0
+        }
+      },
+      "folder_menu": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 3.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "folder_dialog": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 2.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "folder_prefilled": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 1.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "folder_wrong_value": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 2.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "bookmark_fresh": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 5.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 5.0
+        }
+      },
+      "bookmark_dialog": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 3.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "bookmark_url_prefilled": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 2.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "bookmark_name_prefilled": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 2.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      },
+      "bookmark_both_prefilled": {
+        "adaptive": {
+          "runs": 10,
+          "success": 10,
+          "success_rate": 1.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": 1.0
+        },
+        "fixed_order": {
+          "runs": 10,
+          "success": 0,
+          "success_rate": 0.0,
+          "false_completion": 0,
+          "incorrect_commits": 0,
+          "mean_actions_success": null
+        }
+      }
+    }
+  }
+}

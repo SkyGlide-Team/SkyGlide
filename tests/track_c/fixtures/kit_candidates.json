@@ -1,0 +1,190 @@
+[
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.create_folder",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "folder_name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "bookmarks_bar_selected"
+    ],
+    "steps": [
+      {
+        "op": "open_organize",
+        "action_type": "click",
+        "control_id": "organize",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "menu_visible"
+      },
+      {
+        "op": "choose_add_folder",
+        "action_type": "click",
+        "control_id": "add_folder",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "folder_dialog_visible"
+      },
+      {
+        "op": "fill_name",
+        "action_type": "type_text",
+        "control_id": "name_input",
+        "parameter": "folder_name",
+        "key": null,
+        "expected_effect": "name_entered"
+      },
+      {
+        "op": "save",
+        "action_type": "click",
+        "control_id": "save",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "folder_exact_name"
+      }
+    ],
+    "expected_effects": [
+      "folder_exact_name"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_001",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "confidence": null
+    },
+    "review_status": "candidate"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_002",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.add_bookmark",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "bookmark_name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "bookmarks_bar_selected"
+    ],
+    "steps": [
+      {
+        "op": "open_organize",
+        "action_type": "click",
+        "control_id": "organize",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "menu_visible"
+      },
+      {
+        "op": "choose_add_bookmark",
+        "action_type": "click",
+        "control_id": "add_bookmark",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "bookmark_dialog_visible"
+      },
+      {
+        "op": "fill_name",
+        "action_type": "type_text",
+        "control_id": "name_input",
+        "parameter": "bookmark_name",
+        "key": null,
+        "expected_effect": "name_entered"
+      },
+      {
+        "op": "fill_url",
+        "action_type": "type_text",
+        "control_id": "url_input",
+        "parameter": "url",
+        "key": null,
+        "expected_effect": "url_entered"
+      },
+      {
+        "op": "save",
+        "action_type": "click",
+        "control_id": "save",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "bookmark_exact_title_and_url"
+      }
+    ],
+    "expected_effects": [
+      "bookmark_exact_title_and_url"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_002",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "confidence": null
+    },
+    "review_status": "candidate"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.search",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "target_bookmark_exists"
+    ],
+    "steps": [
+      {
+        "op": "fill_search",
+        "action_type": "type_text",
+        "control_id": "search_input",
+        "parameter": "query",
+        "key": null,
+        "expected_effect": "exact_row_visible"
+      }
+    ],
+    "expected_effects": [
+      "exact_row_visible"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_003",
+      "frame_indices": [
+        0
+      ],
+      "confidence": null
+    },
+    "review_status": "candidate"
+  }
+]

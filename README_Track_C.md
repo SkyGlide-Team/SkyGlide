@@ -384,3 +384,153 @@ python -m evaluation.track_c.eval_catalog_qwen --backend cuda --4bit \
 For a full run omit --limit. Model inference results are only valid once an
 actual runtime executes successfully. These are synthetic text prompts,
 not measured desktop, video or speech success.
+
+## v0.3 runtime integration — adaptive symbolic execution
+
+This update adds an actual in-process runtime boundary, not a second scheduler.
+The existing `SkyGlideBrain`, `TaskBrain`, `AdaptiveEngine` and SQLite knowledge
+store remain the composition root. `WireSession` bridges the exact team
+messages; `RuntimeDriver` allows the app worker to advance capture, planning,
+authorization and reconciliation without an autonomous action queue.
+
+### Engineering rationale
+
+- [Computer-Using World Model](https://arxiv.org/abs/2602.17365) predicts UI
+  changes to compare candidate operations before real execution. We implement
+  **symbolic** counterfactual consequences, not its neural screenshot synthesis.
+- [Agent S](https://arxiv.org/abs/2410.08164) separates task/subtask experience
+  from GUI grounding and uses feedback. Here B supplies reviewed skill
+  operators, A supplies fresh current evidence, and C performs bounded search.
+- [NeoCognition, Continual learning is world modeling](https://neocognition.io/blog/continual-learning-is-world-modeling)
+  motivates consolidating experience into reusable symbolic knowledge. We use
+  explicit, auditable rule learning and contradiction suspension, not their
+  proprietary/experimental training system.
+- [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/) uses a
+  looped Transformer; that is a different mechanism. We have not reproduced or
+  benchmarked it. Repeated planning/verification here is not a looped neural
+  model.
+
+### Run
+
+```sh
+python -m pip install 'pydantic>=2,<3' 'jsonschema>=4,<5'
+python -m unittest discover -s tests/track_c -q
+python -m evaluation.track_c.eval_wire_scenarios --repetitions 10 --output wire_eval.json
+```
+
+The copies under `tests/track_c/fixtures` are **unchanged B-kit snapshots for
+verification**, not the source of truth for a production release. The v0.3
+schema snapshot SHA256 is
+`d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915`.
+Pass the team's actual contract path at composition time to `WireContract`;
+pin its digest after the team approves that version. Never silently broaden a
+wire vocabulary. In particular, v0.3 has fixed skill IDs and exact sequences;
+our internal general planner supports arbitrary reviewed operators, but
+new learned skill IDs/alternative operations require a team-approved extension
+of the shared wire format and A semantic grounding.
+
+### Host integration surface
+
+1. A/D supply a scoped task, approved window, policy, trusted observation
+   authority, slot ownership and independent approval authority.
+2. B returns reviewed Skill metadata plus independent demonstration/review
+   evidence. `SkillProfile(contract, skill, scope_id=...)` compiles candidate
+   symbolic transitions. `profile.register(brain, storage_authorized=...,
+   reviewer=..., review_refs=..., review_authority=...)` must check the actual
+   approved skill digest and review evidence. A model's reviewed flag does not
+   grant trust. Do not pass a trivial always-true callback outside tests.
+3. Instantiate `WireSession` with the shared TaskBrain, validated D catalog,
+   profile, session/window IDs, and trusted authorities. It pins exact skill
+   version/approved operators. It refuses non-browser skills in this profile.
+4. D calls `begin_input()` immediately at user input onset, not after model
+   inference; then `submit_intent(payload, input_epoch=...)`. Non-null
+   observation references must match a recent trusted view; non-null element
+   references require an additional semantic authority from D. Modify carries
+   all parameters, opaque slot references only. Cancel must contain no slots.
+5. A captures using `capture_token()` before the fresh approved-window
+   observation, then `observe(observation, capture_token=...)`. The frame may
+   come from A's live stream. Strict message identities and same-second logical
+   ordering are enforced separately from physical time and expiry.
+6. `propose()` chooses one step by cost-aware symbolic planning over observed
+   facts. `approve(decision)` accepts the matching authenticated, unexpired
+   per-action consent. `dispatch(proposal, authorize_and_start=...)` shares the
+   controller's atomic action gate. A must re-check current window, target,
+   grounding, slot ownership, privacy and actual policy, then start one
+   action immediately (no independently executable queue). Approval is never
+   inferred from a skill or from similarity.
+7. A calls `settle(result, after)` with matching action/revisions and an
+   independently trusted fresh Observation, even if the attempt failed or was
+   superseded. A late result reconciles a side effect but never restores the
+   old intent. The session never assumes that cancelling can undo a committed
+   action. `state()` returns the team TaskState; `snapshot()` gives more
+   detailed C statuses including needs_review/no_plan. `RuntimeDriver.tick()`
+   offers the capture/start/poll hooks; user approvals remain explicit.
+8. Optional learning storage records only reviewed **template revision**
+   feedback, verified/mismatch labels, and pseudonymous action identity.
+   Contradictions suspend that version; they do not automatically invent,
+   activate or persist a new rule or raw slots. Independent explicit review
+   can create a new revision. Existing generic experience learning keeps its
+   separate scoped, reviewed candidate publication path.
+
+### A/D requirements and actual contract gaps
+
+- A must provide current facts for active dialog type and every value to be
+  committed (exact final name and URL where applicable); missing facts are
+  UNKNOWN, not false and not remembered as currently true. Several kit
+  rehearsal observations only provide the most recent effect, so they are
+  insufficient for this more conservative runtime. Obtain fresh complete
+  observations before commit; do not fill these facts from planner predictions.
+- Target IDs must describe a unique enabled semantic control in the correct
+  window and dialog, with input/approval freshness. The grounding confidence
+  threshold is a conservative configured default (0.8), not a calibrated
+  probability. Physical action/start authority must enforce actual UI identity.
+- D must authenticate consent, maintain task-local stable opaque slot identity
+  (including evidence comparison against old handles without allowing old
+  handles to execute), signal input onset, and coordinate secure slot decoding
+  with A. The wire format has no execution-release token; in-process callback
+  is a proposed local integration boundary, not a cross-process security
+  protocol. Agree authenticated IPC if runtime is separated.
+- C plan revisions reflect actual plan changes, not just intent count. The
+  kit trace validator requires fixed, sequential indices and plan revision
+  equal to intent revision and is specific to its scripted rehearsal. Our
+  proposals obey the **message schema** but a genuine adaptive execution
+  cannot in general reproduce its predefined trace. Coordinate shared trace
+  validator extension rather than faking step counters.
+- v0.3 catalog explicitly has live_execution=false. RuntimeDriver is usable
+  with a disposable sandbox adapter; it intentionally does not enable live
+  enterprise desktop execution until A/D policy and auth are agreed/tested.
+- No desktop app, video extraction, ASR or foundation model inference executes
+  in these tests. The runner here lacks a functioning Chromium binary; real
+  A + D + B integration is the next release gate, not an assumed success.
+
+### Evaluation and release gate
+
+The stateful software suite uses the same independent environment and exact
+artifact oracle for the adaptive and fixed-order policies, across 10 initial
+state families x 10 value variations (seed 20261223). This deliberately stresses
+already-open and partially-filled dialogs, not a representative OSWorld or
+SkyDive dataset. The safe fixed-order baseline stops when its initial expected
+control/precondition is absent; it is **not** Agent S, B's planner, or SkyDive.
+Measured local results:
+- adaptive: 100/100 correct artifacts, 0 incorrect commits, 2.5 mean actions
+  across its successful runs;
+- fixed order: 20/100 correct artifacts, 0 incorrect commits, 4.5 mean actions
+  across its successful runs;
+- paired common-success cases: 20, 90 actions each (no improvement on the fresh
+  starting state); different successful subsets must not be compared as
+  speed gains. The nominal scenario suite deliberately uses 80% partial starts.
+- unit tests cover stale consent/capture, cancellation mid-flight, uncertainty,
+  stale references, ambiguous controls, same-second captures, incomplete
+  pre-commit evidence, explicit review, exact slot correction, template
+  isolation, and contradiction suspension.
+
+For actual product evaluation, `evaluation/track_c/runtime_metrics.py` accepts
+**independent real artifact oracle** records from A/D integration; count unknown
+or false completion as failure, and require verified lack of forbidden effect
+for stop cases. Record runtime/platform/evidence tier separately. Freeze
+unseen tasks and demonstrations; run matched options with equal model/action
+budgets, baseline and C, both Windows/macOS, Arabic/Saudi/mixed/English.
+Require correct independent outcome, zero stale/unauthorized starts on known
+adversarial cases, exact changed value, verified cancellation, latency p50/p95,
+and action count. Never publish the software-test percentages as desktop
+accuracy, benchmark parity, or security certification.

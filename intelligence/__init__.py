@@ -14,3 +14,6 @@ from .brain import SkyGlideBrain, TaskBrain
 from .local_model import LocalChatModel
 from .catalog_contract import Catalog, IntentUpdateV03, CatalogVerdict, validate_update
 from .catalog_session import CatalogSession, CatalogDecision
+from .wire_v03 import WireContract, SkillProfile
+from .wire_session import WireSession
+from .runtime_driver import RuntimeDriver, RuntimePort

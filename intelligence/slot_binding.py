@@ -40,12 +40,15 @@ def bind_reviewed_skill(goal_template: GoalDelta, operators: Iterable[Transition
         pre=tuple(Condition(fact=c.fact,operator=c.operator,value=bind(c.value,used_op))
                   for c in original.preconditions)
         eff=tuple(Effect(fact=e.fact,value=bind(e.value,used_op)) for e in original.expected_effects)
+        predicted=tuple(Effect(fact=e.fact,value=bind(e.value,used_op))
+                        for e in original.predicted_effects)
         action=ActionTemplate(type=original.action.type,target=original.action.target,
                               arguments={k:bind(v,used_op) for k,v in original.action.arguments.items()})
         digest=hashlib.sha256(json.dumps([original.transition_id,original.revision,dict(slots)],
                                         sort_keys=True).encode()).hexdigest()
         bound=Transition.model_validate({**original.model_dump(),"transition_id":"bound_"+digest,
-                                        "action":action,"preconditions":pre,"expected_effects":eff})
+                                        "action":action,"preconditions":pre,"expected_effects":eff,
+                                        "predicted_effects":predicted})
         pairs.append((original.model_copy(deep=True),bound))
     if not pairs or set(slots)!=used_op:
         raise ValueError("missing reviewed symbolic operator parameter binding")

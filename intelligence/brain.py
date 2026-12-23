@@ -123,7 +123,14 @@ class TaskBrain:
             active = {op.transition_id:op.model_dump_json() for op in operators}
             return tuple(bound.model_copy(deep=True) for original,bound in self._catalog_bindings
                          if active.get(original.transition_id)==original.model_dump_json())
-        return operators
+        # Wire/template operators contain abstract slot/target semantics, not
+        # standalone executable actions. Only the reviewed task-bound path may
+        # expose them. Generic learning/goal resolution cannot bypass binding.
+        return tuple(op for op in operators if not op.transition_id.startswith("wire_")
+                     and not any(isinstance(v,str) and v.startswith("$slot.")
+                                 for v in op.action.arguments.values())
+                     and not any(isinstance(c.value,str) and c.value.startswith("$slot.")
+                                 for c in (*op.preconditions,*op.expected_effects,*op.predicted_effects)))
 
     def begin_input(self) -> int:
         return self.controller.begin_input()
@@ -149,7 +156,7 @@ class TaskBrain:
                 return IntentDecision(status="clarify", question="مطلوب تحديد الهدف قبل التنفيذ.")
             result = ground_intent(
                 event, sanitized_payload=sanitized_semantics, current_goals=snapshot.goals,
-                operators=self._brain.approved_operators(self._application, self._scope_id),
+                operators=self._active_operators(),
                 application=self._application, scope_id=self._scope_id,
                 generate_json=self._brain._generate_json, approved_for_model=approved_for_model,
             )

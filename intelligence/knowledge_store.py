@@ -35,7 +35,48 @@ class KnowledgeStore:
                 transition_id TEXT PRIMARY KEY, pattern_id TEXT NOT NULL
             )
         """)
+        self._db.execute("""
+            CREATE TABLE IF NOT EXISTS rule_feedback (
+                transition_id TEXT NOT NULL,
+                revision INTEGER NOT NULL,
+                action_id TEXT NOT NULL UNIQUE,
+                outcome TEXT NOT NULL CHECK(outcome IN ('verified','mismatch')),
+                PRIMARY KEY(transition_id,revision,action_id),
+                FOREIGN KEY(transition_id,revision) REFERENCES transition_versions(transition_id,revision)
+            )
+        """)
         self._db.commit()
+
+    def record_rule_feedback(self, transition_id: str, revision: int, action_id: str,
+                             outcome: str, *, approved_for_storage: bool):
+        """Persist observed structural reliability only, never bound values.
+        A verified contradiction suspends the particular reviewed revision.
+        Repeated evidence is idempotent; explicit review creates a new revision.
+        """
+        if not approved_for_storage:
+            raise PermissionError("rule feedback storage denied")
+        if outcome not in {"verified","mismatch"} or not action_id:
+            raise ValueError("invalid feedback")
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            item=self._db.execute("SELECT payload FROM transition_versions WHERE transition_id=? AND revision=?",
+                                  (transition_id,revision)).fetchone()
+            if item is None or Transition.model_validate_json(item[0]).status!="approved":
+                raise ValueError("feedback must refer to a reviewed template revision")
+            previous=self._db.execute("SELECT transition_id,revision,outcome FROM rule_feedback WHERE action_id=?",
+                                      (action_id,)).fetchone()
+            if previous is not None and previous!=(transition_id,revision,outcome):
+                raise ValueError("feedback action identity collision")
+            if previous is None:
+                self._db.execute("INSERT INTO rule_feedback VALUES (?,?,?,?)",
+                                 (transition_id,revision,action_id,outcome))
+
+    def rule_feedback(self, transition_id: str, revision: int) -> dict:
+        rows=self._db.execute("SELECT outcome,COUNT(*) FROM rule_feedback WHERE transition_id=? AND revision=? GROUP BY outcome",
+                              (transition_id,revision)).fetchall()
+        counts=dict(rows)
+        return {"verified":counts.get("verified",0),"mismatch":counts.get("mismatch",0),
+                "suspended":counts.get("mismatch",0)>0}
 
     def close(self):
         self._db.close()
@@ -121,6 +162,8 @@ class KnowledgeStore:
         approved = []
         for t in items:
             if t.status != "approved" or (t.application, t.scope_id) != (application, scope_id):
+                continue
+            if self.rule_feedback(t.transition_id,t.revision)["suspended"]:
                 continue
             if t.transition_id.startswith("exp_"):
                 linked = self._db.execute("SELECT pattern_id FROM learned_patterns WHERE transition_id=?",

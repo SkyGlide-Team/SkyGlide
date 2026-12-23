@@ -1,0 +1,223 @@
+[
+  {
+    "schema_version": "0.3",
+    "message_type": "Demonstration",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:00Z",
+    "demonstration_id": "demo_003",
+    "application": "browser",
+    "video_ref": "video_001",
+    "audio_ref": null,
+    "frame_count": 12,
+    "mode": "video_only",
+    "events": [],
+    "privacy_reviewed": true
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.search",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "query",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "target_bookmark_exists"
+    ],
+    "steps": [
+      {
+        "op": "fill_search",
+        "action_type": "type_text",
+        "control_id": "search_input",
+        "parameter": "query",
+        "key": null,
+        "expected_effect": "exact_row_visible"
+      }
+    ],
+    "expected_effects": [
+      "exact_row_visible"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_003",
+      "frame_indices": [
+        1
+      ],
+      "confidence": null
+    },
+    "review_status": "reviewed"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:02Z",
+    "observation_id": "obs_001",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_001",
+        "control_id": "search_input",
+        "role": "textbox",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [],
+    "capture_scope": "approved_window",
+    "conditions": [
+      "target_bookmark_exists"
+    ]
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "IntentUpdate",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:03Z",
+    "task_id": "task_003",
+    "intent_id": "intent_001",
+    "update_type": "new",
+    "base_intent_revision": 0,
+    "source": "text",
+    "language": "ar-SA",
+    "skill_id": "bookmarks.search",
+    "parameters": {
+      "query": "slot_001"
+    },
+    "references": {
+      "observation_id": "obs_001",
+      "element_id": null
+    },
+    "confidence": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:04Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_003",
+    "status": "executing",
+    "skill_id": "bookmarks.search",
+    "skill_version": 1,
+    "parameters": {
+      "query": "slot_001"
+    },
+    "active_app": "browser",
+    "completed_steps": 0,
+    "total_steps": 1,
+    "success_conditions": [
+      "exact_row_visible"
+    ],
+    "pending_approval": null,
+    "last_observation_id": "obs_001"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:05Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_003",
+    "action_id": "act_001",
+    "observation_id": "obs_001",
+    "skill_id": "bookmarks.search",
+    "skill_version": 1,
+    "step_index": 0,
+    "window_id": "win_001",
+    "target_element_id": "el_001",
+    "op": "fill_search",
+    "action_type": "type_text",
+    "parameters": {
+      "query": "slot_001"
+    },
+    "key": null,
+    "expected_effect": "exact_row_visible",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:25Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:06Z",
+    "observation_id": "obs_002",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [],
+    "facts": [
+      {
+        "predicate": "exact_row_visible",
+        "arguments": {
+          "query": "slot_001"
+        }
+      }
+    ],
+    "capture_scope": "approved_window",
+    "conditions": []
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:07Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_003",
+    "action_id": "act_001",
+    "status": "success",
+    "observation_before": "obs_001",
+    "observation_after": "obs_002",
+    "execution_time_ms": 350,
+    "error_code": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_003",
+    "timestamp": "2026-12-23T12:00:08Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_003",
+    "status": "completed",
+    "skill_id": "bookmarks.search",
+    "skill_version": 1,
+    "parameters": {
+      "query": "slot_001"
+    },
+    "active_app": "browser",
+    "completed_steps": 1,
+    "total_steps": 1,
+    "success_conditions": [
+      "exact_row_visible"
+    ],
+    "pending_approval": null,
+    "last_observation_id": "obs_002"
+  }
+]

@@ -66,6 +66,10 @@ def compile_skill(skill: Mapping[str, Any], *, scope_id: str,
                            for c in step.get("preconditions", []))
         effects = tuple(Effect(fact=e["fact"], value=_bind(e["value"], parameters))
                         for e in step["expected_effects"])
+        predicted = tuple(Effect(fact=e["fact"], value=_bind(e["value"], parameters))
+                          for e in step.get("predicted_effects", []))
+        invalidates = tuple(step.get("invalidates", []))
+        cost = step.get("planning_cost", 1)
         action = ActionTemplate(type=step["action"], target=step.get("target"),
                                arguments={k: _bind(v, parameters)
                                           for k, v in step.get("arguments", {}).items()})
@@ -75,9 +79,14 @@ def compile_skill(skill: Mapping[str, Any], *, scope_id: str,
             "preconditions": [c.model_dump(mode="json") for c in conditions],
             "effects": [e.model_dump(mode="json") for e in effects],
         }
+        if predicted or invalidates or cost != 1:
+            identity.update(predicted=[e.model_dump(mode="json") for e in predicted],
+                            invalidates=invalidates, cost=cost)
         result.append(Transition(transition_id=_identity(identity),
                       application=skill["application"], scope_id=scope_id, action=action,
                       preconditions=conditions, expected_effects=effects,
-                      evidence_refs=evidence, source_skill_id=skill["skill_id"],
+                      evidence_refs=evidence, predicted_effects=predicted,
+                      invalidates=invalidates, planning_cost=cost,
+                      source_skill_id=skill["skill_id"],
                       source_skill_version=version))
     return tuple(result)

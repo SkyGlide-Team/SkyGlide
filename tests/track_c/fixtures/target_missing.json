@@ -1,0 +1,200 @@
+[
+  {
+    "schema_version": "0.3",
+    "message_type": "Demonstration",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:00Z",
+    "demonstration_id": "demo_001",
+    "application": "browser",
+    "video_ref": "video_001",
+    "audio_ref": null,
+    "frame_count": 12,
+    "mode": "video_only",
+    "events": [],
+    "privacy_reviewed": true
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Skill",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:01Z",
+    "skill_id": "bookmarks.create_folder",
+    "version": 1,
+    "application": "browser",
+    "parameters": [
+      {
+        "name": "folder_name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "preconditions": [
+      "bookmarks_bar_selected"
+    ],
+    "steps": [
+      {
+        "op": "open_organize",
+        "action_type": "click",
+        "control_id": "organize",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "menu_visible"
+      },
+      {
+        "op": "choose_add_folder",
+        "action_type": "click",
+        "control_id": "add_folder",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "folder_dialog_visible"
+      },
+      {
+        "op": "fill_name",
+        "action_type": "type_text",
+        "control_id": "name_input",
+        "parameter": "folder_name",
+        "key": null,
+        "expected_effect": "name_entered"
+      },
+      {
+        "op": "save",
+        "action_type": "click",
+        "control_id": "save",
+        "parameter": null,
+        "key": null,
+        "expected_effect": "folder_exact_name"
+      }
+    ],
+    "expected_effects": [
+      "folder_exact_name"
+    ],
+    "evidence": {
+      "demonstration_id": "demo_001",
+      "frame_indices": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "confidence": null
+    },
+    "review_status": "reviewed"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Observation",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:02Z",
+    "observation_id": "obs_001",
+    "active_app": "browser",
+    "window_id": "win_001",
+    "screenshot_ref": null,
+    "screen_size": {
+      "width": 960,
+      "height": 640
+    },
+    "elements": [
+      {
+        "element_id": "el_001",
+        "control_id": "organize",
+        "role": "button",
+        "bbox": [
+          100,
+          80,
+          350,
+          130
+        ],
+        "enabled": true,
+        "confidence": 1
+      }
+    ],
+    "facts": [],
+    "capture_scope": "approved_window",
+    "conditions": [
+      "bookmarks_bar_selected"
+    ]
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "IntentUpdate",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:03Z",
+    "task_id": "task_001",
+    "intent_id": "intent_001",
+    "update_type": "new",
+    "base_intent_revision": 0,
+    "source": "text",
+    "language": "ar-SA",
+    "skill_id": "bookmarks.create_folder",
+    "parameters": {
+      "folder_name": "slot_001"
+    },
+    "references": {
+      "observation_id": "obs_001",
+      "element_id": null
+    },
+    "confidence": null
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "TaskState",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:04Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_001",
+    "status": "executing",
+    "skill_id": "bookmarks.create_folder",
+    "skill_version": 1,
+    "parameters": {
+      "folder_name": "slot_001"
+    },
+    "active_app": "browser",
+    "completed_steps": 0,
+    "total_steps": 4,
+    "success_conditions": [
+      "folder_exact_name"
+    ],
+    "pending_approval": null,
+    "last_observation_id": "obs_001"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "Action",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:05Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_001",
+    "action_id": "act_001",
+    "observation_id": "obs_001",
+    "skill_id": "bookmarks.create_folder",
+    "skill_version": 1,
+    "step_index": 0,
+    "window_id": "win_001",
+    "target_element_id": "el_001",
+    "op": "open_organize",
+    "action_type": "click",
+    "parameters": {},
+    "key": null,
+    "expected_effect": "menu_visible",
+    "requires_approval": false,
+    "approval_id": null,
+    "expires_at": "2026-12-23T12:00:25Z"
+  },
+  {
+    "schema_version": "0.3",
+    "message_type": "ActionResult",
+    "session_id": "session_001",
+    "timestamp": "2026-12-23T12:00:07Z",
+    "intent_revision": 1,
+    "plan_revision": 1,
+    "task_id": "task_001",
+    "action_id": "act_001",
+    "status": "failed",
+    "observation_before": "obs_001",
+    "observation_after": null,
+    "execution_time_ms": 0,
+    "error_code": "target_missing"
+  }
+]

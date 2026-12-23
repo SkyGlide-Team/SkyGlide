@@ -63,6 +63,11 @@ class Catalog:
         return tuple(self[k] for k in self._skills)
 
 
+class IntentReference(InternalModel):
+    observation_id: str = Field(pattern=r"^obs_[0-9a-f]{3,32}$")
+    element_id: str | None = Field(pattern=r"^el_[0-9a-f]{3,32}$")
+
+
 class IntentUpdateV03(InternalModel):
     schema_version: Literal["0.3"]
     message_type: Literal["IntentUpdate"]
@@ -76,9 +81,7 @@ class IntentUpdateV03(InternalModel):
     language: str = Field(min_length=1,max_length=32)
     skill_id: str = Field(min_length=1,max_length=128)
     parameters: dict[str,str]
-    # Received examples only specify null. Non-null reference schema is not
-    # documented in this file; fail closed rather than accept arbitrary values.
-    references: None
+    references: IntentReference | None
     confidence: float | None = Field(default=None,ge=0,le=1)
 
     @model_validator(mode="after")

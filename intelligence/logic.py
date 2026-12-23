@@ -22,6 +22,8 @@ def holds_all(conditions, values) -> bool:
     return all(holds(c, values) for c in conditions)
 
 
-def predict(values: Mapping[str, Scalar], effects: tuple[Effect, ...]) -> dict[str, Scalar]:
+def predict(values: Mapping[str, Scalar], effects: tuple[Effect, ...], *,
+            invalidates: tuple[str, ...] = ()) -> dict[str, Scalar]:
     # Predicted facts are for search only; never write these as observed facts.
-    return {**values, **{effect.fact: effect.value for effect in effects}}
+    return {**{k: v for k, v in values.items() if k not in invalidates},
+            **{effect.fact: effect.value for effect in effects}}

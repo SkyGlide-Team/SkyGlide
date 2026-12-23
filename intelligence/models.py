@@ -70,6 +70,11 @@ class Transition(InternalModel):
     preconditions: tuple[Condition, ...] = ()
     expected_effects: tuple[Effect, ...] = Field(min_length=1)
     evidence_refs: tuple[str, ...] = Field(min_length=1)
+    # Search-only consequences (e.g. predicted controls becoming available).
+    # Completion is checked against expected_effects, never the rollout.
+    predicted_effects: tuple[Effect, ...] = ()
+    invalidates: tuple[str, ...] = ()
+    planning_cost: int = Field(default=1, ge=1, le=1000)
     source_skill_id: str | None = None
     source_skill_version: int | None = None
     status: Literal["candidate", "approved", "retired"] = "candidate"
@@ -82,6 +87,13 @@ class Transition(InternalModel):
         keys = [x.fact for x in self.expected_effects]
         if len(set(keys)) != len(keys):
             raise ValueError("effects cannot assign the same fact twice")
+        predicted = [x.fact for x in self.predicted_effects]
+        if len(set(predicted)) != len(predicted) or set(keys) & set(predicted):
+            raise ValueError("ambiguous predicted assignments")
+        if len(set(self.invalidates)) != len(self.invalidates):
+            raise ValueError("duplicate invalidation")
+        if set(self.invalidates) & (set(keys) | set(predicted)):
+            raise ValueError("cannot invalidate and assign the same fact")
         if (self.source_skill_id is None) != (self.source_skill_version is None):
             raise ValueError("skill provenance must include ID and version")
         if self.status == "approved" and (not self.reviewed_by or not self.reviewed_evidence_refs):
