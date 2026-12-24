@@ -2,6 +2,16 @@
 
 Last checked: 2026-12-24 (Riyadh). This documents the C-side handoff; it is not a claim about teammates' unpushed work. Keep branches independent until interface review. Source of truth: team contract v0.3; the dynamic skill RFC is not yet approved.
 
+## Scope freeze — 24 December
+
+Team decision: finish the current four-track baseline and integrate it before introducing new techniques. Keep the existing A/B/D work and v0.3 interfaces stable; no new mandatory dependencies or model replacements now. The production extension for genuinely learned skills remains an explicit team decision, not an automatic migration.
+
+- **Now (C):** prepare the reviewed-candidate adapter and capability mapping without changing the wire contract or activating unapproved skills. Connect each available real handoff as it arrives. Priority: one real Windows teach → review → recall → adapted execution with a Saudi rephrasing, changed UI and interruption. Keep the existing evaluation evidence separate from end-to-end results.
+- **Integration requirements:** the shared Brain owns task state, planning and scheduling; D supplies approved intent/permission events and independent input/stop signals; A executes and returns actual effects. No direct model-to-desktop dispatch. Cloud mode requires explicit opt-in and privacy gating, not a claim of fully local inference. Do not force a new speech stack on D mid-development.
+- **Deferred until the integrated baseline works:** Instant Layer and System 1 / System 2 as one bounded fast-path vs deliberative routing improvement in C; rolling context and history recall in C under privacy and retention controls; continuous audio-visual perception using the existing A/D capture and session interfaces (C consumes timestamped observations, not a second capture stack). Evaluate these incrementally; no automatic authorization or unreviewed permanent skill changes. Saudi voice output improvement is evaluated after integration unless a blocking issue prevents the acceptance run.
+
+This is a scope clarification, not a replacement plan. The rest of this tracker remains the handoff checklist and evidence record.
+
 ## Handoff checklist
 
 | Track | Available / verified in shared repo | Required next delivery | C acceptance gate |
