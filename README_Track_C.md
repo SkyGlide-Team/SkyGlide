@@ -1,5 +1,9 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
+## Track C development branch — Event-driven Brain (24 Dec 2026)
+
+This branch is an opt-in C-only extension, not a new integration contract. See [Event-driven Brain — implementation, interfaces and evidence](docs/track_c/EVENT_DRIVEN_BRAIN.md). Existing A/B/D handoffs remain unchanged. The frozen baseline is `6c54f2c4320e87862792821fa24d9ede55d41e8a`. The event host and bounded metadata history passed 8 new software tests; the local suite corresponding to the base files plus this change passed 141 tests. No real desktop/model benchmark was performed here. Neural routing and streaming inference remain subsequent work.
+
 > **Team integration entry point** • آخر تحديث: 24 ديسمبر 2026
 >
 > هذا هو المرجع الحالي للتكامل مع Track C. اقرئي القسم الخاص بمسارك أولًا.
