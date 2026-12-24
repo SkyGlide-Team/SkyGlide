@@ -1,0 +1,104 @@
+{
+  "mode": "mock",
+  "synthetic_test_inputs": true,
+  "skill_source": "existing pre_save_correction fixture; not video-derived",
+  "contract_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
+  "events": [
+    {
+      "type": "start",
+      "action_id": "act_f69bafd73f774a4692a2c22122cd8f5d",
+      "op": "open_organize",
+      "revision": 1,
+      "started": true
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_f69bafd73f774a4692a2c22122cd8f5d",
+      "status": "success",
+      "observation_id": "obs_2ad8a5850c6a4aa090dedcaaa6fceac0",
+      "predicates": [
+        "menu_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_c3e9844f4bf04dfbb2c854150242e318",
+      "op": "choose_add_folder",
+      "revision": 1,
+      "started": true
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_c3e9844f4bf04dfbb2c854150242e318",
+      "status": "success",
+      "observation_id": "obs_3dd95eed42a0471aa13747473c85a3e1",
+      "predicates": [
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_e3c807e1410945df90fead9bcffce3ee",
+      "op": "fill_name",
+      "revision": 1,
+      "started": true
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_e3c807e1410945df90fead9bcffce3ee",
+      "status": "success",
+      "observation_id": "obs_f2a2c4052f154b2ea1d96fc1f51b048d",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "stale_rejected",
+      "approval": true,
+      "action": true,
+      "old_intent_revision": 1
+    },
+    {
+      "type": "start",
+      "action_id": "act_ab513f134dbe4b9db9c72f6c3667f783",
+      "op": "fill_name",
+      "revision": 2,
+      "started": true
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_ab513f134dbe4b9db9c72f6c3667f783",
+      "status": "success",
+      "observation_id": "obs_5704ff5b6ed74ccb8550cc13ebcf90ca",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_f20420f5973540859b66a1170bdad832",
+      "op": "save",
+      "revision": 2,
+      "started": true
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_f20420f5973540859b66a1170bdad832",
+      "status": "success",
+      "observation_id": "obs_445172f46ff644a5b9a0f67a29feda08",
+      "predicates": [
+        "folder_exact_name"
+      ]
+    }
+  ],
+  "passed": true,
+  "llm_inference": false,
+  "d_integration": false,
+  "approved_test_skill": "a89335069c5a465af727b3bdcc933f9d5763a4a73440477fa5a6d1a3e3cc729f",
+  "new_folder_count": 1,
+  "old_folder_count": 0,
+  "actual_save_starts": 1,
+  "final_task_status": "completed"
+}
