@@ -1,0 +1,21 @@
+{
+  "version_tag": "internal-1",
+  "request_id": "r1",
+  "observation_id": "obs1",
+  "intent_revision": 2,
+  "plan_revision": 3,
+  "options": [
+    "p1",
+    "ASK",
+    "VERIFY",
+    "REPLAN"
+  ],
+  "facts": [
+    "dialog_visible",
+    "name_empty"
+  ],
+  "choice_map": {
+    "p1": "fill_name"
+  },
+  "deadline_ms": 400
+}

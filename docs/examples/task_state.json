@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.3",
+  "message_type": "TaskState",
+  "session_id": "session_001",
+  "timestamp": "2026-12-23T12:00:04Z",
+  "intent_revision": 1,
+  "plan_revision": 1,
+  "task_id": "task_001",
+  "status": "executing",
+  "skill_id": "bookmarks.create_folder",
+  "skill_version": 1,
+  "parameters": {
+    "folder_name": "slot_001"
+  },
+  "active_app": "browser",
+  "completed_steps": 0,
+  "total_steps": 4,
+  "success_conditions": [
+    "folder_exact_name"
+  ],
+  "pending_approval": null,
+  "last_observation_id": "obs_001"
+}

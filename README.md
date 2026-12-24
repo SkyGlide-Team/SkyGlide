@@ -2,11 +2,24 @@
 
 **An Arabic-first desktop agent that learns a user's method from video, adapts it to a new request and checks the result.**
 
-[رسالة الفريق بالعربي](docs/TEAM_AR.md) · [Run the first check](docs/START.md) · [Models and hardware](docs/MODELS.md) · [Evaluation and data](docs/EVALUATION.md)
+[Handbook PDF](docs/exports/SkyGlide-Handbook.pdf) · [Offline HTML](docs/exports/SkyGlide-Handbook.html) · [رسالة الفريق بالعربي](docs/TEAM_AR.md) · [Run the first check](docs/START.md) · [Models and hardware](docs/MODELS.md) · [Evaluation and data](docs/EVALUATION.md)
 
 > **Integration in progress · Windows and macOS targets.** The root README maps work across separate branches. The reproducible first run uses a mock desktop, a reviewed test skill and two Arabic folder names. It needs no API key. A full video-to-desktop run remains an acceptance goal.
 
 **The demo we want.** Show SkyGlide how to make a folder through Chrome's Organize menu. Later ask “سوّي لي مجلد بالمفضلة باسم دراستي بنفس طريقتي”. Move the control, then say “لا، سمّه مصادري” before Save. A pass requires the demonstrated route, a new approval and exactly one new folder called **مصادري** in the intended parent. A separate STOP trial must leave no new folder when stopped before commit.
+
+## Engineering handbook
+
+[Executive brief](docs/PROJECT_OVERVIEW.md) · [الدليل التنفيذي بالعربي](docs/TEAM_GUIDE_AR.md) · [20 editable flowcharts](docs/diagrams/README.md) · [Sources](docs/REFERENCES.md)
+
+**First research decision.** Use Chrome to establish real execution and a two-route practice board to measure learning. If the executor offers only one route, it can appear to follow the user even without a demonstration. Switch the demonstration while keeping both routes available.
+
+| Start with | Then inspect |
+|---|---|
+| [Current evidence](docs/CURRENT_STATE_AUDIT.md) · [Six upstreams](docs/UPSTREAM_COMPARISON.md) | [System design](docs/SYSTEM_ARCHITECTURE.md) · [Technical tradeoffs](docs/TECHNOLOGY_DECISIONS.md) · [Decision records](docs/decisions/README.md) |
+| [🟢 A](docs/tracks/TRACK_A_COMPUTER_USE.md) · [🔵 B](docs/tracks/TRACK_B_SKILL_LEARNING.md) · [🟠 C](docs/tracks/TRACK_C_SHARED_BRAIN.md) · [🟣 D](docs/tracks/TRACK_D_INTERACTION.md) | [Interfaces and JSON](docs/INTEGRATION_CONTRACTS.md) · [Voice](docs/LIVE_PROTOCOL.md) · [Prompt library](docs/SYSTEM_PROMPTS.md) |
+| [Model register](docs/MODEL_SELECTION.md) · [Compute budget](docs/HARDWARE_AND_COMPUTE.md) | [Training decisions](docs/TRAINING_STRATEGY.md) · [Data cards](docs/DATASETS.md) |
+| [Prior work](docs/RESEARCH_CONTRIBUTIONS.md) · [Paired evaluation](docs/EVALUATION_PLAN.md) | [4, 8 and 12 week schedules](docs/IMPLEMENTATION_ROADMAP.md) · [Issue queue](docs/TEAM_RESPONSIBILITIES.md) · [Risks](docs/RISK_REGISTER.md) · [Deployment](docs/DEPLOYMENT.md) |
 
 ## Who builds what
 

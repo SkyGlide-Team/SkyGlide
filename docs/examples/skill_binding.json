@@ -1,0 +1,9 @@
+{
+  "version_tag": "internal-1",
+  "digest": "digest_demo",
+  "scope": "w1",
+  "slots": {
+    "folder_name": "slot_abc"
+  },
+  "intent_revision": 2
+}

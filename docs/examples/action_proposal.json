@@ -1,0 +1,10 @@
+{
+  "version_tag": "internal-1",
+  "id": "p1",
+  "op": "fill_name",
+  "target_ref": "e1",
+  "observation_id": "obs1",
+  "intent_revision": 2,
+  "plan_revision": 3,
+  "digest": "digest_demo"
+}

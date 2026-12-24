@@ -1,0 +1,23 @@
+flowchart TB
+    n0["D · Window consent"]:::D
+    n1["A · Video stream"]:::A
+    n2["B · Qwen3-VL skill"]:::B
+    n3["C · Bind method"]:::C
+    n4["D · Arabic intent"]:::D
+    n5{"C · Next step"}:::C
+    n6["A · Window action"]:::A
+    n7["A · New evidence"]:::A
+    n0 -.->|start| n1
+    n1 -.->|timed video| n2
+    n2 -.->|reviewed version| n3
+    n4 -.->|slots| n3
+    n3 -.->|facts| n5
+    n5 -.->|authorized| n6
+    n6 -.->|effect| n7
+    n7 -.->|refresh| n5
+    n5 -.->|clarify| n4
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

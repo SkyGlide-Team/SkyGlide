@@ -1,0 +1,6 @@
+{
+  "version_tag": "internal-1",
+  "code": "observation_unavailable",
+  "retryable": false,
+  "requires_reconciliation": true
+}

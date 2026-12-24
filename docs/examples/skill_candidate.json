@@ -1,0 +1,81 @@
+{
+  "version_tag": "internal-1",
+  "skill_id": "bookmarks.create_folder",
+  "version": 1,
+  "goal": "Create one folder in the selected bookmarks bar",
+  "application": "Chrome",
+  "scope": "English bookmarks document",
+  "method": "Organize menu",
+  "parameters": {
+    "folder_name": "nonempty string"
+  },
+  "preconditions": [
+    "bookmarks_bar_selected"
+  ],
+  "required_steps": [
+    "open_organize",
+    "choose_add_folder",
+    "fill_name",
+    "save"
+  ],
+  "optional_steps": [
+    "focus_name_if_needed"
+  ],
+  "effects": [
+    "folder_exact_name"
+  ],
+  "predicates": [
+    "parent_unchanged",
+    "new_exact_row_count_is_one"
+  ],
+  "evidence": [
+    {
+      "op": "open_organize",
+      "interval_ms": [
+        0,
+        750
+      ],
+      "ref": "demo_001"
+    },
+    {
+      "op": "choose_add_folder",
+      "interval_ms": [
+        750,
+        1500
+      ],
+      "ref": "demo_001"
+    },
+    {
+      "op": "fill_name",
+      "interval_ms": [
+        1500,
+        2250
+      ],
+      "ref": "demo_001"
+    },
+    {
+      "op": "save",
+      "interval_ms": [
+        2250,
+        3000
+      ],
+      "ref": "demo_001"
+    }
+  ],
+  "confidence": {
+    "value": 0.8,
+    "calibrated": false
+  },
+  "review_status": "candidate",
+  "provenance": {
+    "source": "synthetic example",
+    "model": "illustrative",
+    "prompt": "B1"
+  },
+  "capabilities": [
+    "invoke",
+    "set_value",
+    "read_rows"
+  ],
+  "recovery": "observe and ask, never blindly retry Save"
+}

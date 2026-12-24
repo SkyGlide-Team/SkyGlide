@@ -1,0 +1,9 @@
+{
+  "version_tag": "internal-1",
+  "id": "ask1",
+  "action_id": "save2",
+  "window_ref": "w1",
+  "intent_revision": 2,
+  "plan_revision": 3,
+  "expires_in_ms": 3000
+}

@@ -1,0 +1,26 @@
+flowchart TB
+    n0["Screen stream"]:::X
+    n1["Speech"]:::X
+    n2["Planner"]:::X
+    n3["Fast decider"]:::X
+    n4["Live backend"]:::X
+    n5{"Safety gate"}:::X
+    n6["Executor"]:::X
+    n7["User"]:::X
+    n0 -->|frames| n2
+    n1 -->|partial| n3
+    n3 -->|judgment| n2
+    n0 -->|video| n4
+    n1 -->|PCM| n4
+    n4 -->|audio| n7
+    n4 -->|act| n5
+    n4 -->|delegate| n2
+    n2 -->|commands| n5
+    n3 -->|risk| n5
+    n5 -->|allowed| n6
+    n6 -->|refresh| n0
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

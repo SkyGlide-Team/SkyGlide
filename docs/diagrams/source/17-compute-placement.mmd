@@ -1,0 +1,19 @@
+flowchart LR
+    n0["Device host"]:::X
+    n1["A · Capture and input"]:::A
+    n2["C · CPU planner"]:::C
+    n3["B · T4 Qwen NF4"]:::B
+    n4["C · Nemotron lab GPU"]:::C
+    n5["D · Gemini Live API"]:::D
+    n6["D · Local ASR and TTS"]:::D
+    n0 -.->|native| n1
+    n0 -.->|facts| n2
+    n0 -.->|approved clips| n3
+    n0 -.->|optional text| n4
+    n0 -.->|opt in| n5
+    n0 -.->|offline| n6
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

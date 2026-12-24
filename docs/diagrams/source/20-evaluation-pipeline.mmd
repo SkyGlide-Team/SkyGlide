@@ -1,0 +1,22 @@
+flowchart TB
+    n0["B · Freeze splits"]:::B
+    n1["D · Unseen requests"]:::D
+    n2["C · Matched arms"]:::C
+    n3["A · Reset environment"]:::A
+    n4["A · Run trials"]:::A
+    n5["B · Method score"]:::B
+    n6["C · Effect oracle"]:::C
+    n7["Paired report"]:::X
+    n0 -.->|locked cases| n2
+    n1 -.->|prompts| n2
+    n2 -.->|arm| n4
+    n3 -.->|clean state| n4
+    n4 -.->|trace| n5
+    n4 -.->|artifact| n6
+    n5 -.->|adherence| n7
+    n6 -.->|result| n7
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

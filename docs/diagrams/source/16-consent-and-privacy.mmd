@@ -1,0 +1,19 @@
+flowchart TB
+    n0["D · Local allowlist"]:::D
+    n1["A · Approved window"]:::A
+    n2{"D · Sensitive or unknown"}:::D
+    n3["D · Withhold payload"]:::D
+    n4{"D · Cloud opt in"}:::D
+    n5["D · Device only"]:::D
+    n6["External endpoint"]:::X
+    n0 -.->|grant| n1
+    n1 -.->|context| n2
+    n2 -.->|yes| n3
+    n2 -.->|clear| n4
+    n4 -.->|no| n5
+    n4 -.->|scoped| n6
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

@@ -1,0 +1,10 @@
+{
+  "version_tag": "internal-1",
+  "action_id": "save2",
+  "status": "verified",
+  "evidence_refs": [
+    "obs3",
+    "delta1"
+  ],
+  "effect": "new_exact_row_count_is_one"
+}
