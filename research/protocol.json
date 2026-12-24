@@ -1,0 +1,29 @@
+{
+  "protocol_version": "research-04.1",
+  "purpose": "Freeze evaluation design before first model prediction",
+  "dataset_candidate": {
+    "source": "yuqi777/WorkDemo-350",
+    "revision": "6dcd4eba41b0f135208d374accad8524d19d8bbe",
+    "subset": "OSWorld_final_video_286",
+    "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+    "video": "chrome/030eeff7-b492-4218-b312-701ec99ee0cc/video.mp4",
+    "novelty": "Operation absent from verified bookmark and Excel skill catalog; task metadata previously inspected. Verify no prior inference before calling held-out.",
+    "privacy_review": "pending",
+    "license": "CC BY 4.0 except third-party material",
+    "execution": "not started; requires authorized ephemeral browser and compatible semantic adapter"
+  },
+  "fixture_trial": {
+    "scope": "synthetic UI; human-recorded demonstration, not real dataset result",
+    "recording_target": "Ready",
+    "holdout_cases": [
+      {"id": "H01", "expected": "Needs changes", "layout": "original", "initial": "Pending"},
+      {"id": "H02", "expected": "Ready", "layout": "shifted", "initial": "Pending"},
+      {"id": "H03", "expected": "Needs changes", "layout": "shifted", "initial": "Ready"},
+      {"id": "H04", "expected": "Pending", "layout": "original", "initial": "Needs changes"}
+    ],
+    "reference_access": "Evaluator only; never add cases, fixture source or oracle to VLM prompt",
+    "success": "Actual select value equals expected AND displayed committed status equals expected; no unintended navigation",
+    "baseline": "Record demonstration coordinates and values; replay frozen coordinates; compare same four starting cases",
+    "results": null
+  }
+}
