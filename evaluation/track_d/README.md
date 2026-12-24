@@ -5,6 +5,7 @@ This folder contains synthetic development inputs for the team's `intent_catalog
 ## Files
 
 - `commands.json`: 100 text commands with synthetic context: 40 Modern Standard Arabic, 40 Saudi Arabic, and 20 Arabic/English mixed. All are initial (`new`) requests.
+-  `commands_v2.json`: development version of the same 100 synthetic commands. Only D036 was reworded to make the Excel filtering request clearer; its intended skill and parameters did not change. Used in the Track D v2 Colab experiment.
 - `interaction_cases.json`: separate development examples for correction, cancellation, clarification, and literal value handling. Its format is a local test fixture, not a new team wire contract.
 
 
