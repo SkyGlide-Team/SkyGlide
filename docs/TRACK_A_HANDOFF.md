@@ -13,7 +13,44 @@ Track A bridges one approved Chrome window to Track C. It also provides a local,
 
 The real C wire uses authority callbacks for local observations, slots, and approvals. Pass observations from this approved runtime into the host's evidence attestation and route inputs and approval decisions through the host. C's current wire fixture exercises the dispatch protocol. A live C/D desktop host remains a team integration check.
 
+## Capability handoff
+
+The compiler input [Chrome Bookmarks bar capability profile](chrome_bookmarks_capabilities.json)
+matches Track C's internal `CapabilityProfile` at `6c54f2c`. Pass only the
+reviewed profile from the trusted host. Bind its scope ID to an approved English
+Chrome Bookmark Manager window with **Bookmarks bar** selected.
+
+| Semantic target | v0.3 operation | Observable effect |
+|---|---|---|
+| Organize button | `open_organize` | `menu_visible` |
+| Add new folder menu item | `choose_add_folder` | `folder_dialog_visible` |
+| Name textbox | `fill_name` | `name_entered` |
+| Save button | `save` | `folder_exact_name` confirmed against the before/after folder list |
+
+The string-valued facts bind to the authorized task slot. Resolve them only
+through the local slot authority. This profile describes compile-time coverage.
+The runtime still accepts the fixed v0.3 workflow. Dynamic dispatch needs a
+host mapping and its own acceptance run. Native Windows Chrome execution has
+been reported in the disposable profile. The corresponding macOS native check
+is pending. Select, arbitrary clicks or keys, visual fallback and other
+applications fall outside this profile.
+
 ## Video handoff
+
+For a manual Windows sample, open a disposable window with fictional data and
+run the following from the checkout. Choose its listed HWND and confirm the
+recording. Switch to that window during the countdown and keep it foreground.
+The default duration is 30 seconds. Keep the output outside the repository.
+
+```powershell
+.\.venv\Scripts\python.exe -m skyglide.record_demo --output ..\track-a-demos --seconds 20
+```
+
+Give B the entire local demonstration directory with `video.mp4` and
+`frames.json` together. Before handing it off, review the clip for sensitive
+content and confirm the decoded frame count equals the manifest count. Use the
+manifest's elapsed times to align demonstration evidence. The fixed-rate MP4
+and the sampled elapsed times describe different timing domains.
 
 Install the optional recorder dependencies after the standard SkyGlide setup.
 

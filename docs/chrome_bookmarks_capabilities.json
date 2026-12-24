@@ -1,0 +1,84 @@
+{
+  "application": "browser",
+  "scope_id": "chrome.english.bookmarks_bar",
+  "revision": 1,
+  "actions": [
+    {
+      "role": "button",
+      "name": "Organize",
+      "target": "organize",
+      "operation": "click",
+      "effect_facts": [
+        "menu_visible"
+      ],
+      "invalidatable_facts": []
+    },
+    {
+      "role": "menuitem",
+      "name": "Add new folder",
+      "target": "add_folder",
+      "operation": "click",
+      "effect_facts": [
+        "folder_dialog_visible"
+      ],
+      "invalidatable_facts": [
+        "menu_visible"
+      ]
+    },
+    {
+      "role": "textbox",
+      "name": "Name",
+      "target": "name_input",
+      "operation": "type_text",
+      "effect_facts": [
+        "name_entered"
+      ],
+      "invalidatable_facts": []
+    },
+    {
+      "role": "button",
+      "name": "Save",
+      "target": "save",
+      "operation": "click",
+      "effect_facts": [
+        "folder_exact_name"
+      ],
+      "invalidatable_facts": [
+        "folder_dialog_visible",
+        "name_entered"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "fact": "bookmarks_bar_selected",
+      "kind": "boolean",
+      "literals": [
+        true
+      ]
+    },
+    {
+      "fact": "menu_visible",
+      "kind": "boolean",
+      "literals": [
+        true
+      ]
+    },
+    {
+      "fact": "folder_dialog_visible",
+      "kind": "boolean",
+      "literals": [
+        true
+      ]
+    },
+    {
+      "fact": "name_entered",
+      "kind": "string"
+    },
+    {
+      "fact": "folder_exact_name",
+      "kind": "string",
+      "goal_verifier": true
+    }
+  ]
+}
