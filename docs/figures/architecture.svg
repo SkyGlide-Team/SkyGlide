@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 940" font-family="Segoe UI, Arial, sans-serif" role="img"><title>From demonstration to verified action</title><desc>Read across the teaching row. In live mode, planning receives intent and UI evidence. Each action returns a result.</desc>
+<defs><marker id="A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#00736D" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#2255AD" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#9A4C06" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#733AAA" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="X" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#244760" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="940" fill="#F1F6FA" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1280" height="118" fill="#122F45" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="42" y="36" fill="#92E3D8" font-weight="700" font-size="17">SKYGLIDE    /    01    /    TARGET ARCHITECTURE</text>
+<text x="42" y="84" fill="#FFFFFF" font-weight="700" font-size="34">From demonstration to verified action</text>
+<rect x="870" y="20" width="31" height="31" fill="#00736D" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="878" y="43" fill="white" font-weight="700" font-size="20">A</text>
+<text x="910" y="43" fill="white" font-weight="700" font-size="17">Computer use</text>
+<rect x="1065" y="20" width="31" height="31" fill="#2255AD" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="1073" y="43" fill="white" font-weight="700" font-size="20">B</text>
+<text x="1105" y="43" fill="white" font-weight="700" font-size="17">Learning</text>
+<rect x="870" y="63" width="31" height="31" fill="#9A4C06" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="878" y="86" fill="white" font-weight="700" font-size="20">C</text>
+<text x="910" y="86" fill="white" font-weight="700" font-size="17">Shared brain</text>
+<rect x="1065" y="63" width="31" height="31" fill="#733AAA" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="1073" y="86" fill="white" font-weight="700" font-size="20">D</text>
+<text x="1105" y="86" fill="white" font-weight="700" font-size="17">Interaction</text>
+<text x="43" y="159" fill="#38596F" font-weight="700" font-size="18">TEACH    /    Record one approved window and review the method</text>
+<rect x="54" y="181" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="54" y="199" width="6" height="99" fill="#733AAA" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="74" y="209" fill="#733AAA" font-weight="700" font-size="16">D   /   CONSENT</text>
+<text x="74" y="243" fill="#122F45" font-weight="700" font-size="23">Choose a window</text>
+<text x="74" y="275" fill="#294960" font-weight="400" font-size="19">Teach mode • explicit consent</text>
+<text x="74" y="300" fill="#294960" font-weight="400" font-size="19">Stop or revoke at any time</text>
+<rect x="465" y="181" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="465" y="199" width="6" height="99" fill="#00736D" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="485" y="209" fill="#00736D" font-weight="700" font-size="16">A   /   LOCAL VIDEO</text>
+<text x="485" y="243" fill="#122F45" font-weight="700" font-size="23">Record the demonstration</text>
+<text x="485" y="275" fill="#294960" font-weight="400" font-size="19">Windows Graphics Capture</text>
+<text x="485" y="300" fill="#294960" font-weight="400" font-size="19">ScreenCaptureKit on macOS</text>
+<rect x="876" y="181" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="876" y="199" width="6" height="99" fill="#2255AD" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="209" fill="#2255AD" font-weight="700" font-size="16">B   /   LEARNING</text>
+<text x="896" y="243" fill="#122F45" font-weight="700" font-size="23">Review a skill candidate</text>
+<text x="896" y="275" fill="#294960" font-weight="400" font-size="19">Qwen3-VL → goals and steps</text>
+<text x="896" y="300" fill="#294960" font-weight="400" font-size="19">Method, inputs and evidence</text>
+<path d="M404 249H462" stroke="#733AAA" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#D)"/>
+<path d="M815 249H873" stroke="#00736D" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#A)"/>
+<text x="43" y="384" fill="#38596F" font-weight="700" font-size="18">LIVE    /    Bind the request to a reviewed skill and the current window</text>
+<rect x="54" y="406" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="54" y="424" width="6" height="99" fill="#733AAA" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="74" y="434" fill="#733AAA" font-weight="700" font-size="16">D   /   INPUT</text>
+<text x="74" y="468" fill="#122F45" font-weight="700" font-size="23">Understand the user</text>
+<text x="74" y="500" fill="#294960" font-weight="400" font-size="19">Text or opt-in Gemini Live</text>
+<text x="74" y="525" fill="#294960" font-weight="400" font-size="19">IntentUpdate + local slot refs</text>
+<rect x="465" y="406" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="465" y="424" width="6" height="99" fill="#9A4C06" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="485" y="434" fill="#9A4C06" font-weight="700" font-size="16">C   /   PLAN</text>
+<text x="485" y="468" fill="#122F45" font-weight="700" font-size="23">Select the next step</text>
+<text x="485" y="500" fill="#294960" font-weight="400" font-size="19">Neural routing • planner</text>
+<text x="485" y="525" fill="#294960" font-weight="400" font-size="19">One proposal at a time</text>
+<rect x="876" y="406" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="876" y="424" width="6" height="99" fill="#9A4C06" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="434" fill="#9A4C06" font-weight="700" font-size="16">C + B   /   METHOD</text>
+<text x="896" y="468" fill="#122F45" font-weight="700" font-size="23">Bind the reviewed version</text>
+<text x="896" y="500" fill="#294960" font-weight="400" font-size="19">Check scope and capabilities</text>
+<text x="896" y="525" fill="#294960" font-weight="400" font-size="19">Keep required steps fixed</text>
+<path d="M404 474H462" stroke="#733AAA" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#D)"/>
+<path d="M876 474H818" stroke="#9A4C06" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#C)"/>
+<path d="M1051 318V403" stroke="#2255AD" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#B)"/>
+<rect x="54" y="636" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="54" y="654" width="6" height="99" fill="#00736D" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="74" y="664" fill="#00736D" font-weight="700" font-size="16">A   /   EVIDENCE</text>
+<text x="74" y="698" fill="#122F45" font-weight="700" font-size="23">Observe the window</text>
+<text x="74" y="730" fill="#294960" font-weight="400" font-size="19">Fresh UI state + action result</text>
+<text x="74" y="755" fill="#294960" font-weight="400" font-size="19">Read before and after acting</text>
+<rect x="465" y="636" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="465" y="654" width="6" height="99" fill="#9A4C06" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="485" y="664" fill="#9A4C06" font-weight="700" font-size="16">C + D   /   GATE</text>
+<text x="485" y="698" fill="#122F45" font-weight="700" font-size="23">Validate this proposal</text>
+<text x="485" y="730" fill="#294960" font-weight="400" font-size="19">Current revision and approval</text>
+<text x="485" y="755" fill="#294960" font-weight="400" font-size="19">STOP invalidates pending work</text>
+<rect x="876" y="636" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="876" y="654" width="6" height="99" fill="#00736D" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="664" fill="#00736D" font-weight="700" font-size="16">A   /   DESKTOP</text>
+<text x="896" y="698" fill="#122F45" font-weight="700" font-size="23">Resolve and execute</text>
+<text x="896" y="730" fill="#294960" font-weight="400" font-size="19">LocalDive UIA or AX</text>
+<text x="896" y="755" fill="#294960" font-weight="400" font-size="19">Visual fallback when needed</text>
+<path d="M640 543V633" stroke="#9A4C06" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#C)"/>
+<path d="M815 705H873" stroke="#9A4C06" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#C)"/>
+<path d="M1051 773V796H229V776" stroke="#00736D" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#A)"/>
+<path d="M325 636V589H521V546" stroke="#00736D" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#A)"/>
+<text x="343" y="581" fill="#00736D" font-weight="700" font-size="17">Observation</text>
+<path d="M113 543V610H435V705H462" stroke="#733AAA" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6" fill="none" marker-end="url(#D)"/>
+<text x="132" y="602" fill="#733AAA" font-weight="700" font-size="17">Interrupt</text>
+<rect x="42" y="822" width="1196" height="91" fill="#E2EBF4" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="62" y="856" fill="#122F45" font-weight="700" font-size="20">Read the loop clockwise. The dashed line is the local interrupt path.</text>
+<text x="62" y="888" fill="#122F45" font-weight="400" font-size="19">Target design across branches. The current A/C mock uses a fixture skill and text inputs. It bypasses live voice and learning.</text>
+</svg>
