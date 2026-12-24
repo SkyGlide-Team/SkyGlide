@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from localdive.perception.windows import Window
@@ -47,6 +47,11 @@ class Element:
     window: str = ""
     visible: bool = True
     closes_window: bool = False
+    runtime_id: tuple[int, ...] = ()
+    raw_name: str | None = field(default=None, repr=False)
+    automation_id: str = ""
+    class_name: str = ""
+    document_id: tuple[int, ...] = ()
 
     @property
     def center(self) -> tuple[int, int]:

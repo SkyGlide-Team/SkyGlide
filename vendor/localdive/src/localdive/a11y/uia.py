@@ -103,9 +103,11 @@ class UiaSource:
         windows: WindowSource | None = None,
         *,
         clock: Callable[[], float] | None = None,
+        bind_controls: bool = False,
     ) -> None:
         self._windows = windows or make_windows()
         self._clock = clock or time.monotonic
+        self._bind_controls = bind_controls
         # UI Automation must not be called from a thread that owns windows, so it gets its own.
         self._uia = threading.local()
         comtypes, client = _load_uia()
@@ -175,6 +177,71 @@ class UiaSource:
             note=note,
         )
 
+    def act_on_control(
+        self, window: Window, element: Element, text: str | None, before_effect: Callable[[], None],
+        *, expand: bool = False,
+    ) -> bool:
+        """Invoke, expand, or set a control by its identity within the window."""
+        worker = self._worker
+        if worker is None or not element.runtime_id:
+            return False
+        return worker.submit(
+            self._act_on_control, window, element, text, before_effect, expand
+        ).result()
+
+    def _act_on_control(
+        self, window: Window, element: Element, text: str | None, before_effect: Callable[[], None],
+        expand: bool,
+    ) -> bool:
+        definitions = self._definitions
+        root = self._automation.ElementFromHandle(window.id)
+        condition = self._automation.CreatePropertyCondition(
+            definitions.UIA_NamePropertyId, element.raw_name or ""
+        )
+        matches = root.FindAll(definitions.TreeScope_Descendants, condition)
+        if not matches or matches.Length > 32:
+            return False
+        for index in range(matches.Length):
+            node = matches.GetElement(index)
+            if tuple(node.GetRuntimeId() or ()) != element.runtime_id:
+                continue
+            if not node.CurrentIsEnabled or node.CurrentIsOffscreen:
+                return False
+            role = normalize_role(node.CurrentControlType, UIA_ROLES, node.CurrentLocalizedControlType)
+            if role != element.role or str(node.CurrentName or "") != element.raw_name:
+                return False
+            if element.automation_id and node.CurrentAutomationId != element.automation_id:
+                return False
+            if element.class_name and node.CurrentClassName != element.class_name:
+                return False
+            if expand:
+                pattern = node.GetCurrentPattern(definitions.UIA_ExpandCollapsePatternId)
+                if not pattern:
+                    return False
+                menu = pattern.QueryInterface(definitions.IUIAutomationExpandCollapsePattern)
+                if menu.CurrentExpandCollapseState != definitions.ExpandCollapseState_Collapsed:
+                    return False
+                before_effect()
+                menu.Expand()
+            elif text is None:
+                pattern = node.GetCurrentPattern(definitions.UIA_InvokePatternId)
+                if not pattern:
+                    return False
+                invoke = pattern.QueryInterface(definitions.IUIAutomationInvokePattern)
+                before_effect()
+                invoke.Invoke()
+            else:
+                pattern = node.GetCurrentPattern(definitions.UIA_ValuePatternId)
+                if not pattern:
+                    return False
+                field = pattern.QueryInterface(definitions.IUIAutomationValuePattern)
+                if field.CurrentIsReadOnly or field.CurrentValue != element.value:
+                    return False
+                before_effect()
+                field.SetValue(text)
+            return True
+        return False
+
     def _read_safely(self, window: Window, budget: TraversalBudget) -> tuple[list[Element], str]:
         try:
             return self._read(window, budget)
@@ -202,6 +269,9 @@ class UiaSource:
         cache = self._automation.CreateCacheRequest()
         for name in _CACHE_PROPERTIES:
             cache.AddProperty(getattr(self._definitions, name))
+        if self._bind_controls:
+            for prop in ("RuntimeId", "AutomationId", "ClassName", "AriaRole"):
+                cache.AddProperty(getattr(self._definitions, f"UIA_{prop}PropertyId"))
         if tree_scope is not None:
             cache.TreeScope = tree_scope
             cache.TreeFilter = self._automation.ControlViewCondition
@@ -217,10 +287,10 @@ class UiaSource:
         cached_children: bool = False,
     ) -> tuple[list[Element], str]:
         elements: list[Element] = []
-        stack = [(root, area, False)]
+        stack = [(root, area, False, ())]
         partial = False
         while stack:
-            node, area, in_title_bar = stack.pop()
+            node, area, in_title_bar, document_id = stack.pop()
             if not budget.visit():
                 break
             try:
@@ -241,9 +311,18 @@ class UiaSource:
             except Exception:
                 children = []
                 partial = True
-            stack.extend((child, inside, child_in_title_bar) for child in reversed(children))
             try:
-                element = self._element(node, len(elements), box, area, in_title_bar=in_title_bar)
+                if (
+                    self._bind_controls
+                    and node.CachedControlType == self._definitions.UIA_DocumentControlTypeId
+                ):
+                    document_id = tuple(self._property(node, "UIA_RuntimeIdPropertyId") or ())
+                stack.extend(
+                    (child, inside, child_in_title_bar, document_id) for child in reversed(children)
+                )
+                element = self._element(
+                    node, len(elements), box, area, in_title_bar=in_title_bar, document_id=document_id,
+                )
             except Exception:
                 partial = True
                 continue
@@ -262,7 +341,7 @@ class UiaSource:
     @staticmethod
     def _cached_children(node: Any) -> list[Any]:
         result = node.GetCachedChildren()
-        if result is None:
+        if not result:
             return []
         return [result.GetElement(index) for index in range(result.Length)]
 
@@ -272,7 +351,7 @@ class UiaSource:
             self._automation.ControlViewCondition,
             cache,
         )
-        return [result.GetElement(index) for index in range(result.Length)]
+        return [result.GetElement(index) for index in range(result.Length)] if result else []
 
     @staticmethod
     def _box(node: Any) -> tuple[int, int, int, int]:
@@ -292,12 +371,19 @@ class UiaSource:
         area: tuple[int, int, int, int],
         *,
         in_title_bar: bool = False,
+        document_id: tuple[int, ...] = (),
     ) -> Element | None:
         role = normalize_role(
             node.CachedControlType,
             UIA_ROLES,
             getattr(node, "CachedLocalizedControlType", None),
         )
+        if (
+            self._bind_controls and role == "other"
+            and node.CachedControlType == self._definitions.UIA_DataItemControlTypeId
+            and self._property(node, "UIA_AriaRolePropertyId") == "row"
+        ):
+            role = "listitem"
         enabled = bool(node.CachedIsEnabled)
         focused = bool(node.CachedHasKeyboardFocus)
         offscreen = bool(node.CachedIsOffscreen)
@@ -310,7 +396,8 @@ class UiaSource:
             focused=focused,
         ):
             return None
-        name = clean_name(node.CachedName)
+        raw_name = node.CachedName
+        name = clean_name(raw_name)
         return Element(
             id=element_id,
             role=role,
@@ -322,6 +409,18 @@ class UiaSource:
             checked=self._checked(node, role),
             visible=visible,
             closes_window=in_title_bar and is_title_bar_close(role, name),
+            selected=(
+                self._property(node, "UIA_SelectionItemIsSelectedPropertyId")
+                if self._bind_controls else None
+            ),
+            runtime_id=(
+                tuple(self._property(node, "UIA_RuntimeIdPropertyId") or ())
+                if self._bind_controls else ()
+            ),
+            raw_name=str(raw_name or "") if self._bind_controls else None,
+            automation_id=str(node.CachedAutomationId or "") if self._bind_controls else "",
+            class_name=str(node.CachedClassName or "") if self._bind_controls else "",
+            document_id=document_id,
         )
 
     def _property(self, node: Any, name: str) -> Any | None:

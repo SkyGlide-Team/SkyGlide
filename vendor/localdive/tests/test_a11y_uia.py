@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from localdive.a11y import uia
+from localdive.a11y.types import Element
 from localdive.perception.windows import Window
 
 DEFINITIONS = SimpleNamespace(
@@ -122,6 +123,38 @@ def make_source(
     monkeypatch.setattr(uia, "_load_uia", lambda: (comtypes, object()))
     monkeypatch.setattr(uia, "_create_uia", lambda *_: (automation, DEFINITIONS))
     return uia.UiaSource(FakeWindows(), clock=clock), automation
+
+
+def test_bound_action_checks_identity_and_commits_before_invoke(monkeypatch):
+    events = []
+    invoke = SimpleNamespace(Invoke=lambda: events.append("invoked"))
+    pattern = SimpleNamespace(QueryInterface=lambda _: invoke)
+    node = SimpleNamespace(
+        GetRuntimeId=lambda: (42, 7),
+        CurrentIsEnabled=True,
+        CurrentIsOffscreen=False,
+        CurrentControlType=50000,
+        CurrentLocalizedControlType="button",
+        CurrentName="Save",
+        GetCurrentPattern=lambda _: pattern,
+    )
+    source, automation = make_source(monkeypatch, FakeNode())
+    monkeypatch.setattr(DEFINITIONS, "TreeScope_Descendants", "descendants", raising=False)
+    monkeypatch.setattr(DEFINITIONS, "UIA_InvokePatternId", "invoke", raising=False)
+    monkeypatch.setattr(DEFINITIONS, "IUIAutomationInvokePattern", object(), raising=False)
+    root = SimpleNamespace(FindAll=lambda *_: FakeResult([node]))
+    automation.ElementFromHandle = lambda hwnd: root
+    automation.CreatePropertyCondition = lambda key, value: (key, value)
+    try:
+        stale = Element(0, "button", "Save", None, (0, 0, 20, 20),
+                        runtime_id=(42, 8), raw_name="Save")
+        live = Element(0, "button", "Save", None, (0, 0, 20, 20),
+                       runtime_id=(42, 7), raw_name="Save")
+        assert not source.act_on_control(WINDOW, stale, None, lambda: events.append("commit"))
+        assert source.act_on_control(WINDOW, live, None, lambda: events.append("commit"))
+        assert events == ["commit", "invoked"]
+    finally:
+        source.close()
 
 
 def test_uia_snapshot_uses_cached_control_view_and_maps_elements(
