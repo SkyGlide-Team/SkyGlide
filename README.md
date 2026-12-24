@@ -25,8 +25,8 @@ From the SkyGlide root on Windows, use Python 3.11 or later:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .\vendor\localdive
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt pytest
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests
 ```
 
 Track A includes a UI Automation profile for the English Chrome bookmark manager on Windows. Open Bookmark Manager with Ctrl+Shift+O, select **Bookmarks bar**, and pass the HWND selected by the user to `WindowsBookmarks(hwnd, CHROME_BOOKMARKS)`. The selected Chrome window must be in the foreground. Use a disposable Chrome profile for integration checks.
@@ -53,7 +53,7 @@ flowchart LR
 - **C · Planning.** C retrieves the reviewed skill from versioned SQLite memory and proposes one action for the current observation. The phase-one runtime supports the four `bookmarks.create_folder` operations in contract v0.3.
 - **A · Execution.** The trusted local host creates a `FolderRuntime` for an approved window and current task. It binds the intent revision and local slot, calls `observe()`, and calls `release(action, approval)` after independently authorizing that exact proposal. On Save, `approval` comes from the local confirmation UI. `execute(action)` returns the fresh observation and result. `cancel()` revokes work before it reaches UI Automation. The Windows backend uses UIA Invoke/Value patterns and fails closed when a control or postcondition cannot be verified.
 
-Track A implements the English Chrome profile, a Track C runtime port and local Window Graphics Capture recording. See [the Track A handoff](docs/TRACK_A_HANDOFF.md) for the shared host hooks and verification status.
+Track A exposes the same runtime port on Windows and macOS. The Windows backend uses UI Automation and Windows Graphics Capture. The macOS backend uses Localdive Accessibility and ScreenCaptureKit. See [the Track A handoff](docs/TRACK_A_HANDOFF.md) for setup and the status of native validation on each platform.
 
 ## Development Roadmap
 

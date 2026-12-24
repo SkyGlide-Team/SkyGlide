@@ -19,11 +19,21 @@ class RecordedDemo:
 
 def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
                   stop: Event, fps: int = 8, max_seconds: float = 60) -> RecordedDemo:
-    """Record only the approved HWND. Run on a host worker and stop via Event."""
-    if platform != "win32":
-        raise OSError("window_recording_requires_windows")
+    """Record an approved native window ID. Run on a worker and stop via Event."""
+    if type(hwnd) is not int or hwnd <= 0:
+        raise ValueError("invalid_window_id")
+    _check_limits(fps, max_seconds)
     if not consent():
         raise PermissionError("recording_consent_required")
+    if stop.is_set():
+        raise PermissionError("recording_not_started")
+    if platform == "darwin":
+        from .mac_recording import record_mac_window
+
+        return record_mac_window(hwnd, output_root, consent=consent, stop=stop, fps=fps,
+                                 max_seconds=max_seconds)
+    if platform != "win32":
+        raise OSError("unsupported_desktop_platform")
     from PIL import Image
     from localdive.perception.win32 import Win32Windows
     from windows_capture import WindowsCapture
@@ -79,11 +89,15 @@ def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
         session.wait()
 
 
+def _check_limits(fps, max_seconds):
+    if type(fps) is not int or not 1 <= fps <= 30 or not 0 < max_seconds <= 300:
+        raise ValueError("invalid_recording_limits")
+
+
 def _record(capture, output_root, *, consent, stop, fps, max_seconds):
     from imageio_ffmpeg import write_frames
 
-    if type(fps) is not int or not 1 <= fps <= 30 or not 0 < max_seconds <= 300:
-        raise ValueError("invalid_recording_limits")
+    _check_limits(fps, max_seconds)
     if not consent() or stop.is_set():
         raise PermissionError("recording_not_started")
     output_root = Path(output_root)
