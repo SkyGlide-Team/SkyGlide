@@ -126,8 +126,8 @@ class DynamicSkillRegistry:
             """)
 
     @contextmanager
-    def _connection(self):
-        db = sqlite3.connect(self.path)
+    def _connection(self, *, timeout=5.0):
+        db = sqlite3.connect(self.path, timeout=timeout)
         try:
             with db:
                 yield db
@@ -256,3 +256,54 @@ class DynamicSkillRegistry:
             if capability_authority(item.template.model_copy(deep=True)):
                 result.append(item)
         return tuple(result)
+
+    def current_reviewed(self, record: SkillRecord, *, capability_authority: CapabilityAuthority) -> bool:
+        """Revalidate one pinned release, without scanning unrelated skills.
+
+        Runtime readers never wait behind a registry writer: block the
+        proposed action instead of delaying the input/stop gate.
+        """
+        key = self._key(record.template)
+        try:
+            with self._connection(timeout=0) as db:
+                current = self._get(db, key)
+                latest = db.execute("""
+                    SELECT MAX(version) FROM dynamic_skill_versions
+                    WHERE scope_id=? AND application=? AND skill_id=?
+                        AND status IN ('reviewed','retired')
+                """, key[:3]).fetchone()[0]
+            return (current.status == "reviewed" and current.digest == record.digest
+                    and current.template.version == latest
+                    and capability_authority(current.template.model_copy(deep=True)) is True)
+        except (ValueError, KeyError, sqlite3.Error):
+            return False
+
+    def start_if_current(self, record: SkillRecord, *, capability_authority: CapabilityAuthority,
+                         start: Callable[[], bool]) -> bool:
+        """Serialize the short actual-start callback against registry review changes.
+
+        The host must perform all live permission/target checks and actually start,
+        not enqueue, in this callback. Authority and start must be local, short,
+        non-reentrant and must not write this registry. This is not a substitute
+        for the runtime's own atomic authorization or physical stop.
+        """
+        key = self._key(record.template)
+        with self._connection(timeout=0) as db:
+            try:
+                db.execute("BEGIN IMMEDIATE")
+            except sqlite3.OperationalError:
+                return False
+            try:
+                current = self._get(db, key)
+            except (KeyError, ValueError, sqlite3.Error):
+                return False
+            latest = db.execute("""
+                SELECT MAX(version) FROM dynamic_skill_versions
+                WHERE scope_id=? AND application=? AND skill_id=?
+                    AND status IN ('reviewed','retired')
+            """, key[:3]).fetchone()[0]
+            if (current.status != "reviewed" or current.digest != record.digest
+                    or current.template.version != latest
+                    or not capability_authority(current.template.model_copy(deep=True))):
+                return False
+            return start()

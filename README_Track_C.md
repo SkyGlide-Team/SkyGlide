@@ -1,6 +1,6 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
-> **Team integration entry point** • آخر تحديث: 23 ديسمبر 2026
+> **Team integration entry point** • آخر تحديث: 24 ديسمبر 2026
 >
 > هذا هو المرجع الحالي للتكامل مع Track C. اقرئي القسم الخاص بمسارك أولًا.
 > العقد المشترك المعتمد حاليًا هو **v0.3**؛ توسعته مقترح قيد الاتفاق، لا تغيير مفروض على الفريق.
@@ -8,6 +8,20 @@
 [Track A — Computer Use](#track-a) · [Track B — Skill Learning](#track-b) · [Track D — Intent & Privacy](#track-d) · [Shared Brain](#shared-brain) · [Integration](#integration) · [Status & Evaluation](#status)
 
 **متابعة التسليمات:** [Integration Tracker (A/B/D/C)](docs/track_c/INTEGRATION_TRACKER.md) — ما وصل، ما ننتظره، ومعايير استلام كل تراك. يشمل واجهة Interrupt Handler الحالية.
+
+### تحديث C — Dynamic Skill Integration (24 ديسمبر)
+
+تم تنفيذ المسار الداخلي للمهارات الجديدة دون تغيير v0.3 أو أكواد A/B/D.
+
+| المكون | أين الكود؟ | ما الذي يحتاجه من الفريق؟ |
+|---|---|---|
+| Dynamic Skill Adapter | [dynamic_skill_adapter.py](intelligence/dynamic_skill_adapter.py) | B: مخرجات research-04.1 الفعلية + بصمات الأدلة؛ A: القدرات والحقائق القابلة للتحقق؛ مراجعة مستقلة لآثار الخطوات والهدف |
+| Dynamic Skill Binding | [dynamic_binding.py](intelligence/dynamic_binding.py) | D: نية موثوقة ومعاملات opaque مع تحقق الصلاحية والنوع؛ A: سلطة القدرات الحالية |
+| Shared Brain | [brain.py](intelligence/brain.py)، [adaptive.py](intelligence/adaptive.py) | جلسة A/D الفعلية؛ المكونات الجديدة تستخدم نفس Symbolic Planner والتحقق وبوابة التنفيذ الحالية |
+
+الـ Adapter يقبل مهارة لا توجد في كتالوج v0.3، ويرفض الخطوات التي لا تدعمها القدرات أو لا يمكن إثبات أثرها. المهارة تبقى candidate حتى مراجعة digest دقيق. بعد الاسترجاع، يربط C المعاملات في الذاكرة فقط، يختار خطواتها حسب الحقائق المرصودة، ويعيد فحص الإصدار والقدرات والمدخلات قبل بدء التنفيذ. لا يكتب المعاملات الخاصة بالمهمة في سجل المهارات.
+
+**المتاح الآن:** C-side internal API و20 اختبارًا جديدًا (133 إجمالًا). **ليس متاحًا بعد:** public dynamic wire، استخراج تلقائي كامل للآثار من فيديو B، أو تشغيل حقيقي على Windows؛ عمليات B مثل select تحتاج primitive موثوقًا من A ولا نحولها إلى نقرة تخمينية. مطابقة المرادفات الحالية exact bilingual، وليست إثباتًا لفهم اللهجة. التفاصيل في [Dynamic Skills RFC](docs/track_c/DYNAMIC_SKILLS_RFC.md#c-internal-dynamic-integration).
 
 ## 1. ما الذي نبنيه؟
 
@@ -221,7 +235,7 @@ Harness.intent = safe_intent
 | Desktop streaming + end-to-end | **لم ينفذ داخل C** | تشغيل فعلي على macOS/Windows |
 | Public deployment | **غير مكتمل** | تثبيت قابل للاستخدام، خصوصية وتقييم |
 
-**آخر تحقق محلي:** 113 اختبارًا برمجيًا ناجحًا. سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
+**آخر تحقق محلي:** 133 اختبارًا برمجيًا ناجحًا (منها 20 لاختبار dynamic integration؛ الـ 113 السابقة ما زالت ناجحة). سيناريوهات البرمجيات السابقة: adaptive 100/100، fixed-order 20/100؛ المجموعة مبنية عمدًا على 80% بدايات جزئية، و20 حالة مشتركة ناجحة بلا فرق في عدد الإجراءات. هذه ليست نتائج Desktop أو Qwen أو SkyDive، ولا تصلح لإعلان التفوق. بيئة C الحالية ليست Mac/Windows حقيقيين ولا تحتوي Chromium عاملًا أو GPU/أوزان Qwen.
 
 | Metric | كيف نقيسه في المنتج |
 |---|---|
@@ -236,7 +250,7 @@ Harness.intent = safe_intent
 
 ## 9. Contract decision and handoff
 
-المصدر الحالي v0.3 ثابت (نسخته المرجعية للاختبارات [هنا](tests/track_c/fixtures/SkyGlide_Contracts_v0.3.json)). التوسعة مطلوبة لتمثيل skill IDs والخطط والشروط الدلالية الجديدة؛ لا نوسع حقول الصلاحيات أو نثق بخطوات حرة يولدها المودل. تم بناء سجل التعريفات والمراجعات الداخلي، لكن تفعيله في مسار التنفيذ ينتظر اتفاق العقد. اقرأوا [Dynamic Skills RFC](docs/track_c/DYNAMIC_SKILLS_RFC.md) قبل تغيير التكامل.
+المصدر الحالي v0.3 ثابت (نسخته المرجعية للاختبارات [هنا](tests/track_c/fixtures/SkyGlide_Contracts_v0.3.json)). التوسعة مطلوبة لتمثيل skill IDs والخطط والشروط الدلالية الجديدة؛ لا نوسع حقول الصلاحيات أو نثق بخطوات حرة يولدها المودل. تم بناء سجل التعريفات والمراجعات وربطه داخليًا بالمخطط؛ تفعيله عبر wire في المنتج ينتظر اتفاق العقد وربط Runtime A. اقرأوا [Dynamic Skills RFC](docs/track_c/DYNAMIC_SKILLS_RFC.md) قبل تغيير التكامل.
 
 **Maintainers:** عند كل تغيير لمسار C حدّثوا (1) جدول الواجهات إن تغير شيء، (2) ما المطلوب من A/B/D وما يقدمه C، (3) حالة المكون ونتائج الاختبار بتاريخها، (4) أي قرار أو قيد جديد. لا تستخدموا هذا الجدول لتقديم نتيجة لم تُنفذ فعليًا. أي تفاصيل تقنية موسعة توضع في docs، لا تراكم checkpoints في README الرئيسي.
 

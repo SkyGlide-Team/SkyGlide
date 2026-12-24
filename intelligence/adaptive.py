@@ -144,7 +144,8 @@ class AdaptiveEngine:
             return self._epoch
 
     def apply_intent(self, event: IntentEvent, *, input_epoch: int,
-                     resolution: GoalDelta | None = None) -> bool:
+                     resolution: GoalDelta | None = None,
+                     on_accept: Callable[[], None] | None = None) -> bool:
         """Accept only latest input, current task/revision and valid resolution.
 
         Missing/invalid resolution leaves the input gate closed. Caller must
@@ -156,6 +157,8 @@ class AdaptiveEngine:
                 or event.base_intent_revision != self._intent_revision):
                 return False
             kind = event.update_type
+            if on_accept is not None and kind not in {"new_task", "modify"}:
+                return False
             if kind in {"new_task", "modify", "replace", "clarify"}:
                 if resolution is None or (kind == "new_task" and self._goals) or (
                     kind in {"modify", "replace"} and not self._goals
@@ -166,6 +169,10 @@ class AdaptiveEngine:
                                                  replace=kind in {"new_task", "replace"} or not self._goals)
                 except ValueError:
                     return False
+                # Trusted internal hook only: atomically publish the prepared
+                # dynamic binding with the accepted intent, not before it.
+                if on_accept is not None:
+                    on_accept()
                 self._goals = new_goals
                 self._blocked |= frozenset(resolution.block_targets)
                 # Changing intent does not clear an unresolved action outcome.

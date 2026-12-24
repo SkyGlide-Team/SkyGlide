@@ -11,6 +11,8 @@ from typing import Any, Literal
 
 from .adaptive import AdaptiveEngine, ActionLease, Outcome
 from .dynamic_registry import DynamicSkillRegistry
+from .dynamic_binding import DynamicBinding, bind_dynamic, TypedSlotAuthority
+from .dynamic_registry import CapabilityAuthority
 from .experience import EvidenceSummary, make_experience
 from .goal_grounding import ground_intent
 from .intent_adapter import GoalDelta, parse_intent_update
@@ -113,12 +115,16 @@ class TaskBrain:
         self._application, self._scope_id = application, scope_id
         self._catalog_skill_id: str | None = None
         self._catalog_bindings: tuple = ()
+        self._dynamic_binding: DynamicBinding | None = None
+        self._dynamic_used_slots: set[str] = set()
         self.controller = AdaptiveEngine(
             task_id=task_id, application=application, scope_id=scope_id, window_id=window_id,
             operators=self._active_operators,
         )
 
     def _active_operators(self):
+        if self._dynamic_binding is not None:
+            return self._dynamic_binding.active(self._brain.dynamic_skills)
         operators = self._brain.approved_operators(self._application,self._scope_id)
         if self._catalog_skill_id is not None:
             # A retired/revised template invalidates its ephemeral binding, even
@@ -146,6 +152,8 @@ class TaskBrain:
         A raw instruction never goes directly to dispatch.
         """
         event = parse_intent_update(payload)
+        if self._dynamic_binding is not None and event.update_type not in {"cancel", "pause", "resume"}:
+            return IntentDecision(status="stale_or_invalid")
         snapshot = self.controller.snapshot()
         if (snapshot.status != "grounding_intent" or event.task_id != snapshot.task_id or
             event.base_intent_revision != snapshot.intent_revision or
@@ -173,6 +181,55 @@ class TaskBrain:
                                                  resolution=resolved_delta)
         return IntentDecision(status="accepted" if accepted else "stale_or_invalid")
 
+    def submit_dynamic_intent(self, payload: Mapping[str, Any], *, input_epoch: int,
+                              skill_id: str, version: int, digest: str,
+                              slots: Mapping[str, str],
+                              capability_authority: CapabilityAuthority,
+                              slot_authority: TypedSlotAuthority) -> IntentDecision:
+        """Trusted host-only internal entry until the team approves dynamic wire.
+
+        D authenticates and resolves the intent and owns slot lifecycle. A
+        supplies the current capability authority. A change stays on the same
+        reviewed Skill release; a different skill/version needs a new task.
+        No new grant arises from a B candidate, an alias or skill status alone.
+        """
+        try:
+            event = parse_intent_update(payload)
+        except (ValueError, TypeError, KeyError):
+            return IntentDecision(status="stale_or_invalid")
+        with self._settlement_lock:
+            snap = self.controller.snapshot()
+            if (snap.status != "grounding_intent" or event.task_id != snap.task_id
+                    or event.base_intent_revision != snap.intent_revision
+                    or input_epoch != snap.input_epoch or self._catalog_skill_id is not None
+                    or event.update_type not in {"new_task", "modify"}):
+                return IntentDecision(status="stale_or_invalid")
+            old = self._dynamic_binding
+            if event.update_type == "new_task":
+                if old is not None or snap.goals:
+                    return IntentDecision(status="stale_or_invalid")
+            else:
+                if old is None or (skill_id, version, digest) != (
+                        old.record.template.skill_id, old.record.template.version, old.record.digest):
+                    return IntentDecision(status="stale_or_invalid")
+                previous = dict(old.slots)
+                if dict(slots) == previous or any(v != previous.get(k) and v in self._dynamic_used_slots
+                                                  for k, v in slots.items()):
+                    return IntentDecision(status="stale_or_invalid")
+            try:
+                binding = bind_dynamic(self._brain.dynamic_skills, task_id=snap.task_id,
+                    application=self._application, scope_id=self._scope_id,
+                    skill_id=skill_id, version=version, digest=digest, slots=slots,
+                    capability_authority=capability_authority, slot_authority=slot_authority)
+            except (ValueError, KeyError, TypeError, PermissionError, sqlite3.Error):
+                return IntentDecision(status="clarify", question="Skill or parameters not authorized.")
+            def commit():
+                self._dynamic_binding = binding
+                self._dynamic_used_slots.update(v for _, v in binding.slots)
+            accepted = self.controller.apply_intent(event, input_epoch=input_epoch,
+                resolution=binding.goal, on_accept=commit)
+            return IntentDecision(status="accepted" if accepted else "stale_or_invalid")
+
     def observation_token(self) -> int:
         return self.controller.observation_token()
 
@@ -188,6 +245,10 @@ class TaskBrain:
 
     def dispatch(self, lease: ActionLease, *, start_authorized: Callable[[ActionLease], bool]) -> bool:
         with self._settlement_lock:
+            binding = self._dynamic_binding
+            if binding is not None:
+                return self.controller.dispatch(lease, start_authorized=lambda item: binding.start(
+                    self._brain.dynamic_skills, lambda: start_authorized(item)))
             return self.controller.dispatch(lease, start_authorized=start_authorized)
 
     def finish_action(self, *, action_id: str, intent_revision: int, plan_revision: int,
@@ -200,7 +261,7 @@ class TaskBrain:
             flight = self.controller.in_flight_evidence()
             outcome = self.controller.finish_action(action_id=action_id, intent_revision=intent_revision,
                                                     plan_revision=plan_revision, status=status, after=after)
-            if (self._catalog_skill_id is not None or not approved_for_learning_storage or not learnable_facts or status != "completed"
+            if (self._dynamic_binding is not None or self._catalog_skill_id is not None or not approved_for_learning_storage or not learnable_facts or status != "completed"
                 or flight is None):
                 return Settlement(outcome=outcome, learning="not_recorded")
             lease, before = flight
