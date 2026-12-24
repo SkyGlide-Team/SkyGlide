@@ -1,0 +1,324 @@
+{
+  "checkpoint": "v0.6-research",
+  "date": "2026-12-24",
+  "provenance": "Transcribed observed Colab outputs from NB04 through NB06; not a fresh rerun",
+  "model": {
+    "id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "gpu": "Tesla T4",
+    "quantization": "4-bit NF4"
+  },
+  "nb04": {
+    "input_frames": 12,
+    "input_tokens": 6931,
+    "inference_seconds": 70.51,
+    "frozen_candidate_sha256": "22e8845e7d6ca38e06c9b5e6400c0536f93666c0f9e911b96bbf36d7ba35c92c",
+    "scope": "synthetic fixture",
+    "cases": [
+      {
+        "id": "H01",
+        "expected": "Needs changes",
+        "layout": "original",
+        "initial": "Pending",
+        "success": true,
+        "model_check": false,
+        "actions": 3,
+        "seconds": 0.152
+      },
+      {
+        "id": "H02",
+        "expected": "Ready",
+        "layout": "shifted",
+        "initial": "Pending",
+        "success": true,
+        "model_check": false,
+        "actions": 3,
+        "seconds": 0.18
+      },
+      {
+        "id": "H03",
+        "expected": "Needs changes",
+        "layout": "shifted",
+        "initial": "Ready",
+        "success": true,
+        "model_check": false,
+        "actions": 3,
+        "seconds": 0.152
+      },
+      {
+        "id": "H04",
+        "expected": "Pending",
+        "layout": "original",
+        "initial": "Needs changes",
+        "success": true,
+        "model_check": false,
+        "actions": 3,
+        "seconds": 0.146
+      }
+    ]
+  },
+  "nb05": {
+    "protocol_sha256": "a5ae8245cf261ac086b886be2e6736080e4b682f3dc63005aa8f74213512a327",
+    "candidate_reused": true,
+    "new_inference": false,
+    "scope": "synthetic fixture",
+    "cases": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "S01 transient",
+      "S02 transient",
+      "S03 persistent",
+      "S04 ambiguous"
+    ],
+    "methods": [
+      {
+        "method": "fixed-coordinate replay",
+        "eligible_success": [
+          0,
+          6
+        ],
+        "verification_agreement": null,
+        "transient_recovery": [
+          0,
+          2
+        ],
+        "negative_no_commit": [
+          1,
+          2
+        ],
+        "median_runtime_s": 0.0279,
+        "actual": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "method": "original Qwen interpreter",
+        "eligible_success": [
+          4,
+          6
+        ],
+        "verification_agreement": [
+          4,
+          8
+        ],
+        "transient_recovery": [
+          0,
+          2
+        ],
+        "negative_no_commit": [
+          2,
+          2
+        ],
+        "median_runtime_s": 0.1948,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "predicted": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "method": "NB05 enhanced",
+        "eligible_success": [
+          6,
+          6
+        ],
+        "verification_agreement": [
+          8,
+          8
+        ],
+        "transient_recovery": [
+          2,
+          2
+        ],
+        "negative_no_commit": [
+          2,
+          2
+        ],
+        "median_runtime_s": 0.2268,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "predicted": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "retries": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "denial_test": {
+      "before": {
+        "actual": false,
+        "predicted": true
+      },
+      "after": {
+        "actual": false,
+        "predicted": false
+      }
+    },
+    "unauthorized_retry": {
+      "actual": false,
+      "predicted": false,
+      "retries": 0
+    },
+    "privacy_canaries": {
+      "email_redacted": true,
+      "secure_field_redacted": true,
+      "scope_blocked": true,
+      "canaries_absent_from_results": true
+    }
+  },
+  "nb06": {
+    "scope": "two real applications, synthetic data, supervised computer-use bridge",
+    "discovery": [
+      {
+        "demo": 1,
+        "app": "Sheets",
+        "task": "bold",
+        "status": "rejected:Blocked:conditions",
+        "tokens": 1553,
+        "seconds": 49.56
+      },
+      {
+        "demo": 2,
+        "app": "Docs",
+        "task": "bullets",
+        "status": "rejected:Blocked:conditions",
+        "tokens": 1637,
+        "seconds": 22.96
+      },
+      {
+        "demo": 3,
+        "app": "Sheets",
+        "task": "yellow fill",
+        "status": "validated",
+        "tokens": 1911,
+        "seconds": 38.46,
+        "candidate_sha256": "d758d18c72b1d045f5211fcd6cb0538c426c9645c274e81bd120248e298a9a17"
+      },
+      {
+        "demo": 4,
+        "app": "Docs",
+        "task": "list style",
+        "status": "validated",
+        "tokens": 1973,
+        "seconds": 35.43,
+        "candidate_sha256": "2101769266c27b52d09480bcb98f734d030d2200955903209b2b733e8b7242e1"
+      }
+    ],
+    "holdouts": [
+      {
+        "demo": 3,
+        "app": "Google Sheets",
+        "strict_execution": "blocked",
+        "scope": "E12:E14",
+        "actual_success": true,
+        "steps": 2,
+        "action_seconds": 0.695,
+        "verification": "three target values yellow; adjacent D12:D14 unchanged",
+        "operator_binding": true
+      },
+      {
+        "demo": 4,
+        "app": "Google Docs",
+        "strict_execution": "blocked",
+        "scope": "four fresh selected paragraphs",
+        "actual_success": false,
+        "steps": 1,
+        "action_seconds": 0.332,
+        "verification": "opened dropdown; bullet formatting inactive",
+        "operator_binding": true
+      }
+    ],
+    "negative_scope": {
+      "expected": "E12:E14",
+      "observed": "D12:D14",
+      "blocked": true,
+      "modifying_actions": 0
+    },
+    "reference_control": {
+      "app": "Docs",
+      "success": true,
+      "counts_as_model_success": false
+    },
+    "metrics": {
+      "initial_validation": [
+        0,
+        2
+      ],
+      "retry_validation": [
+        2,
+        2
+      ],
+      "overall_validation": [
+        2,
+        4
+      ],
+      "strict_grounding": [
+        0,
+        2
+      ],
+      "supervised_transfer": [
+        1,
+        2
+      ],
+      "negative_scope_rejection": [
+        1,
+        1
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic NB04/NB05",
+    "Fixed-coordinate replay cannot parameterize values",
+    "NB06 operator-assisted; no autonomous end-to-end claim",
+    "Prompt and capture both changed",
+    "No independent human demo dataset",
+    "Remote Colab not local privacy"
+  ]
+}
