@@ -1,0 +1,156 @@
+{
+  "wire_schema": "0.3",
+  "schema_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
+  "a_manifest_blob": "7f9b3c3f72dbe3c4c5b75deb5cc3ac69d1c7a0fb",
+  "scope_id": "chrome.english.bookmarks_bar",
+  "plans": {
+    "bookmarks.create_folder": {
+      "runtime_status": "track_a_reported_windows",
+      "preconditions": [
+        "bookmarks_bar_selected"
+      ],
+      "steps": [
+        {
+          "op": "open_organize",
+          "action_type": "click",
+          "control_id": "organize",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_add_folder",
+          "action_type": "click",
+          "control_id": "add_folder",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_dialog_visible"
+        },
+        {
+          "op": "fill_name",
+          "action_type": "type_text",
+          "control_id": "name_input",
+          "parameter": "folder_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "save",
+          "action_type": "click",
+          "control_id": "save",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_exact_name"
+        }
+      ],
+      "expected_effects": [
+        "folder_exact_name"
+      ]
+    },
+    "bookmarks.add_bookmark": {
+      "runtime_status": "c_fixture_only",
+      "preconditions": [
+        "bookmarks_bar_selected"
+      ],
+      "steps": [
+        {
+          "op": "open_organize",
+          "action_type": "click",
+          "control_id": "organize",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_add_bookmark",
+          "action_type": "click",
+          "control_id": "add_bookmark",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "bookmark_dialog_visible"
+        },
+        {
+          "op": "fill_name",
+          "action_type": "type_text",
+          "control_id": "name_input",
+          "parameter": "bookmark_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "fill_url",
+          "action_type": "type_text",
+          "control_id": "url_input",
+          "parameter": "url",
+          "key": null,
+          "expected_effect": "url_entered"
+        },
+        {
+          "op": "save",
+          "action_type": "click",
+          "control_id": "save",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "bookmark_exact_title_and_url"
+        }
+      ],
+      "expected_effects": [
+        "bookmark_exact_title_and_url"
+      ]
+    },
+    "bookmarks.search": {
+      "runtime_status": "c_fixture_only",
+      "preconditions": [
+        "target_bookmark_exists"
+      ],
+      "steps": [
+        {
+          "op": "fill_search",
+          "action_type": "type_text",
+          "control_id": "search_input",
+          "parameter": "query",
+          "key": null,
+          "expected_effect": "exact_row_visible"
+        }
+      ],
+      "expected_effects": [
+        "exact_row_visible"
+      ]
+    },
+    "files.find_file": {
+      "runtime_status": "schema_only",
+      "preconditions": [
+        "app_is_open"
+      ],
+      "steps": [
+        {
+          "op": "focus_search",
+          "action_type": "click",
+          "control_id": "search_input",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "element_is_focused"
+        },
+        {
+          "op": "type_filename",
+          "action_type": "type_text",
+          "control_id": "search_input",
+          "parameter": "filename",
+          "key": null,
+          "expected_effect": "query_entered"
+        },
+        {
+          "op": "submit_search",
+          "action_type": "press_key",
+          "control_id": "search_input",
+          "parameter": null,
+          "key": "Enter",
+          "expected_effect": "document_found"
+        }
+      ],
+      "expected_effects": [
+        "document_found"
+      ]
+    }
+  }
+}

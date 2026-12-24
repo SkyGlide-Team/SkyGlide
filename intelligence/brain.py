@@ -17,6 +17,9 @@ from .experience import EvidenceSummary, make_experience
 from .goal_grounding import ground_intent
 from .intent_adapter import GoalDelta, parse_intent_update
 from .knowledge_store import KnowledgeStore
+from .planner import plan
+from .rolling_context import RollingContext
+from .dynamic_skill_adapter import compile_research_candidate
 from .models import EvidenceFact, InternalModel, Transition, WorldState
 from .skill_adapter import compile_skill
 from .world_state import build_world_state
@@ -42,11 +45,12 @@ class SkyGlideBrain:
     connection per call to avoid sharing thread-bound connections. The app
     owns lifecycle/authorization and must serialize desktop tasks per window.
     """
-    def __init__(self, knowledge_path: str | Path, *, generate_json: ModelGenerator | None = None):
+    def __init__(self, knowledge_path: str | Path, *, generate_json: ModelGenerator | None = None, decision_router_factory=None):
         self._path = Path(knowledge_path)
         if str(knowledge_path) == ":memory:":
             raise ValueError("shared brain requires a persistent local database path")
         self._generate_json = generate_json
+        self._decision_router_factory = decision_router_factory
         self._tasks: dict[str, tuple[str, TaskBrain]] = {}
         self._used_task_ids: set[str] = set()
         self._task_lock = Lock()
@@ -71,6 +75,13 @@ class SkyGlideBrain:
         candidates = compile_skill(skill, scope_id=scope_id, parameters=parameters)
         with self._store() as db:
             return tuple(db.add_candidate(c, approved_for_storage=True) for c in candidates)
+
+    def compile_and_register_skill(self, payload, *, frame_hashes, meaning, capabilities,
+                                   storage_authority):
+        """Trusted B/C handoff: compilation and inert registration, never review."""
+        template = compile_research_candidate(payload, frame_hashes=frame_hashes,
+                                               meaning=meaning, capabilities=capabilities)
+        return self.dynamic_skills.register(template, storage_authority=storage_authority)
 
     def materialize_learning(self, pattern_id: str, *, approved_for_storage: bool) -> Transition:
         with self._store() as db:
@@ -117,9 +128,11 @@ class TaskBrain:
         self._catalog_bindings: tuple = ()
         self._dynamic_binding: DynamicBinding | None = None
         self._dynamic_used_slots: set[str] = set()
+        self.history = RollingContext()
+        router = brain._decision_router_factory(self.history) if brain._decision_router_factory else plan
         self.controller = AdaptiveEngine(
             task_id=task_id, application=application, scope_id=scope_id, window_id=window_id,
-            operators=self._active_operators,
+            operators=self._active_operators, planner=router,
         )
 
     def _active_operators(self):

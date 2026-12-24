@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.3",
+  "message_type": "Skill",
+  "session_id": "session_001",
+  "timestamp": "2026-12-23T12:00:01Z",
+  "skill_id": "bookmarks.create_folder",
+  "version": 1,
+  "application": "browser",
+  "parameters": [
+    {
+      "name": "folder_name",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "preconditions": [
+    "bookmarks_bar_selected"
+  ],
+  "steps": [
+    {
+      "op": "open_organize",
+      "action_type": "click",
+      "control_id": "organize",
+      "parameter": null,
+      "key": null,
+      "expected_effect": "menu_visible"
+    },
+    {
+      "op": "choose_add_folder",
+      "action_type": "click",
+      "control_id": "add_folder",
+      "parameter": null,
+      "key": null,
+      "expected_effect": "folder_dialog_visible"
+    },
+    {
+      "op": "fill_name",
+      "action_type": "type_text",
+      "control_id": "name_input",
+      "parameter": "folder_name",
+      "key": null,
+      "expected_effect": "name_entered"
+    },
+    {
+      "op": "save",
+      "action_type": "click",
+      "control_id": "save",
+      "parameter": null,
+      "key": null,
+      "expected_effect": "folder_exact_name"
+    }
+  ],
+  "expected_effects": [
+    "folder_exact_name"
+  ],
+  "evidence": {
+    "demonstration_id": "demo_001",
+    "frame_indices": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "confidence": null
+  },
+  "review_status": "candidate"
+}

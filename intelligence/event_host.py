@@ -37,11 +37,12 @@ class EventHost:
     """
 
     def __init__(self, driver: RuntimeDriver, *, poll_interval: float = .05,
-                 history_capacity: int = 128):
+                 history_capacity: int = 128, history: RollingContext | None = None):
         if not .005 <= poll_interval <= 1:
             raise ValueError("poll interval out of range")
         self._driver = driver
-        self._history = RollingContext(history_capacity)
+        self._history = (history if history is not None else
+                         getattr(driver.session, "history", None) or RollingContext(history_capacity))
         self._poll = poll_interval
         self._cv = Condition()
         self._wake = 0

@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "ActionCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "click",
+            "type_text",
+            "press_key"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "effect_facts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Effect Facts",
+          "type": "array"
+        },
+        "invalidatable_facts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Invalidatable Facts",
+          "type": "array"
+        },
+        "keys": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Keys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role",
+        "name",
+        "target",
+        "operation",
+        "effect_facts"
+      ],
+      "title": "ActionCapability",
+      "type": "object"
+    },
+    "FactCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "title": "Fact",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "goal_verifier": {
+          "default": false,
+          "title": "Goal Verifier",
+          "type": "boolean"
+        },
+        "literals": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Literals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact",
+        "kind"
+      ],
+      "title": "FactCapability",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Trusted A/C manifest, not an assertion of live desktop support.\n\nThe only initial primitive mappings supplied are click, fill\u2192type_text,\npress\u2192press_key. A select operation must get explicit supported semantics\nfrom A; this adapter never turns select into a guessed click.",
+  "properties": {
+    "application": {
+      "title": "Application",
+      "type": "string"
+    },
+    "scope_id": {
+      "title": "Scope Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionCapability"
+      },
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/FactCapability"
+      },
+      "minItems": 1,
+      "title": "Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "application",
+    "scope_id",
+    "revision",
+    "actions",
+    "facts"
+  ],
+  "title": "CapabilityProfile",
+  "type": "object"
+}

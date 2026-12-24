@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "minLength": 1,
+          "title": "Fact",
+          "type": "string"
+        },
+        "operator": {
+          "default": "equals",
+          "enum": [
+            "equals",
+            "not_equals",
+            "exists"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "fact"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Effect": {
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "minLength": 1,
+          "title": "Fact",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "fact",
+        "value"
+      ],
+      "title": "Effect",
+      "type": "object"
+    },
+    "StepMeaning": {
+      "additionalProperties": false,
+      "properties": {
+        "step_index": {
+          "minimum": 0,
+          "title": "Step Index",
+          "type": "integer"
+        },
+        "preconditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "expected_effects": {
+          "items": {
+            "$ref": "#/$defs/Effect"
+          },
+          "minItems": 1,
+          "title": "Expected Effects",
+          "type": "array"
+        },
+        "invalidates": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Invalidates",
+          "type": "array"
+        },
+        "evidence_frames": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Evidence Frames",
+          "type": "array"
+        }
+      },
+      "required": [
+        "step_index",
+        "preconditions",
+        "expected_effects",
+        "evidence_frames"
+      ],
+      "title": "StepMeaning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Independent reviewer annotations, bound to the *unchanged* B candidate.\n\nFinal goals, initial facts and transition effects are explicitly derived\nfrom review evidence, not from the natural-language B expected_effects.\nA reviewer must independently validate them against the demonstration and\nactual supported runtime observables. This object itself is not approval.",
+  "properties": {
+    "candidate_digest": {
+      "title": "Candidate Digest",
+      "type": "string"
+    },
+    "skill_id": {
+      "title": "Skill Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Aliases",
+      "type": "array"
+    },
+    "initial": {
+      "items": {
+        "$ref": "#/$defs/Condition"
+      },
+      "minItems": 1,
+      "title": "Initial",
+      "type": "array"
+    },
+    "goal": {
+      "items": {
+        "$ref": "#/$defs/Condition"
+      },
+      "minItems": 1,
+      "title": "Goal",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/StepMeaning"
+      },
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    },
+    "review_evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Review Evidence Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "candidate_digest",
+    "skill_id",
+    "version",
+    "aliases",
+    "initial",
+    "goal",
+    "steps",
+    "review_evidence_refs"
+  ],
+  "title": "ReviewedMeaning",
+  "type": "object"
+}

@@ -78,6 +78,14 @@ class RollingContext:
                          if (kind is None or e.kind == kind)
                          and (intent_revision is None or e.intent_revision == intent_revision))[-limit:]
 
+    def decision_context(self, *, limit: int = 12) -> dict:
+        """Bounded typed event recall; no raw values, facts or old approvals."""
+        recent = self.recall(limit=limit)
+        revision = recent[-1].intent_revision if recent else 0
+        return {"current_revision": revision,
+                "recent_events": [e.kind.value for e in recent if e.intent_revision == revision],
+                "prior_revision_events": sum(e.intent_revision != revision for e in recent)}
+
     def clear(self) -> None:
         """Remove retained events without reusing event sequence numbers."""
         with self._lock:

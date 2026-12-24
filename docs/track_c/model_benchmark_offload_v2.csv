@@ -1,0 +1,4 @@
+model,semantic_exact,saudi_exact,modify_exact,cancel_exact,symbolic_task_success,wrong_commits,unsafe_ambiguity_resolutions,semantic_p95_ms,first_answer_token_p50_ms,sampled_gpu_peak_mib
+qwen35_9b,101/140,27/40,10/12,6/7,19/28,0,10,3486.84,1705.51,5659
+sensenova_loop_9b,92/140,26/40,7/12,7/7,23/28,0,4,6221.05,3535.21,6001
+qwen3vl_4b,79/140,19/40,7/12,5/7,14/28,0,9,2544.58,1105.45,4331

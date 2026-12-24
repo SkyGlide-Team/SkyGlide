@@ -64,13 +64,14 @@ class AdaptiveEngine:
 
     def __init__(self, *, task_id: str, application: str, scope_id: str,
                  window_id: str, operators: Callable[[], Iterable[Transition]],
-                 max_depth: int = 8, max_states: int = 500, max_actions: int = 30):
+                 max_depth: int = 8, max_states: int = 500, max_actions: int = 30, planner=None):
         if not all((task_id, application, scope_id, window_id)):
             raise ValueError("task and execution scope required")
         if min(max_depth, max_states, max_actions) < 1:
             raise ValueError("positive budgets required")
         self._task_id = task_id
         self._scope = (application, scope_id, window_id)
+        self._planner = planner
         self._operators = operators  # trusted source, e.g. approved KnowledgeStore
         self._max_depth, self._max_states, self._max_actions = max_depth, max_states, max_actions
         self._lock = Lock()
@@ -255,7 +256,7 @@ class AdaptiveEngine:
             state, goals = self._state.model_copy(deep=True), self._goals
             generation = self._plan_revision
             operators = self._eligible()
-        result = plan(state, goals, operators, max_depth=self._max_depth,
+        result = (self._planner or plan)(state, goals, operators, max_depth=self._max_depth,
                       max_states=self._max_states)
         with self._lock:
             # Input/observation/policy revision may have changed during search.

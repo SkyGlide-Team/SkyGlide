@@ -64,6 +64,10 @@ class WireSession:
         return self.profile.goal
 
     @property
+    def history(self):
+        return self._task.history
+
+    @property
     def task_id(self):
         return self._task.snapshot().task_id
 

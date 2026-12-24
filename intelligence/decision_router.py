@@ -1,0 +1,93 @@
+"""Optional, local bounded decision routing. No model can create an action."""
+from dataclasses import dataclass
+import json
+from time import perf_counter_ns
+from .logic import holds_all, predict
+from .models import Plan
+from .planner import plan
+
+@dataclass(frozen=True)
+class RouteTrace:
+    route: str
+    candidates: int
+    duration_ns: int
+    fallback: bool = False
+    selected_index: int | None = None
+
+class DecisionRouter:
+    """Instant for provably forced direct goals, symbolic for normal search,
+    optional neural ranking only among independently feasible alternatives.
+    Model sees ordinal choices and structural metrics, not user values/UI text.
+    Model selection cannot override the existing revision/approval/evidence gate.
+    """
+    def __init__(self, chooser=None, *, history=None, max_candidates=4, trace=None, shadow=True):
+        if not 2 <= max_candidates <= 8:
+            raise ValueError("invalid candidate budget")
+        self.chooser, self.history, self.max_candidates, self.trace = chooser, history, max_candidates, trace
+        self.shadow=shadow
+
+    def __call__(self, state, goal, operators, *, max_depth=8, max_states=500):
+        start = perf_counter_ns()
+        def finish(result, route, n=0, fallback=False, selected_index=None):
+            if self.trace:
+                self.trace(RouteTrace(route, n, perf_counter_ns()-start, fallback, selected_index))
+            return result
+        operators = tuple(operators)
+        known = state.known_values()
+        eligible = tuple(t for t in operators if t.status == "approved"
+                         and (t.application,t.scope_id)==(state.application,state.scope_id)
+                         and holds_all(t.preconditions,known))
+        if goal and max_depth >= 1 and max_states >= 2 and not holds_all(goal,known) and len(eligible)==1:
+            op = eligible[0]
+            if holds_all(goal,predict(known,op.expected_effects,invalidates=op.invalidates)):
+                return finish(Plan(status="planned",transitions=(op,),explored_states=2,
+                                   based_on_observation_id=state.observation_id),"instant",1)
+        base = plan(state,goal,operators,max_depth=max_depth,max_states=max_states)
+        if self.chooser is None or base.status!="planned" or not 2 <= len(eligible) <= self.max_candidates:
+            return finish(base,"symbolic",len(eligible))
+        # Keep total alternative search bounded independently of baseline.
+        from .models import EvidenceFact
+        candidates = [base]
+        for op in eligible:
+            if op.transition_id == base.transitions[0].transition_id: continue
+            values = predict(known,op.expected_effects+op.predicted_effects,invalidates=op.invalidates)
+            if values==known: continue
+            if holds_all(goal,values):
+                path=(op,); explored=1
+            elif max_depth>1 and max_states//len(eligible)>=2:
+                simulated=state.model_copy(update={"facts":{k:EvidenceFact(key=k,value=v,
+                                      observation_id=state.observation_id) for k,v in values.items()}})
+                tail=plan(simulated,goal,operators,max_depth=max_depth-1,max_states=max_states//len(eligible))
+                if tail.status!="planned": continue
+                path=(op,)+tail.transitions; explored=tail.explored_states
+            else: continue
+            # No model-mediated deterioration of symbolic cost.
+            if sum(t.planning_cost for t in path)>sum(t.planning_cost for t in base.transitions): continue
+            candidates.append(Plan(status="planned",transitions=path,explored_states=explored,
+                                     based_on_observation_id=state.observation_id))
+        if len(candidates)<2: return finish(base,"symbolic",len(candidates))
+        # All alternatives are equally safe under the existing runtime gate.
+        data={"choices":[{"id":f"c{i}","steps":len(p.transitions),
+                           "cost":sum(x.planning_cost for x in p.transitions)}
+                          for i,p in enumerate(candidates)]}
+        if self.history: data["history"]=self.history()
+        try:
+            selected=self.chooser(data)
+            if type(selected)!=str or selected not in {c["id"] for c in data["choices"]}:
+                raise ValueError("invalid decision")
+            return finish(base if self.shadow else candidates[int(selected[1:])],
+                          "neural_shadow" if self.shadow else "neural",len(candidates),selected_index=int(selected[1:]))
+        except Exception:
+            return finish(base,"symbolic",len(candidates),True)
+
+class JsonChoice:
+    def __init__(self, model): self.model=model
+    def __call__(self, data):
+        ids=[c["id"] for c in data["choices"]]
+        schema={"type":"object","properties":{"choice":{"enum":ids}},"required":["choice"],"additionalProperties":False}
+        raw=self.model("Choose the lowest cost then fewest steps; return a single allowed choice. No tools.",
+                       json.dumps(data,ensure_ascii=False),schema)
+        obj=json.loads(raw)
+        if type(obj)!=dict or set(obj)!={"choice"} or obj["choice"] not in ids:
+            raise ValueError("invalid model choice")
+        return obj["choice"]
