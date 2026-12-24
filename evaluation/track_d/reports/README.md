@@ -1,4 +1,4 @@
-# Track D Qwen text experiment v2
+# Track D Qwen text experiment 
 
 This is a synthetic text-only development experiment, run by the Track D owner in Colab on a Tesla T4. It does not test speech, Gemini Live, Windows execution, or integration with a real reviewed B skill.
 
@@ -9,7 +9,6 @@ This is a synthetic text-only development experiment, run by the Track D owner i
 - `track_d_holdout_predictions.json`: 10 additional synthetic stress cases, selected after inspecting v1 errors. These are diagnostic cases, not an independent random sample.
 - The runnable notebook and bundle are in `notebooks/`. The bundle includes the Track C evaluator/catalog snapshot from commit `772be58`, Track D development code, and `commands_v2.json`. It contains no answer key.
 
-Bundle SHA-256: `1bc39a41e07458721f389504f0ee3b6dd4466afa6b3e68397e9b8c637781d4ad`.
 
 ## Results
 
