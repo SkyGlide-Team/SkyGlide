@@ -205,6 +205,8 @@ Harness.intent = safe_intent
 <a id="status"></a>
 ## 8. Status & Evaluation — ما الذي يعمل وما الذي ينقص؟
 
+**تحديث 24 ديسمبر — مراجعة فروع الفريق:** [Integration Tracker](docs/track_c/INTEGRATION_TRACKER.md#24-december--cross-track-review-and-next-integration-gates) هو المرجع الحالي لما نحتاجه من كل تراك، بما في ذلك تحسين سعودي محلي، الخصوصية، والمقاطعة. B v0.6 نفّذ Qwen على عروض حقيقية في Sheets/Docs (grounding مستقل 0/2؛ نجاح 1/2 تحت إشراف بشري). D نشر Intent Bridge ونتائج text-only (80/100 development، سعودي 26/40، stress 5/10)، ولم يثبت voice/desktop. معمارية A Windows-first مقترحة ولم نجد فرع A منشورًا عند المراجعة. **P0:** توافق عقد مهارات B الديناميكية، Runtime A فعلي، Intent + slot transaction من D، وتجربة متكاملة على مهارة مكتسبة غير موجودة في الكتالوج الثابت. Gemini Live اختياري سحابي، وليس تشغيلًا محليًا. لا ندمج تراكات الفريق أو نغيّر عقد v0.3 قبل الاتفاق.
+
 | المكون | حالة 23 ديسمبر | بوابة الإكمال |
 |---|---|---|
 | Symbolic state, planner, intent revisions | منفذ؛ اختبارات برمجية ناجحة | ربط الحالة الحقيقية وإثبات التكيف |
