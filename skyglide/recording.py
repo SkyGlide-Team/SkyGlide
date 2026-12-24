@@ -1,0 +1,152 @@
+"""Local, silent, window-scoped demonstration recording for Track B."""
+
+from dataclasses import dataclass
+import json
+from pathlib import Path
+from sys import platform
+from tempfile import TemporaryDirectory
+from threading import Event, Lock
+from time import monotonic
+from typing import Callable
+from uuid import uuid4
+
+@dataclass(frozen=True)
+class RecordedDemo:
+    video: Path
+    manifest: Path
+    frame_count: int
+
+
+def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
+                  stop: Event, fps: int = 8, max_seconds: float = 60) -> RecordedDemo:
+    """Record an approved native window ID. Run on a worker and stop via Event."""
+    if type(hwnd) is not int or hwnd <= 0:
+        raise ValueError("invalid_window_id")
+    _check_limits(fps, max_seconds)
+    if not consent():
+        raise PermissionError("recording_consent_required")
+    if stop.is_set():
+        raise PermissionError("recording_not_started")
+    if platform == "darwin":
+        from .mac_recording import record_mac_window
+
+        return record_mac_window(hwnd, output_root, consent=consent, stop=stop, fps=fps,
+                                 max_seconds=max_seconds)
+    if platform != "win32":
+        raise OSError("unsupported_desktop_platform")
+    from PIL import Image
+    from localdive.perception.win32 import Win32Windows
+    from windows_capture import WindowsCapture
+
+    source = Win32Windows()
+
+    def find_window():
+        window = next((item for item in source.windows() if item.id == hwnd), None)
+        if window is None or not window.pid or window.elevated or not window.focused:
+            raise PermissionError("approved_window_unavailable")
+        return window
+
+    selected = find_window()
+    stream = WindowsCapture(window_hwnd=selected.id, secondary_window=False, cursor_capture=True)
+    closed, first_frame = Event(), Event()
+    frame_lock = Lock()
+    latest = None
+
+    @stream.event
+    def on_frame_arrived(frame, control):
+        nonlocal latest
+        if stop.is_set() or not consent():
+            control.stop()
+            first_frame.set()
+            return
+        pixels = frame.frame_buffer[:, :, 2::-1].copy()
+        with frame_lock:
+            latest = Image.fromarray(pixels, "RGB")
+        first_frame.set()
+
+    @stream.event
+    def on_closed():
+        closed.set()
+        first_frame.set()
+
+    def capture():
+        if closed.is_set() or find_window().pid != selected.pid:
+            raise PermissionError("approved_window_changed")
+        with frame_lock:
+            if latest is None:
+                raise RuntimeError("window_frame_unavailable")
+            return latest
+
+    session = stream.start_free_threaded()
+    try:
+        if not first_frame.wait(3):
+            raise RuntimeError("window_frame_timeout")
+        return _record(capture, output_root, consent=consent, stop=stop, fps=fps,
+                       max_seconds=max_seconds)
+    finally:
+        if not session.is_finished():
+            session.stop()
+        session.wait()
+
+
+def _check_limits(fps, max_seconds):
+    if type(fps) is not int or not 1 <= fps <= 30 or not 0 < max_seconds <= 300:
+        raise ValueError("invalid_recording_limits")
+
+
+def _record(capture, output_root, *, consent, stop, fps, max_seconds):
+    from imageio_ffmpeg import write_frames
+
+    _check_limits(fps, max_seconds)
+    if not consent() or stop.is_set():
+        raise PermissionError("recording_not_started")
+    output_root = Path(output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+    destination = output_root / f"demo_{uuid4().hex}"
+    timestamps = []
+    started = monotonic()
+    with TemporaryDirectory(prefix=".capture-", dir=output_root) as staging_root:
+        staging = Path(staging_root) / "result"
+        staging.mkdir()
+        video = staging / "video.mp4"
+        writer = None
+        size = None
+        try:
+            while not stop.is_set() and monotonic() - started < max_seconds:
+                if not consent():
+                    raise PermissionError("recording_consent_revoked")
+                sampled_at = monotonic()
+                frame = capture().convert("RGB")
+                elapsed = monotonic() - started
+                if stop.is_set():
+                    break
+                if elapsed >= max_seconds:
+                    break
+                width, height = frame.size
+                frame = frame.crop((0, 0, width - width % 2, height - height % 2))
+                if min(frame.size) < 2 or not frame.getbbox():
+                    raise RuntimeError("window_frame_unavailable")
+                if writer is None:
+                    size = frame.size
+                    writer = write_frames(str(video), size, fps=fps, codec="libx264",
+                                          macro_block_size=1, ffmpeg_log_level="error")
+                    writer.send(None)
+                if frame.size != size:
+                    raise RuntimeError("window_resized_during_recording")
+                writer.send(frame.tobytes())
+                timestamps.append({"frame_index": len(timestamps),
+                                   "captured_elapsed_ms": round(elapsed * 1000, 3)})
+                stop.wait(max(0, sampled_at + 1 / fps - monotonic()))
+        finally:
+            if writer is not None:
+                writer.close()
+        if not consent():
+            raise PermissionError("recording_consent_revoked")
+        if not timestamps or not video.is_file() or not video.stat().st_size:
+            raise RuntimeError("no_video_recorded")
+        (staging / "frames.json").write_text(json.dumps({
+            "version": 1, "scope": "approved_window", "video": video.name,
+            "fps": fps, "width": size[0], "height": size[1], "frames": timestamps,
+        }, indent=2), encoding="utf-8")
+        staging.rename(destination)
+    return RecordedDemo(destination / "video.mp4", destination / "frames.json", len(timestamps))

@@ -1,0 +1,49 @@
+# Track A desktop handoff
+
+Track A bridges one approved Chrome window to Track C. It also provides a local, silent window-video recorder for Track B. The shared v0.3 JSON schema stays intact.
+
+## Runtime integration
+
+1. The trusted host opens English Chrome Bookmark Manager in a disposable profile, selects **Bookmarks bar**, and passes the approved native window ID to `skyglide.desktop.open_bookmarks(window_id)`. Use the HWND on Windows and the Quartz window number on macOS. Keep that window in the foreground for execution.
+2. Create a `FolderRuntime` with this backend and the shared session, window, and task IDs. Wrap it in `skyglide.runtime_port.RuntimePort` and supply it to Track C's `RuntimeDriver`.
+3. When C accepts an intent, the trusted host calls `runtime.set_intent(intent_revision, plan_revision, slot_ref, name)`. Retrieve the literal value from the host's task-local slot authority. C's subsequent replans can advance the plan revision at dispatch while retaining the bound intent and observation.
+4. Call `capture()` for the initial or refreshed observation. C calls `authorize_and_start(action, approval)` under its dispatch gate. Pass approval only after the local approval UI and C have authenticated the decision. The port starts a single action and returns true at the native commit boundary.
+5. Call `poll_result()` for `(ActionResult, Observation)`. If an action has already committed, reconcile the actual UI state. When the approved window cannot be read, the port surfaces the reconciliation failure and retains the outstanding result. Never retry a Save automatically.
+6. `request_cancel(identity)` affects only the released action with the matching session, task, window, action, and revision IDs, before native commit. A true result acknowledges the request. Close the port before closing the Windows backend.
+
+The real C wire uses authority callbacks for local observations, slots, and approvals. Pass observations from this approved runtime into the host's evidence attestation and route inputs and approval decisions through the host. C's current wire fixture exercises the dispatch protocol. A live C/D desktop host remains a team integration check.
+
+## Video handoff
+
+Install the optional recorder dependencies after the standard SkyGlide setup.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-recording.txt
+```
+
+On a host worker call `record_window(window_id, Path("recordings"), consent=consent_is_active, stop=stop_event)` after the user approves Teach Mode and selects the window. Keep it in the foreground. `consent_is_active` is the host's live consent check and must be safe to read from a capture thread. Stop the recording by setting the event. Revoking consent discards the staged recording.
+
+The host receives a local MP4 and `frames.json`. The manifest gives the video frame index and elapsed wall-clock sample time for each encoded frame. Windows Graphics Capture and macOS ScreenCaptureKit target the selected window. Static content can produce repeated samples. Window changes or loss of capture stop the recording. Keep the output and any extracted frames out of Git. Send metadata and reviewed evidence to B through the team's local handoff.
+
+## macOS setup
+
+Use Python 3.11+ and macOS 13+ for the recording path. From the repository root:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ./vendor/localdive
+.venv/bin/python -m pip install -r requirements.txt -r requirements-recording.txt pytest
+.venv/bin/python -X utf8 -m pytest -q tests vendor/localdive/tests/test_a11y_ax.py
+```
+
+In macOS System Settings, grant Accessibility and Screen Recording to the trusted host running the workflow. Run the host with a functioning macOS main run loop and start the capture on a worker. The native AX profile limits interaction to the selected English Chrome bookmarks document, and implements named AX actions and value setting. The video uses a desktop-independent ScreenCaptureKit window stream with audio disabled.
+
+Native acceptance on a Mac still needs to confirm that Chrome exposes the expected accessibility identifiers, that approved Save creates one exact Arabic folder name, and that the selected window produces a decodable MP4. The Windows-run tests exercise platform dispatch, scoping, consent, and the shared runtime with simulated AX observations.
+
+## Verification
+
+The local tests cover the runtime port's result ordering, exact-action cancellation, lookup of a moved mock control, and decoding the recorded MP4 against its frame manifest. A software smoke test used the Track C `RuntimeDriver` from `772be58` and the Track A port to correct the Arabic name, reject stale approval, and save the corrected folder exactly once. The previously reported live Chrome run verified the bookmark-folder outcome using a disposable profile. The team acceptance run still needs the shared host handling real approval and Stop, plus a live Windows Graphics Capture of the approved window and a changed-layout UI test. The automated capture smoke attempt could not focus its synthetic window in the test session.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests vendor/localdive/tests/test_a11y_uia.py
+```
