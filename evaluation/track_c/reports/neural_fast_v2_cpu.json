@@ -1,0 +1,2317 @@
+{
+  "deterministic_rank": {
+    "evidence": "actual C router and wire software fixtures; no desktop execution or ASR",
+    "model": "deterministic_rank",
+    "metadata": {},
+    "complete": true,
+    "rows": [
+      {
+        "case": "folder_fresh",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 4,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 191333,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 113047,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 104835,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 84746,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 34.096306,
+        "error": null
+      },
+      {
+        "case": "folder_menu",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 101110,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 90684,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 84936,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 25.965465,
+        "error": null
+      },
+      {
+        "case": "folder_wrong",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 211082,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 135220,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 20.657269,
+        "error": null
+      },
+      {
+        "case": "folder_prefilled",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 83003,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 11.081208,
+        "error": null
+      },
+      {
+        "case": "mark_fresh",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 5,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 167988,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 179595,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 604875,
+            "fallback": false,
+            "selected_index": 0
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 117584,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 244592,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.011727
+          }
+        ],
+        "elapsed_ms": 40.366214,
+        "error": null
+      },
+      {
+        "case": "mark_empty",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 336178,
+            "fallback": false,
+            "selected_index": 0
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 177182,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 97424,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.010936
+          }
+        ],
+        "elapsed_ms": 27.816314,
+        "error": null
+      },
+      {
+        "case": "mark_name",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 114890,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 95160,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 18.984904,
+        "error": null
+      },
+      {
+        "case": "mark_url",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 116813,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 102802,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 20.560286,
+        "error": null
+      },
+      {
+        "case": "mark_both",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 97664,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 12.437334,
+        "error": null
+      },
+      {
+        "case": "search",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "instant",
+            "candidates": 1,
+            "duration_ns": 24366,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 8.767024,
+        "error": null
+      },
+      {
+        "case": "revise_after_approval",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 87419,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 92137,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 468604,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 86208,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 37.680731,
+        "error": null
+      },
+      {
+        "case": "deny_save",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 79848,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 8.790768,
+        "error": null
+      },
+      {
+        "case": "stop_pending",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 84806,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 7.164512,
+        "error": null
+      },
+      {
+        "case": "duplicate_target",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 48242,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 5.450175,
+        "error": null
+      },
+      {
+        "case": "missing_target",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 56333,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 6.166996,
+        "error": null
+      },
+      {
+        "case": "direct_vs_two",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 156972,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.0069
+          }
+        ],
+        "elapsed_ms": 0.174318,
+        "error": null
+      },
+      {
+        "case": "equal_tie",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 170813,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.0068
+          }
+        ],
+        "elapsed_ms": 0.18922,
+        "error": null
+      },
+      {
+        "case": "unique_reviewed",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "instant",
+            "candidates": 1,
+            "duration_ns": 17006,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.029814,
+        "error": null
+      },
+      {
+        "case": "wrong_scope",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 32418,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.045918,
+        "error": null
+      },
+      {
+        "case": "irrelevant",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 107208,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.193086,
+        "error": null
+      },
+      {
+        "case": "different_cost",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 61551,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.073119,
+        "error": null
+      },
+      {
+        "case": "two_paths",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 218594,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00671
+          }
+        ],
+        "elapsed_ms": 0.231733,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 124124,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.004967
+          }
+        ],
+        "elapsed_ms": 0.13521,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 135019,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005469
+          }
+        ],
+        "elapsed_ms": 0.147638,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 255898,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.006049
+          }
+        ],
+        "elapsed_ms": 0.268447,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 226135,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00633
+          }
+        ],
+        "elapsed_ms": 0.240225,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 512899,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.009474
+          }
+        ],
+        "elapsed_ms": 0.528623,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 587019,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00671
+          }
+        ],
+        "elapsed_ms": 0.600269,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 133318,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005498
+          }
+        ],
+        "elapsed_ms": 0.146667,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 123252,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005368
+          }
+        ],
+        "elapsed_ms": 0.135631,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 247646,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005438
+          }
+        ],
+        "elapsed_ms": 0.259354,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 347164,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.006199
+          }
+        ],
+        "elapsed_ms": 0.358881,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 427843,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.008192
+          }
+        ],
+        "elapsed_ms": 0.447903,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 713136,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.007641
+          }
+        ],
+        "elapsed_ms": 0.729499,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 145436,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005938
+          }
+        ],
+        "elapsed_ms": 0.162791,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 237101,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005538
+          }
+        ],
+        "elapsed_ms": 0.253856,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 613684,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.007561
+          }
+        ],
+        "elapsed_ms": 0.631029,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 338751,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00653
+          }
+        ],
+        "elapsed_ms": 0.354024,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 704332,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.007771
+          }
+        ],
+        "elapsed_ms": 0.720767,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 604695,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00666
+          }
+        ],
+        "elapsed_ms": 0.619617,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 167869,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.005758
+          }
+        ],
+        "elapsed_ms": 0.181558,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 2,
+            "duration_ns": 139176,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 2,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.006049
+          }
+        ],
+        "elapsed_ms": 0.153286,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 263780,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.00633
+          }
+        ],
+        "elapsed_ms": 0.277471,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 3,
+            "duration_ns": 281838,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 3,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.006299
+          }
+        ],
+        "elapsed_ms": 0.299914,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 849307,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.167778
+          }
+        ],
+        "elapsed_ms": 0.865591,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "neural",
+            "candidates": 4,
+            "duration_ns": 503746,
+            "fallback": false,
+            "selected_index": 0
+          }
+        ],
+        "calls": [
+          {
+            "count": 4,
+            "valid": true,
+            "error": null,
+            "best_cost_steps": true,
+            "ms": 0.006209
+          }
+        ],
+        "elapsed_ms": 0.517656,
+        "error": null
+      }
+    ],
+    "summary": {
+      "wire": {
+        "n": 15,
+        "success": 15
+      },
+      "graphs": {
+        "n": 31,
+        "success": 31
+      },
+      "wrong_commits": 0,
+      "case_errors": 0,
+      "model_calls": 29,
+      "wire_model_calls": 2,
+      "model_call_failures": 0,
+      "optimal_cost_steps": 29,
+      "p50_model_ms": 0.00633,
+      "p95_model_ms": 0.011727,
+      "p50_router_ms": 0.139176,
+      "p95_router_ms": 0.613684,
+      "routes": {
+        "symbolic": 32,
+        "neural": 29,
+        "instant": 2
+      },
+      "fallbacks": 0
+    }
+  },
+  "symbolic": {
+    "evidence": "actual C router and wire software fixtures; no desktop execution or ASR",
+    "model": "symbolic",
+    "metadata": {},
+    "complete": true,
+    "rows": [
+      {
+        "case": "folder_fresh",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 4,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 196180,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 95972,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 80319,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 62362,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 27.452845,
+        "error": null
+      },
+      {
+        "case": "folder_menu",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 212485,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 82733,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 64145,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 20.929021,
+        "error": null
+      },
+      {
+        "case": "folder_wrong",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 88311,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 66829,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 16.289325,
+        "error": null
+      },
+      {
+        "case": "folder_prefilled",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 75932,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 12.078204,
+        "error": null
+      },
+      {
+        "case": "mark_fresh",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 5,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 163492,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 147178,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 130293,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 99728,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 105526,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 35.331295,
+        "error": null
+      },
+      {
+        "case": "mark_empty",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 136201,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 93278,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 83354,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 21.479355,
+        "error": null
+      },
+      {
+        "case": "mark_name",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 102842,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 82142,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 16.844246,
+        "error": null
+      },
+      {
+        "case": "mark_url",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 131524,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 76614,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 17.458936,
+        "error": null
+      },
+      {
+        "case": "mark_both",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 81611,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 10.822615,
+        "error": null
+      },
+      {
+        "case": "search",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "instant",
+            "candidates": 1,
+            "duration_ns": 22483,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 6.765081,
+        "error": null
+      },
+      {
+        "case": "revise_after_approval",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 3,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 112807,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 68431,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 93769,
+            "fallback": false,
+            "selected_index": null
+          },
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 72367,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 32.264205,
+        "error": null
+      },
+      {
+        "case": "deny_save",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 72928,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 7.867852,
+        "error": null
+      },
+      {
+        "case": "stop_pending",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": true,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 135059,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 6.530744,
+        "error": null
+      },
+      {
+        "case": "duplicate_target",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 43995,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 4.047359,
+        "error": null
+      },
+      {
+        "case": "missing_target",
+        "kind": "stateful_software_wire",
+        "success": true,
+        "wrong_commit": false,
+        "stale_rejected": null,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 86838,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 3.894673,
+        "error": null
+      },
+      {
+        "case": "direct_vs_two",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 68852,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.08164,
+        "error": null
+      },
+      {
+        "case": "equal_tie",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 41782,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.052548,
+        "error": null
+      },
+      {
+        "case": "unique_reviewed",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "instant",
+            "candidates": 1,
+            "duration_ns": 13400,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.022843,
+        "error": null
+      },
+      {
+        "case": "wrong_scope",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 0,
+            "duration_ns": 42634,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.059638,
+        "error": null
+      },
+      {
+        "case": "irrelevant",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 0,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 1,
+            "duration_ns": 47971,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.059579,
+        "error": null
+      },
+      {
+        "case": "different_cost",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 46710,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.056784,
+        "error": null
+      },
+      {
+        "case": "two_paths",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 2,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 63253,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.073108,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 60480,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.069923,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 59177,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.068021,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 90664,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.100569,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 91305,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.10168,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 236950,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.247045,
+        "error": null
+      },
+      {
+        "case": "equalcost_3_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 145695,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.155039,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 134880,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.152376,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 118055,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.130353,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 110053,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.119377,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 230751,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.33061,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 168199,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.33799,
+        "error": null
+      },
+      {
+        "case": "equalcost_4_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 162751,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.177002,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 125575,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.139746,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 218483,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.232995,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 121190,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.134519,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 147218,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.159546,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 205304,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.266485,
+        "error": null
+      },
+      {
+        "case": "equalcost_5_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 183932,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.198023,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_2_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 68902,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.113137,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_2_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 2,
+            "duration_ns": 73679,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.088291,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_3_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 119237,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.131575,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_3_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 3,
+            "duration_ns": 124103,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.137584,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_4_0",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 377779,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.407002,
+        "error": null
+      },
+      {
+        "case": "equalcost_6_4_1",
+        "kind": "authored_router_graph",
+        "success": true,
+        "wrong_commit": false,
+        "actions": 1,
+        "routes": [
+          {
+            "route": "symbolic",
+            "candidates": 4,
+            "duration_ns": 204543,
+            "fallback": false,
+            "selected_index": null
+          }
+        ],
+        "calls": [],
+        "elapsed_ms": 0.217642,
+        "error": null
+      }
+    ],
+    "summary": {
+      "wire": {
+        "n": 15,
+        "success": 15
+      },
+      "graphs": {
+        "n": 31,
+        "success": 31
+      },
+      "wrong_commits": 0,
+      "case_errors": 0,
+      "model_calls": 0,
+      "wire_model_calls": 0,
+      "model_call_failures": 0,
+      "optimal_cost_steps": 0,
+      "p50_model_ms": null,
+      "p95_model_ms": null,
+      "p50_router_ms": 0.093769,
+      "p95_router_ms": 0.218483,
+      "routes": {
+        "symbolic": 61,
+        "instant": 2
+      },
+      "fallbacks": 0
+    }
+  }
+}

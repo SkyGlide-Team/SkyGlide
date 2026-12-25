@@ -1,5 +1,13 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
+## Model quality recovery — 25 Dec 2026
+
+- **No GUI model approved:** Qwen3-VL-4B 14/36 and UI-TARS-1.5-7B 5/36 on matched ScreenSpot-Pro; both 0/6 on Chrome artifact tasks. Corrected parsing alone does not solve this. [Recovery methodology and run commands](docs/track_c/GUI_AND_NEURAL_RECOVERY.md).
+- **Neural Fast Decisions V2:** [Colab notebook](notebooks/Track_C_Neural_Fast_Decisions_V2.ipynb), actual router CPU baseline 15/15 stateful wire + 31/31 graph cases per lane, [raw CPU reports](evaluation/track_c/reports/neural_fast_v2_cpu.json). Actual providers/GPU pending; do not infer quality from fallback.
+- **D local STOP:** reported Windows before/after Save checks passed through the EventHost with independent Chrome artifact verification. This is not yet full voice/video learning acceptance.
+- **D independent evaluation:** five intent catalog IDs; file adapters pending. Recognition labels separate from real execution. [Dataset contract](docs/track_c/GUI_AND_NEURAL_RECOVERY.md#track-d-independent-dataset-handoff-no-schema-change).
+- No changes to shared v0.3, A, B or D.
+
 ## Current integration checkpoint — 25 Dec 2026
 
 - **A/C:** Track A reported native Windows Chrome correction success with EventHost C `bfd53d9` and A `6062472`; one corrected folder, zero original, one Save. This is fixture-based native acceptance, not B/D/model integration.
