@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.3",
+  "message_type": "IntentUpdate",
+  "session_id": "session_001",
+  "timestamp": "2026-12-23T12:00:03Z",
+  "task_id": "task_001",
+  "intent_id": "intent_001",
+  "update_type": "new",
+  "base_intent_revision": 0,
+  "source": "text",
+  "language": "ar-SA",
+  "skill_id": "bookmarks.create_folder",
+  "parameters": {
+    "folder_name": "slot_001"
+  },
+  "references": {
+    "observation_id": "obs_001",
+    "element_id": null
+  },
+  "confidence": null
+}

@@ -1,0 +1,8 @@
+{
+  "version_tag": "internal-1",
+  "stream_id": "s1",
+  "window_ref": "w1",
+  "consent_ref": "grant1",
+  "fps": 8,
+  "ring_ms": 3000
+}

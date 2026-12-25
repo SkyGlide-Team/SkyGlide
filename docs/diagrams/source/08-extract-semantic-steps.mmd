@@ -1,0 +1,17 @@
+flowchart TB
+    n0["B · Reviewed interval"]:::B
+    n1["B · Qwen3-VL"]:::B
+    n2{"B · Schema valid"}:::B
+    n3["B · Separate variables"]:::B
+    n4["B · Candidate record"]:::B
+    n5["B · Reject and explain"]:::B
+    n0 -->|ordered frames| n1
+    n1 -->|JSON| n2
+    n2 -->|malformed| n5
+    n2 -.->|valid| n3
+    n3 -.->|fixed method| n4
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

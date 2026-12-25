@@ -1,0 +1,19 @@
+flowchart TB
+    n0["A · Fresh facts"]:::A
+    n1["C · Allowed option IDs"]:::C
+    n2["C · Neural choice"]:::C
+    n3{"C · Valid and current"}:::C
+    n4["C · Replan or ask"]:::C
+    n5["C · Local gate"]:::C
+    n6["A · Single dispatch"]:::A
+    n0 -.->|scope| n1
+    n1 -.->|bounded set| n2
+    n2 -.->|choice| n3
+    n3 -.->|invalid| n4
+    n3 -.->|eligible| n5
+    n5 -->|authorized| n6
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

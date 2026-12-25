@@ -1,0 +1,20 @@
+flowchart TB
+    n0["C · Action identity"]:::C
+    n1{"A · Platform"}:::A
+    n2["A · Windows UIA"]:::A
+    n3["A · macOS AX"]:::A
+    n4["A · Native commit"]:::A
+    n5["A · Read effect"]:::A
+    n6["C · Reconcile"]:::C
+    n0 -->|approved| n1
+    n1 -->|HWND| n2
+    n1 -->|Quartz ID| n3
+    n2 -->|invoke| n4
+    n3 -->|AX action| n4
+    n4 -->|new state| n5
+    n5 -->|result| n6
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

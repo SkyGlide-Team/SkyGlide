@@ -1,0 +1,626 @@
+{
+  "VideoFrame": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "stream_id",
+      "seq",
+      "buffer_ref",
+      "elapsed_ms"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "stream_id": {
+        "type": "string"
+      },
+      "seq": {
+        "type": "integer"
+      },
+      "buffer_ref": {
+        "type": "string"
+      },
+      "elapsed_ms": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "FrameMetadata": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "seq",
+      "elapsed_ms",
+      "width",
+      "height",
+      "scale",
+      "origin"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "seq": {
+        "type": "integer"
+      },
+      "elapsed_ms": {
+        "type": "integer"
+      },
+      "width": {
+        "type": "integer"
+      },
+      "height": {
+        "type": "integer"
+      },
+      "scale": {
+        "type": "number"
+      },
+      "origin": {
+        "type": "array"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "VideoStream": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "stream_id",
+      "window_ref",
+      "consent_ref",
+      "fps",
+      "ring_ms"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "stream_id": {
+        "type": "string"
+      },
+      "window_ref": {
+        "type": "string"
+      },
+      "consent_ref": {
+        "type": "string"
+      },
+      "fps": {
+        "type": "integer"
+      },
+      "ring_ms": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "UserAction": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "elapsed_ms",
+      "role",
+      "verb",
+      "frame_ids"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "elapsed_ms": {
+        "type": "integer"
+      },
+      "role": {
+        "type": "string"
+      },
+      "verb": {
+        "type": "string"
+      },
+      "frame_ids": {
+        "type": "array"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "SkillCandidate": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "skill_id",
+      "version",
+      "goal",
+      "application",
+      "scope",
+      "method",
+      "parameters",
+      "preconditions",
+      "required_steps",
+      "optional_steps",
+      "effects",
+      "predicates",
+      "evidence",
+      "confidence",
+      "review_status",
+      "provenance",
+      "capabilities",
+      "recovery"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "skill_id": {
+        "type": "string"
+      },
+      "version": {
+        "type": "integer"
+      },
+      "goal": {
+        "type": "string"
+      },
+      "application": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "method": {
+        "type": "string"
+      },
+      "parameters": {
+        "type": "object"
+      },
+      "preconditions": {
+        "type": "array"
+      },
+      "required_steps": {
+        "type": "array"
+      },
+      "optional_steps": {
+        "type": "array"
+      },
+      "effects": {
+        "type": "array"
+      },
+      "predicates": {
+        "type": "array"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "confidence": {
+        "type": "object"
+      },
+      "review_status": {
+        "type": "string"
+      },
+      "provenance": {
+        "type": "object"
+      },
+      "capabilities": {
+        "type": "array"
+      },
+      "recovery": {
+        "type": "string"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "SkillVersion": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "skill_id",
+      "version",
+      "digest",
+      "review_ref",
+      "status"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "skill_id": {
+        "type": "string"
+      },
+      "version": {
+        "type": "integer"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "review_ref": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "SkillBinding": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "digest",
+      "scope",
+      "slots",
+      "intent_revision"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "slots": {
+        "type": "object"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "WorldState": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "observation_id",
+      "known",
+      "unknown",
+      "predicted"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "observation_id": {
+        "type": "string"
+      },
+      "known": {
+        "type": "object"
+      },
+      "unknown": {
+        "type": "array"
+      },
+      "predicted": {
+        "type": "array"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "DecisionRequest": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "request_id",
+      "observation_id",
+      "intent_revision",
+      "plan_revision",
+      "options",
+      "facts",
+      "choice_map",
+      "deadline_ms"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "observation_id": {
+        "type": "string"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "plan_revision": {
+        "type": "integer"
+      },
+      "options": {
+        "type": "array"
+      },
+      "facts": {
+        "type": "array"
+      },
+      "choice_map": {
+        "type": "object"
+      },
+      "deadline_ms": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "DecisionResponse": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "request_id",
+      "choice",
+      "confidence"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "choice": {
+        "type": "string"
+      },
+      "confidence": {
+        "type": "number"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "ActionProposal": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "id",
+      "op",
+      "target_ref",
+      "observation_id",
+      "intent_revision",
+      "plan_revision",
+      "digest"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "id": {
+        "type": "string"
+      },
+      "op": {
+        "type": "string"
+      },
+      "target_ref": {
+        "type": "string"
+      },
+      "observation_id": {
+        "type": "string"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "plan_revision": {
+        "type": "integer"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "ApprovalRequest": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "id",
+      "action_id",
+      "window_ref",
+      "intent_revision",
+      "plan_revision",
+      "expires_in_ms"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "id": {
+        "type": "string"
+      },
+      "action_id": {
+        "type": "string"
+      },
+      "window_ref": {
+        "type": "string"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "plan_revision": {
+        "type": "integer"
+      },
+      "expires_in_ms": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "AuthorizedAction": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "action_id",
+      "approval_ref",
+      "session_ref",
+      "task_ref",
+      "observation_id",
+      "window_ref",
+      "intent_revision",
+      "plan_revision"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "action_id": {
+        "type": "string"
+      },
+      "approval_ref": {
+        "type": "string"
+      },
+      "session_ref": {
+        "type": "string"
+      },
+      "task_ref": {
+        "type": "string"
+      },
+      "observation_id": {
+        "type": "string"
+      },
+      "window_ref": {
+        "type": "string"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "plan_revision": {
+        "type": "integer"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "VerificationResult": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "action_id",
+      "status",
+      "evidence_refs",
+      "effect"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "action_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "evidence_refs": {
+        "type": "array"
+      },
+      "effect": {
+        "type": "string"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "CancellationRequest": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "action_id",
+      "session_ref",
+      "task_ref",
+      "window_ref",
+      "intent_revision",
+      "plan_revision",
+      "reason"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "action_id": {
+        "type": "string"
+      },
+      "session_ref": {
+        "type": "string"
+      },
+      "task_ref": {
+        "type": "string"
+      },
+      "window_ref": {
+        "type": "string"
+      },
+      "intent_revision": {
+        "type": "integer"
+      },
+      "plan_revision": {
+        "type": "integer"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "ErrorEvent": {
+    "type": "object",
+    "required": [
+      "version_tag",
+      "code",
+      "retryable",
+      "requires_reconciliation"
+    ],
+    "properties": {
+      "version_tag": {
+        "const": "internal-1"
+      },
+      "code": {
+        "type": "string"
+      },
+      "retryable": {
+        "type": "boolean"
+      },
+      "requires_reconciliation": {
+        "type": "boolean"
+      },
+      "trace_ref": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

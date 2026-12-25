@@ -1,0 +1,22 @@
+flowchart TB
+    n0["D · Request"]:::D
+    n1["B · Reviewed method"]:::B
+    n2["A · Current window"]:::A
+    n3["C · Select and plan"]:::C
+    n4["D · User approval"]:::D
+    n5["A · Perform step"]:::A
+    n6{"C · Evidence sufficient"}:::C
+    n7["D · Report outcome"]:::D
+    n0 -.->|intent| n3
+    n1 -.->|version| n3
+    n2 -->|state| n3
+    n3 -.->|proposal| n4
+    n4 -.->|release| n5
+    n5 -->|observation| n6
+    n6 -.->|verified| n7
+    n6 -.->|refresh| n2
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

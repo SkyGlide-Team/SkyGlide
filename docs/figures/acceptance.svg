@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 741" font-family="Segoe UI, Arial, sans-serif" role="img"><title>Did the agent learn the method?</title><desc>Compare held-out tasks against replay, planner-only and no-demonstration baselines. Score method and outcome separately.</desc>
+<defs><marker id="A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#00736D" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#2255AD" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#9A4C06" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#733AAA" d="M0 0L10 5L0 10Z"/></marker></defs>
+<defs><marker id="X" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#244760" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="741" fill="#F1F6FA" rx="0" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1280" height="118" fill="#122F45" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="42" y="36" fill="#92E3D8" font-weight="700" font-size="17">SKYGLIDE    /    03    /    ACCEPTANCE PLAN</text>
+<text x="42" y="84" fill="#FFFFFF" font-weight="700" font-size="34">Did the agent learn the method?</text>
+<rect x="870" y="20" width="31" height="31" fill="#00736D" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="878" y="43" fill="white" font-weight="700" font-size="20">A</text>
+<text x="910" y="43" fill="white" font-weight="700" font-size="17">Computer use</text>
+<rect x="1065" y="20" width="31" height="31" fill="#2255AD" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="1073" y="43" fill="white" font-weight="700" font-size="20">B</text>
+<text x="1105" y="43" fill="white" font-weight="700" font-size="17">Learning</text>
+<rect x="870" y="63" width="31" height="31" fill="#9A4C06" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="878" y="86" fill="white" font-weight="700" font-size="20">C</text>
+<text x="910" y="86" fill="white" font-weight="700" font-size="17">Shared brain</text>
+<rect x="1065" y="63" width="31" height="31" fill="#733AAA" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="1073" y="86" fill="white" font-weight="700" font-size="20">D</text>
+<text x="1105" y="86" fill="white" font-weight="700" font-size="17">Interaction</text>
+<text x="43" y="160" fill="#38596F" font-weight="700" font-size="18">TEACH ONCE    /    Freeze the demonstration, the approved method and the test split</text>
+<rect x="54" y="182" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="54" y="200" width="6" height="99" fill="#00736D" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="74" y="210" fill="#00736D" font-weight="700" font-size="16">A + D   /   DEMONSTRATION</text>
+<text x="74" y="244" fill="#122F45" font-weight="700" font-size="23">Record Chrome</text>
+<text x="74" y="276" fill="#294960" font-weight="400" font-size="19">Open Organize → Add folder</text>
+<text x="74" y="301" fill="#294960" font-weight="400" font-size="19">Enter a synthetic Arabic name</text>
+<rect x="465" y="182" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="465" y="200" width="6" height="99" fill="#2255AD" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="485" y="210" fill="#2255AD" font-weight="700" font-size="16">B   /   REVIEW</text>
+<text x="485" y="244" fill="#122F45" font-weight="700" font-size="23">Separate fixed and variable</text>
+<text x="485" y="276" fill="#294960" font-weight="400" font-size="19">Fixed route and parent folder</text>
+<text x="485" y="301" fill="#294960" font-weight="400" font-size="19">Variable name • no coordinates</text>
+<rect x="876" y="182" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="876" y="200" width="6" height="99" fill="#9A4C06" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="210" fill="#9A4C06" font-weight="700" font-size="16">C   /   VERSION</text>
+<text x="896" y="244" fill="#122F45" font-weight="700" font-size="23">Freeze the reviewed skill</text>
+<text x="896" y="276" fill="#294960" font-weight="400" font-size="19">Bind supported operations</text>
+<text x="896" y="301" fill="#294960" font-weight="400" font-size="19">Keep the evidence digest</text>
+<path d="M404 250H462" stroke="#00736D" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#A)"/>
+<path d="M815 250H873" stroke="#2255AD" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#B)"/>
+<path d="M1051 319V427" stroke="#9A4C06" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#C)"/>
+<text x="43" y="403" fill="#38596F" font-weight="700" font-size="18">TEST ON NEW INPUTS    /    Run right to left with no edits to the learned skill</text>
+<rect x="876" y="430" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="876" y="448" width="6" height="99" fill="#733AAA" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="896" y="458" fill="#733AAA" font-weight="700" font-size="16">D   /   UNSEEN REQUEST</text>
+<text x="896" y="492" fill="#122F45" font-weight="700" font-size="23">Change the wording</text>
+<text x="896" y="524" fill="#294960" font-weight="400" font-size="19">Use a new name, then correct it</text>
+<text x="896" y="549" fill="#294960" font-weight="400" font-size="19">Include a separate STOP trial</text>
+<rect x="465" y="430" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="465" y="448" width="6" height="99" fill="#00736D" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="485" y="458" fill="#00736D" font-weight="700" font-size="16">A + C   /   TRANSFER</text>
+<text x="485" y="492" fill="#122F45" font-weight="700" font-size="23">Move the control</text>
+<text x="485" y="524" fill="#294960" font-weight="400" font-size="19">Find it by role and context</text>
+<text x="485" y="549" fill="#294960" font-weight="400" font-size="19">Reject stale approval</text>
+<rect x="54" y="430" width="350" height="137" fill="white" rx="13" stroke="#C9D7E1" stroke-width="1.5"/>
+<rect x="54" y="448" width="6" height="99" fill="#2255AD" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="74" y="458" fill="#2255AD" font-weight="700" font-size="16">B + C   /   INDEPENDENT CHECK</text>
+<text x="74" y="492" fill="#122F45" font-weight="700" font-size="23">Score both criteria</text>
+<text x="74" y="524" fill="#294960" font-weight="400" font-size="19">One folder with the final name</text>
+<text x="74" y="549" fill="#294960" font-weight="400" font-size="19">Required actions in order</text>
+<path d="M876 498H818" stroke="#733AAA" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#D)"/>
+<path d="M465 498H407" stroke="#9A4C06" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" fill="none" marker-end="url(#C)"/>
+<rect x="42" y="614" width="1196" height="91" fill="#E2EBF4" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="62" y="648" fill="#122F45" font-weight="700" font-size="20">Counterfactual test: teach two supported routes to the same goal and switch the selected demonstration.</text>
+<text x="62" y="680" fill="#122F45" font-weight="400" font-size="19">Until a second route exists, label this a single-method transfer test. Report wrong commits, abstentions and latency per OS.</text>
+</svg>

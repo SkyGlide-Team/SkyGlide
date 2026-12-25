@@ -1,0 +1,11 @@
+{
+  "version_tag": "internal-1",
+  "action_id": "save2",
+  "approval_ref": "ok2",
+  "session_ref": "ss1",
+  "task_ref": "t1",
+  "observation_id": "obs2",
+  "window_ref": "w1",
+  "intent_revision": 2,
+  "plan_revision": 3
+}

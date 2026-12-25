@@ -1,0 +1,18 @@
+flowchart TB
+    n0["A · Window MP4"]:::A
+    n1["B · Reviewed frames"]:::B
+    n2["C · Fixture driver"]:::C
+    n3["A · Mock desktop"]:::A
+    n4["D · Text slots"]:::D
+    n5["B · NB04 Qwen3-VL"]:::B
+    n0 -.->|clip| n1
+    n1 -->|synthetic| n5
+    n2 -->|action| n3
+    n3 -->|evidence| n2
+    n4 -.->|host| n2
+    n5 -.->|reviewed skill| n2
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

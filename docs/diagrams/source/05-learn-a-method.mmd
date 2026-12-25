@@ -1,0 +1,20 @@
+flowchart TB
+    n0["A · Video plus events"]:::A
+    n1["B · Segment"]:::B
+    n2["B · Qwen3-VL 4B"]:::B
+    n3{"B · Evidence covers steps"}:::B
+    n4["B · Review"]:::B
+    n5["C · Check capability"]:::C
+    n6["B · Hold candidate"]:::B
+    n0 -.->|time ranges| n1
+    n1 -.->|ordered context| n2
+    n2 -.->|candidate| n3
+    n3 -.->|yes| n4
+    n3 -.->|unknown| n6
+    n4 -.->|digest| n5
+    n5 -.->|unsupported| n6
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff

@@ -1,0 +1,13 @@
+{
+  "element_id": "el_001",
+  "control_id": "organize",
+  "role": "button",
+  "bbox": [
+    100,
+    80,
+    350,
+    130
+  ],
+  "enabled": true,
+  "confidence": 1
+}

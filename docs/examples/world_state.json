@@ -1,0 +1,11 @@
+{
+  "version_tag": "internal-1",
+  "observation_id": "obs1",
+  "known": {
+    "dialog_visible": true
+  },
+  "unknown": [
+    "folder_exact_name"
+  ],
+  "predicted": []
+}

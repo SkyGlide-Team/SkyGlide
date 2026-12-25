@@ -1,0 +1,24 @@
+flowchart TB
+    n0["CLI or MCP"]:::X
+    n1["Runtime"]:::X
+    n2["Screen and AX"]:::X
+    n3["Agent loop"]:::X
+    n4["Decider"]:::X
+    n5{"Confidence"}:::X
+    n6["User"]:::X
+    n7["Native input"]:::X
+    n8["Voice bus"]:::X
+    n0 -->|request| n1
+    n1 -->|capture| n2
+    n2 -->|evidence| n3
+    n8 -->|intent| n3
+    n3 -->|options| n4
+    n4 -->|scores| n5
+    n5 -->|uncertain| n6
+    n5 -->|policy allows| n7
+    n7 -->|screen change| n3
+    classDef A fill:#00736D,stroke:#00736D,color:#fff
+    classDef B fill:#2255AD,stroke:#2255AD,color:#fff
+    classDef C fill:#9A4C06,stroke:#9A4C06,color:#fff
+    classDef D fill:#733AAA,stroke:#733AAA,color:#fff
+    classDef X fill:#244760,stroke:#244760,color:#fff
