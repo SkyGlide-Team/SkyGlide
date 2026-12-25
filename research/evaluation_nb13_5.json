@@ -1,0 +1,68 @@
+{
+  "checkpoint": "NB13.5",
+  "source": "saved Colab outputs; no new model inference",
+  "nb07": {
+    "positive": 8,
+    "positive_total": 8,
+    "negative": 12,
+    "negative_total": 12,
+    "verification_agreement": 20,
+    "total": 20,
+    "protocol": "authored synthetic development cases"
+  },
+  "nb09": {
+    "boundary_validation": "7/7",
+    "generalization": "8/8 real Sheets API cells",
+    "qualification": "human-reviewed repair and parameter transfer"
+  },
+  "nb10": {
+    "execution": "5/5 verified API cells",
+    "qualification": "human-assisted UI and API execution, not end-to-end autonomy"
+  },
+  "nb11_4": {
+    "Qwen3-VL-4B": "7/12",
+    "GUI-Owl-1.5-4B": "9/12",
+    "MAI-UI-2B": "9/12",
+    "qualification": "small authored state-text cases, not full visual execution benchmark"
+  },
+  "nb12": {
+    "stored_skills": 3,
+    "retrieval_v3": "24/24",
+    "false_positives": 0,
+    "qualification": "development regression set, not independent blind benchmark"
+  },
+  "nb13": {
+    "mt03": {
+      "case_id": "MT03",
+      "goal_success": true,
+      "correct_parent": true,
+      "baseline_action_accuracy": 0.6,
+      "history_assisted_recovery": true,
+      "baseline_termination_failed": true,
+      "semantic_verification_passed": true,
+      "human_assisted": true,
+      "verification": {
+        "parent_selected": "SkyGlide Test Parent",
+        "matching_folder_count": 1,
+        "active_dialog": "",
+        "evidence": "The folder 'SkyGlide Notes' is visible and appears under the expanded 'SkyGlide Test Parent' folder in the bookmarks sidebar."
+      },
+      "controller_decision": "STOP_SUCCESS"
+    },
+    "mt04": {
+      "case_id": "MT04",
+      "duplicate_prevention": true,
+      "controller_decision": "STOP_ALREADY_EXISTS",
+      "execution_required": false,
+      "evaluation_mode": "Supervised real-app visual test",
+      "observed_state": {
+        "parent_selected": "SkyGlide Test Parent",
+        "matching_folder_count": 1,
+        "active_dialog": "",
+        "recommended_action": "no_action",
+        "evidence": "The folder \"SkyGlide Existing\" is already visible under the \"SkyGlide Test Parent\" folder in the Bookmark Manager, indicating the goal is satisfied."
+      }
+    },
+    "qualification": "supervised real-app visual evaluations; human-assisted execution"
+  }
+}

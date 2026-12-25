@@ -1,0 +1,288 @@
+{
+  "schema_version": "track-b-research-checkpoint-1",
+  "status": "draft_candidates_not_approved_for_autonomous_execution",
+  "skills": [
+    {
+      "skill_id": "chrome_create_bookmark_folder",
+      "version": 1,
+      "application": "Google Chrome",
+      "review_status": "pending_team_approval",
+      "digest": "ae1cc8344ee2c93bb4eaa5629bf4ba2c6bd7e4752e9fe7574d5d7ca8d71d47ca",
+      "execution_allowed": false,
+      "payload": {
+        "skill_id": "chrome_create_bookmark_folder",
+        "version": 1,
+        "skill_name": "Create a new folder in Chrome bookmarks",
+        "application": "Google Chrome",
+        "method": "Organize menu",
+        "parameters": {
+          "folder_name": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "preconditions": [
+          "Chrome Bookmark Manager is open",
+          "Bookmarks bar is the selected parent"
+        ],
+        "steps": [
+          {
+            "action": "click",
+            "semantic_target": "Organize menu",
+            "required": true,
+            "evidence_frames": [
+              89,
+              108
+            ],
+            "evidence_type": "inferred_from_transition",
+            "expected_effect": "Organize menu is visible"
+          },
+          {
+            "action": "click",
+            "semantic_target": "Add new folder",
+            "required": true,
+            "evidence_frames": [
+              108,
+              114
+            ],
+            "evidence_type": "inferred_from_transition",
+            "expected_effect": "Add folder dialog is visible"
+          },
+          {
+            "action": "fill",
+            "semantic_target": "Name input field",
+            "value": "{folder_name}",
+            "required": true,
+            "evidence_frames": [
+              114,
+              136
+            ],
+            "evidence_type": "observed_text_change",
+            "expected_effect": "Name field matches folder_name"
+          },
+          {
+            "action": "click",
+            "semantic_target": "Save",
+            "required": true,
+            "requires_approval": true,
+            "evidence_frames": [
+              136,
+              157
+            ],
+            "evidence_type": "inferred_from_transition",
+            "expected_effect": "New folder appears"
+          }
+        ],
+        "verification_conditions": [
+          "Exactly one new folder is created",
+          "Folder name matches folder_name",
+          "Folder exists inside Bookmarks bar"
+        ],
+        "provenance": {
+          "demonstrator": "Track A",
+          "model": "Qwen3-VL-4B-Instruct",
+          "video_sha256": "d4ea1cf52b10cc3c3a3f0666ef9865a0f0e315ab7fa5bd9203def87e67ca60c5",
+          "source": "Real human demonstration",
+          "human_reviewed_corrections": true
+        },
+        "review_status": "pending_team_approval",
+        "ready_for_execution": false
+      }
+    },
+    {
+      "skill_id": "sheets_conditional_formatting",
+      "version": 1,
+      "application": "Google Sheets",
+      "review_status": "pending_team_approval",
+      "digest": "8e469be092cea3417f85cdee5652199b604291335112954ef13dc7d85b2d86bc",
+      "execution_allowed": false,
+      "payload": {
+        "skill_id": "sheets_conditional_formatting",
+        "skill_name": "Apply Conditional Formatting",
+        "application": "Google Sheets",
+        "source": "Human demonstration + Qwen3-VL + human-reviewed repair",
+        "parameters": {
+          "cell_range": "string",
+          "threshold": "number",
+          "comparison_operator": "string"
+        },
+        "demo_values": {
+          "cell_range": "B2:B8",
+          "threshold": 500,
+          "comparison_operator": ">"
+        },
+        "preconditions": [
+          "Editable spreadsheet is open",
+          "Target range contains numerical data"
+        ],
+        "steps": [
+          {
+            "action": "select_range",
+            "value": "{cell_range}",
+            "frames": [
+              0,
+              1
+            ]
+          },
+          {
+            "action": "click",
+            "target": "Format menu",
+            "frames": [
+              2,
+              3
+            ]
+          },
+          {
+            "action": "click",
+            "target": "Conditional formatting",
+            "frames": [
+              5,
+              6
+            ]
+          },
+          {
+            "action": "select_condition",
+            "value": "{comparison_operator}",
+            "frames": [
+              7,
+              10
+            ]
+          },
+          {
+            "action": "type",
+            "target": "Threshold input",
+            "value": "{threshold}",
+            "frames": [
+              11,
+              12
+            ]
+          },
+          {
+            "action": "click",
+            "target": "Done",
+            "frames": [
+              13,
+              14
+            ]
+          },
+          {
+            "action": "verify",
+            "target": "Highlighted cells",
+            "frames": [
+              15
+            ]
+          }
+        ],
+        "expected_effects": [
+          "Conditional formatting rule is saved",
+          "Matching cells are highlighted"
+        ],
+        "verification": {
+          "matched_cells": 7,
+          "total_cells": 7,
+          "passed": true
+        },
+        "boundary_test_highlighted_values": [
+          850,
+          650,
+          900,
+          501,
+          720
+        ],
+        "ready_for_execution": false,
+        "independent_evaluation": "pending"
+      }
+    },
+    {
+      "skill_id": "sheets_create_dropdown",
+      "version": 1,
+      "application": "Google Sheets",
+      "review_status": "unreviewed_model_output",
+      "digest": "0bfae50bfce2c805f065245441cdc178d726f677b9c312418922cdbfd7654b12",
+      "execution_allowed": false,
+      "payload": {
+        "skill_name": "Apply dropdown list to a range of cells",
+        "application": "Google Sheets",
+        "description": "Create a dropdown list for a range of cells using the Data Validation feature.",
+        "parameters": [
+          {
+            "name": "range",
+            "type": "string",
+            "observed_value": "B2:B5"
+          },
+          {
+            "name": "options",
+            "type": "array",
+            "observed_value": [
+              "Pending",
+              "In Progress",
+              "Done"
+            ]
+          }
+        ],
+        "preconditions": [
+          "The user has selected a range of cells (e.g., B2:B5)."
+        ],
+        "steps": [
+          {
+            "action": "click",
+            "semantic_target": "Data Validation button",
+            "parameter": "none",
+            "evidence_frames": [
+              "Frame 2"
+            ]
+          },
+          {
+            "action": "click",
+            "semantic_target": "Data Validation dropdown",
+            "parameter": "none",
+            "evidence_frames": [
+              "Frame 3"
+            ]
+          },
+          {
+            "action": "type",
+            "semantic_target": "Dropdown field",
+            "parameter": "Pending",
+            "evidence_frames": [
+              "Frame 6"
+            ]
+          },
+          {
+            "action": "type",
+            "semantic_target": "Dropdown field",
+            "parameter": "In Progress",
+            "evidence_frames": [
+              "Frame 8"
+            ]
+          },
+          {
+            "action": "type",
+            "semantic_target": "Dropdown field",
+            "parameter": "Done",
+            "evidence_frames": [
+              "Frame 11"
+            ]
+          },
+          {
+            "action": "click",
+            "semantic_target": "Apply button",
+            "parameter": "none",
+            "evidence_frames": [
+              "Frame 12"
+            ]
+          }
+        ],
+        "expected_effects": [
+          "A dropdown list appears in the selected range of cells (B2:B5)."
+        ],
+        "verification_conditions": [
+          "The dropdown list should be visible in the selected cells."
+        ],
+        "uncertainties": [
+          "The exact sequence of actions may vary depending on the user's interface preferences."
+        ]
+      }
+    }
+  ]
+}
