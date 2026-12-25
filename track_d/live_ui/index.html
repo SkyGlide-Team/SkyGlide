@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyGlide D — محادثة حية</title>
+<style>
+body{font:18px system-ui;max-width:760px;margin:40px auto;padding:0 18px;background:#f4f7fa;color:#12283d}
+main{background:white;padding:26px;border-radius:16px}button{font:inherit;padding:10px 16px;margin:5px;border:0;border-radius:8px;background:#1d557b;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}#stop,#revoke-screen{background:#aa2737}#log{white-space:pre-wrap;background:#edf3f7;padding:14px;min-height:130px;border-radius:8px}label{display:block;margin:12px 0}small{display:block;color:#456}#raw-preview,#safe-preview{display:block;max-width:640px;width:100%;background:#000}</style>
+<main><h1>SkyGlide · مسار D</h1>
+<p><a href="http://127.0.0.1:8766/control">فتح التحكم المحلي (STOP والموافقة)</a></p>
+<p>محادثة Gemini Live. الصوت يُرسل إلى Google أثناء الجلسة بعد موافقتك.</p>
+<label>النموذج: <select id="model"><option value="gemini-live-1">Gemini Live 1 · العربية والأوامر</option><option value="gemini-live-duplex-1">Gemini Live Duplex 1 · المحادثة المتداخلة</option></select></label>
+<label><input id="cloud-consent" type="checkbox"> أوافق على إرسال صوت المايك إلى Google خلال هذه الجلسة</label>
+<label><input id="screen" type="checkbox"> أريد مشاركة نافذة تجريبية</label>
+<section id="screen-gate" hidden>
+<p>اختاري نافذة تحتوي بيانات تجريبية فقط. تظهر أولًا في معاينة محلية قبل إرسالها إلى Gemini.</p>
+<button id="choose-window">اختيار نافذة للمعاينة</button>
+<video id="raw-preview" autoplay muted playsinline></video>
+<label><input id="screen-consent" type="checkbox"> راجعتُ النافذة التجريبية وأوافق على إرسالها إلى Google</label>
+<button id="confirm-screen">اعتماد النافذة</button><button id="revoke-screen">إيقاف مشاركة النافذة</button>
+<p id="gate-status" aria-live="polite">اختاري نافذة تجريبية أولًا.</p>
+<small>معاينة ما سيصل إلى Gemini:</small><video id="safe-preview" autoplay muted playsinline></video>
+</section>
+<button id="start">بدء المحادثة</button><button id="input-start" hidden disabled>سأتكلم الآن</button><button id="stop" disabled>وقف وإنهاء الجلسة</button>
+<p id="status">غير متصل</p><audio id="reply" autoplay></audio>
+<h2>النص المباشر</h2><div id="log" aria-live="polite"></div>
+<h2>رسائل D الجاهزة لـ C</h2><div id="intents" aria-live="polite"></div>
+<small>هذه واجهة عرض صوتية. مشاركة النافذة التجريبية لا تتضمن إخفاءً تلقائيًا للبيانات الحساسة. استخدمي التحكم المحلي للتنفيذ المتصل بالـ Host الفعلي عند ربطه.</small>
+</main><script type="module" src="/app.js"></script></html>

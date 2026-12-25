@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-control-token" content="%%LOCAL_TOKEN%%">
+<title>SkyGlide · التحكم المحلي</title>
+<style>
+body{font:18px system-ui;max-width:700px;margin:40px auto;padding:0 18px;background:#f4f7fa;color:#12283d}main{background:white;padding:26px;border-radius:16px}button{font:inherit;padding:10px 16px;margin:5px;border:0;border-radius:8px;background:#1d557b;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}#stop,#deny{background:#aa2737}#state,#result{white-space:pre-wrap}dt{font-weight:600}dd{margin:4px 0 12px}
+</style>
+<main>
+<h1>أثير · التحكم المحلي</h1>
+<p>التحكم في Host الفعلي، دون اتصال بخدمة صوتية أو إرسال شاشة.</p>
+<p id="state" role="status">جارٍ التحقق من الاتصال…</p>
+<button id="stop" disabled>STOP — إيقاف التنفيذ</button>
+<p id="result" role="alert"></p>
+<section id="proposal" hidden>
+<h2>طلب موافقة على إجراء</h2>
+<dl id="details"></dl>
+<button id="approve" disabled>أوافق على هذا الإجراء</button>
+<button id="deny">رفض</button>
+</section>
+<p><a href="http://127.0.0.1:8765/" rel="noreferrer">واجهة المحادثة التجريبية (منفصلة)</a></p>
+</main>
+<script type="module" src="/control.js"></script>
+</html>
