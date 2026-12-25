@@ -1,0 +1,53 @@
+{
+  "source": "A supplied SkyGlide-AC-Reports.zip; RuntimeDriver, not EventHost",
+  "reported_c_commits": {
+    "baseline": "6c54f2c",
+    "event-driven": "e10b302"
+  },
+  "reports": [
+    {
+      "report": "baseline/ac_mock.json",
+      "passed": true,
+      "mode": "mock",
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "save_starts": 1,
+      "stale_approval_rejected": true,
+      "stale_action_rejected": true,
+      "final_task_status": "completed"
+    },
+    {
+      "report": "baseline/ac_windows.json",
+      "passed": true,
+      "mode": "windows_sandbox",
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "save_starts": 1,
+      "stale_approval_rejected": true,
+      "stale_action_rejected": true,
+      "final_task_status": "completed"
+    },
+    {
+      "report": "event-driven/ac_mock.json",
+      "passed": true,
+      "mode": "mock",
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "save_starts": 1,
+      "stale_approval_rejected": true,
+      "stale_action_rejected": true,
+      "final_task_status": "completed"
+    },
+    {
+      "report": "event-driven/ac_windows.json",
+      "passed": true,
+      "mode": "windows_sandbox",
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "save_starts": 1,
+      "stale_approval_rejected": true,
+      "stale_action_rejected": true,
+      "final_task_status": "completed"
+    }
+  ]
+}
