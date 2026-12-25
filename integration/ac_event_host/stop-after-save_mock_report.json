@@ -1,0 +1,416 @@
+{
+  "mode": "mock",
+  "synthetic_test_inputs": true,
+  "skill_source": "existing pre_save_correction fixture; not video-derived",
+  "contract_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
+  "events": [
+    {
+      "type": "start",
+      "action_id": "act_b74787af116d4672a76eca4cbfef1b0a",
+      "op": "open_organize",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_b74787af116d4672a76eca4cbfef1b0a",
+      "status": "success",
+      "observation_id": "obs_239f9c01e0b242808efd5b196a9e65ac",
+      "predicates": [
+        "menu_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_77497709772c42d785ca899e951e7e8e",
+      "op": "choose_add_folder",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_77497709772c42d785ca899e951e7e8e",
+      "status": "success",
+      "observation_id": "obs_6e9a2bdf9346437d8685200bcbda992a",
+      "predicates": [
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_399a7990ad9d449ea3aacac199ddcf0e",
+      "op": "fill_name",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_399a7990ad9d449ea3aacac199ddcf0e",
+      "status": "success",
+      "observation_id": "obs_907b06b5f66240c1aa797f583fccaf61",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "stale_rejected",
+      "approval": true,
+      "action": true,
+      "old_intent_revision": 1
+    },
+    {
+      "type": "start",
+      "action_id": "act_d834271bac064b2785da7fd73e0cd658",
+      "op": "fill_name",
+      "revision": 2,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_d834271bac064b2785da7fd73e0cd658",
+      "status": "success",
+      "observation_id": "obs_761a895f6b3a4b0d8e3fd298159db5eb",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_360e49c572184a21ad5e84ef4c1e0304",
+      "op": "save",
+      "revision": 2,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_360e49c572184a21ad5e84ef4c1e0304",
+      "status": "success",
+      "observation_id": "obs_0491f5c9a5c74df198ac5231e0d2827b",
+      "predicates": [
+        "folder_exact_name"
+      ]
+    }
+  ],
+  "passed": true,
+  "llm_inference": false,
+  "d_integration": false,
+  "approved_test_skill": "a89335069c5a465af727b3bdcc933f9d5763a4a73440477fa5a6d1a3e3cc729f",
+  "scenario": "stop-after-save",
+  "scheduler": "EventHost",
+  "router": "instant_symbolic",
+  "router_traces": [
+    {
+      "route": "symbolic",
+      "candidates": 1,
+      "duration_ns": 176962,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 2,
+      "duration_ns": 131334,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 2,
+      "duration_ns": 147208,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 3,
+      "duration_ns": 127208,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 2,
+      "duration_ns": 145455,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 3,
+      "duration_ns": 121760,
+      "fallback": false,
+      "selected_index": null
+    }
+  ],
+  "host_history": [
+    {
+      "sequence": 1,
+      "elapsed_ns": 542136,
+      "kind": "state_changed",
+      "input_epoch": 0,
+      "intent_revision": 0,
+      "plan_revision": 0
+    },
+    {
+      "sequence": 2,
+      "elapsed_ns": 630512,
+      "kind": "input_onset",
+      "input_epoch": 1,
+      "intent_revision": 0,
+      "plan_revision": 1
+    },
+    {
+      "sequence": 3,
+      "elapsed_ns": 3244731,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 0,
+      "plan_revision": 1
+    },
+    {
+      "sequence": 4,
+      "elapsed_ns": 4725470,
+      "kind": "intent_accepted",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 2
+    },
+    {
+      "sequence": 5,
+      "elapsed_ns": 6530248,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 3
+    },
+    {
+      "sequence": 6,
+      "elapsed_ns": 14763459,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 5
+    },
+    {
+      "sequence": 7,
+      "elapsed_ns": 14795456,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 5
+    },
+    {
+      "sequence": 8,
+      "elapsed_ns": 42657805,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 6
+    },
+    {
+      "sequence": 9,
+      "elapsed_ns": 53313596,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 8
+    },
+    {
+      "sequence": 10,
+      "elapsed_ns": 56800421,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 9
+    },
+    {
+      "sequence": 11,
+      "elapsed_ns": 63368590,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 11
+    },
+    {
+      "sequence": 12,
+      "elapsed_ns": 63422089,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 11
+    },
+    {
+      "sequence": 13,
+      "elapsed_ns": 91600976,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 12
+    },
+    {
+      "sequence": 14,
+      "elapsed_ns": 94129293,
+      "kind": "approval_required",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 13
+    },
+    {
+      "sequence": 15,
+      "elapsed_ns": 109137925,
+      "kind": "input_onset",
+      "input_epoch": 2,
+      "intent_revision": 1,
+      "plan_revision": 14
+    },
+    {
+      "sequence": 16,
+      "elapsed_ns": 110575725,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 1,
+      "plan_revision": 14
+    },
+    {
+      "sequence": 17,
+      "elapsed_ns": 111876504,
+      "kind": "intent_accepted",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 15
+    },
+    {
+      "sequence": 18,
+      "elapsed_ns": 114182683,
+      "kind": "approval_rejected",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 15
+    },
+    {
+      "sequence": 19,
+      "elapsed_ns": 116436550,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 16
+    },
+    {
+      "sequence": 20,
+      "elapsed_ns": 128170405,
+      "kind": "action_started",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 18
+    },
+    {
+      "sequence": 21,
+      "elapsed_ns": 131807212,
+      "kind": "effect_verified",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 19
+    },
+    {
+      "sequence": 22,
+      "elapsed_ns": 135733776,
+      "kind": "approval_required",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 20
+    },
+    {
+      "sequence": 23,
+      "elapsed_ns": 140708485,
+      "kind": "approval_accepted",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 20
+    },
+    {
+      "sequence": 24,
+      "elapsed_ns": 149401901,
+      "kind": "action_started",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 21
+    },
+    {
+      "sequence": 25,
+      "elapsed_ns": 152545769,
+      "kind": "effect_verified",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 22
+    },
+    {
+      "sequence": 26,
+      "elapsed_ns": 168336768,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 27,
+      "elapsed_ns": 169998945,
+      "kind": "approval_rejected",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 28,
+      "elapsed_ns": 171714461,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 29,
+      "elapsed_ns": 171733108,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    }
+  ],
+  "old_approval_held_not_submitted": true,
+  "verified_before_stop": {
+    "task_status": "completed",
+    "new_folder_count": 1,
+    "old_folder_count": 0,
+    "actual_save_starts": 1
+  },
+  "local_stop": {
+    "gate_closed": true,
+    "action_id": null,
+    "runtime_request": "not_needed",
+    "requires_reconciliation": false
+  },
+  "status_after_stop": "cancelled",
+  "approval_rejected_after_stop": true,
+  "action_rejected_after_stop": true,
+  "wire_status_after_stop": "cancelled",
+  "new_folder_count": 1,
+  "old_folder_count": 0,
+  "actual_save_starts": 1,
+  "final_task_status": "completed",
+  "host_closed_cleanly": true,
+  "unreconciled": false,
+  "validation_provenance": {
+    "mode": "local software mock",
+    "a_source_commit": "60624726314d6cfb0ffa71c97f42488688f13514",
+    "c_core_commit": "bfd53d948f3e2d17d2c24b59575b9015f068fb13",
+    "repeated_runs_passed": 5,
+    "repeated_runs_total": 5
+  }
+}

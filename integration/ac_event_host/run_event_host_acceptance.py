@@ -100,6 +100,8 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mock", action="store_true")
     mode.add_argument("--windows-sandbox", action="store_true")
+    parser.add_argument("--scenario", choices=("correction","stop-before-save","stop-after-save"),
+                        default="correction")
     parser.add_argument("--report", type=Path, default=Path("ac_event_host_result.json"))
     parser.add_argument("--focus-wait", type=float, default=4.0)
     args = parser.parse_args()
@@ -133,7 +135,7 @@ def main():
     else:
         print("Use a disposable Chrome test profile, English Bookmark Manager (chrome://bookmarks),")
         print("with Bookmarks bar selected. Do not use real company or personal bookmarks.")
-        print("The test creates exactly one synthetic folder after separate explicit approval.")
+        print("The test creates at most one synthetic folder after separate explicit approval.")
         print("Reviewed test skill:", json.dumps(skill["steps"], ensure_ascii=False))
         require(input("Type TEST to authorize this isolated acceptance run: ").strip() == "TEST",
                 "Operator did not authorize test")
@@ -153,7 +155,7 @@ def main():
               "skill_source": "existing pre_save_correction fixture; not video-derived",
               "contract_sha256": contract.digest, "events": [], "passed": False,
               "llm_inference": False, "d_integration": False, "approved_test_skill": profile.digest,
-              "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
+              "scenario": args.scenario, "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
               "host_history": [], "old_approval_held_not_submitted": True}
     port = None
     driver = None
@@ -268,27 +270,82 @@ def main():
         fresh = next_save_or_done()
         require(fresh is not None and fresh["intent_revision"] > old["intent_revision"] and
                 fresh["action_id"] != old["action_id"], "No new Save under corrected revision")
-        if not args.mock:
-            print("Switch to terminal. Review final name:", revised)
-            require(input("Type SAVE to commit only the corrected test folder: ").strip()=="SAVE",
-                    "Final save approval refused")
-        focus_again()
-        require(host.approve(decision(fresh)), "New approval expired or rejected")
-        require(next_save_or_done() is None, "Unexpected extra Save proposal")
-        state = session.state()
-        require(state and state["status"]=="completed", "C did not report completion")
-        end = backend.read()
-        new_count, old_count = end.folder_names.count(revised), end.folder_names.count(original)
-        saves = sum(e.get("type")=="start" and e.get("op")=="save" and e.get("started") is True
-                    for e in report["events"])
+        def save_starts():
+            return sum(e.get("type")=="start" and e.get("op")=="save" and e.get("started") is True
+                       for e in report["events"])
+
+        def artifact_counts():
+            end = backend.read()
+            return end.folder_names.count(revised), end.folder_names.count(original)
+
+        def operator_stop():
+            # Trusted local acceptance control; D's UI will call the same
+            # EventHost method, never route emergency stop through an LLM.
+            if not args.mock:
+                print("Switch to terminal. Type STOP to trigger the local control.")
+                require(input("STOP: ").strip()=="STOP", "STOP not confirmed")
+            receipt = host.stop()
+            report["local_stop"] = asdict(receipt)
+            report["status_after_stop"] = host.view().status
+            require(receipt.gate_closed and not receipt.requires_reconciliation,
+                    "Expected settled STOP; preserve any in-flight effect for reconciliation")
+            require(host.view().approval_proposal is None, "Approval survived STOP")
+
+        if args.scenario == "stop-before-save":
+            # Deliberately never submit the new approval before STOP.
+            saved_decision = decision(fresh)
+            operator_stop()
+            require(not host.approve(saved_decision), "Pending approval accepted after STOP")
+            require(not session.dispatch(fresh, authorize_and_start=must_not_start),
+                    "Pending action dispatched after STOP")
+            report["approval_rejected_after_stop"] = True
+            report["action_rejected_after_stop"] = True
+            focus_again()
+            new_count, old_count = artifact_counts()
+            saves = save_starts()
+            state = session.state()
+            require(state and state["status"]=="cancelled", "STOP did not cancel pending task")
+            require(new_count==0 and old_count==0 and saves==0, "STOP before Save failed")
+        else:
+            if not args.mock:
+                print("Switch to terminal. Review final name:", revised)
+                require(input("Type SAVE to commit only the corrected test folder: ").strip()=="SAVE",
+                        "Final save approval refused")
+            focus_again()
+            fresh_decision = decision(fresh)
+            require(host.approve(fresh_decision), "New approval expired or rejected")
+            require(next_save_or_done() is None, "Unexpected extra Save proposal")
+            state = session.state()
+            require(state and state["status"]=="completed", "C did not report completion")
+            new_count, old_count = artifact_counts()
+            saves = save_starts()
+            require(new_count==1 and old_count==0 and saves==1,
+                    "Independent artifact/count oracle failed")
+            if args.scenario == "stop-after-save":
+                report["verified_before_stop"] = {
+                    "task_status":state["status"], "new_folder_count":new_count,
+                    "old_folder_count":old_count, "actual_save_starts":saves}
+                operator_stop()
+                require(not host.approve(fresh_decision), "Consumed approval accepted after STOP")
+                require(not session.dispatch(fresh, authorize_and_start=must_not_start),
+                        "Consumed action dispatched after STOP")
+                report["approval_rejected_after_stop"] = True
+                report["action_rejected_after_stop"] = True
+                focus_again()
+                new_count, old_count = artifact_counts()
+                saves = save_starts()
+                require(new_count==1 and old_count==0 and saves==1, "STOP lost or repeated committed effect")
+                # A post-commit STOP may mark the execution gate cancelled.
+                # Keep the verified effect and completed-before-STOP state.
+                report["wire_status_after_stop"] = session.state()["status"]
         report.update(new_folder_count=new_count, old_folder_count=old_count, actual_save_starts=saves,
                       final_task_status=state["status"])
-        require(new_count==1 and old_count==0 and saves==1, "Independent artifact/count oracle failed")
         require(report["router_traces"], "Router was not used")
         require(all(e["thread"] == "skyglide-c-task" for e in report["events"]
                     if e["type"]=="start"), "Action start outside EventHost worker")
         report["passed"] = True
-        print("PASS:", report["mode"], "old=0, new=1, exactly one Save")
+        print("PASS:", report["mode"], args.scenario,
+              "old=",old_count,"new=",new_count,"Save starts=",saves)
     except BaseException as exc:
         report["error"] = f"{type(exc).__name__}: {exc}"
         if host is not None:

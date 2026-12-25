@@ -1,0 +1,65 @@
+{
+  "source": "A supplied SkyGlide-AC-EventHost-Reports.zip; reviewed, not rerun on Windows by C",
+  "a_commit": "60624726314d6cfb0ffa71c97f42488688f13514",
+  "c_commit": "bfd53d9",
+  "independent_bookmark_counts_reported_by_A": {
+    "original": 0,
+    "corrected": 1
+  },
+  "reports": [
+    {
+      "file": "ac_event_mock.json",
+      "sha256": "8d87e49c951260bc10dd7fe68305039e91d045f34de9c829652ebef42ec4d4f2",
+      "mode": "mock",
+      "passed": true,
+      "scheduler": "EventHost",
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic"
+      ],
+      "save_starts": 1,
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "stale_rejected": {
+        "type": "stale_rejected",
+        "approval": true,
+        "action": true,
+        "old_intent_revision": 1
+      },
+      "final_task_status": "completed",
+      "host_closed_cleanly": true,
+      "unreconciled": false
+    },
+    {
+      "file": "ac_event_windows.json",
+      "sha256": "2410933e4a907116a95950472de0d1b52bbc1fa16b91cf08be776ace7499edb6",
+      "mode": "windows_sandbox",
+      "passed": true,
+      "scheduler": "EventHost",
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic"
+      ],
+      "save_starts": 1,
+      "old_folder_count": 0,
+      "new_folder_count": 1,
+      "stale_rejected": {
+        "type": "stale_rejected",
+        "approval": true,
+        "action": true,
+        "old_intent_revision": 1
+      },
+      "final_task_status": "completed",
+      "host_closed_cleanly": true,
+      "unreconciled": false
+    }
+  ]
+}

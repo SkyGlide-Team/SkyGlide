@@ -33,3 +33,39 @@ Send both JSON reports, A/C commit hashes, and independently checked exact count
 
 ## Local validation
 The C workspace ran 149 existing C software tests and ten repeated runs of this runner using the actual A MockBookmarks/FolderRuntime/RuntimePort source from A commit 60624726314d6cfb0ffa71c97f42488688f13514. All ten passed with 60 symbolic router traces total. No native Windows run was performed here. Sample JSON is from one local mock run. Prior Windows results are summarized separately, not attributed to EventHost.
+
+## Local STOP acceptance — A/C first, D UI next
+
+The previous `correction` scenario is still the default. A reported both native Windows and mock passes for A `6062472` + C `bfd53d9`; see `native_event_host_summary.json` (summary of supplied reports, not a new local Windows run).
+
+With the updated C worktree, run these separately on A's existing Windows checkout and venv:
+
+```powershell
+$runner = "../SkyGlide-C-Event/integration/ac_event_host/run_event_host_acceptance.py"
+.\.venv\Scripts\python.exe -X utf8 $runner --a-root . --c-root ../SkyGlide-C-Event --mock --scenario stop-before-save --report stop_before_mock.json
+.\.venv\Scripts\python.exe -X utf8 $runner --a-root . --c-root ../SkyGlide-C-Event --mock --scenario stop-after-save --report stop_after_mock.json
+.\.venv\Scripts\python.exe -X utf8 $runner --a-root . --c-root ../SkyGlide-C-Event --windows-sandbox --scenario stop-before-save --report stop_before_windows.json
+.\.venv\Scripts\python.exe -X utf8 $runner --a-root . --c-root ../SkyGlide-C-Event --windows-sandbox --scenario stop-after-save --report stop_after_windows.json
+```
+
+Use a new isolated test window/profile or reset the test view between scenarios (before-save STOP deliberately leaves the uncommitted dialog unchanged, not dismissed by an unauthorized action). Both use the same correction path. In stop-before-save, type STOP at the pending final approval (no SAVE); in stop-after-save, explicitly type SAVE, wait for the verified result, then type STOP. Return to the approved Chrome window when prompted.
+
+| Scenario | Save starts | Original count | Corrected count | Evidence |
+|---|---:|---:|---:|---|
+| STOP before approval/Save | 0 | 0 | 0 | Stop receipt, cancelled status, stale approval/action rejected |
+| STOP after verified Save | 1 | 0 | 1 | Completed before STOP, same artifact after STOP, consumed approval/action rejected |
+
+Both must report `host_closed_cleanly=true`, `unreconciled=false`. Verify bookmark counts independently using the unique synthetic names. The terminal STOP is an acceptance-only stand-in, not D's actual button.
+
+### D integration boundary
+
+Connect the authenticated local STOP control directly to the existing task's `EventHost.stop()` (no LLM, no new IntentUpdate, no external process kill). Use the very same host instance used by A/C. On long synchronous native calls, do not freeze the UI thread; dispatch the trusted callback via the application's control worker, **not** the planner queue. Keep the host alive for result reconciliation. Never automatically retry Save.
+
+- `receipt.gate_closed`: new proposals blocked; invalidate pending approval UI.
+- `receipt.requires_reconciliation`: an already started action still needs real result; show **Stopping / reconciling**, not "rolled back".
+- If the effect was already verified, retain the confirmed result independently of execution gate state. Current C wire may read `cancelled` after STOP even when prior task state was `completed`; do not tell the user that the saved folder was removed. UI can show "تم الحفظ قبل الإيقاف".
+- D's local button must actually invoke the host callback in the shared process or authenticated local control path. Do not represent the CLI test as D integration. Test in-flight STOP separately from these before/after-settled scenarios; existing C software interruption tests do not establish physical Windows timing.
+
+No changes to v0.3 or A/D source. Send A/C/D commit hashes, four reports and independent artifact counts, then repeat the two native scenarios with D's actual local button. Do not send raw enterprise bookmarks.
+
+Local validation of this update: default correction still passed; five repeats of each STOP scenario (10/10), all 149 C tests passed. Sample STOP reports are generated with the actual A software mock at 6062472, not native or D UI evidence. No native STOP run was performed by C.
