@@ -1,0 +1,46 @@
+{
+  "protocol_version": "D-independent-text-v1",
+  "dataset_sha256": "aef3f902c6ee743a94d143d452c3efe982a08e1c7421cf0f477eb8e052e0b612",
+  "rows": 100,
+  "language_counts": {
+    "en": 20,
+    "ar": 20,
+    "mul": 20,
+    "ar-SA": 40
+  },
+  "skill_counts": {
+    "bookmarks.search": 16,
+    "bookmarks.add_bookmark": 16,
+    "files.create_folder": 16,
+    "UNKNOWN": 20,
+    "bookmarks.create_folder": 16,
+    "files.find_file": 16
+  },
+  "decision_counts": {
+    "clarify": 40,
+    "resolved": 60
+  },
+  "parameters": {
+    "bookmarks.create_folder": [
+      "folder_name"
+    ],
+    "bookmarks.add_bookmark": [
+      "bookmark_name",
+      "url"
+    ],
+    "bookmarks.search": [
+      "query"
+    ],
+    "files.create_folder": [
+      "folder_name"
+    ],
+    "files.find_file": [
+      "filename"
+    ]
+  },
+  "audited_B_commit": "5fa514b3d32c8d318861d51e778fb5c2cd55399a",
+  "audited_C_commit": "e10b302d1bf8aa6514d373b88f96686b04034b9f",
+  "audited_C_catalog_sha256": "1c9bc42546fbe60e2d552e097da2786ec5c1c9118f3e5c53336039fb06a07dc4",
+  "status": "dataset_committed_by_hash_only; team_model_freeze_pending; no inference results",
+  "notes": "Public commitment contains no test prompts or per-case answers. Audited source commits are not a model freeze."
+}
