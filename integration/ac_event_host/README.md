@@ -69,3 +69,47 @@ Connect the authenticated local STOP control directly to the existing task's `Ev
 No changes to v0.3 or A/D source. Send A/C/D commit hashes, four reports and independent artifact counts, then repeat the two native scenarios with D's actual local button. Do not send raw enterprise bookmarks.
 
 Local validation of this update: default correction still passed; five repeats of each STOP scenario (10/10), all 149 C tests passed. Sample STOP reports are generated with the actual A software mock at 6062472, not native or D UI evidence. No native STOP run was performed by C.
+
+## macOS native A/C acceptance (new runner mode)
+
+Track A now provides a native AX backend; this mode uses exactly that backend and the same C
+EventHost, RuntimeDriver, and v0.3 contract as the Windows acceptance. There is no
+second planner, new Mac executor, or change to A/B/D. First run the correction scenario.
+This is native execution with a reviewed fixture, **not** video-learning or live voice acceptance.
+
+From a separate checkout of the latest A branch (not main), with Chrome installed in
+`/Applications` and Python 3.11+:
+
+```sh
+git fetch origin track-a/localdive-integration track-c/event-driven-brain
+git worktree add --detach ../SkyGlide-C-Event origin/track-c/event-driven-brain
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ./vendor/localdive
+.venv/bin/python -m pip install -r requirements.txt 'pydantic>=2,<3' 'jsonschema>=4,<5'
+.venv/bin/python ../SkyGlide-C-Event/integration/ac_event_host/run_event_host_acceptance.py --a-root . --c-root ../SkyGlide-C-Event --macos-sandbox --report ac_event_macos.json --focus-wait 8
+```
+
+If a C worktree already exists, use it instead of creating another; ensure it is current.
+Grant Accessibility to the terminal/Python host under System Settings > Privacy & Security >
+Accessibility; this path reads AX, not the screen recorder. Make sure Chrome's interface is
+English. Screen Recording permission is only needed for A's separate video recording path
+(or if macOS shows a permission prompt for the selected window's metadata).
+The runner launches a new Chrome process with a unique temporary profile and checks foreground PID
+and window ID before actions; A independently scopes its AX execution. It will refuse to use the
+existing personal Chrome. No web navigation other than local Bookmark Manager is intended; this is
+not an enforced network sandbox. Keep company accounts/data out of the isolated profile.
+
+Type TEST, select Bookmarks bar in the **new** Chrome window, then follow the HOLD and SAVE
+instructions above. The runner waits for independent persisted evidence in the new profile's
+`Default/Bookmarks` file. It counts exact direct-child folders only, not URLs or nested folders.
+Expect one corrected folder, zero original, one Save. A missing or malformed file is not a pass.
+The temporary profile is retained so the operator can independently inspect it; close its window
+manually on completion. Do not retry a failed or uncertain Save. For the STOP-before/after cases,
+repeat in separate fresh profiles using `--scenario stop-before-save` or
+`--scenario stop-after-save` and distinct report paths. If a blank profile does not write a
+Bookmarks file, the before-Save file oracle remains inconclusive and the run fails closed; use
+the native counts and report the missing evidence rather than claim a pass.
+
+Send the JSON report, A/C revisions (`git rev-parse HEAD` in each worktree), and any errors.
+The Mac-native path must be verified on actual macOS. Linux software tests only establish
+the file-oracle behavior and unchanged mock acceptance, not AX compatibility or GUI success.

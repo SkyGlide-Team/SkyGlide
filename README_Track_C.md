@@ -1,5 +1,14 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
+## Current integration checkpoint — 25 Dec 2026
+
+- **A/C:** Track A reported native Windows Chrome correction success with EventHost C `bfd53d9` and A `6062472`; one corrected folder, zero original, one Save. This is fixture-based native acceptance, not B/D/model integration.
+- **macOS:** Same C runner now supports A's native Mac AX backend using a fresh Chrome profile, exact process/window scope and independent persisted Bookmarks verification. [Run instructions](integration/ac_event_host/README.md#macos-native-ac-acceptance-new-runner-mode). Software suite: **153/153**; three mock scenarios passed. Native macOS execution is pending.
+- **A/D:** Repeat local STOP before/after Save on native desktop, then connect D's actual trusted local control to the same EventHost. Do not retry an uncertain Save.
+- **B:** Need reviewed real-video skill, evidence, and runtime capability mapping for Learn-by-Watching acceptance.
+- **Model selection:** Keep the model independent of the shared brain. GUI grounding and neural decision comparisons must use actual completed inference evidence; no winner frozen from incomplete results.
+
+
 ## Track C development branch — Event-driven Brain (24 Dec 2026)
 
 This branch is an opt-in C-only extension, not a new integration contract. See [Event-driven Brain — implementation, interfaces and evidence](docs/track_c/EVENT_DRIVEN_BRAIN.md). Existing A/B/D handoffs remain unchanged. The frozen baseline is `6c54f2c4320e87862792821fa24d9ede55d41e8a`. The event host and bounded metadata history passed 8 new software tests; the local suite corresponding to the base files plus this change passed 141 tests. No real desktop/model benchmark was performed here. Neural routing and streaming inference remain subsequent work.

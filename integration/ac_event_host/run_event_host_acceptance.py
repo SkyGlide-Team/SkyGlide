@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import time
 from uuid import uuid4
@@ -93,6 +94,76 @@ def foreground_hwnd():
     return int(api.GetForegroundWindow() or 0)
 
 
+
+class MacSandbox:
+    """Own a new Chrome process and profile; never authorize existing Chrome."""
+
+    def __init__(self):
+        self.process = None
+        self.profile = None
+        self.window_id = None
+
+    def launch(self):
+        chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+        require(chrome.is_file(), "Install Google Chrome in /Applications first")
+        from ApplicationServices import AXIsProcessTrusted
+        require(AXIsProcessTrusted(), "Grant Accessibility to the trusted terminal/Python host first")
+        self.profile = Path(tempfile.mkdtemp(prefix="skyglide-ac-chrome-"))
+        self.process = subprocess.Popen(
+            [str(chrome), f"--user-data-dir={self.profile}", "--no-first-run",
+             "--no-default-browser-check", "--disable-sync", "--disable-background-networking",
+             "--force-renderer-accessibility", "--lang=en-US", "--new-window",
+             "chrome://bookmarks/"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        print("Disposable Chrome profile:", self.profile, flush=True)
+        print("Select Bookmarks bar in the NEW Chrome window; keep it foreground.", flush=True)
+        deadline = time.monotonic() + 25
+        while time.monotonic() < deadline:
+            require(self.process.poll() is None, "Isolated Chrome process exited")
+            current = self.foreground()
+            if current is not None:
+                self.window_id = current
+                return current
+            time.sleep(.25)
+        raise RuntimeError("Could not find foreground window of the isolated Chrome process")
+
+    def foreground(self):
+        from localdive.perception.macos import MacWindows
+        require(self.process is not None and self.process.poll() is None,
+                "Isolated Chrome process is no longer alive")
+        windows = [w for w, _ in MacWindows().read()
+                   if w.focused and w.pid == self.process.pid and
+                   w.app.casefold() == "google chrome"]
+        return windows[0].id if len(windows) == 1 else None
+
+    def file_counts(self, revised, original, expected, timeout=15):
+        # Independent of both the planner's facts and A's AX read. Chrome
+        # may delay its atomic Bookmarks file writes, so wait for persistence.
+        deadline = time.monotonic() + timeout
+        last = None
+        while time.monotonic() < deadline:
+            try:
+                last = bookmark_file_counts(self.profile / "Default" / "Bookmarks",
+                                            revised, original)
+                if last == expected:
+                    return last
+            except (FileNotFoundError, json.JSONDecodeError):
+                pass
+            time.sleep(.25)
+        raise RuntimeError(f"Independent Chrome Bookmarks file mismatch/missing: {last!r}")
+
+
+def bookmark_file_counts(path, revised, original):
+    """Only exact direct-child folders under Bookmarks bar count as evidence."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    bar = data["roots"]["bookmark_bar"]
+    require(bar.get("type") == "folder" and isinstance(bar.get("children"), list),
+            "Unexpected Chrome bookmark root")
+    names = [node.get("name") for node in bar["children"] if node.get("type") == "folder"]
+    return names.count(revised), names.count(original)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a-root", type=Path, required=True)
@@ -100,6 +171,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mock", action="store_true")
     mode.add_argument("--windows-sandbox", action="store_true")
+    mode.add_argument("--macos-sandbox", action="store_true")
     parser.add_argument("--scenario", choices=("correction","stop-before-save","stop-after-save"),
                         default="correction")
     parser.add_argument("--report", type=Path, default=Path("ac_event_host_result.json"))
@@ -108,6 +180,7 @@ def main():
     a, c = args.a_root.resolve(), args.c_root.resolve()
     verify_paths(a, c)
     require(not args.windows_sandbox or sys.platform == "win32", "Windows required")
+    require(not args.macos_sandbox or sys.platform == "darwin", "macOS required")
     require(1 <= args.focus_wait <= 8, "Focus wait must be 1–8 seconds")
     sys.path[:0] = [str(a), str(c)]
     from intelligence import SkyGlideBrain, Catalog, WireContract, SkillProfile, WireSession, RuntimeDriver
@@ -127,35 +200,14 @@ def main():
     cat = Catalog(c / "evaluation/track_c/fixtures/intent_catalog.v1.json")
     suffix = uuid4().hex[:6]
     original, revised = f"دراستي_{suffix}", f"مصادري_{suffix}"
-    hwnd = None
-    if args.mock:
-        sys.path.insert(0, str(a / "tests"))
-        from test_runtime import MockBookmarks
-        backend = MockBookmarks()
-    else:
-        print("Use a disposable Chrome test profile, English Bookmark Manager (chrome://bookmarks),")
-        print("with Bookmarks bar selected. Do not use real company or personal bookmarks.")
-        print("The test creates at most one synthetic folder after separate explicit approval.")
-        print("Reviewed test skill:", json.dumps(skill["steps"], ensure_ascii=False))
-        require(input("Type TEST to authorize this isolated acceptance run: ").strip() == "TEST",
-                "Operator did not authorize test")
-        print(f"Switch to the approved Chrome window within {args.focus_wait:.0f}s.", flush=True)
-        time.sleep(args.focus_wait)
-        hwnd = foreground_hwnd()
-        if (a / "skyglide/desktop.py").is_file():
-            from skyglide.desktop import open_bookmarks
-            backend = open_bookmarks(hwnd)
-        else:
-            from skyglide.windows import WindowsBookmarks, CHROME_BOOKMARKS
-            backend = WindowsBookmarks(hwnd, CHROME_BOOKMARKS)
-
+    hwnd, backend, mac = None, None, None
     sid, tid, wid = ident("session"), ident("task"), ident("win")
     slots = LocalTextSlots(sid, tid)
-    report = {"mode": "mock" if args.mock else "windows_sandbox", "synthetic_test_inputs": True,
+    report = {"mode": "mock" if args.mock else ("macos_sandbox" if args.macos_sandbox else "windows_sandbox"), "synthetic_test_inputs": True,
               "skill_source": "existing pre_save_correction fixture; not video-derived",
               "contract_sha256": contract.digest, "events": [], "passed": False,
               "llm_inference": False, "d_integration": False, "approved_test_skill": profile.digest,
-              "scenario": args.scenario, "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
+              "scenario": args.scenario, "synthetic_original_name": original, "synthetic_corrected_name": revised, "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
               "host_history": [], "old_approval_held_not_submitted": True}
     port = None
     driver = None
@@ -163,6 +215,36 @@ def main():
     binding_ready = Event()
     db_dir = tempfile.TemporaryDirectory(prefix="skyglide-ac-")
     try:
+        if args.mock:
+            sys.path.insert(0, str(a / "tests"))
+            from test_runtime import MockBookmarks
+            backend = MockBookmarks()
+        else:
+            print("Use a disposable Chrome test profile, English Bookmark Manager (chrome://bookmarks),")
+            print("with Bookmarks bar selected. Do not use real company or personal bookmarks.")
+            print("The test creates at most one synthetic folder after separate explicit approval.")
+            print("Reviewed test skill:", json.dumps(skill["steps"], ensure_ascii=False))
+            require(input("Type TEST to authorize this isolated acceptance run: ").strip() == "TEST",
+                    "Operator did not authorize test")
+            if args.macos_sandbox:
+                require((a / "skyglide/desktop.py").is_file(), "Track A native macOS backend required")
+                mac = MacSandbox()
+                hwnd = mac.launch()
+                report["disposable_profile"] = str(mac.profile)
+                print("Keep the new Bookmarks bar selected.", flush=True)
+                time.sleep(args.focus_wait)
+                require(mac.foreground() == hwnd, "Isolated Chrome window lost foreground")
+            else:
+                print(f"Switch to the approved Chrome window within {args.focus_wait:.0f}s.", flush=True)
+                time.sleep(args.focus_wait)
+                hwnd = foreground_hwnd()
+            if (a / "skyglide/desktop.py").is_file():
+                from skyglide.desktop import open_bookmarks
+                backend = open_bookmarks(hwnd)
+            else:
+                from skyglide.windows import WindowsBookmarks, CHROME_BOOKMARKS
+                backend = WindowsBookmarks(hwnd, CHROME_BOOKMARKS)
+
         initial = backend.read()
         require(initial.bar_selected and original not in initial.folder_names and revised not in initial.folder_names,
                 "Start on Bookmarks bar; both test names must be absent")
@@ -243,7 +325,8 @@ def main():
             if not args.mock:
                 print(f"Return to the SAME Chrome window within {args.focus_wait:.0f}s.", flush=True)
                 time.sleep(args.focus_wait)
-                require(foreground_hwnd() == hwnd, "Approved window is not foreground; stopping")
+                current = mac.foreground() if mac is not None else foreground_hwnd()
+                require(current == hwnd, "Approved window is not foreground; stopping")
 
         print("Initial task:", original, flush=True)
         slots.submit(host, runtime, binding_ready, original)
@@ -338,6 +421,10 @@ def main():
                 # A post-commit STOP may mark the execution gate cancelled.
                 # Keep the verified effect and completed-before-STOP state.
                 report["wire_status_after_stop"] = session.state()["status"]
+        if mac is not None:
+            # Verified by Chrome's native UI AND independent persisted data.
+            file_new, file_old = mac.file_counts(revised, original, (new_count, old_count))
+            report["chrome_file_oracle"] = {"new_folder_count": file_new, "old_folder_count": file_old}
         report.update(new_folder_count=new_count, old_folder_count=old_count, actual_save_starts=saves,
                       final_task_status=state["status"])
         require(report["router_traces"], "Router was not used")
@@ -376,6 +463,10 @@ def main():
             port.close()
         if hasattr(backend, "close"):
             backend.close()
+        if mac is not None and mac.profile is not None:
+            report["disposable_profile"] = str(mac.profile)
+            print("Close the isolated Chrome window manually after reviewing the report. "
+                  "Profile retained for evidence:", mac.profile, flush=True)
         try:
             db_dir.cleanup()
         except PermissionError:
