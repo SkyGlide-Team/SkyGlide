@@ -1,5 +1,7 @@
 # تأهيل Shared Brain على Mac
 
+[آخر حالة للقبول ونتائج Mac بعد منح الإذن](../../../docs/track_c/FINAL_ACCEPTANCE.md). الأقسام التالية سجل المراحل السابقة.
+
 26 ديسمبر 2026 · [البروتوكول المثبّت](PROTOCOL.md) · [النتائج التفصيلية](results/qualification/summary.json) · [سجلات الإجابات والملفات](results/qualification) · [مراجع الفريق](../../../integration/track_c_review/pins.json)
 
 ## قرار التشغيل
@@ -87,7 +89,7 @@ py="$work/mlx/bin/python"
 "$py" -c 'import Quartz,sys;sys.exit(0 if Quartz.CGPreflightScreenCaptureAccess() else "Permission unavailable")'
 export PYTHONPATH="$PWD:$work/d:$work/a:$work/a/vendor/localdive/src"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-"$py" -B evaluation/track_c/live/stream_trial.py --native --cycles 14 "$work/deixis" "$work/native.json"
+"$py" -B integration/track_c_review/mac_stream.py --content --cycles 4 "$work/deixis" "$work/native.json"
 "$py" -c 'import json,sys;s=json.load(open(sys.argv[1]));print({k:s[k] for k in ("frames","accepted","stale","input_ms","stop_ms")});assert s["source"]=="A.ScreenCaptureKit" and s["closed"] and s["during_input"] and s["during_stop"] and s["accepted"] and not s["errors"]' "$work/native.json"
 "$py" -m zipfile -c "$work/native.zip" "$work/native.json" "$work/results/commit.txt" integration/track_c_review/pins.json
 "$py" -m zipfile -t "$work/native.zip"

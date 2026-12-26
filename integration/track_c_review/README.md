@@ -1,5 +1,7 @@
 # Track C compatibility review
 
+[آخر حالة للقبول ونتائج Mac بعد منح الإذن](../../docs/track_c/FINAL_ACCEPTANCE.md). الأقسام التالية سجل المراحل السابقة.
+
 [Current status](../../docs/track_c/INTEGRATION_TRACKER.md) · [Pinned inputs](pins.json) · [Reproduction runner](run_checks.py)
 
 [تأهيل النماذج والبث على Mac](../../evaluation/track_c/live/QUALIFICATION.md) · [خطوات Windows](WINDOWS.md)

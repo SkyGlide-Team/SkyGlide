@@ -1,5 +1,7 @@
 # SkyGlide — Integration tracker
 
+[آخر حالة للقبول ونتائج Mac بعد منح الإذن](FINAL_ACCEPTANCE.md). الأقسام التالية سجل المراحل السابقة.
+
 ## Qualification · Draft PR #6
 
 - Qualification fetch. A 24b07ba passed 69 standalone tests but D 6146725 rejects the new Explorer source fingerprint. Keep 423e6b9 for supervised files. NB20 d9fc96a automated Windows evidence inspected and two rename tests passed. D 754811a policy and revocation passed. B c011977 NB18 hashes match V4, NB19 sidecars linked, NB20 human-assisted, NB21 externally assisted. No approvals or private inputs.
