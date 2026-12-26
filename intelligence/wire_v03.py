@@ -145,6 +145,12 @@ class SkillProfile:
     def application(self):
         return self._message["application"]
 
+    def current(self):
+        return True
+
+    def start_if_current(self, start):
+        return start()
+
     def requires_approval(self, step_index):
         return self._message["steps"][step_index]["op"] == "save"
 

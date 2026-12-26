@@ -164,7 +164,7 @@ def bookmark_file_counts(path, revised, original):
     return names.count(revised), names.count(original)
 
 
-def main():
+def main(*, software_profile=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a-root", type=Path, required=True)
     parser.add_argument("--c-root", type=Path, required=True)
@@ -180,6 +180,7 @@ def main():
     args = parser.parse_args()
     a, c = args.a_root.resolve(), args.c_root.resolve()
     verify_paths(a, c)
+    require(software_profile is None or args.mock, "Synthetic compiler inputs require mock mode")
     require(not args.windows_sandbox or sys.platform == "win32", "Windows required")
     require(not args.macos_sandbox or sys.platform == "darwin", "macOS required")
     require(1 <= args.focus_wait <= 8, "Focus wait must be 1–8 seconds")
@@ -258,12 +259,16 @@ def main():
             decision_router_factory=lambda history: DecisionRouter(
                 history=history.decision_context,
                 trace=lambda trace: report["router_traces"].append(asdict(trace))))
+        if software_profile is not None:
+            profile = software_profile(brain, contract, skill, a)
+            report["skill_source"] = "authored compiler fixture linked to reviewed wire profile"
+            report["compiled"] = True
         local_review = ("supervised-acceptance-fixture",)
         profile.register(brain, storage_authorized=True, reviewer="local-acceptance-operator",
                          review_refs=local_review,
                          review_authority=lambda digest, reviewer, refs:
                          digest == profile.digest and reviewer == "local-acceptance-operator" and refs == local_review)
-        task = brain.create_task(task_id=tid, application="browser", scope_id="sandbox", window_id=wid)
+        task = brain.create_task(task_id=tid, application="browser", scope_id=profile.scope_id, window_id=wid)
         runtime = FolderRuntime(backend, sid, wid, tid)
         port = RuntimePort(runtime)
         observations = {}

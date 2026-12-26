@@ -71,7 +71,7 @@ class WireSession:
 
     def _resolve_profile(self,event,ops):
         expected={t.transition_id for t in self.profile.operators}
-        if event.skill_id!=self.profile.skill_id or {t.transition_id for t in ops}!=expected:
+        if not self.profile.current() or event.skill_id!=self.profile.skill_id or {t.transition_id for t in ops}!=expected:
             return None
         return self.profile.goal
 
@@ -276,11 +276,18 @@ class WireSession:
                     not all(self._slot_authority(self.session_id,self.task_id,ref)
                             for ref in self._intent["parameters"].values())):
                 return False
+            refused_release = False
             def start(_lease):
+                nonlocal refused_release
                 if not self._unexpired(msg):
                     return False
                 # A owns permissions and physical click atomicity.
-                return authorize_and_start(deepcopy(msg),deepcopy(self._approval))
+                refused_release = True
+                def release():
+                    nonlocal refused_release
+                    refused_release = False
+                    return authorize_and_start(deepcopy(msg), deepcopy(self._approval))
+                return self.profile.start_if_current(release)
             # Retain identity before callback: a thrown error is ambiguous and
             # must be reconciled with an actual fresh observation, not retried.
             self._inflight=self._pending
@@ -297,6 +304,8 @@ class WireSession:
             self._pending=self._approval=None
             if not started:
                 self._inflight=self._template_inflight=None
+                if refused_release:
+                    self.stop()
             return started
 
     def _result_status(self, result, after, action):

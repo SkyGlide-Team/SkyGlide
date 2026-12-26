@@ -64,7 +64,9 @@ def chrome(temp, report, bookmarks=None):
             print("Restore selected Bookmarks bar in the same disposable window. Dismiss any old dialog manually.")
             require(input("Type READY for " + scenario + ": ").strip() == "READY", "operator declined")
         path = temp / f"{mode}-{scenario}.json"
-        run(C/"integration/ac_event_host/run_event_host_acceptance.py", "--a-root", A, "--c-root", C,
+        runner = (C/"integration/ac_event_host/run_event_host_acceptance.py" if native
+                  else HERE/"compiled_chrome.py")
+        run(runner, "--a-root", A, "--c-root", C,
             "--d-root", D, "--scenario", scenario, "--report", path, "--focus-wait", "6",
             "--windows-sandbox" if native else "--mock")
         data = json.loads(path.read_bytes())
@@ -74,6 +76,8 @@ def chrome(temp, report, bookmarks=None):
                 and (data["actual_save_starts"], data["new_folder_count"], data["old_folder_count"])
                 == (expected, expected, 0) and any(e["type"] == "stale_rejected" for e in data["events"]),
                 "Chrome acceptance failed")
+        if not native:
+            require(data["compiled"] is True, "missing compiled software fixture")
         if scenario != "correction":
             require(data["same_event_host"] and data["d_stop"] == ("loopback_ui" if native else "local_call")
                     and data["local_stop"]["verified_before_stop"] is bool(expected), "STOP evidence mismatch")

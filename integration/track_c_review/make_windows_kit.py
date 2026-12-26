@@ -26,7 +26,7 @@ def main():
             "evaluation/track_c/fixtures/intent_catalog.v1.json",
             "integration/bc_handoff/SkyGlide_Contracts_v0.3.json",
             *(REVIEW + f for f in ("windows_acceptance.py", "requirements.txt", "pins.json",
-              "window_checks.py", "stop_page_checks.py", "explorer_checks.py", "review_checks.py",
+              "window_checks.py", "compiled_chrome.py", "stop_page_checks.py", "explorer_checks.py", "review_checks.py",
               "WINDOWS.md"))]),
         "a": (refs["review/3"], ["skyglide", "vendor/localdive/LICENSE", "vendor/localdive/src",
             "examples/track_a_explorer_windows.py", "tests/test_runtime.py", "tests/test_explorer.py",

@@ -16,6 +16,8 @@ Grounding and learning milestone, no upstream change. Optional trusted container
 
 Windows handoff milestone, unchanged heads. The C supervisor uses D TaskSlots and LocalControl on the same EventHost, including a STOP-only page. The historical D native runner requires older A/C commits. No pin checks changed. Three A/C/D Chrome software scenarios, the page and D's existing controls passed. [Windows instructions](../../integration/track_c_review/WINDOWS.md) separate supervised Chrome from A-only native Explorer.
 
+Compiler bridge milestone, no new upstream heads. DynamicWireProfile checks the reviewed template, profile and capability digests, maps exact ordered semantics and rechecks release at start. An independently authored test fixture passed the three correction/STOP scenarios through compiler, SQLite, retrieval, D slots, EventHost and A software runtime. Explicitly blocked candidate and revoked mappings. No real B or human execution.
+
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

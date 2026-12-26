@@ -84,6 +84,13 @@ def main():
                     or not result["host_closed_cleanly"] or (scenario.startswith("stop-") and
                     (not result["same_event_host"] or result["d_stop"] != "local_call"))):
                 raise RuntimeError("D control failed on the shared host")
+            run(f"Compiled fixture A/C/D mock {scenario}", HERE / "compiled_chrome.py",
+                "--a-root", a, "--c-root", C, "--d-root", interaction, "--mock", "--scenario", scenario,
+                "--report", root / f"compiled-{scenario}.json", paths=(C, C / "integration/ac_event_host"))
+            result = json.loads((root / f"compiled-{scenario}.json").read_bytes())
+            if not (result["compiled"] and result["passed"] and result["host_closed_cleanly"]
+                    and not result["unreconciled"] and result["d_integration"]):
+                raise RuntimeError("compiled folder example failed")
     print("Selected software checks passed. No desktop execution or candidate authorization.")
 
 
