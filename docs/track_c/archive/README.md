@@ -28,3 +28,11 @@ lab=evaluation/track_c/live
 ```
 
 Compare outcomes and error counts. Timings depend on the host. The summary check recomputes metrics from saved predictions and task artifacts without rerunning inference. The model procedures require their stated local hardware or external service. No independent commands or private windows belong in these studies.
+
+## File review
+
+The [inventory](../INVENTORY.csv) covers every tracked path on this branch. The classification is the primary role. Integration includes packaging, contracts and operating guides. The optional runtime adapters do not all run in one process. A sample reference can be an import, builder, fixture, notebook snapshot or document. A blank reference does not establish that a file is unused. Test discovery, command-line entry points and external consumers also matter.
+
+The review compared imports, script calls, manifest paths, documentation and fixture consumers before checking identical files. The two v0.3 contracts are byte-identical and required at both paths. The release uses the B/C copy and the Chrome harness uses the test copy. [A regression test](../../../tests/track_c/test_router_streaming.py) enforces equality. No tracked file qualified as an unneeded duplicate, generated artifact or disposable temporary file. Local models, recordings, databases and generated ZIPs stay outside Git.
+
+The five existing notebooks contain historical source snapshots. All five internal archives passed integrity checks. Four include matching embedded digests. The catalog notebook has no embedded digest. The CPU snapshot passed its own 149 tests. The notebooks preserve their original experiment wording. References there to a production router describe the class under test, not a product readiness rating.

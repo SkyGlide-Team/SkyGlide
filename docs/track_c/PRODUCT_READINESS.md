@@ -70,3 +70,9 @@ Start with a disposable Chrome Bookmarks scope. Preserve one EventHost per activ
 | B, C | Keep outcome proposals separate from approved knowledge. Require review, rollback and a measured transfer test before claiming continual learning. | Compare a new reviewed version against the previous version on distinct tasks. Revocation must prevent reuse. No evaluation material may enter memory. |
 
 **External gates** are a single original Windows return, four authorized Gemini Live reports, B's independent run and D's scoring. B recorded joint freeze approval for recognition only at ab0826b. These checks do not supply the missing product UI or teaching flow. See [release status](FINAL_ACCEPTANCE.md) and [model boundaries](../../evaluation/track_c/live/QUALIFICATION.md). Optional neural recovery is not a prerequisite for the first supported task.
+
+## Audit evidence
+
+The review started at ee05e28. It covered [A's actual adapters](https://github.com/SkyGlide-Team/SkyGlide/blob/24b07ba/docs/TRACK_A_HANDOFF.md), B's research update 99c9ecc, D interaction bbd79b2, draft a343d79 and the private pinned voice overlay. [The integration tracker](INTEGRATION_TRACKER.md) separates later evidence from package inputs. The [dynamic skill proposal](DYNAMIC_SKILLS_RFC.md) is not an adopted extension to the public contract.
+
+The standalone D server returned its preview page locally without credentials. The software A/C/D host separately applied a correction and saved once. The original release preflight passed. A temporary review build passed preflight and the NB20 rename rehearsal with synthetic approval in offline Chrome. The native Mac results in the table come from the original release rehearsal. The audit did not rerun GPU inference, the entire native Mac sequence, Windows desktop acceptance or cloud voice.
