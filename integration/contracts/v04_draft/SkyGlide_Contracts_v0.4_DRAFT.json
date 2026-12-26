@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "SkyGlide contract v0.4-DRAFT (offline, pending Track A)",
+  "title": "SkyGlide v0.4 DRAFT — pending file execution hard-blocked",
   "description": "Compatibility draft, not a production wire contract. File creation executable messages are deliberately rejected until A's actual capability and C's adapter are reviewed.",
   "x-routing": {
     "Observation": {
@@ -379,6 +379,55 @@
       ],
       "expected_effects": [
         "document_found"
+      ],
+      "optional_step_indices": [
+        2
+      ],
+      "completion_evidence_after_steps": [
+        2,
+        3
+      ]
+    },
+    "files.create_folder": {
+      "preconditions": [
+        "app_is_open"
+      ],
+      "steps": [
+        {
+          "op": "open_new_menu",
+          "action_type": "click",
+          "control_id": "files_new_menu",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_new_folder",
+          "action_type": "click",
+          "control_id": "files_new_folder",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "explorer_folder_created"
+        },
+        {
+          "op": "fill_folder_name",
+          "action_type": "type_text",
+          "control_id": "files_folder_name",
+          "parameter": "folder_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "confirm_folder_name",
+          "action_type": "press_key",
+          "control_id": "files_folder_name",
+          "parameter": null,
+          "key": "Enter",
+          "expected_effect": "folder_exact_name"
+        }
+      ],
+      "expected_effects": [
+        "folder_exact_name"
       ]
     }
   },
@@ -389,7 +438,10 @@
     "name_input": "textbox",
     "url_input": "textbox",
     "save": "button",
-    "search_input": "textbox"
+    "search_input": "textbox",
+    "files_new_menu": "button",
+    "files_new_folder": "menuitem",
+    "files_folder_name": "textbox"
   },
   "oneOf": [
     {
@@ -519,7 +571,11 @@
             "fill_search",
             "focus_search",
             "type_filename",
-            "submit_search"
+            "submit_search",
+            "open_new_menu",
+            "choose_new_folder",
+            "fill_folder_name",
+            "confirm_folder_name"
           ]
         },
         "action_type": {
@@ -539,7 +595,10 @@
             "name_input",
             "url_input",
             "save",
-            "search_input"
+            "search_input",
+            "files_new_menu",
+            "files_new_folder",
+            "files_folder_name"
           ]
         },
         "parameter": {
@@ -593,7 +652,8 @@
             "menu_visible",
             "name_entered",
             "query_entered",
-            "url_entered"
+            "url_entered",
+            "explorer_folder_created"
           ]
         }
       },
@@ -624,7 +684,10 @@
             "name_input",
             "url_input",
             "save",
-            "search_input"
+            "search_input",
+            "files_new_menu",
+            "files_new_folder",
+            "files_folder_name"
           ]
         },
         "role": {
@@ -681,7 +744,8 @@
             "menu_visible",
             "name_entered",
             "query_entered",
-            "url_entered"
+            "url_entered",
+            "explorer_folder_created"
           ]
         },
         "arguments": {
@@ -692,7 +756,31 @@
         "predicate",
         "arguments"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "predicate": {
+                "const": "explorer_folder_created"
+              }
+            },
+            "required": [
+              "predicate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "arguments": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
     },
     "Event": {
       "type": "object",
@@ -965,6 +1053,9 @@
               "target_bookmark_exists"
             ]
           }
+        },
+        "explorer_evidence": {
+          "$ref": "#/definitions/ExplorerEvidence"
         }
       },
       "required": [
@@ -982,7 +1073,238 @@
         "capture_scope",
         "conditions"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "explorer_evidence"
+            ]
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "files"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "active_app": {
+                    "const": "files"
+                  }
+                },
+                "required": [
+                  "active_app"
+                ]
+              },
+              {
+                "properties": {
+                  "facts": {
+                    "contains": {
+                      "properties": {
+                        "predicate": {
+                          "const": "explorer_folder_created"
+                        }
+                      },
+                      "required": [
+                        "predicate"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "created_pending_name"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "active_app": {
+                    "const": "files"
+                  }
+                },
+                "required": [
+                  "active_app"
+                ]
+              },
+              {
+                "properties": {
+                  "facts": {
+                    "contains": {
+                      "properties": {
+                        "predicate": {
+                          "const": "folder_exact_name"
+                        }
+                      },
+                      "required": [
+                        "predicate"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "folder_final"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "active_app": {
+                    "const": "files"
+                  }
+                },
+                "required": [
+                  "active_app"
+                ]
+              },
+              {
+                "properties": {
+                  "facts": {
+                    "contains": {
+                      "properties": {
+                        "predicate": {
+                          "const": "document_found"
+                        }
+                      },
+                      "required": [
+                        "predicate"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "search_verified"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "active_app": {
+                  "const": "files"
+                }
+              },
+              "required": [
+                "active_app"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "elements": {
+                "items": {
+                  "not": {
+                    "properties": {
+                      "control_id": {
+                        "enum": [
+                          "files_new_menu",
+                          "files_new_folder",
+                          "files_folder_name"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "control_id"
+                    ]
+                  }
+                }
+              },
+              "facts": {
+                "items": {
+                  "not": {
+                    "properties": {
+                      "predicate": {
+                        "const": "explorer_folder_created"
+                      }
+                    },
+                    "required": [
+                      "predicate"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "Demonstration": {
       "type": "object",
@@ -1530,20 +1852,54 @@
                     "required": true
                   }
                 ]
+              },
+              "preconditions": {
+                "const": [
+                  "app_is_open"
+                ]
+              },
+              "steps": {
+                "const": [
+                  {
+                    "op": "open_new_menu",
+                    "action_type": "click",
+                    "control_id": "files_new_menu",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "menu_visible"
+                  },
+                  {
+                    "op": "choose_new_folder",
+                    "action_type": "click",
+                    "control_id": "files_new_folder",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "explorer_folder_created"
+                  },
+                  {
+                    "op": "fill_folder_name",
+                    "action_type": "type_text",
+                    "control_id": "files_folder_name",
+                    "parameter": "folder_name",
+                    "key": null,
+                    "expected_effect": "name_entered"
+                  },
+                  {
+                    "op": "confirm_folder_name",
+                    "action_type": "press_key",
+                    "control_id": "files_folder_name",
+                    "parameter": null,
+                    "key": "Enter",
+                    "expected_effect": "folder_exact_name"
+                  }
+                ]
+              },
+              "expected_effects": {
+                "const": [
+                  "folder_exact_name"
+                ]
               }
             }
-          }
-        },
-        {
-          "not": {
-            "properties": {
-              "skill_id": {
-                "const": "files.create_folder"
-              }
-            },
-            "required": [
-              "skill_id"
-            ]
           }
         }
       ]
@@ -2349,7 +2705,11 @@
             "fill_search",
             "focus_search",
             "type_filename",
-            "submit_search"
+            "submit_search",
+            "open_new_menu",
+            "choose_new_folder",
+            "fill_folder_name",
+            "confirm_folder_name"
           ]
         },
         "action_type": {
@@ -2386,7 +2746,8 @@
             "menu_visible",
             "name_entered",
             "query_entered",
-            "url_entered"
+            "url_entered",
+            "explorer_folder_created"
           ]
         },
         "requires_approval": {
@@ -3047,7 +3408,7 @@
           }
         },
         {
-          "not": {
+          "if": {
             "properties": {
               "skill_id": {
                 "const": "files.create_folder"
@@ -3056,6 +3417,186 @@
             "required": [
               "skill_id"
             ]
+          },
+          "then": {
+            "properties": {
+              "step_index": {
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "step_index": {
+                "const": 0
+              }
+            },
+            "required": [
+              "skill_id",
+              "step_index"
+            ]
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "open_new_menu"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "key": {
+                "const": null
+              },
+              "expected_effect": {
+                "const": "menu_visible"
+              },
+              "requires_approval": {
+                "const": false
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "step_index": {
+                "const": 1
+              }
+            },
+            "required": [
+              "skill_id",
+              "step_index"
+            ]
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "choose_new_folder"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "key": {
+                "const": null
+              },
+              "expected_effect": {
+                "const": "explorer_folder_created"
+              },
+              "requires_approval": {
+                "const": true
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "step_index": {
+                "const": 2
+              }
+            },
+            "required": [
+              "skill_id",
+              "step_index"
+            ]
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "fill_folder_name"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "key": {
+                "const": null
+              },
+              "expected_effect": {
+                "const": "name_entered"
+              },
+              "requires_approval": {
+                "const": true
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "folder_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "folder_name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "step_index": {
+                "const": 3
+              }
+            },
+            "required": [
+              "skill_id",
+              "step_index"
+            ]
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "confirm_folder_name"
+              },
+              "action_type": {
+                "const": "press_key"
+              },
+              "key": {
+                "const": "Enter"
+              },
+              "expected_effect": {
+                "const": "folder_exact_name"
+              },
+              "requires_approval": {
+                "const": true
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
           }
         }
       ]
@@ -3177,7 +3718,8 @@
             "success",
             "failed",
             "cancelled",
-            "blocked"
+            "blocked",
+            "partial_creation"
           ]
         },
         "observation_before": {
@@ -3219,6 +3761,9 @@
               "type": "null"
             }
           ]
+        },
+        "explorer_evidence": {
+          "$ref": "#/definitions/ExplorerEvidence"
         }
       },
       "required": [
@@ -3339,6 +3884,69 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "partial_creation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "error_code": {
+                "enum": [
+                  "cancelled",
+                  "unverified"
+                ]
+              },
+              "observation_after": {
+                "type": "string",
+                "pattern": "^obs_[0-9a-f]{3,32}$",
+                "maxLength": 36
+              },
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "created_pending_name"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "explorer_evidence"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "partial_creation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
         }
       ]
     },
@@ -3384,7 +3992,8 @@
             "completed",
             "failed",
             "cancelled",
-            "blocked"
+            "blocked",
+            "partial_creation"
           ]
         },
         "skill_id": {
@@ -3463,6 +4072,9 @@
           "type": "string",
           "pattern": "^obs_[0-9a-f]{3,32}$",
           "maxLength": 36
+        },
+        "explorer_evidence": {
+          "$ref": "#/definitions/ExplorerEvidence"
         }
       },
       "required": [
@@ -3650,14 +4262,67 @@
           "if": {
             "properties": {
               "skill_id": {
-                "const": "files.find_file"
+                "const": "files.create_folder"
               }
-            }
+            },
+            "required": [
+              "skill_id"
+            ]
           },
           "then": {
             "properties": {
               "active_app": {
                 "const": "files"
+              },
+              "total_steps": {
+                "const": 4
+              },
+              "success_conditions": {
+                "const": [
+                  "folder_exact_name"
+                ]
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "folder_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "folder_name"
+                ],
+                "additionalProperties": false
+              },
+              "completed_steps": {
+                "minimum": 0,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "files"
+              },
+              "success_conditions": {
+                "const": [
+                  "document_found"
+                ]
               },
               "parameters": {
                 "type": "object",
@@ -3674,17 +4339,14 @@
                 "additionalProperties": false
               },
               "total_steps": {
-                "const": 3
+                "enum": [
+                  2,
+                  3
+                ]
               },
               "completed_steps": {
-                "type": "integer",
                 "minimum": 0,
                 "maximum": 3
-              },
-              "success_conditions": {
-                "const": [
-                  "document_found"
-                ]
               }
             }
           }
@@ -3693,48 +4355,326 @@
           "if": {
             "properties": {
               "skill_id": {
-                "const": "files.create_folder"
+                "const": "files.find_file"
+              },
+              "total_steps": {
+                "const": 2
               }
             },
             "required": [
-              "skill_id"
+              "skill_id",
+              "total_steps"
             ]
           },
           "then": {
             "properties": {
-              "active_app": {
-                "const": "files"
-              },
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "folder_name": {
-                    "type": "string",
-                    "pattern": "^slot_[0-9a-f]{3,32}$",
-                    "maxLength": 37
-                  }
-                },
-                "required": [
-                  "folder_name"
-                ],
-                "additionalProperties": false
+              "completed_steps": {
+                "maximum": 2
               }
             }
           }
         },
         {
-          "not": {
+          "if": {
             "properties": {
               "skill_id": {
-                "const": "files.create_folder"
+                "const": "files.find_file"
+              },
+              "total_steps": {
+                "const": 2
+              },
+              "status": {
+                "const": "completed"
               }
             },
             "required": [
-              "skill_id"
+              "skill_id",
+              "total_steps",
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completed_steps": {
+                "const": 2
+              },
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "search_verified"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              },
+              "total_steps": {
+                "const": 3
+              }
+            },
+            "required": [
+              "skill_id",
+              "total_steps"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completed_steps": {
+                "maximum": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              },
+              "total_steps": {
+                "const": 3
+              },
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "skill_id",
+              "total_steps",
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completed_steps": {
+                "const": 3
+              },
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "search_verified"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "skill_id",
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "completed_steps": {
+                "const": 4
+              },
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "folder_final"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "partial_creation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              },
+              "active_app": {
+                "const": "files"
+              },
+              "pending_approval": {
+                "const": null
+              },
+              "completed_steps": {
+                "maximum": 3
+              },
+              "explorer_evidence": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ExplorerEvidence"
+                  },
+                  {
+                    "properties": {
+                      "stage": {
+                        "enum": [
+                          "created_pending_name"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "explorer_evidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "explorer_evidence"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "partial_creation"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              {
+                "properties": {
+                  "skill_id": {
+                    "const": "files.create_folder"
+                  },
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "skill_id",
+                  "status"
+                ]
+              },
+              {
+                "properties": {
+                  "skill_id": {
+                    "const": "files.find_file"
+                  },
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "skill_id",
+                  "status"
+                ]
+              }
             ]
           }
         }
       ]
+    },
+    "ExplorerEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "scope_ref",
+        "artifact_ref",
+        "observed_name_ref",
+        "observed_parent_ref",
+        "observation_id",
+        "independent_match_count"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "created_pending_name",
+            "folder_final",
+            "search_verified"
+          ]
+        },
+        "scope_ref": {
+          "type": "string",
+          "pattern": "^scope_[0-9a-f]{3,32}$"
+        },
+        "artifact_ref": {
+          "type": "string",
+          "pattern": "^artifact_[0-9a-f]{3,32}$"
+        },
+        "observed_name_ref": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "observed_parent_ref": {
+          "type": "string",
+          "pattern": "^dir_[0-9a-f]{3,32}$"
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "independent_match_count": {
+          "const": 1
+        }
+      }
     }
   },
   "examples": [
@@ -4254,13 +5194,15 @@
     }
   ],
   "x-draft-status": {
-    "status": "blocked_pending_A_capability_and_C_adapter",
+    "status": "contract_shape_review_only; blocked_pending_A_and_C_runtime",
     "base_schema_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
     "blocked_skill": "files.create_folder",
     "blocked_message_types": [
       "Skill",
       "Action",
-      "TaskState"
+      "TaskState",
+      "Explorer Observation",
+      "partial ActionResult"
     ],
     "confirmed": {
       "application": "files",
@@ -4273,6 +5215,156 @@
       "A actual operations, controls, roles, preconditions, postconditions and fact arguments",
       "A first filesystem mutation boundary and native evidence",
       "C adapter and approval/STOP behavior; reviewed B skill and native cross-track tests"
+    ],
+    "blocked_skills": [
+      "files.create_folder",
+      "files.find_file"
     ]
-  }
+  },
+  "x-explorer-uia-review": {
+    "status": "observed_on_one_windows_build; pending_actual_A_backend_and_C_review",
+    "source_archive_sha256": "84424309ff0559e8988954eb9d4cc57a79b4378e7d6bcaf8888698a9781bcec5",
+    "source_file": "explorer_uia_observed.json",
+    "environment": {
+      "windows_build": "26300.10251",
+      "explorer_file_version": "10.0.26100.1713",
+      "ui_language": "Arabic",
+      "window_class": "CabinetWClass"
+    },
+    "capability_manifest": false,
+    "proposed_control_ids": {
+      "files_new_menu": {
+        "role": "button",
+        "automation_id": null,
+        "class": "AppBarButton",
+        "parent_automation_id": "FileExplorerCommandBar"
+      },
+      "files_new_folder": {
+        "role": "menuitem",
+        "automation_id": null,
+        "class": "MenuFlyoutItem",
+        "parent_class": "MenuFlyout"
+      },
+      "files_folder_name": {
+        "role": "textbox",
+        "automation_id": null,
+        "class": "UIRenameTextElement",
+        "parent_class": "UIItemsView",
+        "focused_rename_editor_required": true
+      },
+      "search_input": {
+        "role": "textbox",
+        "automation_id": "TextBox",
+        "parent_automation_id": "FileExplorerSearchBox",
+        "excluded_parent_automation_id": "PART_AutoSuggestBox"
+      }
+    },
+    "proposed_create_sequence": [
+      "open_new_menu",
+      "choose_new_folder",
+      "fill_folder_name",
+      "confirm_folder_name"
+    ],
+    "approval_boundary": {
+      "first_mutation": "choose_new_folder",
+      "require_current_action_and_intent_approval_before_first_mutation": true,
+      "rename_is_separate_mutation": true,
+      "next_mutation_requires_current_authorization": true,
+      "actual_rename_dispatch_boundary_pending_A": true,
+      "stop_or_revision_after_create": "reconcile actual artifact and rename state before any next mutation",
+      "no_automatic_second_create_or_delete": true
+    },
+    "search_observation": {
+      "setvalue_triggered_results_without_enter": true,
+      "verify_query_scope_and_result_state_before_enter": true,
+      "existing_v03_sequence_unchanged": true,
+      "conditional_submit_semantics_pending_C_and_A": true,
+      "row_automation_id_position_dependent": true,
+      "visible_name_may_omit_extension": true,
+      "row_properties_observed": [
+        "System.ItemNameDisplay",
+        "System.ItemFolderPathDisplay"
+      ],
+      "require_exact_filename_and_resolved_parent_inside_authorized_root": true
+    },
+    "not_yet_tested": [
+      "Explorer RuntimePort end-to-end",
+      "v0.4 execution",
+      "locale portability",
+      "duplicate names and ambiguity",
+      "changed intent and STOP before or after Explorer mutation"
+    ],
+    "activation": "execution blocked; approved operation vocabulary added to review shape; new evidence vocabulary requires C/A review"
+  },
+  "x-explorer-contract-review": {
+    "approval": "C agreed operations and first mutation; proposed wire evidence and state vocabulary pending joint review",
+    "execution_enabled": false,
+    "scope_aliases": [
+      "folder_lab",
+      "search_lab"
+    ],
+    "scope_aliases_authorize_access": false,
+    "rename_policy": "conservative approval on fill and confirm until A proves the exact rename commit boundary",
+    "new_wire_names": "proposed: explorer_folder_created, ExplorerEvidence, explorer_evidence, partial_creation",
+    "search_policy": "type_filename may finish only on fresh verified document_found evidence; submit_search optional, approved if needed",
+    "trusted_evidence": "A/C must attest scope, identity, observed name, parent and independent match count; schema shape is not attestation",
+    "stop_policy": "If create occurred, never report plain cancellation without reconciliation; report partial_creation with evidence, or verified final artifact. Never automatically delete or create again."
+  },
+  "allOf": [
+    {
+      "not": {
+        "properties": {
+          "message_type": {
+            "enum": [
+              "Skill",
+              "Action",
+              "TaskState"
+            ]
+          },
+          "skill_id": {
+            "enum": [
+              "files.create_folder",
+              "files.find_file"
+            ]
+          }
+        },
+        "required": [
+          "message_type",
+          "skill_id"
+        ]
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "message_type": {
+            "const": "Observation"
+          },
+          "active_app": {
+            "const": "files"
+          }
+        },
+        "required": [
+          "message_type",
+          "active_app"
+        ]
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "message_type": {
+            "const": "ActionResult"
+          },
+          "status": {
+            "const": "partial_creation"
+          }
+        },
+        "required": [
+          "message_type",
+          "status"
+        ]
+      }
+    }
+  ]
 }
