@@ -2,7 +2,11 @@
 
 ## Track C integration review · 26 December 2026
 
-Start with the [current integration tracker](docs/track_c/INTEGRATION_TRACKER.md) and [pinned review guide](integration/track_c_review/README.md). Earlier checkpoints below describe their original dates. The v0.3 EventHost remains the runtime entry point. File evidence and the four research-04.1 packages are available for offline review only.
+Start with the [integration guide and team messages](integration/track_c_review/README.md), [integration tracker](docs/track_c/INTEGRATION_TRACKER.md) and [architecture and model decisions](docs/track_c/SHARED_BRAIN_DECISIONS.md). The isolated continuation branch is `track-c/shared-brain-next` from `2df9cb5`.
+
+The v0.3 EventHost remains the control path. C now consumes A's approved window stream, cancels stale ranking, checks semantic parent evidence, supports typed ordered lists internally and links reviewed dynamic templates to matching wire profiles. The latest A Explorer port is exercised with D's offline checker and a simulated UI. D's live gate remains closed. The five B registry rows are still pending. [Windows acceptance](integration/track_c_review/WINDOWS.md) separates the Chrome fixture from A's standalone Explorer lab.
+
+## Historical checkpoints
 
 ## Model quality recovery — 25 Dec 2026
 

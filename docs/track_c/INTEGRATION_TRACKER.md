@@ -4,7 +4,7 @@
 
 Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.
 
-The [updated pins](../../integration/track_c_review/pins.json) include A `423e6b9` (ExplorerRuntimePort, identity, geometry and wire approvals) and B `956f567` (NB14/15 and reconstructed V3 memory). Checked A with the real D draft, 74 passed and one Windows-only skip. All five recovered candidate rows remain inert. Verified the four exact ZIPs and payloads, SQLite integrity, row hashes and timing metadata. Only whole-valued frame times changed JSON number representation in recovery. D remains gated at `a6d79a3`.
+The [updated pins](../../integration/track_c_review/pins.json) include A `423e6b9` (ExplorerRuntimePort, identity, geometry and wire approvals) and B `956f567` (NB14/15 and reconstructed V3 memory). Checked A with the real D draft, 74 passed and one Windows-only skip. All five recovered candidate rows remain inert. Verified the three candidate ZIPs and four payloads, SQLite integrity, row hashes and timing metadata. Only whole-valued frame times changed JSON number representation in recovery. D remains gated at `a6d79a3`.
 
 Rechecked PRs before binding the new A port. No further changes. C now reuses EventHost / WireSession with D-validated Explorer profiles. 11 software scenarios use A's actual port, temporary directories, simulated UI and D's offline shape checker. Includes in-flight correction, approval boundaries, STOP, identity drift, Arabic, duplicates and optional Enter. A repeated query discovered in testing is now blocked. Both D validation and C catalog gates stay closed outside tests. No B registration.
 
@@ -17,6 +17,8 @@ Grounding and learning milestone, no upstream change. Optional trusted container
 Windows handoff milestone, unchanged heads. The C supervisor uses D TaskSlots and LocalControl on the same EventHost, including a STOP-only page. The historical D native runner requires older A/C commits. No pin checks changed. Three A/C/D Chrome software scenarios, the page and D's existing controls passed. [Windows instructions](../../integration/track_c_review/WINDOWS.md) separate supervised Chrome from A-only native Explorer.
 
 Compiler bridge milestone, no new upstream heads. DynamicWireProfile checks the reviewed template, profile and capability digests, maps exact ordered semantics and rechecks release at start. An independently authored test fixture passed the three correction/STOP scenarios through compiler, SQLite, retrieval, D slots, EventHost and A software runtime. Explicitly blocked candidate and revoked mappings. No real B or human execution.
+
+Final compatibility review found no further head changes across the tracked branches and PRs. D's offline approval and state/evidence checks also pass against C's real proposals and A's software observations. **302 passed, one Windows-only skip**, plus D control scripts and nine Chrome software runs. The source kit passed its software preflight on macOS. Pending native acceptance, real human demonstration and actual model comparison. [Current guide, gates and separate owner messages](../../integration/track_c_review/README.md) · [Decisions](SHARED_BRAIN_DECISIONS.md).
 
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
