@@ -103,8 +103,21 @@ class ExplorerIntegration(unittest.TestCase):
         self.assertEqual(msg["op"], operation)
         return msg
 
+    def checked_state(self):
+        state = self.session.state()
+        observation = next(m for m in self.test_contract.messages
+                           if m["message_type"] == "Observation"
+                           and m["observation_id"] == state["last_observation_id"])
+        self.assertTrue(self.demo.v.review_state_evidence(
+            state, observation, expected_scope_ref="scope_001"))
+        return state
+
     def approve(self, operation):
-        self.grant = Sandbox.approval(self.pending(operation))
+        action = self.pending(operation)
+        self.grant = Sandbox.approval(action)
+        view = self.host.view()
+        self.assertTrue(self.demo.v.review_approval_identity(action, self.grant,
+            current_intent_revision=view.intent_revision, current_plan_revision=view.plan_revision))
         self.assertTrue(self.host.approve(self.grant))
 
     def test_real_catalog_keeps_pending_gate(self):
@@ -122,13 +135,13 @@ class ExplorerIntegration(unittest.TestCase):
         self.approve("fill_folder_name")
         self.approve("confirm_folder_name")
         wait(lambda: self.host.view().status == "succeeded")
-        state = self.session.state()
+        state = self.checked_state()
         self.assertEqual(state["status"], "completed")
         self.assertEqual(state["explorer_evidence"]["observed_name_ref"], "slot_002")
         self.assertEqual([p.name for p in self.root.iterdir()], [self.slots["slot_002"]])
         self.assertEqual(self.backend.native_calls.count("choose_new_folder"), 1)
         self.host.stop()
-        self.assertEqual(self.session.state()["status"], "completed")
+        self.assertEqual(self.checked_state()["status"], "completed")
 
     def test_stop_partial_between_actions(self):
         self.setup_lab()
@@ -136,7 +149,7 @@ class ExplorerIntegration(unittest.TestCase):
         self.approve("choose_new_folder")
         self.pending("fill_folder_name")
         self.host.stop()
-        self.assertEqual(self.session.state()["status"], "partial_creation")
+        self.assertEqual(self.checked_state()["status"], "partial_creation")
         self.assertEqual(len(list(self.root.iterdir())), 1)
 
     def test_stop_before_commit(self):
@@ -173,7 +186,7 @@ class ExplorerIntegration(unittest.TestCase):
         finally:
             resume.set()
         wait(lambda: not self.host.view().requires_reconciliation)
-        state = self.session.state()
+        state = self.checked_state()
         self.assertEqual(state["status"], "partial_creation")
         result = next(m for m in self.test_contract.messages if m.get("status") == "partial_creation"
                       and m["message_type"] == "ActionResult")
@@ -218,7 +231,7 @@ class ExplorerIntegration(unittest.TestCase):
         self.backend.results = (wanted,)
         self.host.start()
         wait(lambda: self.host.view().status == "succeeded")
-        self.assertEqual(self.session.state()["total_steps"], 2)
+        self.assertEqual(self.checked_state()["total_steps"], 2)
         self.assertEqual(self.backend.native_calls, ["focus_search", "type_filename"])
 
     def test_optional_search_needs_approval_and_independent_result(self):
@@ -231,7 +244,7 @@ class ExplorerIntegration(unittest.TestCase):
         self.backend.after_commit = lambda: setattr(self.backend, "results", (wanted,))
         self.approve("submit_search")
         wait(lambda: self.host.view().status == "succeeded")
-        self.assertEqual(self.session.state()["total_steps"], 3)
+        self.assertEqual(self.checked_state()["total_steps"], 3)
         self.assertEqual(self.backend.native_calls.count("submit_search"), 1)
 
     def test_duplicate_blocks_creation(self):
