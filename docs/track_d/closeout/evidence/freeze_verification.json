@@ -1,0 +1,78 @@
+{
+  "status": "technical_verification_passed_pending_joint_freeze_approval",
+  "b_archive_commit": "947ec3e7289e24f6fb4f9f36c20bc24203154498",
+  "b_manifest_artifact_commit": "ed21e98cd91a6163243716cc208d144f37e9abaf",
+  "c_reference_commit": "e4023a65037933a278da777f41bf75c66db6f5be",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "predictor": "v4",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "float16",
+    "dtype": "float16"
+  },
+  "retrieval": {
+    "mode": "full_canonical_catalog_prompt",
+    "embedding_retrieval": false
+  },
+  "python_version": "3.13.18",
+  "runtime_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "freeze_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+  "manifest_files_verified": 11,
+  "common_c_lock_files_verified": 9,
+  "development_summary_hash_verified": true,
+  "runtime_versions_evidence_matches": true,
+  "reported_development_raw_rows": 10,
+  "reported_v4_correct": 9,
+  "reported_guard_correct": 10,
+  "development_cases_all_in_exclusions": true,
+  "exclusion_unique_count": 179,
+  "exact_normalized_overlap": 0,
+  "dataset_rows": 100,
+  "input_columns": [
+    "case_id",
+    "text",
+    "language"
+  ],
+  "language_counts": {
+    "ar-SA": 40,
+    "ar": 20,
+    "en": 20,
+    "mul": 20
+  },
+  "input_sha256": "b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e",
+  "b_intake_passed": true,
+  "b_software_tests_passed": 17,
+  "d_scorer_tests_passed": 8,
+  "prediction_columns": [
+    "case_id",
+    "predicted_skill",
+    "predicted_parameters_json",
+    "predicted_decision"
+  ],
+  "prediction_decisions": [
+    "ready",
+    "clarify",
+    "unknown"
+  ],
+  "approval_status": "pending_joint_freeze_approval",
+  "team_confirmation_reference": null,
+  "release_authorized": false,
+  "inference_run": false,
+  "execution_run": false,
+  "limitations": [
+    "Archive commit comment is supplied by user; remote Git object not independently accessed.",
+    "Exact normalized overlap limited to frozen 179 hashes; no universal paraphrase or pretraining leakage claim.",
+    "Later NB20/21 research must remain separate from frozen V4; B owner to confirm no altered model/prompt/library or added development inputs to frozen evaluation.",
+    "B projection shares canonical format and policy, but C scorer is stricter for literal parameters and complete-slot clarify; invalid outputs must remain invalid and be scored without repairing predictions.",
+    "No joint freeze approval, live GPU inference or Windows execution verified; retain real approved receipt and run manifest."
+  ]
+}

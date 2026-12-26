@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "state": "conditional_not_final",
+  "handbook_pages": 69,
+  "handbook_sha256": "803d389e14ecc369240876352094977e173453953288d48be5eeb54ab9ef9329",
+  "remote_verification": "user_provided_successful_git_fetch_and_remote_refs; direct_workspace_TLS_unavailable; source_diff_not_reviewed",
+  "retests_this_turn": {
+    "v04_draft": {
+      "passed": 21,
+      "failed": 0
+    },
+    "v04_repin": {
+      "passed": 3,
+      "failed": 0
+    },
+    "v04_supervised_pytest": {
+      "rerun": false,
+      "reason": "pytest unavailable",
+      "owner_previous_passed": 13
+    },
+    "holdout_scorer": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "input_refs": {
+    "A": "1b38422",
+    "B_freeze": "947ec3e",
+    "C": "e4023a6",
+    "D_contract": "92d9ef3",
+    "D_voice_source": "754811a"
+  },
+  "native_voice_accepted": false,
+  "joint_windows_explorer_accepted": false,
+  "independent_inference_run": false,
+  "freeze_approved": false,
+  "pushed": false,
+  "observed_remote_tips": {
+    "main": "ce0a075",
+    "handbook": "6605bfa",
+    "A": "24b07ba",
+    "B": "c011977",
+    "C": "b969546",
+    "D_interaction": "754811a",
+    "D_contracts": "92d9ef3",
+    "nb20_rename_integration": "d9fc96a"
+  },
+  "D_head_matches_origin": true,
+  "D_worktree_clean": false,
+  "new_A_C_diff_review_pending": false,
+  "new_A_C_diff_review": {
+    "source": "user supplied Git diff and name-status",
+    "diff_sha256": "73cd2740eccd19665fb0dc79e02b7f069c20e28b936f171888ffdb7d1ad58011",
+    "a_changed_pinned_contract_paths": [],
+    "a_latest_vendor_changes_not_in_diff_body": true,
+    "c_review_pins": {
+      "A": "24b07ba",
+      "D_interaction": "754811a",
+      "D_contracts": "92d9ef3"
+    },
+    "c_core_blob_sha1": {
+      "decision_router.py": "75829125c44e454e6b35f9553b04eb94e54def36",
+      "planner.py": "affa73ac34ffa32446a4bc93e3075e2ebad68220",
+      "semantic_stream.py": "435c2cd1cd7c0ba3aee658d4457dfbe591491b81"
+    },
+    "c_core_software_voice_scenarios_passed": 4,
+    "a_source_for_retest": "1b38422",
+    "entire_latest_checkout_tested": false,
+    "freeze_policy_change_seen": false,
+    "b_latest_changes": "three additional evidence archives; not approved receipt"
+  }
+}
