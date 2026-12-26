@@ -45,7 +45,8 @@ class WindowsBookmarks(ScopedBookmarks):
         super().__init__(Win32Windows(), hwnd, profile)
         self._source = UiaSource(self._windows, bind_controls=True)
 
-    def rename_folder(self, bookmarks_file, old_name, new_name, *, approve, cancelled=lambda: False):
+    def rename_folder(self, bookmarks_file, old_name, new_name, *, approve,
+                      cancelled=lambda: False, expected_scope=None):
         """Run an NB20 rename in this host-approved Chrome window and profile."""
         return rename_folder(self, bookmarks_file, old_name, new_name,
-                             approve=approve, cancelled=cancelled)
+                             approve=approve, cancelled=cancelled, expected_scope=expected_scope)

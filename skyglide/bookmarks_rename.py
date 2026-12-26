@@ -45,8 +45,19 @@ def _same_folder(before, after):
     return all(before[key] == after.get(key) for key in ("id", "guid", "children"))
 
 
+def rename_source(bookmarks_file, old_name, new_name):
+    """Read the unique candidate and reject a destination collision locally."""
+    bar = _bar(Path(bookmarks_file))
+    if _folders(bar, new_name):
+        raise Refused("duplicate_name")
+    folder = _unique(_folders(bar, old_name), lambda node: True)
+    if not folder.get("id") or not folder.get("guid") or not isinstance(folder.get("children"), list):
+        raise Refused("bookmark_store_unavailable")
+    return bar, folder
+
+
 def rename_folder(backend, bookmarks_file: Path, old_name: str, new_name: str, *,
-                  approve, cancelled=lambda: False):
+                  approve, cancelled=lambda: False, expected_scope=None):
     """Execute one local task. The trusted host binds the profile file to the HWND.
 
     Hold exclusive access to the approved window for the duration of this call.
@@ -65,12 +76,9 @@ def rename_folder(backend, bookmarks_file: Path, old_name: str, new_name: str, *
         if cancelled():
             raise Refused("cancelled")
 
-    original = _bar(path)
-    if _folders(original, new_name):
-        raise Refused("duplicate_name")
-    folder = _unique(_folders(original, old_name), lambda node: True)
-    if not folder.get("id") or not folder.get("guid") or not isinstance(folder.get("children"), list):
-        raise Refused("bookmark_store_unavailable")
+    original, folder = rename_source(path, old_name, new_name)
+    if expected_scope is not None and expected_scope != (original["guid"], folder["guid"]):
+        raise Refused("bookmark_scope_changed")
     request = RenameApprovalRequest(uuid4().hex, backend._window_id, original["guid"],
                                     folder["guid"], old_name, new_name)
 
@@ -165,11 +173,15 @@ def rename_folder(backend, bookmarks_file: Path, old_name: str, new_name: str, *
     act(window, live_save, commit=authorize_commit, field=typed)
     deadline = monotonic() + 5
     while True:
-        current = _bar(path)
-        matches = _folders(current, new_name)
-        if (current["guid"] == request.parent_guid and len(matches) == 1
-                and not _folders(current, old_name) and _same_folder(folder, matches[0])):
-            return request
+        try:
+            current = _bar(path)
+        except Refused:
+            current = None  # Chrome can replace the file while persisting.
+        if current is not None:
+            matches = _folders(current, new_name)
+            if (current["guid"] == request.parent_guid and len(matches) == 1
+                    and not _folders(current, old_name) and _same_folder(folder, matches[0])):
+                return request
         if monotonic() >= deadline:
             raise Refused("rename_unverified")
         sleep(.1)
