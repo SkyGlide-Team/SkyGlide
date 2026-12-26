@@ -1,0 +1,43 @@
+{
+  "source": [
+    "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+    "2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b"
+  ],
+  "default_search": "no_plan",
+  "samples": 2,
+  "coalesced": 6,
+  "stale": 1,
+  "regions": [
+    [
+      4
+    ],
+    [
+      0
+    ]
+  ],
+  "context_frames": 2,
+  "inspection": null,
+  "verified": false,
+  "calls": [
+    {
+      "ms": 1209.2,
+      "peak_mlx_mib": 3565,
+      "tokens": 17
+    },
+    {
+      "ms": 800.3,
+      "peak_mlx_mib": 3565,
+      "tokens": 17
+    },
+    {
+      "ms": 795.0,
+      "peak_mlx_mib": 3565,
+      "tokens": 17
+    },
+    {
+      "ms": 852.1,
+      "peak_mlx_mib": 3550,
+      "tokens": 27
+    }
+  ]
+}

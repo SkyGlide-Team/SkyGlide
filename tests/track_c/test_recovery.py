@@ -65,6 +65,22 @@ class RecoveryTests(unittest.TestCase):
         self.assertIsNone(e.next_action())
         self.assertFalse(self.seen)
 
+    def test_inspection_has_no_authority_and_is_revision_bound(self):
+        self.world = state(1, {})
+        router = self.router(lambda *_:'{"decision":"inspect","steps":["o1"]}', inspectable=("format",))
+        e = self.engine(router)
+        self.assertIsNone(e.next_action())
+        self.assertEqual((e.snapshot().status,e.snapshot().inspection_target),("no_plan","format"))
+        token = e.observation_token()
+        e.begin_input()
+        self.assertIsNone(e.snapshot().inspection_target)
+        with self.assertRaises(RuntimeError):
+            e.observe(state(2,{"panel":True}),capture_token=token)
+        self.world = state(1, {"panel":False})
+        e = self.engine(router)
+        self.assertIsNone(e.next_action())
+        self.assertIsNone(e.snapshot().inspection_target)
+
     def test_clarification_and_concurrent_revision(self):
         e = self.engine(self.router(lambda *_:'{"decision":"clarify","steps":[]}'))
         self.assertIsNone(e.next_action())

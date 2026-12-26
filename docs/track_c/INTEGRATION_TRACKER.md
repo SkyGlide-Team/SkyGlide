@@ -10,6 +10,8 @@
 
 - B fdb3500 NB16 matched five original payloads, 69 links and 1,068 timing rows. All inert. [Corrections sent](https://github.com/SkyGlide-Team/SkyGlide/pull/1#issuecomment-8095241886). C locked base V4 and scoring, verified the 179-entry exclusion list and NB17 replay limitations. Team freeze, environment receipt, human evidence and D independent evaluation pending.
 
+- Same upstream. Added non-executable inspection after exhaustive no-plan. With a lost Chrome binding Qwen selected the moved control for fresh structural verification, then the ordinary gate produced a checked CSV. Mixed prompt failed closed. Nine frames, two accepted, six coalesced, one stale. Prepared separate GUI-Actor T4 evaluation.
+
 ## Continued engineering · 26 December 2026
 
 Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.

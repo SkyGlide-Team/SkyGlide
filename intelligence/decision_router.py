@@ -90,7 +90,14 @@ class DecisionRouter:
             request = self.recovery.request(state, goal, operators, max_depth)
             if request is not None:
                 data, ops = request
+                # A fully explored graph has no provable route. If the host
+                # offers re-reads, narrow this call to information gathering.
+                if base.status=="no_plan" and data.get("inspectable"):
+                    data["inspection_only"] = True
                 proposed = self._choose(data, cancelled, self.recovery.generate)
+                if (data.get("inspection_only") and isinstance(proposed,dict)
+                        and proposed.get("decision")=="plan"):
+                    proposed = None
                 if not cancelled():
                     try:
                         candidate = self.recovery.validate(proposed, ops, state, goal, max_depth)

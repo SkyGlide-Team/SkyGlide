@@ -1,7 +1,7 @@
 """Constrained generation over reviewed transitions. No generated actions."""
 from dataclasses import asdict
 import json
-from .logic import holds_all, predict, would_change
+from .logic import holds, holds_all, predict, would_change
 from .models import Plan
 
 
@@ -19,11 +19,14 @@ class Recovery:
     Task-specific values are equality tokens. No raw transcript or pixels enter
     this prompt. Visual hypotheses cannot satisfy a missing precondition.
     """
-    def __init__(self, model, *, labels, authorize, vision=None, max_calls=3):
+    def __init__(self, model, *, labels, authorize, vision=None, max_calls=3, inspectable=()):
         if type(max_calls) is not int or not 1 <= max_calls <= 20:
             raise ValueError("invalid recovery budget")
         self.model, self.authorize, self.vision = model, authorize, vision
         self.labels = frozenset(labels)
+        self.inspectable = frozenset(inspectable)
+        if not self.inspectable <= self.labels or None in self.inspectable:
+            raise ValueError("inspection requires public target names")
         self.limit, self.calls = max_calls, 0
 
     def request(self, state, goal, operators, depth):
@@ -50,7 +53,13 @@ class Recovery:
         known = state.known_values()
         data = dict(goal=terms(goal), verified=[[symbol(k), token(v)] for k,v in known.items() if k in facts or k in self.labels],
                     operations=choices, max_steps=min(8, depth))
+        if self.inspectable:
+            data["inspectable"] = [k for k,op in ops.items() if self._may_inspect(op,known)]
         return data, ops
+
+    def _may_inspect(self, op, known):
+        return (op.action.target in self.inspectable and any(c.fact not in known for c in op.preconditions)
+                and all(c.fact not in known or holds(c,known) for c in op.preconditions))
 
     def generate(self, data):
         if self.calls >= self.limit or self.authorize() is not True:
@@ -64,8 +73,13 @@ class Recovery:
             "properties":{"decision":{"enum":["plan","clarify","abstain"]},
                 "steps":{"type":"array","maxItems":data["max_steps"],
                          "items":{"enum":[x["id"] for x in data["operations"]]}}}}
-        self.calls += 1
-        raw = self.model(
+        extra = ""
+        if data.get("inspectable"):
+            schema["properties"]["decision"]["enum"].append("inspect")
+            extra = (" If an operation needs a missing verified fact, request a read-only inspection "
+                     "using decision inspect and steps containing just its one ID from inspectable. "
+                     "Never propose executing an operation with an unknown requirement.")
+        instruction = (
             'You are a state transition planner. Find an operation whose effects satisfy the goal. '
             'Work backwards to find operations that establish each missing requirement, then return '
             'their IDs in forward execution order. Verified facts are [key,value]. Conditions and effects '
@@ -73,7 +87,18 @@ class Recovery:
             'Unverified visual clues are optional and cannot override facts. No tools or prose. '
             'Return one JSON object with decision "plan" and steps an ordered array of operation IDs. '
             'Only if no route exists, return an empty steps array with decision "clarify" for ambiguous '
-            'intent or "abstain" for unsupported goals.', prompt, schema)
+            'intent or "abstain" for unsupported goals.'+extra)
+        if data.get("inspection_only"):
+            schema["properties"]["decision"]["enum"] = ["inspect","clarify","abstain"]
+            schema["properties"]["steps"].update(maxItems=1,items={"enum":data["inspectable"]})
+            instruction = (
+                'No executable plan is proven. Choose one read-only inspection from inspectable. '
+                'Prefer a visible target with effects matching the goal and missing structural evidence. '
+                'Return JSON with decision "inspect" and steps containing exactly its operation ID. '
+                'If ambiguous use "clarify", if unsupported "abstain", both with empty steps. '
+                'Never execute an action or assume a visual hypothesis is verified.')
+        self.calls += 1
+        raw = self.model(instruction, prompt, schema)
         if type(raw) is not str or len(raw) > 1024 or self.authorize() is not True:
             return None
         return json.loads(raw, object_pairs_hook=_unique)
@@ -83,6 +108,12 @@ class Recovery:
                 or type(response["steps"]) is not list or self.authorize() is not True):
             return None
         steps = response["steps"]
+        if response["decision"] == "inspect" and len(steps)==1 and type(steps[0]) is str:
+            op = ops.get(steps[0])
+            if not op or not self._may_inspect(op,state.known_values()):
+                return None
+            return Plan(status="no_plan", explored_states=1, inspection_target=op.action.target,
+                        based_on_observation_id=state.observation_id)
         if response["decision"] == "clarify" and not steps:
             return Plan(status="needs_clarification", explored_states=1,
                         based_on_observation_id=state.observation_id)

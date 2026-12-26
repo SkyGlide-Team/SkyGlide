@@ -53,6 +53,7 @@ class TaskSnapshot(InternalModel):
     failed_actions: int
     last_outcome: Outcome | None = None
     review_reason: str | None = None
+    inspection_target: str | None = None
 
 
 def _attempt_key(state, action):
@@ -102,6 +103,7 @@ class AdaptiveEngine:
         self._search_block: Literal["no_plan", "budget_exhausted"] | None = None
         self._observations: set[str] = set()
         self._attempts: set[bytes] = set()  # bounded by the action budget
+        self._inspection = None
         self._review_reason: str | None = None
         self._grounding = self._paused = self._cancelled = self._review = False
         self._verified = self._failed = self._started = 0
@@ -123,6 +125,7 @@ class AdaptiveEngine:
         self._superseded = Event()
         self._pending = None
         self._state = None
+        self._inspection = None
         self._search_block = None
         self._plan_revision += 1
 
@@ -165,7 +168,8 @@ class AdaptiveEngine:
                                 in_flight_action_id=self._flight[0].action_id if self._flight else None,
                                 verified_actions=self._verified, failed_actions=self._failed,
                                 last_outcome=self._outcome,
-                                review_reason=self._review_reason or (
+                                inspection_target=self._inspection,
+                review_reason=self._review_reason or (
                                     "action_budget" if self._status == "needs_review" else None))
 
     def begin_input(self) -> int:
@@ -321,6 +325,11 @@ class AdaptiveEngine:
             if result.status == "needs_clarification":
                 return self._require_review("clarification")
             if result.status != "planned":
+                if (result.status == "no_plan" and result.inspection_target and
+                        any(o.action.target == result.inspection_target and
+                            (o.application,o.scope_id)==self._scope[:2] for o in operators)):
+                    # Advisory re-read only. Never an action or a fact.
+                    self._inspection = result.inspection_target
                 self._search_block = result.status
                 self._status = result.status
                 return None

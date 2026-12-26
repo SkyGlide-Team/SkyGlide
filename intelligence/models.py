@@ -109,3 +109,4 @@ class Plan(InternalModel):
     transitions: tuple[Transition, ...] = ()
     explored_states: int = Field(ge=0)
     based_on_observation_id: str
+    inspection_target: str | None = None
