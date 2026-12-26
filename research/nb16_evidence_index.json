@@ -1,0 +1,5886 @@
+{
+  "source": "Track A original recording index and frame timing manifests",
+  "source_recording_index_sha256": "60b3f063f194fa354e24fdb1dd64a1b4cc3f30f881321b466775bf4451636b75",
+  "source_archive_sha256": "a017e6736e3dc6b2c7f255e0f561d8cd22c734b8cb7316f8eb74901362d81e59",
+  "recordings": 5,
+  "linked_frame_count": 69,
+  "original_timing_record_count": 1068,
+  "records": [
+    {
+      "skill_id": "bookmarks.create_folder",
+      "demonstration_id": "demo_9cd90f85e4d84efab8ecf84d70623c59",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "video_sha256": "d4ea1cf52b10cc3c3a3f0666ef9865a0f0e315ab7fa5bd9203def87e67ca60c5",
+      "original_frame_manifest_sha256": "400703c0647c0e1362af520e58660e0fb1e76c415cdce9408e594a2eca7f697c",
+      "fps": 8,
+      "original_frame_count": 191,
+      "original_step_frame_ids": [
+        89,
+        108,
+        114,
+        136,
+        157
+      ],
+      "verification_frame_ids": [
+        157
+      ],
+      "linked_frames": [
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 11812,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14312,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15093,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 17953,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 20765,
+          "video_timestamp_sec": 19.625
+        }
+      ],
+      "all_original_frame_timestamps": [
+        {
+          "frame_index": 0,
+          "captured_elapsed_ms": 0,
+          "video_timestamp_sec": 0
+        },
+        {
+          "frame_index": 1,
+          "captured_elapsed_ms": 156,
+          "video_timestamp_sec": 0.125
+        },
+        {
+          "frame_index": 2,
+          "captured_elapsed_ms": 281,
+          "video_timestamp_sec": 0.25
+        },
+        {
+          "frame_index": 3,
+          "captured_elapsed_ms": 421,
+          "video_timestamp_sec": 0.375
+        },
+        {
+          "frame_index": 4,
+          "captured_elapsed_ms": 546,
+          "video_timestamp_sec": 0.5
+        },
+        {
+          "frame_index": 5,
+          "captured_elapsed_ms": 671,
+          "video_timestamp_sec": 0.625
+        },
+        {
+          "frame_index": 6,
+          "captured_elapsed_ms": 812,
+          "video_timestamp_sec": 0.75
+        },
+        {
+          "frame_index": 7,
+          "captured_elapsed_ms": 953,
+          "video_timestamp_sec": 0.875
+        },
+        {
+          "frame_index": 8,
+          "captured_elapsed_ms": 1093,
+          "video_timestamp_sec": 1
+        },
+        {
+          "frame_index": 9,
+          "captured_elapsed_ms": 1234,
+          "video_timestamp_sec": 1.125
+        },
+        {
+          "frame_index": 10,
+          "captured_elapsed_ms": 1375,
+          "video_timestamp_sec": 1.25
+        },
+        {
+          "frame_index": 11,
+          "captured_elapsed_ms": 1515,
+          "video_timestamp_sec": 1.375
+        },
+        {
+          "frame_index": 12,
+          "captured_elapsed_ms": 1656,
+          "video_timestamp_sec": 1.5
+        },
+        {
+          "frame_index": 13,
+          "captured_elapsed_ms": 1796,
+          "video_timestamp_sec": 1.625
+        },
+        {
+          "frame_index": 14,
+          "captured_elapsed_ms": 1937,
+          "video_timestamp_sec": 1.75
+        },
+        {
+          "frame_index": 15,
+          "captured_elapsed_ms": 2062,
+          "video_timestamp_sec": 1.875
+        },
+        {
+          "frame_index": 16,
+          "captured_elapsed_ms": 2187,
+          "video_timestamp_sec": 2
+        },
+        {
+          "frame_index": 17,
+          "captured_elapsed_ms": 2312,
+          "video_timestamp_sec": 2.125
+        },
+        {
+          "frame_index": 18,
+          "captured_elapsed_ms": 2437,
+          "video_timestamp_sec": 2.25
+        },
+        {
+          "frame_index": 19,
+          "captured_elapsed_ms": 2562,
+          "video_timestamp_sec": 2.375
+        },
+        {
+          "frame_index": 20,
+          "captured_elapsed_ms": 2687,
+          "video_timestamp_sec": 2.5
+        },
+        {
+          "frame_index": 21,
+          "captured_elapsed_ms": 2812,
+          "video_timestamp_sec": 2.625
+        },
+        {
+          "frame_index": 22,
+          "captured_elapsed_ms": 2937,
+          "video_timestamp_sec": 2.75
+        },
+        {
+          "frame_index": 23,
+          "captured_elapsed_ms": 3062,
+          "video_timestamp_sec": 2.875
+        },
+        {
+          "frame_index": 24,
+          "captured_elapsed_ms": 3187,
+          "video_timestamp_sec": 3
+        },
+        {
+          "frame_index": 25,
+          "captured_elapsed_ms": 3312,
+          "video_timestamp_sec": 3.125
+        },
+        {
+          "frame_index": 26,
+          "captured_elapsed_ms": 3453,
+          "video_timestamp_sec": 3.25
+        },
+        {
+          "frame_index": 27,
+          "captured_elapsed_ms": 3578,
+          "video_timestamp_sec": 3.375
+        },
+        {
+          "frame_index": 28,
+          "captured_elapsed_ms": 3703,
+          "video_timestamp_sec": 3.5
+        },
+        {
+          "frame_index": 29,
+          "captured_elapsed_ms": 3828,
+          "video_timestamp_sec": 3.625
+        },
+        {
+          "frame_index": 30,
+          "captured_elapsed_ms": 3968,
+          "video_timestamp_sec": 3.75
+        },
+        {
+          "frame_index": 31,
+          "captured_elapsed_ms": 4109,
+          "video_timestamp_sec": 3.875
+        },
+        {
+          "frame_index": 32,
+          "captured_elapsed_ms": 4234,
+          "video_timestamp_sec": 4
+        },
+        {
+          "frame_index": 33,
+          "captured_elapsed_ms": 4359,
+          "video_timestamp_sec": 4.125
+        },
+        {
+          "frame_index": 34,
+          "captured_elapsed_ms": 4500,
+          "video_timestamp_sec": 4.25
+        },
+        {
+          "frame_index": 35,
+          "captured_elapsed_ms": 4640,
+          "video_timestamp_sec": 4.375
+        },
+        {
+          "frame_index": 36,
+          "captured_elapsed_ms": 4781,
+          "video_timestamp_sec": 4.5
+        },
+        {
+          "frame_index": 37,
+          "captured_elapsed_ms": 4906,
+          "video_timestamp_sec": 4.625
+        },
+        {
+          "frame_index": 38,
+          "captured_elapsed_ms": 5031,
+          "video_timestamp_sec": 4.75
+        },
+        {
+          "frame_index": 39,
+          "captured_elapsed_ms": 5156,
+          "video_timestamp_sec": 4.875
+        },
+        {
+          "frame_index": 40,
+          "captured_elapsed_ms": 5296,
+          "video_timestamp_sec": 5
+        },
+        {
+          "frame_index": 41,
+          "captured_elapsed_ms": 5421,
+          "video_timestamp_sec": 5.125
+        },
+        {
+          "frame_index": 42,
+          "captured_elapsed_ms": 5562,
+          "video_timestamp_sec": 5.25
+        },
+        {
+          "frame_index": 43,
+          "captured_elapsed_ms": 5687,
+          "video_timestamp_sec": 5.375
+        },
+        {
+          "frame_index": 44,
+          "captured_elapsed_ms": 5812,
+          "video_timestamp_sec": 5.5
+        },
+        {
+          "frame_index": 45,
+          "captured_elapsed_ms": 5953,
+          "video_timestamp_sec": 5.625
+        },
+        {
+          "frame_index": 46,
+          "captured_elapsed_ms": 6093,
+          "video_timestamp_sec": 5.75
+        },
+        {
+          "frame_index": 47,
+          "captured_elapsed_ms": 6218,
+          "video_timestamp_sec": 5.875
+        },
+        {
+          "frame_index": 48,
+          "captured_elapsed_ms": 6343,
+          "video_timestamp_sec": 6
+        },
+        {
+          "frame_index": 49,
+          "captured_elapsed_ms": 6453,
+          "video_timestamp_sec": 6.125
+        },
+        {
+          "frame_index": 50,
+          "captured_elapsed_ms": 6593,
+          "video_timestamp_sec": 6.25
+        },
+        {
+          "frame_index": 51,
+          "captured_elapsed_ms": 6734,
+          "video_timestamp_sec": 6.375
+        },
+        {
+          "frame_index": 52,
+          "captured_elapsed_ms": 6875,
+          "video_timestamp_sec": 6.5
+        },
+        {
+          "frame_index": 53,
+          "captured_elapsed_ms": 6984,
+          "video_timestamp_sec": 6.625
+        },
+        {
+          "frame_index": 54,
+          "captured_elapsed_ms": 7125,
+          "video_timestamp_sec": 6.75
+        },
+        {
+          "frame_index": 55,
+          "captured_elapsed_ms": 7265,
+          "video_timestamp_sec": 6.875
+        },
+        {
+          "frame_index": 56,
+          "captured_elapsed_ms": 7406,
+          "video_timestamp_sec": 7
+        },
+        {
+          "frame_index": 57,
+          "captured_elapsed_ms": 7531,
+          "video_timestamp_sec": 7.125
+        },
+        {
+          "frame_index": 58,
+          "captured_elapsed_ms": 7671,
+          "video_timestamp_sec": 7.25
+        },
+        {
+          "frame_index": 59,
+          "captured_elapsed_ms": 7796,
+          "video_timestamp_sec": 7.375
+        },
+        {
+          "frame_index": 60,
+          "captured_elapsed_ms": 7937,
+          "video_timestamp_sec": 7.5
+        },
+        {
+          "frame_index": 61,
+          "captured_elapsed_ms": 8078,
+          "video_timestamp_sec": 7.625
+        },
+        {
+          "frame_index": 62,
+          "captured_elapsed_ms": 8203,
+          "video_timestamp_sec": 7.75
+        },
+        {
+          "frame_index": 63,
+          "captured_elapsed_ms": 8343,
+          "video_timestamp_sec": 7.875
+        },
+        {
+          "frame_index": 64,
+          "captured_elapsed_ms": 8484,
+          "video_timestamp_sec": 8
+        },
+        {
+          "frame_index": 65,
+          "captured_elapsed_ms": 8609,
+          "video_timestamp_sec": 8.125
+        },
+        {
+          "frame_index": 66,
+          "captured_elapsed_ms": 8750,
+          "video_timestamp_sec": 8.25
+        },
+        {
+          "frame_index": 67,
+          "captured_elapsed_ms": 8875,
+          "video_timestamp_sec": 8.375
+        },
+        {
+          "frame_index": 68,
+          "captured_elapsed_ms": 9000,
+          "video_timestamp_sec": 8.5
+        },
+        {
+          "frame_index": 69,
+          "captured_elapsed_ms": 9140,
+          "video_timestamp_sec": 8.625
+        },
+        {
+          "frame_index": 70,
+          "captured_elapsed_ms": 9281,
+          "video_timestamp_sec": 8.75
+        },
+        {
+          "frame_index": 71,
+          "captured_elapsed_ms": 9421,
+          "video_timestamp_sec": 8.875
+        },
+        {
+          "frame_index": 72,
+          "captured_elapsed_ms": 9562,
+          "video_timestamp_sec": 9
+        },
+        {
+          "frame_index": 73,
+          "captured_elapsed_ms": 9703,
+          "video_timestamp_sec": 9.125
+        },
+        {
+          "frame_index": 74,
+          "captured_elapsed_ms": 9828,
+          "video_timestamp_sec": 9.25
+        },
+        {
+          "frame_index": 75,
+          "captured_elapsed_ms": 9968,
+          "video_timestamp_sec": 9.375
+        },
+        {
+          "frame_index": 76,
+          "captured_elapsed_ms": 10093,
+          "video_timestamp_sec": 9.5
+        },
+        {
+          "frame_index": 77,
+          "captured_elapsed_ms": 10218,
+          "video_timestamp_sec": 9.625
+        },
+        {
+          "frame_index": 78,
+          "captured_elapsed_ms": 10359,
+          "video_timestamp_sec": 9.75
+        },
+        {
+          "frame_index": 79,
+          "captured_elapsed_ms": 10500,
+          "video_timestamp_sec": 9.875
+        },
+        {
+          "frame_index": 80,
+          "captured_elapsed_ms": 10640,
+          "video_timestamp_sec": 10
+        },
+        {
+          "frame_index": 81,
+          "captured_elapsed_ms": 10765,
+          "video_timestamp_sec": 10.125
+        },
+        {
+          "frame_index": 82,
+          "captured_elapsed_ms": 10906,
+          "video_timestamp_sec": 10.25
+        },
+        {
+          "frame_index": 83,
+          "captured_elapsed_ms": 11031,
+          "video_timestamp_sec": 10.375
+        },
+        {
+          "frame_index": 84,
+          "captured_elapsed_ms": 11156,
+          "video_timestamp_sec": 10.5
+        },
+        {
+          "frame_index": 85,
+          "captured_elapsed_ms": 11281,
+          "video_timestamp_sec": 10.625
+        },
+        {
+          "frame_index": 86,
+          "captured_elapsed_ms": 11406,
+          "video_timestamp_sec": 10.75
+        },
+        {
+          "frame_index": 87,
+          "captured_elapsed_ms": 11546,
+          "video_timestamp_sec": 10.875
+        },
+        {
+          "frame_index": 88,
+          "captured_elapsed_ms": 11687,
+          "video_timestamp_sec": 11
+        },
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 11812,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 90,
+          "captured_elapsed_ms": 11937,
+          "video_timestamp_sec": 11.25
+        },
+        {
+          "frame_index": 91,
+          "captured_elapsed_ms": 12062,
+          "video_timestamp_sec": 11.375
+        },
+        {
+          "frame_index": 92,
+          "captured_elapsed_ms": 12203,
+          "video_timestamp_sec": 11.5
+        },
+        {
+          "frame_index": 93,
+          "captured_elapsed_ms": 12328,
+          "video_timestamp_sec": 11.625
+        },
+        {
+          "frame_index": 94,
+          "captured_elapsed_ms": 12453,
+          "video_timestamp_sec": 11.75
+        },
+        {
+          "frame_index": 95,
+          "captured_elapsed_ms": 12578,
+          "video_timestamp_sec": 11.875
+        },
+        {
+          "frame_index": 96,
+          "captured_elapsed_ms": 12718,
+          "video_timestamp_sec": 12
+        },
+        {
+          "frame_index": 97,
+          "captured_elapsed_ms": 12843,
+          "video_timestamp_sec": 12.125
+        },
+        {
+          "frame_index": 98,
+          "captured_elapsed_ms": 12968,
+          "video_timestamp_sec": 12.25
+        },
+        {
+          "frame_index": 99,
+          "captured_elapsed_ms": 13109,
+          "video_timestamp_sec": 12.375
+        },
+        {
+          "frame_index": 100,
+          "captured_elapsed_ms": 13250,
+          "video_timestamp_sec": 12.5
+        },
+        {
+          "frame_index": 101,
+          "captured_elapsed_ms": 13390,
+          "video_timestamp_sec": 12.625
+        },
+        {
+          "frame_index": 102,
+          "captured_elapsed_ms": 13515,
+          "video_timestamp_sec": 12.75
+        },
+        {
+          "frame_index": 103,
+          "captured_elapsed_ms": 13656,
+          "video_timestamp_sec": 12.875
+        },
+        {
+          "frame_index": 104,
+          "captured_elapsed_ms": 13781,
+          "video_timestamp_sec": 13
+        },
+        {
+          "frame_index": 105,
+          "captured_elapsed_ms": 13906,
+          "video_timestamp_sec": 13.125
+        },
+        {
+          "frame_index": 106,
+          "captured_elapsed_ms": 14046,
+          "video_timestamp_sec": 13.25
+        },
+        {
+          "frame_index": 107,
+          "captured_elapsed_ms": 14187,
+          "video_timestamp_sec": 13.375
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14312,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 109,
+          "captured_elapsed_ms": 14437,
+          "video_timestamp_sec": 13.625
+        },
+        {
+          "frame_index": 110,
+          "captured_elapsed_ms": 14562,
+          "video_timestamp_sec": 13.75
+        },
+        {
+          "frame_index": 111,
+          "captured_elapsed_ms": 14687,
+          "video_timestamp_sec": 13.875
+        },
+        {
+          "frame_index": 112,
+          "captured_elapsed_ms": 14812,
+          "video_timestamp_sec": 14
+        },
+        {
+          "frame_index": 113,
+          "captured_elapsed_ms": 14953,
+          "video_timestamp_sec": 14.125
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15093,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 115,
+          "captured_elapsed_ms": 15218,
+          "video_timestamp_sec": 14.375
+        },
+        {
+          "frame_index": 116,
+          "captured_elapsed_ms": 15343,
+          "video_timestamp_sec": 14.5
+        },
+        {
+          "frame_index": 117,
+          "captured_elapsed_ms": 15468,
+          "video_timestamp_sec": 14.625
+        },
+        {
+          "frame_index": 118,
+          "captured_elapsed_ms": 15593,
+          "video_timestamp_sec": 14.75
+        },
+        {
+          "frame_index": 119,
+          "captured_elapsed_ms": 15734,
+          "video_timestamp_sec": 14.875
+        },
+        {
+          "frame_index": 120,
+          "captured_elapsed_ms": 15859,
+          "video_timestamp_sec": 15
+        },
+        {
+          "frame_index": 121,
+          "captured_elapsed_ms": 15968,
+          "video_timestamp_sec": 15.125
+        },
+        {
+          "frame_index": 122,
+          "captured_elapsed_ms": 16109,
+          "video_timestamp_sec": 15.25
+        },
+        {
+          "frame_index": 123,
+          "captured_elapsed_ms": 16234,
+          "video_timestamp_sec": 15.375
+        },
+        {
+          "frame_index": 124,
+          "captured_elapsed_ms": 16359,
+          "video_timestamp_sec": 15.5
+        },
+        {
+          "frame_index": 125,
+          "captured_elapsed_ms": 16484,
+          "video_timestamp_sec": 15.625
+        },
+        {
+          "frame_index": 126,
+          "captured_elapsed_ms": 16609,
+          "video_timestamp_sec": 15.75
+        },
+        {
+          "frame_index": 127,
+          "captured_elapsed_ms": 16734,
+          "video_timestamp_sec": 15.875
+        },
+        {
+          "frame_index": 128,
+          "captured_elapsed_ms": 16859,
+          "video_timestamp_sec": 16
+        },
+        {
+          "frame_index": 129,
+          "captured_elapsed_ms": 17000,
+          "video_timestamp_sec": 16.125
+        },
+        {
+          "frame_index": 130,
+          "captured_elapsed_ms": 17125,
+          "video_timestamp_sec": 16.25
+        },
+        {
+          "frame_index": 131,
+          "captured_elapsed_ms": 17265,
+          "video_timestamp_sec": 16.375
+        },
+        {
+          "frame_index": 132,
+          "captured_elapsed_ms": 17390,
+          "video_timestamp_sec": 16.5
+        },
+        {
+          "frame_index": 133,
+          "captured_elapsed_ms": 17515,
+          "video_timestamp_sec": 16.625
+        },
+        {
+          "frame_index": 134,
+          "captured_elapsed_ms": 17671,
+          "video_timestamp_sec": 16.75
+        },
+        {
+          "frame_index": 135,
+          "captured_elapsed_ms": 17812,
+          "video_timestamp_sec": 16.875
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 17953,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 137,
+          "captured_elapsed_ms": 18078,
+          "video_timestamp_sec": 17.125
+        },
+        {
+          "frame_index": 138,
+          "captured_elapsed_ms": 18218,
+          "video_timestamp_sec": 17.25
+        },
+        {
+          "frame_index": 139,
+          "captured_elapsed_ms": 18359,
+          "video_timestamp_sec": 17.375
+        },
+        {
+          "frame_index": 140,
+          "captured_elapsed_ms": 18500,
+          "video_timestamp_sec": 17.5
+        },
+        {
+          "frame_index": 141,
+          "captured_elapsed_ms": 18625,
+          "video_timestamp_sec": 17.625
+        },
+        {
+          "frame_index": 142,
+          "captured_elapsed_ms": 18765,
+          "video_timestamp_sec": 17.75
+        },
+        {
+          "frame_index": 143,
+          "captured_elapsed_ms": 18906,
+          "video_timestamp_sec": 17.875
+        },
+        {
+          "frame_index": 144,
+          "captured_elapsed_ms": 19062,
+          "video_timestamp_sec": 18
+        },
+        {
+          "frame_index": 145,
+          "captured_elapsed_ms": 19187,
+          "video_timestamp_sec": 18.125
+        },
+        {
+          "frame_index": 146,
+          "captured_elapsed_ms": 19312,
+          "video_timestamp_sec": 18.25
+        },
+        {
+          "frame_index": 147,
+          "captured_elapsed_ms": 19453,
+          "video_timestamp_sec": 18.375
+        },
+        {
+          "frame_index": 148,
+          "captured_elapsed_ms": 19578,
+          "video_timestamp_sec": 18.5
+        },
+        {
+          "frame_index": 149,
+          "captured_elapsed_ms": 19718,
+          "video_timestamp_sec": 18.625
+        },
+        {
+          "frame_index": 150,
+          "captured_elapsed_ms": 19843,
+          "video_timestamp_sec": 18.75
+        },
+        {
+          "frame_index": 151,
+          "captured_elapsed_ms": 19968,
+          "video_timestamp_sec": 18.875
+        },
+        {
+          "frame_index": 152,
+          "captured_elapsed_ms": 20093,
+          "video_timestamp_sec": 19
+        },
+        {
+          "frame_index": 153,
+          "captured_elapsed_ms": 20234,
+          "video_timestamp_sec": 19.125
+        },
+        {
+          "frame_index": 154,
+          "captured_elapsed_ms": 20375,
+          "video_timestamp_sec": 19.25
+        },
+        {
+          "frame_index": 155,
+          "captured_elapsed_ms": 20515,
+          "video_timestamp_sec": 19.375
+        },
+        {
+          "frame_index": 156,
+          "captured_elapsed_ms": 20640,
+          "video_timestamp_sec": 19.5
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 20765,
+          "video_timestamp_sec": 19.625
+        },
+        {
+          "frame_index": 158,
+          "captured_elapsed_ms": 20890,
+          "video_timestamp_sec": 19.75
+        },
+        {
+          "frame_index": 159,
+          "captured_elapsed_ms": 21015,
+          "video_timestamp_sec": 19.875
+        },
+        {
+          "frame_index": 160,
+          "captured_elapsed_ms": 21156,
+          "video_timestamp_sec": 20
+        },
+        {
+          "frame_index": 161,
+          "captured_elapsed_ms": 21281,
+          "video_timestamp_sec": 20.125
+        },
+        {
+          "frame_index": 162,
+          "captured_elapsed_ms": 21421,
+          "video_timestamp_sec": 20.25
+        },
+        {
+          "frame_index": 163,
+          "captured_elapsed_ms": 21546,
+          "video_timestamp_sec": 20.375
+        },
+        {
+          "frame_index": 164,
+          "captured_elapsed_ms": 21703,
+          "video_timestamp_sec": 20.5
+        },
+        {
+          "frame_index": 165,
+          "captured_elapsed_ms": 21828,
+          "video_timestamp_sec": 20.625
+        },
+        {
+          "frame_index": 166,
+          "captured_elapsed_ms": 21968,
+          "video_timestamp_sec": 20.75
+        },
+        {
+          "frame_index": 167,
+          "captured_elapsed_ms": 22078,
+          "video_timestamp_sec": 20.875
+        },
+        {
+          "frame_index": 168,
+          "captured_elapsed_ms": 22218,
+          "video_timestamp_sec": 21
+        },
+        {
+          "frame_index": 169,
+          "captured_elapsed_ms": 22359,
+          "video_timestamp_sec": 21.125
+        },
+        {
+          "frame_index": 170,
+          "captured_elapsed_ms": 22500,
+          "video_timestamp_sec": 21.25
+        },
+        {
+          "frame_index": 171,
+          "captured_elapsed_ms": 22625,
+          "video_timestamp_sec": 21.375
+        },
+        {
+          "frame_index": 172,
+          "captured_elapsed_ms": 22765,
+          "video_timestamp_sec": 21.5
+        },
+        {
+          "frame_index": 173,
+          "captured_elapsed_ms": 22906,
+          "video_timestamp_sec": 21.625
+        },
+        {
+          "frame_index": 174,
+          "captured_elapsed_ms": 23031,
+          "video_timestamp_sec": 21.75
+        },
+        {
+          "frame_index": 175,
+          "captured_elapsed_ms": 23140,
+          "video_timestamp_sec": 21.875
+        },
+        {
+          "frame_index": 176,
+          "captured_elapsed_ms": 23281,
+          "video_timestamp_sec": 22
+        },
+        {
+          "frame_index": 177,
+          "captured_elapsed_ms": 23406,
+          "video_timestamp_sec": 22.125
+        },
+        {
+          "frame_index": 178,
+          "captured_elapsed_ms": 23546,
+          "video_timestamp_sec": 22.25
+        },
+        {
+          "frame_index": 179,
+          "captured_elapsed_ms": 23671,
+          "video_timestamp_sec": 22.375
+        },
+        {
+          "frame_index": 180,
+          "captured_elapsed_ms": 23796,
+          "video_timestamp_sec": 22.5
+        },
+        {
+          "frame_index": 181,
+          "captured_elapsed_ms": 23937,
+          "video_timestamp_sec": 22.625
+        },
+        {
+          "frame_index": 182,
+          "captured_elapsed_ms": 24062,
+          "video_timestamp_sec": 22.75
+        },
+        {
+          "frame_index": 183,
+          "captured_elapsed_ms": 24187,
+          "video_timestamp_sec": 22.875
+        },
+        {
+          "frame_index": 184,
+          "captured_elapsed_ms": 24312,
+          "video_timestamp_sec": 23
+        },
+        {
+          "frame_index": 185,
+          "captured_elapsed_ms": 24437,
+          "video_timestamp_sec": 23.125
+        },
+        {
+          "frame_index": 186,
+          "captured_elapsed_ms": 24562,
+          "video_timestamp_sec": 23.25
+        },
+        {
+          "frame_index": 187,
+          "captured_elapsed_ms": 24703,
+          "video_timestamp_sec": 23.375
+        },
+        {
+          "frame_index": 188,
+          "captured_elapsed_ms": 24828,
+          "video_timestamp_sec": 23.5
+        },
+        {
+          "frame_index": 189,
+          "captured_elapsed_ms": 24968,
+          "video_timestamp_sec": 23.625
+        },
+        {
+          "frame_index": 190,
+          "captured_elapsed_ms": 25093,
+          "video_timestamp_sec": 23.75
+        }
+      ]
+    },
+    {
+      "skill_id": "bookmarks.add_bookmark",
+      "demonstration_id": "demo_72cd8a45e86e4028b4162f851a39b512",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "video_sha256": "94b597140b4e7f56d233b75ea5b77e51ebb0c776fc2a7bf3adc547ffa8127603",
+      "original_frame_manifest_sha256": "1bcf455fecfc43e609010f873e478061fdc7e04bf0703956ef12d12df9e7a57f",
+      "fps": 8,
+      "original_frame_count": 255,
+      "original_step_frame_ids": [
+        84,
+        118,
+        135,
+        186,
+        220
+      ],
+      "verification_frame_ids": [
+        220,
+        237
+      ],
+      "linked_frames": [
+        {
+          "frame_index": 0,
+          "video_timestamp_sec": 0,
+          "captured_elapsed_ms": 15,
+          "frame_sha256": "53cbb9bce58295ee038289143e64ef017a1edaf2867327de23cc0751ad1f075d"
+        },
+        {
+          "frame_index": 16,
+          "video_timestamp_sec": 2,
+          "captured_elapsed_ms": 2344,
+          "frame_sha256": "89339c2e84e57f7ec235604a97f069f5792e0f709cb383212d0ae489d46618e3"
+        },
+        {
+          "frame_index": 33,
+          "video_timestamp_sec": 4.125,
+          "captured_elapsed_ms": 4547,
+          "frame_sha256": "5b3119ad7d7b14a0756841370d2648e4b7d331b2c3272fe0d53a620ffc804a7b"
+        },
+        {
+          "frame_index": 50,
+          "video_timestamp_sec": 6.25,
+          "captured_elapsed_ms": 6828,
+          "frame_sha256": "5a182a865a03444c1a2a423abd6051e2e526683b177a9c48f8d1c30cd4f27ef2"
+        },
+        {
+          "frame_index": 67,
+          "video_timestamp_sec": 8.375,
+          "captured_elapsed_ms": 9109,
+          "frame_sha256": "fb163b738c91e79e42a5abf087c4b210473f8ca287b491fc746746b2fde91d40"
+        },
+        {
+          "frame_index": 84,
+          "video_timestamp_sec": 10.5,
+          "captured_elapsed_ms": 11344,
+          "frame_sha256": "d409250d599485425b62a9866b861ae8e61b565f8040368c3f2d0abe9576add9"
+        },
+        {
+          "frame_index": 101,
+          "video_timestamp_sec": 12.625,
+          "captured_elapsed_ms": 13547,
+          "frame_sha256": "9f26739f8c61c0ae7c3dec100eb54d1b1b72ef5b7455ed130af53de5f34de30f"
+        },
+        {
+          "frame_index": 118,
+          "video_timestamp_sec": 14.75,
+          "captured_elapsed_ms": 15875,
+          "frame_sha256": "fcd4fbcb0c135a9e3782ee0b04d155a34f457dd74ff80e9009e0703496479d0d"
+        },
+        {
+          "frame_index": 135,
+          "video_timestamp_sec": 16.875,
+          "captured_elapsed_ms": 18203,
+          "frame_sha256": "8e1d5db5d1760eaacc54dcaecb1a0ced95dd38c99066eb55c088d4f64d22b6f8"
+        },
+        {
+          "frame_index": 152,
+          "video_timestamp_sec": 19,
+          "captured_elapsed_ms": 20390,
+          "frame_sha256": "e06e2f0722d7f634373e149f2cea8c8ab039b19cfdd3e59e366dd0a5b3fe641d"
+        },
+        {
+          "frame_index": 169,
+          "video_timestamp_sec": 21.125,
+          "captured_elapsed_ms": 22703,
+          "frame_sha256": "12797d5b9e85c45e6d001da1e82b03241feb9f907e1b9479806148ed4e9c17ee"
+        },
+        {
+          "frame_index": 186,
+          "video_timestamp_sec": 23.25,
+          "captured_elapsed_ms": 25062,
+          "frame_sha256": "031517edec5342c897ffc8a864f7d6a7a83d8e05f44edf780dad058639db64ad"
+        },
+        {
+          "frame_index": 203,
+          "video_timestamp_sec": 25.375,
+          "captured_elapsed_ms": 27437,
+          "frame_sha256": "198bde28eaf53be792bee82217c1f6757ff3c8b6371d9e7167d54473fa1f3982"
+        },
+        {
+          "frame_index": 220,
+          "video_timestamp_sec": 27.5,
+          "captured_elapsed_ms": 29719,
+          "frame_sha256": "882f2dcfb300b6900e50fa195775cb49513a4e50e6acad8fec18b2c930322686"
+        },
+        {
+          "frame_index": 237,
+          "video_timestamp_sec": 29.625,
+          "captured_elapsed_ms": 31984,
+          "frame_sha256": "e3a5c701be79fa7997216e7e80597d268202887cb092e6a40a6ba92b4c644f59"
+        },
+        {
+          "frame_index": 254,
+          "video_timestamp_sec": 31.75,
+          "captured_elapsed_ms": 34265,
+          "frame_sha256": "b6d2266996b80b2e17410484d05d870ca3cc53ed3a92028ada5622647cb9db64"
+        }
+      ],
+      "all_original_frame_timestamps": [
+        {
+          "frame_index": 0,
+          "captured_elapsed_ms": 15,
+          "video_timestamp_sec": 0
+        },
+        {
+          "frame_index": 1,
+          "captured_elapsed_ms": 281,
+          "video_timestamp_sec": 0.125
+        },
+        {
+          "frame_index": 2,
+          "captured_elapsed_ms": 406,
+          "video_timestamp_sec": 0.25
+        },
+        {
+          "frame_index": 3,
+          "captured_elapsed_ms": 562,
+          "video_timestamp_sec": 0.375
+        },
+        {
+          "frame_index": 4,
+          "captured_elapsed_ms": 703,
+          "video_timestamp_sec": 0.5
+        },
+        {
+          "frame_index": 5,
+          "captured_elapsed_ms": 844,
+          "video_timestamp_sec": 0.625
+        },
+        {
+          "frame_index": 6,
+          "captured_elapsed_ms": 984,
+          "video_timestamp_sec": 0.75
+        },
+        {
+          "frame_index": 7,
+          "captured_elapsed_ms": 1109,
+          "video_timestamp_sec": 0.875
+        },
+        {
+          "frame_index": 8,
+          "captured_elapsed_ms": 1265,
+          "video_timestamp_sec": 1
+        },
+        {
+          "frame_index": 9,
+          "captured_elapsed_ms": 1406,
+          "video_timestamp_sec": 1.125
+        },
+        {
+          "frame_index": 10,
+          "captured_elapsed_ms": 1531,
+          "video_timestamp_sec": 1.25
+        },
+        {
+          "frame_index": 11,
+          "captured_elapsed_ms": 1687,
+          "video_timestamp_sec": 1.375
+        },
+        {
+          "frame_index": 12,
+          "captured_elapsed_ms": 1828,
+          "video_timestamp_sec": 1.5
+        },
+        {
+          "frame_index": 13,
+          "captured_elapsed_ms": 1953,
+          "video_timestamp_sec": 1.625
+        },
+        {
+          "frame_index": 14,
+          "captured_elapsed_ms": 2078,
+          "video_timestamp_sec": 1.75
+        },
+        {
+          "frame_index": 15,
+          "captured_elapsed_ms": 2203,
+          "video_timestamp_sec": 1.875
+        },
+        {
+          "frame_index": 16,
+          "captured_elapsed_ms": 2344,
+          "video_timestamp_sec": 2
+        },
+        {
+          "frame_index": 17,
+          "captured_elapsed_ms": 2469,
+          "video_timestamp_sec": 2.125
+        },
+        {
+          "frame_index": 18,
+          "captured_elapsed_ms": 2609,
+          "video_timestamp_sec": 2.25
+        },
+        {
+          "frame_index": 19,
+          "captured_elapsed_ms": 2734,
+          "video_timestamp_sec": 2.375
+        },
+        {
+          "frame_index": 20,
+          "captured_elapsed_ms": 2875,
+          "video_timestamp_sec": 2.5
+        },
+        {
+          "frame_index": 21,
+          "captured_elapsed_ms": 3015,
+          "video_timestamp_sec": 2.625
+        },
+        {
+          "frame_index": 22,
+          "captured_elapsed_ms": 3140,
+          "video_timestamp_sec": 2.75
+        },
+        {
+          "frame_index": 23,
+          "captured_elapsed_ms": 3265,
+          "video_timestamp_sec": 2.875
+        },
+        {
+          "frame_index": 24,
+          "captured_elapsed_ms": 3390,
+          "video_timestamp_sec": 3
+        },
+        {
+          "frame_index": 25,
+          "captured_elapsed_ms": 3515,
+          "video_timestamp_sec": 3.125
+        },
+        {
+          "frame_index": 26,
+          "captured_elapsed_ms": 3640,
+          "video_timestamp_sec": 3.25
+        },
+        {
+          "frame_index": 27,
+          "captured_elapsed_ms": 3765,
+          "video_timestamp_sec": 3.375
+        },
+        {
+          "frame_index": 28,
+          "captured_elapsed_ms": 3890,
+          "video_timestamp_sec": 3.5
+        },
+        {
+          "frame_index": 29,
+          "captured_elapsed_ms": 4015,
+          "video_timestamp_sec": 3.625
+        },
+        {
+          "frame_index": 30,
+          "captured_elapsed_ms": 4140,
+          "video_timestamp_sec": 3.75
+        },
+        {
+          "frame_index": 31,
+          "captured_elapsed_ms": 4281,
+          "video_timestamp_sec": 3.875
+        },
+        {
+          "frame_index": 32,
+          "captured_elapsed_ms": 4422,
+          "video_timestamp_sec": 4
+        },
+        {
+          "frame_index": 33,
+          "captured_elapsed_ms": 4547,
+          "video_timestamp_sec": 4.125
+        },
+        {
+          "frame_index": 34,
+          "captured_elapsed_ms": 4687,
+          "video_timestamp_sec": 4.25
+        },
+        {
+          "frame_index": 35,
+          "captured_elapsed_ms": 4828,
+          "video_timestamp_sec": 4.375
+        },
+        {
+          "frame_index": 36,
+          "captured_elapsed_ms": 4969,
+          "video_timestamp_sec": 4.5
+        },
+        {
+          "frame_index": 37,
+          "captured_elapsed_ms": 5109,
+          "video_timestamp_sec": 4.625
+        },
+        {
+          "frame_index": 38,
+          "captured_elapsed_ms": 5234,
+          "video_timestamp_sec": 4.75
+        },
+        {
+          "frame_index": 39,
+          "captured_elapsed_ms": 5375,
+          "video_timestamp_sec": 4.875
+        },
+        {
+          "frame_index": 40,
+          "captured_elapsed_ms": 5515,
+          "video_timestamp_sec": 5
+        },
+        {
+          "frame_index": 41,
+          "captured_elapsed_ms": 5640,
+          "video_timestamp_sec": 5.125
+        },
+        {
+          "frame_index": 42,
+          "captured_elapsed_ms": 5750,
+          "video_timestamp_sec": 5.25
+        },
+        {
+          "frame_index": 43,
+          "captured_elapsed_ms": 5906,
+          "video_timestamp_sec": 5.375
+        },
+        {
+          "frame_index": 44,
+          "captured_elapsed_ms": 6047,
+          "video_timestamp_sec": 5.5
+        },
+        {
+          "frame_index": 45,
+          "captured_elapsed_ms": 6156,
+          "video_timestamp_sec": 5.625
+        },
+        {
+          "frame_index": 46,
+          "captured_elapsed_ms": 6312,
+          "video_timestamp_sec": 5.75
+        },
+        {
+          "frame_index": 47,
+          "captured_elapsed_ms": 6437,
+          "video_timestamp_sec": 5.875
+        },
+        {
+          "frame_index": 48,
+          "captured_elapsed_ms": 6578,
+          "video_timestamp_sec": 6
+        },
+        {
+          "frame_index": 49,
+          "captured_elapsed_ms": 6703,
+          "video_timestamp_sec": 6.125
+        },
+        {
+          "frame_index": 50,
+          "captured_elapsed_ms": 6828,
+          "video_timestamp_sec": 6.25
+        },
+        {
+          "frame_index": 51,
+          "captured_elapsed_ms": 6969,
+          "video_timestamp_sec": 6.375
+        },
+        {
+          "frame_index": 52,
+          "captured_elapsed_ms": 7078,
+          "video_timestamp_sec": 6.5
+        },
+        {
+          "frame_index": 53,
+          "captured_elapsed_ms": 7234,
+          "video_timestamp_sec": 6.625
+        },
+        {
+          "frame_index": 54,
+          "captured_elapsed_ms": 7359,
+          "video_timestamp_sec": 6.75
+        },
+        {
+          "frame_index": 55,
+          "captured_elapsed_ms": 7500,
+          "video_timestamp_sec": 6.875
+        },
+        {
+          "frame_index": 56,
+          "captured_elapsed_ms": 7625,
+          "video_timestamp_sec": 7
+        },
+        {
+          "frame_index": 57,
+          "captured_elapsed_ms": 7750,
+          "video_timestamp_sec": 7.125
+        },
+        {
+          "frame_index": 58,
+          "captured_elapsed_ms": 7875,
+          "video_timestamp_sec": 7.25
+        },
+        {
+          "frame_index": 59,
+          "captured_elapsed_ms": 8015,
+          "video_timestamp_sec": 7.375
+        },
+        {
+          "frame_index": 60,
+          "captured_elapsed_ms": 8140,
+          "video_timestamp_sec": 7.5
+        },
+        {
+          "frame_index": 61,
+          "captured_elapsed_ms": 8281,
+          "video_timestamp_sec": 7.625
+        },
+        {
+          "frame_index": 62,
+          "captured_elapsed_ms": 8422,
+          "video_timestamp_sec": 7.75
+        },
+        {
+          "frame_index": 63,
+          "captured_elapsed_ms": 8562,
+          "video_timestamp_sec": 7.875
+        },
+        {
+          "frame_index": 64,
+          "captured_elapsed_ms": 8703,
+          "video_timestamp_sec": 8
+        },
+        {
+          "frame_index": 65,
+          "captured_elapsed_ms": 8828,
+          "video_timestamp_sec": 8.125
+        },
+        {
+          "frame_index": 66,
+          "captured_elapsed_ms": 8969,
+          "video_timestamp_sec": 8.25
+        },
+        {
+          "frame_index": 67,
+          "captured_elapsed_ms": 9109,
+          "video_timestamp_sec": 8.375
+        },
+        {
+          "frame_index": 68,
+          "captured_elapsed_ms": 9250,
+          "video_timestamp_sec": 8.5
+        },
+        {
+          "frame_index": 69,
+          "captured_elapsed_ms": 9375,
+          "video_timestamp_sec": 8.625
+        },
+        {
+          "frame_index": 70,
+          "captured_elapsed_ms": 9515,
+          "video_timestamp_sec": 8.75
+        },
+        {
+          "frame_index": 71,
+          "captured_elapsed_ms": 9640,
+          "video_timestamp_sec": 8.875
+        },
+        {
+          "frame_index": 72,
+          "captured_elapsed_ms": 9781,
+          "video_timestamp_sec": 9
+        },
+        {
+          "frame_index": 73,
+          "captured_elapsed_ms": 9906,
+          "video_timestamp_sec": 9.125
+        },
+        {
+          "frame_index": 74,
+          "captured_elapsed_ms": 10047,
+          "video_timestamp_sec": 9.25
+        },
+        {
+          "frame_index": 75,
+          "captured_elapsed_ms": 10187,
+          "video_timestamp_sec": 9.375
+        },
+        {
+          "frame_index": 76,
+          "captured_elapsed_ms": 10312,
+          "video_timestamp_sec": 9.5
+        },
+        {
+          "frame_index": 77,
+          "captured_elapsed_ms": 10437,
+          "video_timestamp_sec": 9.625
+        },
+        {
+          "frame_index": 78,
+          "captured_elapsed_ms": 10562,
+          "video_timestamp_sec": 9.75
+        },
+        {
+          "frame_index": 79,
+          "captured_elapsed_ms": 10703,
+          "video_timestamp_sec": 9.875
+        },
+        {
+          "frame_index": 80,
+          "captured_elapsed_ms": 10844,
+          "video_timestamp_sec": 10
+        },
+        {
+          "frame_index": 81,
+          "captured_elapsed_ms": 10969,
+          "video_timestamp_sec": 10.125
+        },
+        {
+          "frame_index": 82,
+          "captured_elapsed_ms": 11094,
+          "video_timestamp_sec": 10.25
+        },
+        {
+          "frame_index": 83,
+          "captured_elapsed_ms": 11219,
+          "video_timestamp_sec": 10.375
+        },
+        {
+          "frame_index": 84,
+          "captured_elapsed_ms": 11344,
+          "video_timestamp_sec": 10.5
+        },
+        {
+          "frame_index": 85,
+          "captured_elapsed_ms": 11469,
+          "video_timestamp_sec": 10.625
+        },
+        {
+          "frame_index": 86,
+          "captured_elapsed_ms": 11594,
+          "video_timestamp_sec": 10.75
+        },
+        {
+          "frame_index": 87,
+          "captured_elapsed_ms": 11719,
+          "video_timestamp_sec": 10.875
+        },
+        {
+          "frame_index": 88,
+          "captured_elapsed_ms": 11844,
+          "video_timestamp_sec": 11
+        },
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 11969,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 90,
+          "captured_elapsed_ms": 12094,
+          "video_timestamp_sec": 11.25
+        },
+        {
+          "frame_index": 91,
+          "captured_elapsed_ms": 12219,
+          "video_timestamp_sec": 11.375
+        },
+        {
+          "frame_index": 92,
+          "captured_elapsed_ms": 12344,
+          "video_timestamp_sec": 11.5
+        },
+        {
+          "frame_index": 93,
+          "captured_elapsed_ms": 12469,
+          "video_timestamp_sec": 11.625
+        },
+        {
+          "frame_index": 94,
+          "captured_elapsed_ms": 12594,
+          "video_timestamp_sec": 11.75
+        },
+        {
+          "frame_index": 95,
+          "captured_elapsed_ms": 12719,
+          "video_timestamp_sec": 11.875
+        },
+        {
+          "frame_index": 96,
+          "captured_elapsed_ms": 12844,
+          "video_timestamp_sec": 12
+        },
+        {
+          "frame_index": 97,
+          "captured_elapsed_ms": 12984,
+          "video_timestamp_sec": 12.125
+        },
+        {
+          "frame_index": 98,
+          "captured_elapsed_ms": 13109,
+          "video_timestamp_sec": 12.25
+        },
+        {
+          "frame_index": 99,
+          "captured_elapsed_ms": 13265,
+          "video_timestamp_sec": 12.375
+        },
+        {
+          "frame_index": 100,
+          "captured_elapsed_ms": 13406,
+          "video_timestamp_sec": 12.5
+        },
+        {
+          "frame_index": 101,
+          "captured_elapsed_ms": 13547,
+          "video_timestamp_sec": 12.625
+        },
+        {
+          "frame_index": 102,
+          "captured_elapsed_ms": 13687,
+          "video_timestamp_sec": 12.75
+        },
+        {
+          "frame_index": 103,
+          "captured_elapsed_ms": 13844,
+          "video_timestamp_sec": 12.875
+        },
+        {
+          "frame_index": 104,
+          "captured_elapsed_ms": 13953,
+          "video_timestamp_sec": 13
+        },
+        {
+          "frame_index": 105,
+          "captured_elapsed_ms": 14094,
+          "video_timestamp_sec": 13.125
+        },
+        {
+          "frame_index": 106,
+          "captured_elapsed_ms": 14250,
+          "video_timestamp_sec": 13.25
+        },
+        {
+          "frame_index": 107,
+          "captured_elapsed_ms": 14422,
+          "video_timestamp_sec": 13.375
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14515,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 109,
+          "captured_elapsed_ms": 14656,
+          "video_timestamp_sec": 13.625
+        },
+        {
+          "frame_index": 110,
+          "captured_elapsed_ms": 14812,
+          "video_timestamp_sec": 13.75
+        },
+        {
+          "frame_index": 111,
+          "captured_elapsed_ms": 14922,
+          "video_timestamp_sec": 13.875
+        },
+        {
+          "frame_index": 112,
+          "captured_elapsed_ms": 15062,
+          "video_timestamp_sec": 14
+        },
+        {
+          "frame_index": 113,
+          "captured_elapsed_ms": 15203,
+          "video_timestamp_sec": 14.125
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15344,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 115,
+          "captured_elapsed_ms": 15453,
+          "video_timestamp_sec": 14.375
+        },
+        {
+          "frame_index": 116,
+          "captured_elapsed_ms": 15609,
+          "video_timestamp_sec": 14.5
+        },
+        {
+          "frame_index": 117,
+          "captured_elapsed_ms": 15719,
+          "video_timestamp_sec": 14.625
+        },
+        {
+          "frame_index": 118,
+          "captured_elapsed_ms": 15875,
+          "video_timestamp_sec": 14.75
+        },
+        {
+          "frame_index": 119,
+          "captured_elapsed_ms": 16000,
+          "video_timestamp_sec": 14.875
+        },
+        {
+          "frame_index": 120,
+          "captured_elapsed_ms": 16156,
+          "video_timestamp_sec": 15
+        },
+        {
+          "frame_index": 121,
+          "captured_elapsed_ms": 16297,
+          "video_timestamp_sec": 15.125
+        },
+        {
+          "frame_index": 122,
+          "captured_elapsed_ms": 16437,
+          "video_timestamp_sec": 15.25
+        },
+        {
+          "frame_index": 123,
+          "captured_elapsed_ms": 16578,
+          "video_timestamp_sec": 15.375
+        },
+        {
+          "frame_index": 124,
+          "captured_elapsed_ms": 16719,
+          "video_timestamp_sec": 15.5
+        },
+        {
+          "frame_index": 125,
+          "captured_elapsed_ms": 16859,
+          "video_timestamp_sec": 15.625
+        },
+        {
+          "frame_index": 126,
+          "captured_elapsed_ms": 16984,
+          "video_timestamp_sec": 15.75
+        },
+        {
+          "frame_index": 127,
+          "captured_elapsed_ms": 17125,
+          "video_timestamp_sec": 15.875
+        },
+        {
+          "frame_index": 128,
+          "captured_elapsed_ms": 17250,
+          "video_timestamp_sec": 16
+        },
+        {
+          "frame_index": 129,
+          "captured_elapsed_ms": 17375,
+          "video_timestamp_sec": 16.125
+        },
+        {
+          "frame_index": 130,
+          "captured_elapsed_ms": 17515,
+          "video_timestamp_sec": 16.25
+        },
+        {
+          "frame_index": 131,
+          "captured_elapsed_ms": 17656,
+          "video_timestamp_sec": 16.375
+        },
+        {
+          "frame_index": 132,
+          "captured_elapsed_ms": 17781,
+          "video_timestamp_sec": 16.5
+        },
+        {
+          "frame_index": 133,
+          "captured_elapsed_ms": 17922,
+          "video_timestamp_sec": 16.625
+        },
+        {
+          "frame_index": 134,
+          "captured_elapsed_ms": 18062,
+          "video_timestamp_sec": 16.75
+        },
+        {
+          "frame_index": 135,
+          "captured_elapsed_ms": 18203,
+          "video_timestamp_sec": 16.875
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 18328,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 137,
+          "captured_elapsed_ms": 18469,
+          "video_timestamp_sec": 17.125
+        },
+        {
+          "frame_index": 138,
+          "captured_elapsed_ms": 18578,
+          "video_timestamp_sec": 17.25
+        },
+        {
+          "frame_index": 139,
+          "captured_elapsed_ms": 18703,
+          "video_timestamp_sec": 17.375
+        },
+        {
+          "frame_index": 140,
+          "captured_elapsed_ms": 18828,
+          "video_timestamp_sec": 17.5
+        },
+        {
+          "frame_index": 141,
+          "captured_elapsed_ms": 18953,
+          "video_timestamp_sec": 17.625
+        },
+        {
+          "frame_index": 142,
+          "captured_elapsed_ms": 19078,
+          "video_timestamp_sec": 17.75
+        },
+        {
+          "frame_index": 143,
+          "captured_elapsed_ms": 19203,
+          "video_timestamp_sec": 17.875
+        },
+        {
+          "frame_index": 144,
+          "captured_elapsed_ms": 19328,
+          "video_timestamp_sec": 18
+        },
+        {
+          "frame_index": 145,
+          "captured_elapsed_ms": 19453,
+          "video_timestamp_sec": 18.125
+        },
+        {
+          "frame_index": 146,
+          "captured_elapsed_ms": 19578,
+          "video_timestamp_sec": 18.25
+        },
+        {
+          "frame_index": 147,
+          "captured_elapsed_ms": 19703,
+          "video_timestamp_sec": 18.375
+        },
+        {
+          "frame_index": 148,
+          "captured_elapsed_ms": 19828,
+          "video_timestamp_sec": 18.5
+        },
+        {
+          "frame_index": 149,
+          "captured_elapsed_ms": 19969,
+          "video_timestamp_sec": 18.625
+        },
+        {
+          "frame_index": 150,
+          "captured_elapsed_ms": 20125,
+          "video_timestamp_sec": 18.75
+        },
+        {
+          "frame_index": 151,
+          "captured_elapsed_ms": 20250,
+          "video_timestamp_sec": 18.875
+        },
+        {
+          "frame_index": 152,
+          "captured_elapsed_ms": 20390,
+          "video_timestamp_sec": 19
+        },
+        {
+          "frame_index": 153,
+          "captured_elapsed_ms": 20515,
+          "video_timestamp_sec": 19.125
+        },
+        {
+          "frame_index": 154,
+          "captured_elapsed_ms": 20656,
+          "video_timestamp_sec": 19.25
+        },
+        {
+          "frame_index": 155,
+          "captured_elapsed_ms": 20765,
+          "video_timestamp_sec": 19.375
+        },
+        {
+          "frame_index": 156,
+          "captured_elapsed_ms": 20906,
+          "video_timestamp_sec": 19.5
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 21031,
+          "video_timestamp_sec": 19.625
+        },
+        {
+          "frame_index": 158,
+          "captured_elapsed_ms": 21172,
+          "video_timestamp_sec": 19.75
+        },
+        {
+          "frame_index": 159,
+          "captured_elapsed_ms": 21312,
+          "video_timestamp_sec": 19.875
+        },
+        {
+          "frame_index": 160,
+          "captured_elapsed_ms": 21437,
+          "video_timestamp_sec": 20
+        },
+        {
+          "frame_index": 161,
+          "captured_elapsed_ms": 21578,
+          "video_timestamp_sec": 20.125
+        },
+        {
+          "frame_index": 162,
+          "captured_elapsed_ms": 21719,
+          "video_timestamp_sec": 20.25
+        },
+        {
+          "frame_index": 163,
+          "captured_elapsed_ms": 21875,
+          "video_timestamp_sec": 20.375
+        },
+        {
+          "frame_index": 164,
+          "captured_elapsed_ms": 22000,
+          "video_timestamp_sec": 20.5
+        },
+        {
+          "frame_index": 165,
+          "captured_elapsed_ms": 22140,
+          "video_timestamp_sec": 20.625
+        },
+        {
+          "frame_index": 166,
+          "captured_elapsed_ms": 22281,
+          "video_timestamp_sec": 20.75
+        },
+        {
+          "frame_index": 167,
+          "captured_elapsed_ms": 22422,
+          "video_timestamp_sec": 20.875
+        },
+        {
+          "frame_index": 168,
+          "captured_elapsed_ms": 22562,
+          "video_timestamp_sec": 21
+        },
+        {
+          "frame_index": 169,
+          "captured_elapsed_ms": 22703,
+          "video_timestamp_sec": 21.125
+        },
+        {
+          "frame_index": 170,
+          "captured_elapsed_ms": 22828,
+          "video_timestamp_sec": 21.25
+        },
+        {
+          "frame_index": 171,
+          "captured_elapsed_ms": 22969,
+          "video_timestamp_sec": 21.375
+        },
+        {
+          "frame_index": 172,
+          "captured_elapsed_ms": 23109,
+          "video_timestamp_sec": 21.5
+        },
+        {
+          "frame_index": 173,
+          "captured_elapsed_ms": 23250,
+          "video_timestamp_sec": 21.625
+        },
+        {
+          "frame_index": 174,
+          "captured_elapsed_ms": 23390,
+          "video_timestamp_sec": 21.75
+        },
+        {
+          "frame_index": 175,
+          "captured_elapsed_ms": 23547,
+          "video_timestamp_sec": 21.875
+        },
+        {
+          "frame_index": 176,
+          "captured_elapsed_ms": 23687,
+          "video_timestamp_sec": 22
+        },
+        {
+          "frame_index": 177,
+          "captured_elapsed_ms": 23828,
+          "video_timestamp_sec": 22.125
+        },
+        {
+          "frame_index": 178,
+          "captured_elapsed_ms": 23969,
+          "video_timestamp_sec": 22.25
+        },
+        {
+          "frame_index": 179,
+          "captured_elapsed_ms": 24094,
+          "video_timestamp_sec": 22.375
+        },
+        {
+          "frame_index": 180,
+          "captured_elapsed_ms": 24234,
+          "video_timestamp_sec": 22.5
+        },
+        {
+          "frame_index": 181,
+          "captured_elapsed_ms": 24359,
+          "video_timestamp_sec": 22.625
+        },
+        {
+          "frame_index": 182,
+          "captured_elapsed_ms": 24500,
+          "video_timestamp_sec": 22.75
+        },
+        {
+          "frame_index": 183,
+          "captured_elapsed_ms": 24640,
+          "video_timestamp_sec": 22.875
+        },
+        {
+          "frame_index": 184,
+          "captured_elapsed_ms": 24781,
+          "video_timestamp_sec": 23
+        },
+        {
+          "frame_index": 185,
+          "captured_elapsed_ms": 24922,
+          "video_timestamp_sec": 23.125
+        },
+        {
+          "frame_index": 186,
+          "captured_elapsed_ms": 25062,
+          "video_timestamp_sec": 23.25
+        },
+        {
+          "frame_index": 187,
+          "captured_elapsed_ms": 25203,
+          "video_timestamp_sec": 23.375
+        },
+        {
+          "frame_index": 188,
+          "captured_elapsed_ms": 25344,
+          "video_timestamp_sec": 23.5
+        },
+        {
+          "frame_index": 189,
+          "captured_elapsed_ms": 25484,
+          "video_timestamp_sec": 23.625
+        },
+        {
+          "frame_index": 190,
+          "captured_elapsed_ms": 25625,
+          "video_timestamp_sec": 23.75
+        },
+        {
+          "frame_index": 191,
+          "captured_elapsed_ms": 25781,
+          "video_timestamp_sec": 23.875
+        },
+        {
+          "frame_index": 192,
+          "captured_elapsed_ms": 25906,
+          "video_timestamp_sec": 24
+        },
+        {
+          "frame_index": 193,
+          "captured_elapsed_ms": 26047,
+          "video_timestamp_sec": 24.125
+        },
+        {
+          "frame_index": 194,
+          "captured_elapsed_ms": 26187,
+          "video_timestamp_sec": 24.25
+        },
+        {
+          "frame_index": 195,
+          "captured_elapsed_ms": 26328,
+          "video_timestamp_sec": 24.375
+        },
+        {
+          "frame_index": 196,
+          "captured_elapsed_ms": 26469,
+          "video_timestamp_sec": 24.5
+        },
+        {
+          "frame_index": 197,
+          "captured_elapsed_ms": 26609,
+          "video_timestamp_sec": 24.625
+        },
+        {
+          "frame_index": 198,
+          "captured_elapsed_ms": 26750,
+          "video_timestamp_sec": 24.75
+        },
+        {
+          "frame_index": 199,
+          "captured_elapsed_ms": 26875,
+          "video_timestamp_sec": 24.875
+        },
+        {
+          "frame_index": 200,
+          "captured_elapsed_ms": 27015,
+          "video_timestamp_sec": 25
+        },
+        {
+          "frame_index": 201,
+          "captured_elapsed_ms": 27156,
+          "video_timestamp_sec": 25.125
+        },
+        {
+          "frame_index": 202,
+          "captured_elapsed_ms": 27297,
+          "video_timestamp_sec": 25.25
+        },
+        {
+          "frame_index": 203,
+          "captured_elapsed_ms": 27437,
+          "video_timestamp_sec": 25.375
+        },
+        {
+          "frame_index": 204,
+          "captured_elapsed_ms": 27578,
+          "video_timestamp_sec": 25.5
+        },
+        {
+          "frame_index": 205,
+          "captured_elapsed_ms": 27719,
+          "video_timestamp_sec": 25.625
+        },
+        {
+          "frame_index": 206,
+          "captured_elapsed_ms": 27859,
+          "video_timestamp_sec": 25.75
+        },
+        {
+          "frame_index": 207,
+          "captured_elapsed_ms": 27984,
+          "video_timestamp_sec": 25.875
+        },
+        {
+          "frame_index": 208,
+          "captured_elapsed_ms": 28109,
+          "video_timestamp_sec": 26
+        },
+        {
+          "frame_index": 209,
+          "captured_elapsed_ms": 28250,
+          "video_timestamp_sec": 26.125
+        },
+        {
+          "frame_index": 210,
+          "captured_elapsed_ms": 28390,
+          "video_timestamp_sec": 26.25
+        },
+        {
+          "frame_index": 211,
+          "captured_elapsed_ms": 28531,
+          "video_timestamp_sec": 26.375
+        },
+        {
+          "frame_index": 212,
+          "captured_elapsed_ms": 28672,
+          "video_timestamp_sec": 26.5
+        },
+        {
+          "frame_index": 213,
+          "captured_elapsed_ms": 28797,
+          "video_timestamp_sec": 26.625
+        },
+        {
+          "frame_index": 214,
+          "captured_elapsed_ms": 28922,
+          "video_timestamp_sec": 26.75
+        },
+        {
+          "frame_index": 215,
+          "captured_elapsed_ms": 29078,
+          "video_timestamp_sec": 26.875
+        },
+        {
+          "frame_index": 216,
+          "captured_elapsed_ms": 29187,
+          "video_timestamp_sec": 27
+        },
+        {
+          "frame_index": 217,
+          "captured_elapsed_ms": 29312,
+          "video_timestamp_sec": 27.125
+        },
+        {
+          "frame_index": 218,
+          "captured_elapsed_ms": 29453,
+          "video_timestamp_sec": 27.25
+        },
+        {
+          "frame_index": 219,
+          "captured_elapsed_ms": 29578,
+          "video_timestamp_sec": 27.375
+        },
+        {
+          "frame_index": 220,
+          "captured_elapsed_ms": 29719,
+          "video_timestamp_sec": 27.5
+        },
+        {
+          "frame_index": 221,
+          "captured_elapsed_ms": 29859,
+          "video_timestamp_sec": 27.625
+        },
+        {
+          "frame_index": 222,
+          "captured_elapsed_ms": 29984,
+          "video_timestamp_sec": 27.75
+        },
+        {
+          "frame_index": 223,
+          "captured_elapsed_ms": 30125,
+          "video_timestamp_sec": 27.875
+        },
+        {
+          "frame_index": 224,
+          "captured_elapsed_ms": 30250,
+          "video_timestamp_sec": 28
+        },
+        {
+          "frame_index": 225,
+          "captured_elapsed_ms": 30375,
+          "video_timestamp_sec": 28.125
+        },
+        {
+          "frame_index": 226,
+          "captured_elapsed_ms": 30515,
+          "video_timestamp_sec": 28.25
+        },
+        {
+          "frame_index": 227,
+          "captured_elapsed_ms": 30656,
+          "video_timestamp_sec": 28.375
+        },
+        {
+          "frame_index": 228,
+          "captured_elapsed_ms": 30797,
+          "video_timestamp_sec": 28.5
+        },
+        {
+          "frame_index": 229,
+          "captured_elapsed_ms": 30937,
+          "video_timestamp_sec": 28.625
+        },
+        {
+          "frame_index": 230,
+          "captured_elapsed_ms": 31094,
+          "video_timestamp_sec": 28.75
+        },
+        {
+          "frame_index": 231,
+          "captured_elapsed_ms": 31203,
+          "video_timestamp_sec": 28.875
+        },
+        {
+          "frame_index": 232,
+          "captured_elapsed_ms": 31344,
+          "video_timestamp_sec": 29
+        },
+        {
+          "frame_index": 233,
+          "captured_elapsed_ms": 31469,
+          "video_timestamp_sec": 29.125
+        },
+        {
+          "frame_index": 234,
+          "captured_elapsed_ms": 31594,
+          "video_timestamp_sec": 29.25
+        },
+        {
+          "frame_index": 235,
+          "captured_elapsed_ms": 31719,
+          "video_timestamp_sec": 29.375
+        },
+        {
+          "frame_index": 236,
+          "captured_elapsed_ms": 31844,
+          "video_timestamp_sec": 29.5
+        },
+        {
+          "frame_index": 237,
+          "captured_elapsed_ms": 31984,
+          "video_timestamp_sec": 29.625
+        },
+        {
+          "frame_index": 238,
+          "captured_elapsed_ms": 32109,
+          "video_timestamp_sec": 29.75
+        },
+        {
+          "frame_index": 239,
+          "captured_elapsed_ms": 32234,
+          "video_timestamp_sec": 29.875
+        },
+        {
+          "frame_index": 240,
+          "captured_elapsed_ms": 32375,
+          "video_timestamp_sec": 30
+        },
+        {
+          "frame_index": 241,
+          "captured_elapsed_ms": 32515,
+          "video_timestamp_sec": 30.125
+        },
+        {
+          "frame_index": 242,
+          "captured_elapsed_ms": 32656,
+          "video_timestamp_sec": 30.25
+        },
+        {
+          "frame_index": 243,
+          "captured_elapsed_ms": 32812,
+          "video_timestamp_sec": 30.375
+        },
+        {
+          "frame_index": 244,
+          "captured_elapsed_ms": 32953,
+          "video_timestamp_sec": 30.5
+        },
+        {
+          "frame_index": 245,
+          "captured_elapsed_ms": 33078,
+          "video_timestamp_sec": 30.625
+        },
+        {
+          "frame_index": 246,
+          "captured_elapsed_ms": 33219,
+          "video_timestamp_sec": 30.75
+        },
+        {
+          "frame_index": 247,
+          "captured_elapsed_ms": 33344,
+          "video_timestamp_sec": 30.875
+        },
+        {
+          "frame_index": 248,
+          "captured_elapsed_ms": 33484,
+          "video_timestamp_sec": 31
+        },
+        {
+          "frame_index": 249,
+          "captured_elapsed_ms": 33625,
+          "video_timestamp_sec": 31.125
+        },
+        {
+          "frame_index": 250,
+          "captured_elapsed_ms": 33750,
+          "video_timestamp_sec": 31.25
+        },
+        {
+          "frame_index": 251,
+          "captured_elapsed_ms": 33875,
+          "video_timestamp_sec": 31.375
+        },
+        {
+          "frame_index": 252,
+          "captured_elapsed_ms": 34015,
+          "video_timestamp_sec": 31.5
+        },
+        {
+          "frame_index": 253,
+          "captured_elapsed_ms": 34140,
+          "video_timestamp_sec": 31.625
+        },
+        {
+          "frame_index": 254,
+          "captured_elapsed_ms": 34265,
+          "video_timestamp_sec": 31.75
+        }
+      ]
+    },
+    {
+      "skill_id": "bookmarks.search",
+      "demonstration_id": "demo_e1b30adb5cbd4e7485dfdc4552b24dfc",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "video_sha256": "ef88cd889115b61696764ee5b9ef6b4caaa93cff702505242e49ee05a7220717",
+      "original_frame_manifest_sha256": "f6f80dfe9763e531fa5586b0ccdc509136f599b34a1885b3451ef3ceda18f4f2",
+      "fps": 8,
+      "original_frame_count": 167,
+      "original_step_frame_ids": [
+        77,
+        110
+      ],
+      "verification_frame_ids": [
+        110,
+        154
+      ],
+      "linked_frames": [
+        {
+          "frame_index": 0,
+          "video_timestamp_sec": 0,
+          "captured_elapsed_ms": 16,
+          "frame_sha256": "4c24113f0dcd340b890507c50e512ab134769694304b25dc48e5f1a549781547"
+        },
+        {
+          "frame_index": 11,
+          "video_timestamp_sec": 1.375,
+          "captured_elapsed_ms": 1578,
+          "frame_sha256": "fe4da487544a4af97d08f864537ccbf2dc7c4d7d63fd5104ba01c0abf2b090a0"
+        },
+        {
+          "frame_index": 22,
+          "video_timestamp_sec": 2.75,
+          "captured_elapsed_ms": 3094,
+          "frame_sha256": "eff36b60ea6f3f8397716a0f630f25901c54e95a64ddb4ee0e2b777c8109b0d2"
+        },
+        {
+          "frame_index": 33,
+          "video_timestamp_sec": 4.125,
+          "captured_elapsed_ms": 4609,
+          "frame_sha256": "bddbe61fe760445417a32e6db570b5f483b6ea508032ecd9aa07d3a2fbc8045d"
+        },
+        {
+          "frame_index": 44,
+          "video_timestamp_sec": 5.5,
+          "captured_elapsed_ms": 6094,
+          "frame_sha256": "fcd1e3629a8e5612edc8e11eba19bbc16bcaa89861770016ac9f5c0dc80a028b"
+        },
+        {
+          "frame_index": 55,
+          "video_timestamp_sec": 6.875,
+          "captured_elapsed_ms": 7562,
+          "frame_sha256": "55b4ab8daa047735ef5c85db335732ebb8fb9e702a8893dc9e9da8525298304d"
+        },
+        {
+          "frame_index": 66,
+          "video_timestamp_sec": 8.25,
+          "captured_elapsed_ms": 9062,
+          "frame_sha256": "6e0a16c7cf6a0b348bb56da0673eaf38943ee292b29c6db45f93858603480544"
+        },
+        {
+          "frame_index": 77,
+          "video_timestamp_sec": 9.625,
+          "captured_elapsed_ms": 10547,
+          "frame_sha256": "66e2f84829c86df0c8aee2d834af4a3ea32217e8fcc44059d29fab8da8d3ae15"
+        },
+        {
+          "frame_index": 88,
+          "video_timestamp_sec": 11,
+          "captured_elapsed_ms": 12031,
+          "frame_sha256": "6b4e596e59011ad031aaf5aa5a83468d29ea33e58397399864006a0502a0ad03"
+        },
+        {
+          "frame_index": 99,
+          "video_timestamp_sec": 12.375,
+          "captured_elapsed_ms": 13562,
+          "frame_sha256": "392788c8d9733262c585839c475be2537a9702e0fd7edc34e3e17239bea39712"
+        },
+        {
+          "frame_index": 110,
+          "video_timestamp_sec": 13.75,
+          "captured_elapsed_ms": 15094,
+          "frame_sha256": "ab760afd729dd583dd232eebef9670ade5279829dbda7f10d75e217560c59473"
+        },
+        {
+          "frame_index": 121,
+          "video_timestamp_sec": 15.125,
+          "captured_elapsed_ms": 16547,
+          "frame_sha256": "1b0039dc54d4f7a00a06b56885f4e7cd98c94f572d4e9e112c95a04a927473f4"
+        },
+        {
+          "frame_index": 132,
+          "video_timestamp_sec": 16.5,
+          "captured_elapsed_ms": 17969,
+          "frame_sha256": "286ebab83b71aad5a11d1454811504fd2c94428e1eed074419a046b99f2b226a"
+        },
+        {
+          "frame_index": 143,
+          "video_timestamp_sec": 17.875,
+          "captured_elapsed_ms": 19375,
+          "frame_sha256": "f3585dbd1278a0a3edf194a78f77fd4905b179d0dbf5241ce889cb4ad4527c5b"
+        },
+        {
+          "frame_index": 154,
+          "video_timestamp_sec": 19.25,
+          "captured_elapsed_ms": 20844,
+          "frame_sha256": "1b38b12b3be35879fce175c90928fa24242bf62edbf356c4799bc0a25aec2b47"
+        },
+        {
+          "frame_index": 166,
+          "video_timestamp_sec": 20.75,
+          "captured_elapsed_ms": 22406,
+          "frame_sha256": "9d65abaf78b1beee0e5e3c053a365b503c65ff953cf2a816314ed32391f4afd5"
+        }
+      ],
+      "all_original_frame_timestamps": [
+        {
+          "frame_index": 0,
+          "captured_elapsed_ms": 16,
+          "video_timestamp_sec": 0
+        },
+        {
+          "frame_index": 1,
+          "captured_elapsed_ms": 203,
+          "video_timestamp_sec": 0.125
+        },
+        {
+          "frame_index": 2,
+          "captured_elapsed_ms": 359,
+          "video_timestamp_sec": 0.25
+        },
+        {
+          "frame_index": 3,
+          "captured_elapsed_ms": 484,
+          "video_timestamp_sec": 0.375
+        },
+        {
+          "frame_index": 4,
+          "captured_elapsed_ms": 625,
+          "video_timestamp_sec": 0.5
+        },
+        {
+          "frame_index": 5,
+          "captured_elapsed_ms": 766,
+          "video_timestamp_sec": 0.625
+        },
+        {
+          "frame_index": 6,
+          "captured_elapsed_ms": 906,
+          "video_timestamp_sec": 0.75
+        },
+        {
+          "frame_index": 7,
+          "captured_elapsed_ms": 1031,
+          "video_timestamp_sec": 0.875
+        },
+        {
+          "frame_index": 8,
+          "captured_elapsed_ms": 1156,
+          "video_timestamp_sec": 1
+        },
+        {
+          "frame_index": 9,
+          "captured_elapsed_ms": 1297,
+          "video_timestamp_sec": 1.125
+        },
+        {
+          "frame_index": 10,
+          "captured_elapsed_ms": 1437,
+          "video_timestamp_sec": 1.25
+        },
+        {
+          "frame_index": 11,
+          "captured_elapsed_ms": 1578,
+          "video_timestamp_sec": 1.375
+        },
+        {
+          "frame_index": 12,
+          "captured_elapsed_ms": 1719,
+          "video_timestamp_sec": 1.5
+        },
+        {
+          "frame_index": 13,
+          "captured_elapsed_ms": 1859,
+          "video_timestamp_sec": 1.625
+        },
+        {
+          "frame_index": 14,
+          "captured_elapsed_ms": 2000,
+          "video_timestamp_sec": 1.75
+        },
+        {
+          "frame_index": 15,
+          "captured_elapsed_ms": 2125,
+          "video_timestamp_sec": 1.875
+        },
+        {
+          "frame_index": 16,
+          "captured_elapsed_ms": 2250,
+          "video_timestamp_sec": 2
+        },
+        {
+          "frame_index": 17,
+          "captured_elapsed_ms": 2391,
+          "video_timestamp_sec": 2.125
+        },
+        {
+          "frame_index": 18,
+          "captured_elapsed_ms": 2531,
+          "video_timestamp_sec": 2.25
+        },
+        {
+          "frame_index": 19,
+          "captured_elapsed_ms": 2672,
+          "video_timestamp_sec": 2.375
+        },
+        {
+          "frame_index": 20,
+          "captured_elapsed_ms": 2797,
+          "video_timestamp_sec": 2.5
+        },
+        {
+          "frame_index": 21,
+          "captured_elapsed_ms": 2937,
+          "video_timestamp_sec": 2.625
+        },
+        {
+          "frame_index": 22,
+          "captured_elapsed_ms": 3094,
+          "video_timestamp_sec": 2.75
+        },
+        {
+          "frame_index": 23,
+          "captured_elapsed_ms": 3234,
+          "video_timestamp_sec": 2.875
+        },
+        {
+          "frame_index": 24,
+          "captured_elapsed_ms": 3359,
+          "video_timestamp_sec": 3
+        },
+        {
+          "frame_index": 25,
+          "captured_elapsed_ms": 3516,
+          "video_timestamp_sec": 3.125
+        },
+        {
+          "frame_index": 26,
+          "captured_elapsed_ms": 3656,
+          "video_timestamp_sec": 3.25
+        },
+        {
+          "frame_index": 27,
+          "captured_elapsed_ms": 3766,
+          "video_timestamp_sec": 3.375
+        },
+        {
+          "frame_index": 28,
+          "captured_elapsed_ms": 3922,
+          "video_timestamp_sec": 3.5
+        },
+        {
+          "frame_index": 29,
+          "captured_elapsed_ms": 4047,
+          "video_timestamp_sec": 3.625
+        },
+        {
+          "frame_index": 30,
+          "captured_elapsed_ms": 4203,
+          "video_timestamp_sec": 3.75
+        },
+        {
+          "frame_index": 31,
+          "captured_elapsed_ms": 4328,
+          "video_timestamp_sec": 3.875
+        },
+        {
+          "frame_index": 32,
+          "captured_elapsed_ms": 4469,
+          "video_timestamp_sec": 4
+        },
+        {
+          "frame_index": 33,
+          "captured_elapsed_ms": 4609,
+          "video_timestamp_sec": 4.125
+        },
+        {
+          "frame_index": 34,
+          "captured_elapsed_ms": 4750,
+          "video_timestamp_sec": 4.25
+        },
+        {
+          "frame_index": 35,
+          "captured_elapsed_ms": 4891,
+          "video_timestamp_sec": 4.375
+        },
+        {
+          "frame_index": 36,
+          "captured_elapsed_ms": 5031,
+          "video_timestamp_sec": 4.5
+        },
+        {
+          "frame_index": 37,
+          "captured_elapsed_ms": 5172,
+          "video_timestamp_sec": 4.625
+        },
+        {
+          "frame_index": 38,
+          "captured_elapsed_ms": 5328,
+          "video_timestamp_sec": 4.75
+        },
+        {
+          "frame_index": 39,
+          "captured_elapsed_ms": 5453,
+          "video_timestamp_sec": 4.875
+        },
+        {
+          "frame_index": 40,
+          "captured_elapsed_ms": 5594,
+          "video_timestamp_sec": 5
+        },
+        {
+          "frame_index": 41,
+          "captured_elapsed_ms": 5719,
+          "video_timestamp_sec": 5.125
+        },
+        {
+          "frame_index": 42,
+          "captured_elapsed_ms": 5844,
+          "video_timestamp_sec": 5.25
+        },
+        {
+          "frame_index": 43,
+          "captured_elapsed_ms": 5969,
+          "video_timestamp_sec": 5.375
+        },
+        {
+          "frame_index": 44,
+          "captured_elapsed_ms": 6094,
+          "video_timestamp_sec": 5.5
+        },
+        {
+          "frame_index": 45,
+          "captured_elapsed_ms": 6234,
+          "video_timestamp_sec": 5.625
+        },
+        {
+          "frame_index": 46,
+          "captured_elapsed_ms": 6375,
+          "video_timestamp_sec": 5.75
+        },
+        {
+          "frame_index": 47,
+          "captured_elapsed_ms": 6500,
+          "video_timestamp_sec": 5.875
+        },
+        {
+          "frame_index": 48,
+          "captured_elapsed_ms": 6625,
+          "video_timestamp_sec": 6
+        },
+        {
+          "frame_index": 49,
+          "captured_elapsed_ms": 6750,
+          "video_timestamp_sec": 6.125
+        },
+        {
+          "frame_index": 50,
+          "captured_elapsed_ms": 6875,
+          "video_timestamp_sec": 6.25
+        },
+        {
+          "frame_index": 51,
+          "captured_elapsed_ms": 7016,
+          "video_timestamp_sec": 6.375
+        },
+        {
+          "frame_index": 52,
+          "captured_elapsed_ms": 7141,
+          "video_timestamp_sec": 6.5
+        },
+        {
+          "frame_index": 53,
+          "captured_elapsed_ms": 7281,
+          "video_timestamp_sec": 6.625
+        },
+        {
+          "frame_index": 54,
+          "captured_elapsed_ms": 7437,
+          "video_timestamp_sec": 6.75
+        },
+        {
+          "frame_index": 55,
+          "captured_elapsed_ms": 7562,
+          "video_timestamp_sec": 6.875
+        },
+        {
+          "frame_index": 56,
+          "captured_elapsed_ms": 7703,
+          "video_timestamp_sec": 7
+        },
+        {
+          "frame_index": 57,
+          "captured_elapsed_ms": 7859,
+          "video_timestamp_sec": 7.125
+        },
+        {
+          "frame_index": 58,
+          "captured_elapsed_ms": 7984,
+          "video_timestamp_sec": 7.25
+        },
+        {
+          "frame_index": 59,
+          "captured_elapsed_ms": 8109,
+          "video_timestamp_sec": 7.375
+        },
+        {
+          "frame_index": 60,
+          "captured_elapsed_ms": 8250,
+          "video_timestamp_sec": 7.5
+        },
+        {
+          "frame_index": 61,
+          "captured_elapsed_ms": 8359,
+          "video_timestamp_sec": 7.625
+        },
+        {
+          "frame_index": 62,
+          "captured_elapsed_ms": 8516,
+          "video_timestamp_sec": 7.75
+        },
+        {
+          "frame_index": 63,
+          "captured_elapsed_ms": 8641,
+          "video_timestamp_sec": 7.875
+        },
+        {
+          "frame_index": 64,
+          "captured_elapsed_ms": 8781,
+          "video_timestamp_sec": 8
+        },
+        {
+          "frame_index": 65,
+          "captured_elapsed_ms": 8922,
+          "video_timestamp_sec": 8.125
+        },
+        {
+          "frame_index": 66,
+          "captured_elapsed_ms": 9062,
+          "video_timestamp_sec": 8.25
+        },
+        {
+          "frame_index": 67,
+          "captured_elapsed_ms": 9203,
+          "video_timestamp_sec": 8.375
+        },
+        {
+          "frame_index": 68,
+          "captured_elapsed_ms": 9344,
+          "video_timestamp_sec": 8.5
+        },
+        {
+          "frame_index": 69,
+          "captured_elapsed_ms": 9484,
+          "video_timestamp_sec": 8.625
+        },
+        {
+          "frame_index": 70,
+          "captured_elapsed_ms": 9609,
+          "video_timestamp_sec": 8.75
+        },
+        {
+          "frame_index": 71,
+          "captured_elapsed_ms": 9734,
+          "video_timestamp_sec": 8.875
+        },
+        {
+          "frame_index": 72,
+          "captured_elapsed_ms": 9875,
+          "video_timestamp_sec": 9
+        },
+        {
+          "frame_index": 73,
+          "captured_elapsed_ms": 10016,
+          "video_timestamp_sec": 9.125
+        },
+        {
+          "frame_index": 74,
+          "captured_elapsed_ms": 10156,
+          "video_timestamp_sec": 9.25
+        },
+        {
+          "frame_index": 75,
+          "captured_elapsed_ms": 10281,
+          "video_timestamp_sec": 9.375
+        },
+        {
+          "frame_index": 76,
+          "captured_elapsed_ms": 10406,
+          "video_timestamp_sec": 9.5
+        },
+        {
+          "frame_index": 77,
+          "captured_elapsed_ms": 10547,
+          "video_timestamp_sec": 9.625
+        },
+        {
+          "frame_index": 78,
+          "captured_elapsed_ms": 10672,
+          "video_timestamp_sec": 9.75
+        },
+        {
+          "frame_index": 79,
+          "captured_elapsed_ms": 10812,
+          "video_timestamp_sec": 9.875
+        },
+        {
+          "frame_index": 80,
+          "captured_elapsed_ms": 10937,
+          "video_timestamp_sec": 10
+        },
+        {
+          "frame_index": 81,
+          "captured_elapsed_ms": 11078,
+          "video_timestamp_sec": 10.125
+        },
+        {
+          "frame_index": 82,
+          "captured_elapsed_ms": 11203,
+          "video_timestamp_sec": 10.25
+        },
+        {
+          "frame_index": 83,
+          "captured_elapsed_ms": 11344,
+          "video_timestamp_sec": 10.375
+        },
+        {
+          "frame_index": 84,
+          "captured_elapsed_ms": 11484,
+          "video_timestamp_sec": 10.5
+        },
+        {
+          "frame_index": 85,
+          "captured_elapsed_ms": 11625,
+          "video_timestamp_sec": 10.625
+        },
+        {
+          "frame_index": 86,
+          "captured_elapsed_ms": 11766,
+          "video_timestamp_sec": 10.75
+        },
+        {
+          "frame_index": 87,
+          "captured_elapsed_ms": 11906,
+          "video_timestamp_sec": 10.875
+        },
+        {
+          "frame_index": 88,
+          "captured_elapsed_ms": 12031,
+          "video_timestamp_sec": 11
+        },
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 12172,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 90,
+          "captured_elapsed_ms": 12312,
+          "video_timestamp_sec": 11.25
+        },
+        {
+          "frame_index": 91,
+          "captured_elapsed_ms": 12453,
+          "video_timestamp_sec": 11.375
+        },
+        {
+          "frame_index": 92,
+          "captured_elapsed_ms": 12594,
+          "video_timestamp_sec": 11.5
+        },
+        {
+          "frame_index": 93,
+          "captured_elapsed_ms": 12734,
+          "video_timestamp_sec": 11.625
+        },
+        {
+          "frame_index": 94,
+          "captured_elapsed_ms": 12875,
+          "video_timestamp_sec": 11.75
+        },
+        {
+          "frame_index": 95,
+          "captured_elapsed_ms": 13000,
+          "video_timestamp_sec": 11.875
+        },
+        {
+          "frame_index": 96,
+          "captured_elapsed_ms": 13141,
+          "video_timestamp_sec": 12
+        },
+        {
+          "frame_index": 97,
+          "captured_elapsed_ms": 13281,
+          "video_timestamp_sec": 12.125
+        },
+        {
+          "frame_index": 98,
+          "captured_elapsed_ms": 13422,
+          "video_timestamp_sec": 12.25
+        },
+        {
+          "frame_index": 99,
+          "captured_elapsed_ms": 13562,
+          "video_timestamp_sec": 12.375
+        },
+        {
+          "frame_index": 100,
+          "captured_elapsed_ms": 13719,
+          "video_timestamp_sec": 12.5
+        },
+        {
+          "frame_index": 101,
+          "captured_elapsed_ms": 13844,
+          "video_timestamp_sec": 12.625
+        },
+        {
+          "frame_index": 102,
+          "captured_elapsed_ms": 13984,
+          "video_timestamp_sec": 12.75
+        },
+        {
+          "frame_index": 103,
+          "captured_elapsed_ms": 14109,
+          "video_timestamp_sec": 12.875
+        },
+        {
+          "frame_index": 104,
+          "captured_elapsed_ms": 14250,
+          "video_timestamp_sec": 13
+        },
+        {
+          "frame_index": 105,
+          "captured_elapsed_ms": 14391,
+          "video_timestamp_sec": 13.125
+        },
+        {
+          "frame_index": 106,
+          "captured_elapsed_ms": 14531,
+          "video_timestamp_sec": 13.25
+        },
+        {
+          "frame_index": 107,
+          "captured_elapsed_ms": 14687,
+          "video_timestamp_sec": 13.375
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14812,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 109,
+          "captured_elapsed_ms": 14969,
+          "video_timestamp_sec": 13.625
+        },
+        {
+          "frame_index": 110,
+          "captured_elapsed_ms": 15094,
+          "video_timestamp_sec": 13.75
+        },
+        {
+          "frame_index": 111,
+          "captured_elapsed_ms": 15219,
+          "video_timestamp_sec": 13.875
+        },
+        {
+          "frame_index": 112,
+          "captured_elapsed_ms": 15359,
+          "video_timestamp_sec": 14
+        },
+        {
+          "frame_index": 113,
+          "captured_elapsed_ms": 15469,
+          "video_timestamp_sec": 14.125
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15609,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 115,
+          "captured_elapsed_ms": 15734,
+          "video_timestamp_sec": 14.375
+        },
+        {
+          "frame_index": 116,
+          "captured_elapsed_ms": 15859,
+          "video_timestamp_sec": 14.5
+        },
+        {
+          "frame_index": 117,
+          "captured_elapsed_ms": 16000,
+          "video_timestamp_sec": 14.625
+        },
+        {
+          "frame_index": 118,
+          "captured_elapsed_ms": 16141,
+          "video_timestamp_sec": 14.75
+        },
+        {
+          "frame_index": 119,
+          "captured_elapsed_ms": 16281,
+          "video_timestamp_sec": 14.875
+        },
+        {
+          "frame_index": 120,
+          "captured_elapsed_ms": 16422,
+          "video_timestamp_sec": 15
+        },
+        {
+          "frame_index": 121,
+          "captured_elapsed_ms": 16547,
+          "video_timestamp_sec": 15.125
+        },
+        {
+          "frame_index": 122,
+          "captured_elapsed_ms": 16719,
+          "video_timestamp_sec": 15.25
+        },
+        {
+          "frame_index": 123,
+          "captured_elapsed_ms": 16859,
+          "video_timestamp_sec": 15.375
+        },
+        {
+          "frame_index": 124,
+          "captured_elapsed_ms": 16984,
+          "video_timestamp_sec": 15.5
+        },
+        {
+          "frame_index": 125,
+          "captured_elapsed_ms": 17125,
+          "video_timestamp_sec": 15.625
+        },
+        {
+          "frame_index": 126,
+          "captured_elapsed_ms": 17250,
+          "video_timestamp_sec": 15.75
+        },
+        {
+          "frame_index": 127,
+          "captured_elapsed_ms": 17344,
+          "video_timestamp_sec": 15.875
+        },
+        {
+          "frame_index": 128,
+          "captured_elapsed_ms": 17484,
+          "video_timestamp_sec": 16
+        },
+        {
+          "frame_index": 129,
+          "captured_elapsed_ms": 17594,
+          "video_timestamp_sec": 16.125
+        },
+        {
+          "frame_index": 130,
+          "captured_elapsed_ms": 17719,
+          "video_timestamp_sec": 16.25
+        },
+        {
+          "frame_index": 131,
+          "captured_elapsed_ms": 17844,
+          "video_timestamp_sec": 16.375
+        },
+        {
+          "frame_index": 132,
+          "captured_elapsed_ms": 17969,
+          "video_timestamp_sec": 16.5
+        },
+        {
+          "frame_index": 133,
+          "captured_elapsed_ms": 18094,
+          "video_timestamp_sec": 16.625
+        },
+        {
+          "frame_index": 134,
+          "captured_elapsed_ms": 18219,
+          "video_timestamp_sec": 16.75
+        },
+        {
+          "frame_index": 135,
+          "captured_elapsed_ms": 18344,
+          "video_timestamp_sec": 16.875
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 18484,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 137,
+          "captured_elapsed_ms": 18625,
+          "video_timestamp_sec": 17.125
+        },
+        {
+          "frame_index": 138,
+          "captured_elapsed_ms": 18750,
+          "video_timestamp_sec": 17.25
+        },
+        {
+          "frame_index": 139,
+          "captured_elapsed_ms": 18875,
+          "video_timestamp_sec": 17.375
+        },
+        {
+          "frame_index": 140,
+          "captured_elapsed_ms": 19000,
+          "video_timestamp_sec": 17.5
+        },
+        {
+          "frame_index": 141,
+          "captured_elapsed_ms": 19125,
+          "video_timestamp_sec": 17.625
+        },
+        {
+          "frame_index": 142,
+          "captured_elapsed_ms": 19250,
+          "video_timestamp_sec": 17.75
+        },
+        {
+          "frame_index": 143,
+          "captured_elapsed_ms": 19375,
+          "video_timestamp_sec": 17.875
+        },
+        {
+          "frame_index": 144,
+          "captured_elapsed_ms": 19500,
+          "video_timestamp_sec": 18
+        },
+        {
+          "frame_index": 145,
+          "captured_elapsed_ms": 19625,
+          "video_timestamp_sec": 18.125
+        },
+        {
+          "frame_index": 146,
+          "captured_elapsed_ms": 19766,
+          "video_timestamp_sec": 18.25
+        },
+        {
+          "frame_index": 147,
+          "captured_elapsed_ms": 19891,
+          "video_timestamp_sec": 18.375
+        },
+        {
+          "frame_index": 148,
+          "captured_elapsed_ms": 20031,
+          "video_timestamp_sec": 18.5
+        },
+        {
+          "frame_index": 149,
+          "captured_elapsed_ms": 20156,
+          "video_timestamp_sec": 18.625
+        },
+        {
+          "frame_index": 150,
+          "captured_elapsed_ms": 20281,
+          "video_timestamp_sec": 18.75
+        },
+        {
+          "frame_index": 151,
+          "captured_elapsed_ms": 20406,
+          "video_timestamp_sec": 18.875
+        },
+        {
+          "frame_index": 152,
+          "captured_elapsed_ms": 20547,
+          "video_timestamp_sec": 19
+        },
+        {
+          "frame_index": 153,
+          "captured_elapsed_ms": 20703,
+          "video_timestamp_sec": 19.125
+        },
+        {
+          "frame_index": 154,
+          "captured_elapsed_ms": 20844,
+          "video_timestamp_sec": 19.25
+        },
+        {
+          "frame_index": 155,
+          "captured_elapsed_ms": 20969,
+          "video_timestamp_sec": 19.375
+        },
+        {
+          "frame_index": 156,
+          "captured_elapsed_ms": 21094,
+          "video_timestamp_sec": 19.5
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 21234,
+          "video_timestamp_sec": 19.625
+        },
+        {
+          "frame_index": 158,
+          "captured_elapsed_ms": 21375,
+          "video_timestamp_sec": 19.75
+        },
+        {
+          "frame_index": 159,
+          "captured_elapsed_ms": 21500,
+          "video_timestamp_sec": 19.875
+        },
+        {
+          "frame_index": 160,
+          "captured_elapsed_ms": 21625,
+          "video_timestamp_sec": 20
+        },
+        {
+          "frame_index": 161,
+          "captured_elapsed_ms": 21766,
+          "video_timestamp_sec": 20.125
+        },
+        {
+          "frame_index": 162,
+          "captured_elapsed_ms": 21891,
+          "video_timestamp_sec": 20.25
+        },
+        {
+          "frame_index": 163,
+          "captured_elapsed_ms": 22016,
+          "video_timestamp_sec": 20.375
+        },
+        {
+          "frame_index": 164,
+          "captured_elapsed_ms": 22141,
+          "video_timestamp_sec": 20.5
+        },
+        {
+          "frame_index": 165,
+          "captured_elapsed_ms": 22281,
+          "video_timestamp_sec": 20.625
+        },
+        {
+          "frame_index": 166,
+          "captured_elapsed_ms": 22406,
+          "video_timestamp_sec": 20.75
+        }
+      ]
+    },
+    {
+      "skill_id": "files.create_folder",
+      "demonstration_id": "demo_628c4ff9be814601bc11d27e4146fce3",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "video_sha256": "e724513d837a39d10813b36cbe68028dac652e0ac654fd6450599ed4ce560529",
+      "original_frame_manifest_sha256": "0c5cde930389fe165e89aa4d9202442901aead1cd4bbd12a923c8f55d32a78a8",
+      "fps": 8,
+      "original_frame_count": 238,
+      "original_step_frame_ids": [
+        94,
+        158,
+        189
+      ],
+      "verification_frame_ids": [
+        189,
+        221
+      ],
+      "linked_frames": [
+        {
+          "frame_index": 0,
+          "video_timestamp_sec": 0,
+          "captured_elapsed_ms": 0,
+          "frame_sha256": "524a9ad4e0ab288d39bfc6b5bb49c6040d3078aa73d7fd668bcebcde23a35d71"
+        },
+        {
+          "frame_index": 15,
+          "video_timestamp_sec": 1.875,
+          "captured_elapsed_ms": 2063,
+          "frame_sha256": "c7e0d9244474264f311bcd1c0b1864c5b11994edf4ccf31147069780c45a8639"
+        },
+        {
+          "frame_index": 31,
+          "video_timestamp_sec": 3.875,
+          "captured_elapsed_ms": 4204,
+          "frame_sha256": "bf507d3ffad9b6cc2ba37590949cefdb78c23e46b2523252e66cf458aa1963c9"
+        },
+        {
+          "frame_index": 47,
+          "video_timestamp_sec": 5.875,
+          "captured_elapsed_ms": 6329,
+          "frame_sha256": "bf507d3ffad9b6cc2ba37590949cefdb78c23e46b2523252e66cf458aa1963c9"
+        },
+        {
+          "frame_index": 63,
+          "video_timestamp_sec": 7.875,
+          "captured_elapsed_ms": 8485,
+          "frame_sha256": "bf507d3ffad9b6cc2ba37590949cefdb78c23e46b2523252e66cf458aa1963c9"
+        },
+        {
+          "frame_index": 79,
+          "video_timestamp_sec": 9.875,
+          "captured_elapsed_ms": 10594,
+          "frame_sha256": "38522afc816d2945e071179ef9c7277f2f64727ce9c94cbaeb0dc4bdd3fd4d29"
+        },
+        {
+          "frame_index": 94,
+          "video_timestamp_sec": 11.75,
+          "captured_elapsed_ms": 12594,
+          "frame_sha256": "429e75db464ce560614eab46f7967b3eb58897a9d95642be6bf12a2f388d61da"
+        },
+        {
+          "frame_index": 110,
+          "video_timestamp_sec": 13.75,
+          "captured_elapsed_ms": 14657,
+          "frame_sha256": "b7338bb008fd282acbb78e836ac6200be4a76234e619755b3158d6b2e69ba33b"
+        },
+        {
+          "frame_index": 126,
+          "video_timestamp_sec": 15.75,
+          "captured_elapsed_ms": 16782,
+          "frame_sha256": "9b4006df894506ab39597527912b215b0f5c34f6f950d544e84bd90de18c34ec"
+        },
+        {
+          "frame_index": 142,
+          "video_timestamp_sec": 17.75,
+          "captured_elapsed_ms": 18938,
+          "frame_sha256": "d9c23d5fd071112c76e11b76ecd5d3c81808fe9479ac450b9b6db61a6c339b77"
+        },
+        {
+          "frame_index": 158,
+          "video_timestamp_sec": 19.75,
+          "captured_elapsed_ms": 21032,
+          "frame_sha256": "187de25cb460d467798cea3da298a92ba8bfd20af849293fc9f37136885a7b63"
+        },
+        {
+          "frame_index": 173,
+          "video_timestamp_sec": 21.625,
+          "captured_elapsed_ms": 23032,
+          "frame_sha256": "6838b8b692ecd37b6534a414d329daa49852266cc38ef3f512597cf13970e174"
+        },
+        {
+          "frame_index": 189,
+          "video_timestamp_sec": 23.625,
+          "captured_elapsed_ms": 25094,
+          "frame_sha256": "ba938e70ff25716087b482373a0e865b17e1dae6843a44b0660abe0692e72839"
+        },
+        {
+          "frame_index": 205,
+          "video_timestamp_sec": 25.625,
+          "captured_elapsed_ms": 27141,
+          "frame_sha256": "e23721235dd4070bfb4e670aeba004f9c0854c0d67997f050028ac10b4364629"
+        },
+        {
+          "frame_index": 221,
+          "video_timestamp_sec": 27.625,
+          "captured_elapsed_ms": 29235,
+          "frame_sha256": "2acac314d3ecc807090a54adcee9c827b0db20313311c33776d03ff215d98ac0"
+        },
+        {
+          "frame_index": 237,
+          "video_timestamp_sec": 29.625,
+          "captured_elapsed_ms": 31391,
+          "frame_sha256": "6e6646e20d04cb1a5a21451e321f0ac4e2c5acd8cb26b1b086b3b64aba976f81"
+        }
+      ],
+      "all_original_frame_timestamps": [
+        {
+          "frame_index": 0,
+          "captured_elapsed_ms": 0,
+          "video_timestamp_sec": 0
+        },
+        {
+          "frame_index": 1,
+          "captured_elapsed_ms": 157,
+          "video_timestamp_sec": 0.125
+        },
+        {
+          "frame_index": 2,
+          "captured_elapsed_ms": 297,
+          "video_timestamp_sec": 0.25
+        },
+        {
+          "frame_index": 3,
+          "captured_elapsed_ms": 422,
+          "video_timestamp_sec": 0.375
+        },
+        {
+          "frame_index": 4,
+          "captured_elapsed_ms": 547,
+          "video_timestamp_sec": 0.5
+        },
+        {
+          "frame_index": 5,
+          "captured_elapsed_ms": 672,
+          "video_timestamp_sec": 0.625
+        },
+        {
+          "frame_index": 6,
+          "captured_elapsed_ms": 813,
+          "video_timestamp_sec": 0.75
+        },
+        {
+          "frame_index": 7,
+          "captured_elapsed_ms": 954,
+          "video_timestamp_sec": 0.875
+        },
+        {
+          "frame_index": 8,
+          "captured_elapsed_ms": 1094,
+          "video_timestamp_sec": 1
+        },
+        {
+          "frame_index": 9,
+          "captured_elapsed_ms": 1235,
+          "video_timestamp_sec": 1.125
+        },
+        {
+          "frame_index": 10,
+          "captured_elapsed_ms": 1375,
+          "video_timestamp_sec": 1.25
+        },
+        {
+          "frame_index": 11,
+          "captured_elapsed_ms": 1500,
+          "video_timestamp_sec": 1.375
+        },
+        {
+          "frame_index": 12,
+          "captured_elapsed_ms": 1641,
+          "video_timestamp_sec": 1.5
+        },
+        {
+          "frame_index": 13,
+          "captured_elapsed_ms": 1782,
+          "video_timestamp_sec": 1.625
+        },
+        {
+          "frame_index": 14,
+          "captured_elapsed_ms": 1922,
+          "video_timestamp_sec": 1.75
+        },
+        {
+          "frame_index": 15,
+          "captured_elapsed_ms": 2063,
+          "video_timestamp_sec": 1.875
+        },
+        {
+          "frame_index": 16,
+          "captured_elapsed_ms": 2204,
+          "video_timestamp_sec": 2
+        },
+        {
+          "frame_index": 17,
+          "captured_elapsed_ms": 2344,
+          "video_timestamp_sec": 2.125
+        },
+        {
+          "frame_index": 18,
+          "captured_elapsed_ms": 2500,
+          "video_timestamp_sec": 2.25
+        },
+        {
+          "frame_index": 19,
+          "captured_elapsed_ms": 2641,
+          "video_timestamp_sec": 2.375
+        },
+        {
+          "frame_index": 20,
+          "captured_elapsed_ms": 2782,
+          "video_timestamp_sec": 2.5
+        },
+        {
+          "frame_index": 21,
+          "captured_elapsed_ms": 2907,
+          "video_timestamp_sec": 2.625
+        },
+        {
+          "frame_index": 22,
+          "captured_elapsed_ms": 3032,
+          "video_timestamp_sec": 2.75
+        },
+        {
+          "frame_index": 23,
+          "captured_elapsed_ms": 3172,
+          "video_timestamp_sec": 2.875
+        },
+        {
+          "frame_index": 24,
+          "captured_elapsed_ms": 3297,
+          "video_timestamp_sec": 3
+        },
+        {
+          "frame_index": 25,
+          "captured_elapsed_ms": 3422,
+          "video_timestamp_sec": 3.125
+        },
+        {
+          "frame_index": 26,
+          "captured_elapsed_ms": 3563,
+          "video_timestamp_sec": 3.25
+        },
+        {
+          "frame_index": 27,
+          "captured_elapsed_ms": 3688,
+          "video_timestamp_sec": 3.375
+        },
+        {
+          "frame_index": 28,
+          "captured_elapsed_ms": 3829,
+          "video_timestamp_sec": 3.5
+        },
+        {
+          "frame_index": 29,
+          "captured_elapsed_ms": 3954,
+          "video_timestamp_sec": 3.625
+        },
+        {
+          "frame_index": 30,
+          "captured_elapsed_ms": 4079,
+          "video_timestamp_sec": 3.75
+        },
+        {
+          "frame_index": 31,
+          "captured_elapsed_ms": 4204,
+          "video_timestamp_sec": 3.875
+        },
+        {
+          "frame_index": 32,
+          "captured_elapsed_ms": 4344,
+          "video_timestamp_sec": 4
+        },
+        {
+          "frame_index": 33,
+          "captured_elapsed_ms": 4485,
+          "video_timestamp_sec": 4.125
+        },
+        {
+          "frame_index": 34,
+          "captured_elapsed_ms": 4610,
+          "video_timestamp_sec": 4.25
+        },
+        {
+          "frame_index": 35,
+          "captured_elapsed_ms": 4750,
+          "video_timestamp_sec": 4.375
+        },
+        {
+          "frame_index": 36,
+          "captured_elapsed_ms": 4875,
+          "video_timestamp_sec": 4.5
+        },
+        {
+          "frame_index": 37,
+          "captured_elapsed_ms": 5000,
+          "video_timestamp_sec": 4.625
+        },
+        {
+          "frame_index": 38,
+          "captured_elapsed_ms": 5125,
+          "video_timestamp_sec": 4.75
+        },
+        {
+          "frame_index": 39,
+          "captured_elapsed_ms": 5282,
+          "video_timestamp_sec": 4.875
+        },
+        {
+          "frame_index": 40,
+          "captured_elapsed_ms": 5407,
+          "video_timestamp_sec": 5
+        },
+        {
+          "frame_index": 41,
+          "captured_elapsed_ms": 5532,
+          "video_timestamp_sec": 5.125
+        },
+        {
+          "frame_index": 42,
+          "captured_elapsed_ms": 5688,
+          "video_timestamp_sec": 5.25
+        },
+        {
+          "frame_index": 43,
+          "captured_elapsed_ms": 5813,
+          "video_timestamp_sec": 5.375
+        },
+        {
+          "frame_index": 44,
+          "captured_elapsed_ms": 5954,
+          "video_timestamp_sec": 5.5
+        },
+        {
+          "frame_index": 45,
+          "captured_elapsed_ms": 6079,
+          "video_timestamp_sec": 5.625
+        },
+        {
+          "frame_index": 46,
+          "captured_elapsed_ms": 6204,
+          "video_timestamp_sec": 5.75
+        },
+        {
+          "frame_index": 47,
+          "captured_elapsed_ms": 6329,
+          "video_timestamp_sec": 5.875
+        },
+        {
+          "frame_index": 48,
+          "captured_elapsed_ms": 6469,
+          "video_timestamp_sec": 6
+        },
+        {
+          "frame_index": 49,
+          "captured_elapsed_ms": 6594,
+          "video_timestamp_sec": 6.125
+        },
+        {
+          "frame_index": 50,
+          "captured_elapsed_ms": 6735,
+          "video_timestamp_sec": 6.25
+        },
+        {
+          "frame_index": 51,
+          "captured_elapsed_ms": 6875,
+          "video_timestamp_sec": 6.375
+        },
+        {
+          "frame_index": 52,
+          "captured_elapsed_ms": 7000,
+          "video_timestamp_sec": 6.5
+        },
+        {
+          "frame_index": 53,
+          "captured_elapsed_ms": 7141,
+          "video_timestamp_sec": 6.625
+        },
+        {
+          "frame_index": 54,
+          "captured_elapsed_ms": 7266,
+          "video_timestamp_sec": 6.75
+        },
+        {
+          "frame_index": 55,
+          "captured_elapsed_ms": 7422,
+          "video_timestamp_sec": 6.875
+        },
+        {
+          "frame_index": 56,
+          "captured_elapsed_ms": 7547,
+          "video_timestamp_sec": 7
+        },
+        {
+          "frame_index": 57,
+          "captured_elapsed_ms": 7688,
+          "video_timestamp_sec": 7.125
+        },
+        {
+          "frame_index": 58,
+          "captured_elapsed_ms": 7829,
+          "video_timestamp_sec": 7.25
+        },
+        {
+          "frame_index": 59,
+          "captured_elapsed_ms": 7969,
+          "video_timestamp_sec": 7.375
+        },
+        {
+          "frame_index": 60,
+          "captured_elapsed_ms": 8094,
+          "video_timestamp_sec": 7.5
+        },
+        {
+          "frame_index": 61,
+          "captured_elapsed_ms": 8235,
+          "video_timestamp_sec": 7.625
+        },
+        {
+          "frame_index": 62,
+          "captured_elapsed_ms": 8360,
+          "video_timestamp_sec": 7.75
+        },
+        {
+          "frame_index": 63,
+          "captured_elapsed_ms": 8485,
+          "video_timestamp_sec": 7.875
+        },
+        {
+          "frame_index": 64,
+          "captured_elapsed_ms": 8625,
+          "video_timestamp_sec": 8
+        },
+        {
+          "frame_index": 65,
+          "captured_elapsed_ms": 8766,
+          "video_timestamp_sec": 8.125
+        },
+        {
+          "frame_index": 66,
+          "captured_elapsed_ms": 8891,
+          "video_timestamp_sec": 8.25
+        },
+        {
+          "frame_index": 67,
+          "captured_elapsed_ms": 9016,
+          "video_timestamp_sec": 8.375
+        },
+        {
+          "frame_index": 68,
+          "captured_elapsed_ms": 9157,
+          "video_timestamp_sec": 8.5
+        },
+        {
+          "frame_index": 69,
+          "captured_elapsed_ms": 9297,
+          "video_timestamp_sec": 8.625
+        },
+        {
+          "frame_index": 70,
+          "captured_elapsed_ms": 9438,
+          "video_timestamp_sec": 8.75
+        },
+        {
+          "frame_index": 71,
+          "captured_elapsed_ms": 9563,
+          "video_timestamp_sec": 8.875
+        },
+        {
+          "frame_index": 72,
+          "captured_elapsed_ms": 9688,
+          "video_timestamp_sec": 9
+        },
+        {
+          "frame_index": 73,
+          "captured_elapsed_ms": 9797,
+          "video_timestamp_sec": 9.125
+        },
+        {
+          "frame_index": 74,
+          "captured_elapsed_ms": 9938,
+          "video_timestamp_sec": 9.25
+        },
+        {
+          "frame_index": 75,
+          "captured_elapsed_ms": 10079,
+          "video_timestamp_sec": 9.375
+        },
+        {
+          "frame_index": 76,
+          "captured_elapsed_ms": 10204,
+          "video_timestamp_sec": 9.5
+        },
+        {
+          "frame_index": 77,
+          "captured_elapsed_ms": 10329,
+          "video_timestamp_sec": 9.625
+        },
+        {
+          "frame_index": 78,
+          "captured_elapsed_ms": 10454,
+          "video_timestamp_sec": 9.75
+        },
+        {
+          "frame_index": 79,
+          "captured_elapsed_ms": 10594,
+          "video_timestamp_sec": 9.875
+        },
+        {
+          "frame_index": 80,
+          "captured_elapsed_ms": 10719,
+          "video_timestamp_sec": 10
+        },
+        {
+          "frame_index": 81,
+          "captured_elapsed_ms": 10844,
+          "video_timestamp_sec": 10.125
+        },
+        {
+          "frame_index": 82,
+          "captured_elapsed_ms": 11079,
+          "video_timestamp_sec": 10.25
+        },
+        {
+          "frame_index": 83,
+          "captured_elapsed_ms": 11204,
+          "video_timestamp_sec": 10.375
+        },
+        {
+          "frame_index": 84,
+          "captured_elapsed_ms": 11360,
+          "video_timestamp_sec": 10.5
+        },
+        {
+          "frame_index": 85,
+          "captured_elapsed_ms": 11454,
+          "video_timestamp_sec": 10.625
+        },
+        {
+          "frame_index": 86,
+          "captured_elapsed_ms": 11563,
+          "video_timestamp_sec": 10.75
+        },
+        {
+          "frame_index": 87,
+          "captured_elapsed_ms": 11719,
+          "video_timestamp_sec": 10.875
+        },
+        {
+          "frame_index": 88,
+          "captured_elapsed_ms": 11844,
+          "video_timestamp_sec": 11
+        },
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 11969,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 90,
+          "captured_elapsed_ms": 12094,
+          "video_timestamp_sec": 11.25
+        },
+        {
+          "frame_index": 91,
+          "captured_elapsed_ms": 12219,
+          "video_timestamp_sec": 11.375
+        },
+        {
+          "frame_index": 92,
+          "captured_elapsed_ms": 12344,
+          "video_timestamp_sec": 11.5
+        },
+        {
+          "frame_index": 93,
+          "captured_elapsed_ms": 12469,
+          "video_timestamp_sec": 11.625
+        },
+        {
+          "frame_index": 94,
+          "captured_elapsed_ms": 12594,
+          "video_timestamp_sec": 11.75
+        },
+        {
+          "frame_index": 95,
+          "captured_elapsed_ms": 12719,
+          "video_timestamp_sec": 11.875
+        },
+        {
+          "frame_index": 96,
+          "captured_elapsed_ms": 12875,
+          "video_timestamp_sec": 12
+        },
+        {
+          "frame_index": 97,
+          "captured_elapsed_ms": 12985,
+          "video_timestamp_sec": 12.125
+        },
+        {
+          "frame_index": 98,
+          "captured_elapsed_ms": 13125,
+          "video_timestamp_sec": 12.25
+        },
+        {
+          "frame_index": 99,
+          "captured_elapsed_ms": 13266,
+          "video_timestamp_sec": 12.375
+        },
+        {
+          "frame_index": 100,
+          "captured_elapsed_ms": 13391,
+          "video_timestamp_sec": 12.5
+        },
+        {
+          "frame_index": 101,
+          "captured_elapsed_ms": 13516,
+          "video_timestamp_sec": 12.625
+        },
+        {
+          "frame_index": 102,
+          "captured_elapsed_ms": 13641,
+          "video_timestamp_sec": 12.75
+        },
+        {
+          "frame_index": 103,
+          "captured_elapsed_ms": 13766,
+          "video_timestamp_sec": 12.875
+        },
+        {
+          "frame_index": 104,
+          "captured_elapsed_ms": 13891,
+          "video_timestamp_sec": 13
+        },
+        {
+          "frame_index": 105,
+          "captured_elapsed_ms": 14016,
+          "video_timestamp_sec": 13.125
+        },
+        {
+          "frame_index": 106,
+          "captured_elapsed_ms": 14141,
+          "video_timestamp_sec": 13.25
+        },
+        {
+          "frame_index": 107,
+          "captured_elapsed_ms": 14266,
+          "video_timestamp_sec": 13.375
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14391,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 109,
+          "captured_elapsed_ms": 14516,
+          "video_timestamp_sec": 13.625
+        },
+        {
+          "frame_index": 110,
+          "captured_elapsed_ms": 14657,
+          "video_timestamp_sec": 13.75
+        },
+        {
+          "frame_index": 111,
+          "captured_elapsed_ms": 14782,
+          "video_timestamp_sec": 13.875
+        },
+        {
+          "frame_index": 112,
+          "captured_elapsed_ms": 14922,
+          "video_timestamp_sec": 14
+        },
+        {
+          "frame_index": 113,
+          "captured_elapsed_ms": 15047,
+          "video_timestamp_sec": 14.125
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15204,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 115,
+          "captured_elapsed_ms": 15344,
+          "video_timestamp_sec": 14.375
+        },
+        {
+          "frame_index": 116,
+          "captured_elapsed_ms": 15469,
+          "video_timestamp_sec": 14.5
+        },
+        {
+          "frame_index": 117,
+          "captured_elapsed_ms": 15594,
+          "video_timestamp_sec": 14.625
+        },
+        {
+          "frame_index": 118,
+          "captured_elapsed_ms": 15719,
+          "video_timestamp_sec": 14.75
+        },
+        {
+          "frame_index": 119,
+          "captured_elapsed_ms": 15860,
+          "video_timestamp_sec": 14.875
+        },
+        {
+          "frame_index": 120,
+          "captured_elapsed_ms": 16000,
+          "video_timestamp_sec": 15
+        },
+        {
+          "frame_index": 121,
+          "captured_elapsed_ms": 16141,
+          "video_timestamp_sec": 15.125
+        },
+        {
+          "frame_index": 122,
+          "captured_elapsed_ms": 16266,
+          "video_timestamp_sec": 15.25
+        },
+        {
+          "frame_index": 123,
+          "captured_elapsed_ms": 16391,
+          "video_timestamp_sec": 15.375
+        },
+        {
+          "frame_index": 124,
+          "captured_elapsed_ms": 16532,
+          "video_timestamp_sec": 15.5
+        },
+        {
+          "frame_index": 125,
+          "captured_elapsed_ms": 16657,
+          "video_timestamp_sec": 15.625
+        },
+        {
+          "frame_index": 126,
+          "captured_elapsed_ms": 16782,
+          "video_timestamp_sec": 15.75
+        },
+        {
+          "frame_index": 127,
+          "captured_elapsed_ms": 16922,
+          "video_timestamp_sec": 15.875
+        },
+        {
+          "frame_index": 128,
+          "captured_elapsed_ms": 17063,
+          "video_timestamp_sec": 16
+        },
+        {
+          "frame_index": 129,
+          "captured_elapsed_ms": 17204,
+          "video_timestamp_sec": 16.125
+        },
+        {
+          "frame_index": 130,
+          "captured_elapsed_ms": 17313,
+          "video_timestamp_sec": 16.25
+        },
+        {
+          "frame_index": 131,
+          "captured_elapsed_ms": 17469,
+          "video_timestamp_sec": 16.375
+        },
+        {
+          "frame_index": 132,
+          "captured_elapsed_ms": 17625,
+          "video_timestamp_sec": 16.5
+        },
+        {
+          "frame_index": 133,
+          "captured_elapsed_ms": 17750,
+          "video_timestamp_sec": 16.625
+        },
+        {
+          "frame_index": 134,
+          "captured_elapsed_ms": 17891,
+          "video_timestamp_sec": 16.75
+        },
+        {
+          "frame_index": 135,
+          "captured_elapsed_ms": 18016,
+          "video_timestamp_sec": 16.875
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 18141,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 137,
+          "captured_elapsed_ms": 18266,
+          "video_timestamp_sec": 17.125
+        },
+        {
+          "frame_index": 138,
+          "captured_elapsed_ms": 18407,
+          "video_timestamp_sec": 17.25
+        },
+        {
+          "frame_index": 139,
+          "captured_elapsed_ms": 18516,
+          "video_timestamp_sec": 17.375
+        },
+        {
+          "frame_index": 140,
+          "captured_elapsed_ms": 18641,
+          "video_timestamp_sec": 17.5
+        },
+        {
+          "frame_index": 141,
+          "captured_elapsed_ms": 18782,
+          "video_timestamp_sec": 17.625
+        },
+        {
+          "frame_index": 142,
+          "captured_elapsed_ms": 18938,
+          "video_timestamp_sec": 17.75
+        },
+        {
+          "frame_index": 143,
+          "captured_elapsed_ms": 19063,
+          "video_timestamp_sec": 17.875
+        },
+        {
+          "frame_index": 144,
+          "captured_elapsed_ms": 19188,
+          "video_timestamp_sec": 18
+        },
+        {
+          "frame_index": 145,
+          "captured_elapsed_ms": 19313,
+          "video_timestamp_sec": 18.125
+        },
+        {
+          "frame_index": 146,
+          "captured_elapsed_ms": 19438,
+          "video_timestamp_sec": 18.25
+        },
+        {
+          "frame_index": 147,
+          "captured_elapsed_ms": 19579,
+          "video_timestamp_sec": 18.375
+        },
+        {
+          "frame_index": 148,
+          "captured_elapsed_ms": 19735,
+          "video_timestamp_sec": 18.5
+        },
+        {
+          "frame_index": 149,
+          "captured_elapsed_ms": 19860,
+          "video_timestamp_sec": 18.625
+        },
+        {
+          "frame_index": 150,
+          "captured_elapsed_ms": 20016,
+          "video_timestamp_sec": 18.75
+        },
+        {
+          "frame_index": 151,
+          "captured_elapsed_ms": 20172,
+          "video_timestamp_sec": 18.875
+        },
+        {
+          "frame_index": 152,
+          "captured_elapsed_ms": 20297,
+          "video_timestamp_sec": 19
+        },
+        {
+          "frame_index": 153,
+          "captured_elapsed_ms": 20407,
+          "video_timestamp_sec": 19.125
+        },
+        {
+          "frame_index": 154,
+          "captured_elapsed_ms": 20532,
+          "video_timestamp_sec": 19.25
+        },
+        {
+          "frame_index": 155,
+          "captured_elapsed_ms": 20657,
+          "video_timestamp_sec": 19.375
+        },
+        {
+          "frame_index": 156,
+          "captured_elapsed_ms": 20782,
+          "video_timestamp_sec": 19.5
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 20907,
+          "video_timestamp_sec": 19.625
+        },
+        {
+          "frame_index": 158,
+          "captured_elapsed_ms": 21032,
+          "video_timestamp_sec": 19.75
+        },
+        {
+          "frame_index": 159,
+          "captured_elapsed_ms": 21157,
+          "video_timestamp_sec": 19.875
+        },
+        {
+          "frame_index": 160,
+          "captured_elapsed_ms": 21282,
+          "video_timestamp_sec": 20
+        },
+        {
+          "frame_index": 161,
+          "captured_elapsed_ms": 21407,
+          "video_timestamp_sec": 20.125
+        },
+        {
+          "frame_index": 162,
+          "captured_elapsed_ms": 21547,
+          "video_timestamp_sec": 20.25
+        },
+        {
+          "frame_index": 163,
+          "captured_elapsed_ms": 21672,
+          "video_timestamp_sec": 20.375
+        },
+        {
+          "frame_index": 164,
+          "captured_elapsed_ms": 21797,
+          "video_timestamp_sec": 20.5
+        },
+        {
+          "frame_index": 165,
+          "captured_elapsed_ms": 21922,
+          "video_timestamp_sec": 20.625
+        },
+        {
+          "frame_index": 166,
+          "captured_elapsed_ms": 22079,
+          "video_timestamp_sec": 20.75
+        },
+        {
+          "frame_index": 167,
+          "captured_elapsed_ms": 22219,
+          "video_timestamp_sec": 20.875
+        },
+        {
+          "frame_index": 168,
+          "captured_elapsed_ms": 22360,
+          "video_timestamp_sec": 21
+        },
+        {
+          "frame_index": 169,
+          "captured_elapsed_ms": 22500,
+          "video_timestamp_sec": 21.125
+        },
+        {
+          "frame_index": 170,
+          "captured_elapsed_ms": 22641,
+          "video_timestamp_sec": 21.25
+        },
+        {
+          "frame_index": 171,
+          "captured_elapsed_ms": 22766,
+          "video_timestamp_sec": 21.375
+        },
+        {
+          "frame_index": 172,
+          "captured_elapsed_ms": 22891,
+          "video_timestamp_sec": 21.5
+        },
+        {
+          "frame_index": 173,
+          "captured_elapsed_ms": 23032,
+          "video_timestamp_sec": 21.625
+        },
+        {
+          "frame_index": 174,
+          "captured_elapsed_ms": 23141,
+          "video_timestamp_sec": 21.75
+        },
+        {
+          "frame_index": 175,
+          "captured_elapsed_ms": 23266,
+          "video_timestamp_sec": 21.875
+        },
+        {
+          "frame_index": 176,
+          "captured_elapsed_ms": 23407,
+          "video_timestamp_sec": 22
+        },
+        {
+          "frame_index": 177,
+          "captured_elapsed_ms": 23532,
+          "video_timestamp_sec": 22.125
+        },
+        {
+          "frame_index": 178,
+          "captured_elapsed_ms": 23657,
+          "video_timestamp_sec": 22.25
+        },
+        {
+          "frame_index": 179,
+          "captured_elapsed_ms": 23782,
+          "video_timestamp_sec": 22.375
+        },
+        {
+          "frame_index": 180,
+          "captured_elapsed_ms": 23907,
+          "video_timestamp_sec": 22.5
+        },
+        {
+          "frame_index": 181,
+          "captured_elapsed_ms": 24032,
+          "video_timestamp_sec": 22.625
+        },
+        {
+          "frame_index": 182,
+          "captured_elapsed_ms": 24157,
+          "video_timestamp_sec": 22.75
+        },
+        {
+          "frame_index": 183,
+          "captured_elapsed_ms": 24297,
+          "video_timestamp_sec": 22.875
+        },
+        {
+          "frame_index": 184,
+          "captured_elapsed_ms": 24438,
+          "video_timestamp_sec": 23
+        },
+        {
+          "frame_index": 185,
+          "captured_elapsed_ms": 24610,
+          "video_timestamp_sec": 23.125
+        },
+        {
+          "frame_index": 186,
+          "captured_elapsed_ms": 24750,
+          "video_timestamp_sec": 23.25
+        },
+        {
+          "frame_index": 187,
+          "captured_elapsed_ms": 24829,
+          "video_timestamp_sec": 23.375
+        },
+        {
+          "frame_index": 188,
+          "captured_elapsed_ms": 24969,
+          "video_timestamp_sec": 23.5
+        },
+        {
+          "frame_index": 189,
+          "captured_elapsed_ms": 25094,
+          "video_timestamp_sec": 23.625
+        },
+        {
+          "frame_index": 190,
+          "captured_elapsed_ms": 25250,
+          "video_timestamp_sec": 23.75
+        },
+        {
+          "frame_index": 191,
+          "captured_elapsed_ms": 25375,
+          "video_timestamp_sec": 23.875
+        },
+        {
+          "frame_index": 192,
+          "captured_elapsed_ms": 25485,
+          "video_timestamp_sec": 24
+        },
+        {
+          "frame_index": 193,
+          "captured_elapsed_ms": 25625,
+          "video_timestamp_sec": 24.125
+        },
+        {
+          "frame_index": 194,
+          "captured_elapsed_ms": 25750,
+          "video_timestamp_sec": 24.25
+        },
+        {
+          "frame_index": 195,
+          "captured_elapsed_ms": 25875,
+          "video_timestamp_sec": 24.375
+        },
+        {
+          "frame_index": 196,
+          "captured_elapsed_ms": 26016,
+          "video_timestamp_sec": 24.5
+        },
+        {
+          "frame_index": 197,
+          "captured_elapsed_ms": 26141,
+          "video_timestamp_sec": 24.625
+        },
+        {
+          "frame_index": 198,
+          "captured_elapsed_ms": 26266,
+          "video_timestamp_sec": 24.75
+        },
+        {
+          "frame_index": 199,
+          "captured_elapsed_ms": 26391,
+          "video_timestamp_sec": 24.875
+        },
+        {
+          "frame_index": 200,
+          "captured_elapsed_ms": 26516,
+          "video_timestamp_sec": 25
+        },
+        {
+          "frame_index": 201,
+          "captured_elapsed_ms": 26641,
+          "video_timestamp_sec": 25.125
+        },
+        {
+          "frame_index": 202,
+          "captured_elapsed_ms": 26766,
+          "video_timestamp_sec": 25.25
+        },
+        {
+          "frame_index": 203,
+          "captured_elapsed_ms": 26891,
+          "video_timestamp_sec": 25.375
+        },
+        {
+          "frame_index": 204,
+          "captured_elapsed_ms": 27016,
+          "video_timestamp_sec": 25.5
+        },
+        {
+          "frame_index": 205,
+          "captured_elapsed_ms": 27141,
+          "video_timestamp_sec": 25.625
+        },
+        {
+          "frame_index": 206,
+          "captured_elapsed_ms": 27266,
+          "video_timestamp_sec": 25.75
+        },
+        {
+          "frame_index": 207,
+          "captured_elapsed_ms": 27407,
+          "video_timestamp_sec": 25.875
+        },
+        {
+          "frame_index": 208,
+          "captured_elapsed_ms": 27532,
+          "video_timestamp_sec": 26
+        },
+        {
+          "frame_index": 209,
+          "captured_elapsed_ms": 27657,
+          "video_timestamp_sec": 26.125
+        },
+        {
+          "frame_index": 210,
+          "captured_elapsed_ms": 27797,
+          "video_timestamp_sec": 26.25
+        },
+        {
+          "frame_index": 211,
+          "captured_elapsed_ms": 27938,
+          "video_timestamp_sec": 26.375
+        },
+        {
+          "frame_index": 212,
+          "captured_elapsed_ms": 28063,
+          "video_timestamp_sec": 26.5
+        },
+        {
+          "frame_index": 213,
+          "captured_elapsed_ms": 28188,
+          "video_timestamp_sec": 26.625
+        },
+        {
+          "frame_index": 214,
+          "captured_elapsed_ms": 28329,
+          "video_timestamp_sec": 26.75
+        },
+        {
+          "frame_index": 215,
+          "captured_elapsed_ms": 28454,
+          "video_timestamp_sec": 26.875
+        },
+        {
+          "frame_index": 216,
+          "captured_elapsed_ms": 28579,
+          "video_timestamp_sec": 27
+        },
+        {
+          "frame_index": 217,
+          "captured_elapsed_ms": 28719,
+          "video_timestamp_sec": 27.125
+        },
+        {
+          "frame_index": 218,
+          "captured_elapsed_ms": 28860,
+          "video_timestamp_sec": 27.25
+        },
+        {
+          "frame_index": 219,
+          "captured_elapsed_ms": 28985,
+          "video_timestamp_sec": 27.375
+        },
+        {
+          "frame_index": 220,
+          "captured_elapsed_ms": 29110,
+          "video_timestamp_sec": 27.5
+        },
+        {
+          "frame_index": 221,
+          "captured_elapsed_ms": 29235,
+          "video_timestamp_sec": 27.625
+        },
+        {
+          "frame_index": 222,
+          "captured_elapsed_ms": 29360,
+          "video_timestamp_sec": 27.75
+        },
+        {
+          "frame_index": 223,
+          "captured_elapsed_ms": 29485,
+          "video_timestamp_sec": 27.875
+        },
+        {
+          "frame_index": 224,
+          "captured_elapsed_ms": 29610,
+          "video_timestamp_sec": 28
+        },
+        {
+          "frame_index": 225,
+          "captured_elapsed_ms": 29735,
+          "video_timestamp_sec": 28.125
+        },
+        {
+          "frame_index": 226,
+          "captured_elapsed_ms": 29860,
+          "video_timestamp_sec": 28.25
+        },
+        {
+          "frame_index": 227,
+          "captured_elapsed_ms": 30000,
+          "video_timestamp_sec": 28.375
+        },
+        {
+          "frame_index": 228,
+          "captured_elapsed_ms": 30141,
+          "video_timestamp_sec": 28.5
+        },
+        {
+          "frame_index": 229,
+          "captured_elapsed_ms": 30282,
+          "video_timestamp_sec": 28.625
+        },
+        {
+          "frame_index": 230,
+          "captured_elapsed_ms": 30422,
+          "video_timestamp_sec": 28.75
+        },
+        {
+          "frame_index": 231,
+          "captured_elapsed_ms": 30563,
+          "video_timestamp_sec": 28.875
+        },
+        {
+          "frame_index": 232,
+          "captured_elapsed_ms": 30704,
+          "video_timestamp_sec": 29
+        },
+        {
+          "frame_index": 233,
+          "captured_elapsed_ms": 30860,
+          "video_timestamp_sec": 29.125
+        },
+        {
+          "frame_index": 234,
+          "captured_elapsed_ms": 30985,
+          "video_timestamp_sec": 29.25
+        },
+        {
+          "frame_index": 235,
+          "captured_elapsed_ms": 31125,
+          "video_timestamp_sec": 29.375
+        },
+        {
+          "frame_index": 236,
+          "captured_elapsed_ms": 31266,
+          "video_timestamp_sec": 29.5
+        },
+        {
+          "frame_index": 237,
+          "captured_elapsed_ms": 31391,
+          "video_timestamp_sec": 29.625
+        }
+      ]
+    },
+    {
+      "skill_id": "files.find_file",
+      "demonstration_id": "demo_97641fa78ef043b2a95359f717675ca5",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "video_sha256": "7f3931f6f3c8aa2c88b98322561e55bc604455a989a4894a5595141be6e78ae1",
+      "original_frame_manifest_sha256": "c26390e175e90695db3b89adc10c4fb79e4a295a00cce9a7b6fa076b39e29c68",
+      "fps": 8,
+      "original_frame_count": 217,
+      "original_step_frame_ids": [
+        86,
+        115
+      ],
+      "verification_frame_ids": [
+        129,
+        172,
+        216
+      ],
+      "linked_frames": [
+        {
+          "frame_index": 0,
+          "video_timestamp_sec": 0,
+          "captured_elapsed_ms": 16,
+          "frame_sha256": "32d8aac90ac3cbc14d71df3b004afb7a700615ff80cbae717bbd0a49a644b627"
+        },
+        {
+          "frame_index": 14,
+          "video_timestamp_sec": 1.75,
+          "captured_elapsed_ms": 1984,
+          "frame_sha256": "375f712c2e60a91fa87ba2b5a3190bc20f2a33e906b1c3e7d4d6740519451fee"
+        },
+        {
+          "frame_index": 28,
+          "video_timestamp_sec": 3.5,
+          "captured_elapsed_ms": 3797,
+          "frame_sha256": "4b649097c26ac55d51d26acb9a89f09940cb5767e53e1930eaa0b2fe0db4a7db"
+        },
+        {
+          "frame_index": 43,
+          "video_timestamp_sec": 5.375,
+          "captured_elapsed_ms": 5734,
+          "frame_sha256": "2d24f26e6c9a05763f9390d854a679ad1e0b4d4ede30b6cda7bb78ddd2c59130"
+        },
+        {
+          "frame_index": 57,
+          "video_timestamp_sec": 7.125,
+          "captured_elapsed_ms": 7516,
+          "frame_sha256": "fe491482ad824edfc2dfd038d8ba63521561955669a1bf80db77cb4cba8e534d"
+        },
+        {
+          "frame_index": 72,
+          "video_timestamp_sec": 9,
+          "captured_elapsed_ms": 9531,
+          "frame_sha256": "859996eb3efa6ffb619afba0aacde92a35af83a7fcada53d0bb43a32a7ac1926"
+        },
+        {
+          "frame_index": 86,
+          "video_timestamp_sec": 10.75,
+          "captured_elapsed_ms": 11469,
+          "frame_sha256": "ea27d612311fc1a70e47f0013de44ab923ce628922ef587110fcd88715625f7e"
+        },
+        {
+          "frame_index": 100,
+          "video_timestamp_sec": 12.5,
+          "captured_elapsed_ms": 13297,
+          "frame_sha256": "d8923d6f136c8ccfaf7f46d4cbfee6745b7fce39da65687d7a1d074f6e928f68"
+        },
+        {
+          "frame_index": 115,
+          "video_timestamp_sec": 14.375,
+          "captured_elapsed_ms": 15219,
+          "frame_sha256": "dbe02ec7a97e63d11ed6475f75758282e1d80b2f6cf6cd327a5eb8358380b2a1"
+        },
+        {
+          "frame_index": 129,
+          "video_timestamp_sec": 16.125,
+          "captured_elapsed_ms": 16969,
+          "frame_sha256": "ed14a4b529e67237bd4fc5ed93bf2b03947eac1a5244dded03c51b27317788d7"
+        },
+        {
+          "frame_index": 144,
+          "video_timestamp_sec": 18,
+          "captured_elapsed_ms": 19031,
+          "frame_sha256": "4877cefe23f13f55c44992f90ea2ae06afb40c4e01a4c041898b321b7ecdfd6d"
+        },
+        {
+          "frame_index": 158,
+          "video_timestamp_sec": 19.75,
+          "captured_elapsed_ms": 20906,
+          "frame_sha256": "636cc43980ed19807ce842ce5a726becc895b72ae9e311c2ef6b73ad8f0cb6ca"
+        },
+        {
+          "frame_index": 172,
+          "video_timestamp_sec": 21.5,
+          "captured_elapsed_ms": 22750,
+          "frame_sha256": "43be59c0c566189f58f4e1997a703a632b9465b857ce5152f79adbd8d2dd8c00"
+        },
+        {
+          "frame_index": 187,
+          "video_timestamp_sec": 23.375,
+          "captured_elapsed_ms": 24812,
+          "frame_sha256": "ba90d5f658f7859fd35448f4a050e7fad9c92e9d2c44648b7ed38e248124cf4b"
+        },
+        {
+          "frame_index": 201,
+          "video_timestamp_sec": 25.125,
+          "captured_elapsed_ms": 26703,
+          "frame_sha256": "cb7c72bf0279a89c3bb32c43888e868fda6cfd548369157db8f5eb054f7162ed"
+        },
+        {
+          "frame_index": 216,
+          "video_timestamp_sec": 27,
+          "captured_elapsed_ms": 28672,
+          "frame_sha256": "8acef63d17cfbf89d0f03927e5561d47e3a1ee7e2a2fcb3d4090e66ea94485cc"
+        }
+      ],
+      "all_original_frame_timestamps": [
+        {
+          "frame_index": 0,
+          "captured_elapsed_ms": 16,
+          "video_timestamp_sec": 0
+        },
+        {
+          "frame_index": 1,
+          "captured_elapsed_ms": 234,
+          "video_timestamp_sec": 0.125
+        },
+        {
+          "frame_index": 2,
+          "captured_elapsed_ms": 359,
+          "video_timestamp_sec": 0.25
+        },
+        {
+          "frame_index": 3,
+          "captured_elapsed_ms": 500,
+          "video_timestamp_sec": 0.375
+        },
+        {
+          "frame_index": 4,
+          "captured_elapsed_ms": 625,
+          "video_timestamp_sec": 0.5
+        },
+        {
+          "frame_index": 5,
+          "captured_elapsed_ms": 766,
+          "video_timestamp_sec": 0.625
+        },
+        {
+          "frame_index": 6,
+          "captured_elapsed_ms": 922,
+          "video_timestamp_sec": 0.75
+        },
+        {
+          "frame_index": 7,
+          "captured_elapsed_ms": 1078,
+          "video_timestamp_sec": 0.875
+        },
+        {
+          "frame_index": 8,
+          "captured_elapsed_ms": 1203,
+          "video_timestamp_sec": 1
+        },
+        {
+          "frame_index": 9,
+          "captured_elapsed_ms": 1312,
+          "video_timestamp_sec": 1.125
+        },
+        {
+          "frame_index": 10,
+          "captured_elapsed_ms": 1437,
+          "video_timestamp_sec": 1.25
+        },
+        {
+          "frame_index": 11,
+          "captured_elapsed_ms": 1562,
+          "video_timestamp_sec": 1.375
+        },
+        {
+          "frame_index": 12,
+          "captured_elapsed_ms": 1703,
+          "video_timestamp_sec": 1.5
+        },
+        {
+          "frame_index": 13,
+          "captured_elapsed_ms": 1844,
+          "video_timestamp_sec": 1.625
+        },
+        {
+          "frame_index": 14,
+          "captured_elapsed_ms": 1984,
+          "video_timestamp_sec": 1.75
+        },
+        {
+          "frame_index": 15,
+          "captured_elapsed_ms": 2125,
+          "video_timestamp_sec": 1.875
+        },
+        {
+          "frame_index": 16,
+          "captured_elapsed_ms": 2250,
+          "video_timestamp_sec": 2
+        },
+        {
+          "frame_index": 17,
+          "captured_elapsed_ms": 2375,
+          "video_timestamp_sec": 2.125
+        },
+        {
+          "frame_index": 18,
+          "captured_elapsed_ms": 2500,
+          "video_timestamp_sec": 2.25
+        },
+        {
+          "frame_index": 19,
+          "captured_elapsed_ms": 2625,
+          "video_timestamp_sec": 2.375
+        },
+        {
+          "frame_index": 20,
+          "captured_elapsed_ms": 2750,
+          "video_timestamp_sec": 2.5
+        },
+        {
+          "frame_index": 21,
+          "captured_elapsed_ms": 2859,
+          "video_timestamp_sec": 2.625
+        },
+        {
+          "frame_index": 22,
+          "captured_elapsed_ms": 3000,
+          "video_timestamp_sec": 2.75
+        },
+        {
+          "frame_index": 23,
+          "captured_elapsed_ms": 3109,
+          "video_timestamp_sec": 2.875
+        },
+        {
+          "frame_index": 24,
+          "captured_elapsed_ms": 3234,
+          "video_timestamp_sec": 3
+        },
+        {
+          "frame_index": 25,
+          "captured_elapsed_ms": 3391,
+          "video_timestamp_sec": 3.125
+        },
+        {
+          "frame_index": 26,
+          "captured_elapsed_ms": 3531,
+          "video_timestamp_sec": 3.25
+        },
+        {
+          "frame_index": 27,
+          "captured_elapsed_ms": 3656,
+          "video_timestamp_sec": 3.375
+        },
+        {
+          "frame_index": 28,
+          "captured_elapsed_ms": 3797,
+          "video_timestamp_sec": 3.5
+        },
+        {
+          "frame_index": 29,
+          "captured_elapsed_ms": 3922,
+          "video_timestamp_sec": 3.625
+        },
+        {
+          "frame_index": 30,
+          "captured_elapsed_ms": 4047,
+          "video_timestamp_sec": 3.75
+        },
+        {
+          "frame_index": 31,
+          "captured_elapsed_ms": 4172,
+          "video_timestamp_sec": 3.875
+        },
+        {
+          "frame_index": 32,
+          "captured_elapsed_ms": 4312,
+          "video_timestamp_sec": 4
+        },
+        {
+          "frame_index": 33,
+          "captured_elapsed_ms": 4453,
+          "video_timestamp_sec": 4.125
+        },
+        {
+          "frame_index": 34,
+          "captured_elapsed_ms": 4578,
+          "video_timestamp_sec": 4.25
+        },
+        {
+          "frame_index": 35,
+          "captured_elapsed_ms": 4703,
+          "video_timestamp_sec": 4.375
+        },
+        {
+          "frame_index": 36,
+          "captured_elapsed_ms": 4844,
+          "video_timestamp_sec": 4.5
+        },
+        {
+          "frame_index": 37,
+          "captured_elapsed_ms": 4969,
+          "video_timestamp_sec": 4.625
+        },
+        {
+          "frame_index": 38,
+          "captured_elapsed_ms": 5094,
+          "video_timestamp_sec": 4.75
+        },
+        {
+          "frame_index": 39,
+          "captured_elapsed_ms": 5219,
+          "video_timestamp_sec": 4.875
+        },
+        {
+          "frame_index": 40,
+          "captured_elapsed_ms": 5344,
+          "video_timestamp_sec": 5
+        },
+        {
+          "frame_index": 41,
+          "captured_elapsed_ms": 5484,
+          "video_timestamp_sec": 5.125
+        },
+        {
+          "frame_index": 42,
+          "captured_elapsed_ms": 5609,
+          "video_timestamp_sec": 5.25
+        },
+        {
+          "frame_index": 43,
+          "captured_elapsed_ms": 5734,
+          "video_timestamp_sec": 5.375
+        },
+        {
+          "frame_index": 44,
+          "captured_elapsed_ms": 5859,
+          "video_timestamp_sec": 5.5
+        },
+        {
+          "frame_index": 45,
+          "captured_elapsed_ms": 5984,
+          "video_timestamp_sec": 5.625
+        },
+        {
+          "frame_index": 46,
+          "captured_elapsed_ms": 6109,
+          "video_timestamp_sec": 5.75
+        },
+        {
+          "frame_index": 47,
+          "captured_elapsed_ms": 6234,
+          "video_timestamp_sec": 5.875
+        },
+        {
+          "frame_index": 48,
+          "captured_elapsed_ms": 6359,
+          "video_timestamp_sec": 6
+        },
+        {
+          "frame_index": 49,
+          "captured_elapsed_ms": 6484,
+          "video_timestamp_sec": 6.125
+        },
+        {
+          "frame_index": 50,
+          "captured_elapsed_ms": 6609,
+          "video_timestamp_sec": 6.25
+        },
+        {
+          "frame_index": 51,
+          "captured_elapsed_ms": 6734,
+          "video_timestamp_sec": 6.375
+        },
+        {
+          "frame_index": 52,
+          "captured_elapsed_ms": 6859,
+          "video_timestamp_sec": 6.5
+        },
+        {
+          "frame_index": 53,
+          "captured_elapsed_ms": 7000,
+          "video_timestamp_sec": 6.625
+        },
+        {
+          "frame_index": 54,
+          "captured_elapsed_ms": 7125,
+          "video_timestamp_sec": 6.75
+        },
+        {
+          "frame_index": 55,
+          "captured_elapsed_ms": 7234,
+          "video_timestamp_sec": 6.875
+        },
+        {
+          "frame_index": 56,
+          "captured_elapsed_ms": 7375,
+          "video_timestamp_sec": 7
+        },
+        {
+          "frame_index": 57,
+          "captured_elapsed_ms": 7516,
+          "video_timestamp_sec": 7.125
+        },
+        {
+          "frame_index": 58,
+          "captured_elapsed_ms": 7656,
+          "video_timestamp_sec": 7.25
+        },
+        {
+          "frame_index": 59,
+          "captured_elapsed_ms": 7797,
+          "video_timestamp_sec": 7.375
+        },
+        {
+          "frame_index": 60,
+          "captured_elapsed_ms": 7937,
+          "video_timestamp_sec": 7.5
+        },
+        {
+          "frame_index": 61,
+          "captured_elapsed_ms": 8062,
+          "video_timestamp_sec": 7.625
+        },
+        {
+          "frame_index": 62,
+          "captured_elapsed_ms": 8203,
+          "video_timestamp_sec": 7.75
+        },
+        {
+          "frame_index": 63,
+          "captured_elapsed_ms": 8328,
+          "video_timestamp_sec": 7.875
+        },
+        {
+          "frame_index": 64,
+          "captured_elapsed_ms": 8453,
+          "video_timestamp_sec": 8
+        },
+        {
+          "frame_index": 65,
+          "captured_elapsed_ms": 8578,
+          "video_timestamp_sec": 8.125
+        },
+        {
+          "frame_index": 66,
+          "captured_elapsed_ms": 8719,
+          "video_timestamp_sec": 8.25
+        },
+        {
+          "frame_index": 67,
+          "captured_elapsed_ms": 8828,
+          "video_timestamp_sec": 8.375
+        },
+        {
+          "frame_index": 68,
+          "captured_elapsed_ms": 8969,
+          "video_timestamp_sec": 8.5
+        },
+        {
+          "frame_index": 69,
+          "captured_elapsed_ms": 9109,
+          "video_timestamp_sec": 8.625
+        },
+        {
+          "frame_index": 70,
+          "captured_elapsed_ms": 9266,
+          "video_timestamp_sec": 8.75
+        },
+        {
+          "frame_index": 71,
+          "captured_elapsed_ms": 9391,
+          "video_timestamp_sec": 8.875
+        },
+        {
+          "frame_index": 72,
+          "captured_elapsed_ms": 9531,
+          "video_timestamp_sec": 9
+        },
+        {
+          "frame_index": 73,
+          "captured_elapsed_ms": 9656,
+          "video_timestamp_sec": 9.125
+        },
+        {
+          "frame_index": 74,
+          "captured_elapsed_ms": 9812,
+          "video_timestamp_sec": 9.25
+        },
+        {
+          "frame_index": 75,
+          "captured_elapsed_ms": 9953,
+          "video_timestamp_sec": 9.375
+        },
+        {
+          "frame_index": 76,
+          "captured_elapsed_ms": 10094,
+          "video_timestamp_sec": 9.5
+        },
+        {
+          "frame_index": 77,
+          "captured_elapsed_ms": 10219,
+          "video_timestamp_sec": 9.625
+        },
+        {
+          "frame_index": 78,
+          "captured_elapsed_ms": 10359,
+          "video_timestamp_sec": 9.75
+        },
+        {
+          "frame_index": 79,
+          "captured_elapsed_ms": 10500,
+          "video_timestamp_sec": 9.875
+        },
+        {
+          "frame_index": 80,
+          "captured_elapsed_ms": 10641,
+          "video_timestamp_sec": 10
+        },
+        {
+          "frame_index": 81,
+          "captured_elapsed_ms": 10781,
+          "video_timestamp_sec": 10.125
+        },
+        {
+          "frame_index": 82,
+          "captured_elapsed_ms": 10906,
+          "video_timestamp_sec": 10.25
+        },
+        {
+          "frame_index": 83,
+          "captured_elapsed_ms": 11031,
+          "video_timestamp_sec": 10.375
+        },
+        {
+          "frame_index": 84,
+          "captured_elapsed_ms": 11203,
+          "video_timestamp_sec": 10.5
+        },
+        {
+          "frame_index": 85,
+          "captured_elapsed_ms": 11344,
+          "video_timestamp_sec": 10.625
+        },
+        {
+          "frame_index": 86,
+          "captured_elapsed_ms": 11469,
+          "video_timestamp_sec": 10.75
+        },
+        {
+          "frame_index": 87,
+          "captured_elapsed_ms": 11609,
+          "video_timestamp_sec": 10.875
+        },
+        {
+          "frame_index": 88,
+          "captured_elapsed_ms": 11734,
+          "video_timestamp_sec": 11
+        },
+        {
+          "frame_index": 89,
+          "captured_elapsed_ms": 11875,
+          "video_timestamp_sec": 11.125
+        },
+        {
+          "frame_index": 90,
+          "captured_elapsed_ms": 12016,
+          "video_timestamp_sec": 11.25
+        },
+        {
+          "frame_index": 91,
+          "captured_elapsed_ms": 12141,
+          "video_timestamp_sec": 11.375
+        },
+        {
+          "frame_index": 92,
+          "captured_elapsed_ms": 12266,
+          "video_timestamp_sec": 11.5
+        },
+        {
+          "frame_index": 93,
+          "captured_elapsed_ms": 12406,
+          "video_timestamp_sec": 11.625
+        },
+        {
+          "frame_index": 94,
+          "captured_elapsed_ms": 12516,
+          "video_timestamp_sec": 11.75
+        },
+        {
+          "frame_index": 95,
+          "captured_elapsed_ms": 12641,
+          "video_timestamp_sec": 11.875
+        },
+        {
+          "frame_index": 96,
+          "captured_elapsed_ms": 12766,
+          "video_timestamp_sec": 12
+        },
+        {
+          "frame_index": 97,
+          "captured_elapsed_ms": 12906,
+          "video_timestamp_sec": 12.125
+        },
+        {
+          "frame_index": 98,
+          "captured_elapsed_ms": 13031,
+          "video_timestamp_sec": 12.25
+        },
+        {
+          "frame_index": 99,
+          "captured_elapsed_ms": 13156,
+          "video_timestamp_sec": 12.375
+        },
+        {
+          "frame_index": 100,
+          "captured_elapsed_ms": 13297,
+          "video_timestamp_sec": 12.5
+        },
+        {
+          "frame_index": 101,
+          "captured_elapsed_ms": 13422,
+          "video_timestamp_sec": 12.625
+        },
+        {
+          "frame_index": 102,
+          "captured_elapsed_ms": 13547,
+          "video_timestamp_sec": 12.75
+        },
+        {
+          "frame_index": 103,
+          "captured_elapsed_ms": 13687,
+          "video_timestamp_sec": 12.875
+        },
+        {
+          "frame_index": 104,
+          "captured_elapsed_ms": 13812,
+          "video_timestamp_sec": 13
+        },
+        {
+          "frame_index": 105,
+          "captured_elapsed_ms": 13953,
+          "video_timestamp_sec": 13.125
+        },
+        {
+          "frame_index": 106,
+          "captured_elapsed_ms": 14078,
+          "video_timestamp_sec": 13.25
+        },
+        {
+          "frame_index": 107,
+          "captured_elapsed_ms": 14203,
+          "video_timestamp_sec": 13.375
+        },
+        {
+          "frame_index": 108,
+          "captured_elapsed_ms": 14359,
+          "video_timestamp_sec": 13.5
+        },
+        {
+          "frame_index": 109,
+          "captured_elapsed_ms": 14453,
+          "video_timestamp_sec": 13.625
+        },
+        {
+          "frame_index": 110,
+          "captured_elapsed_ms": 14578,
+          "video_timestamp_sec": 13.75
+        },
+        {
+          "frame_index": 111,
+          "captured_elapsed_ms": 14703,
+          "video_timestamp_sec": 13.875
+        },
+        {
+          "frame_index": 112,
+          "captured_elapsed_ms": 14828,
+          "video_timestamp_sec": 14
+        },
+        {
+          "frame_index": 113,
+          "captured_elapsed_ms": 14969,
+          "video_timestamp_sec": 14.125
+        },
+        {
+          "frame_index": 114,
+          "captured_elapsed_ms": 15078,
+          "video_timestamp_sec": 14.25
+        },
+        {
+          "frame_index": 115,
+          "captured_elapsed_ms": 15219,
+          "video_timestamp_sec": 14.375
+        },
+        {
+          "frame_index": 116,
+          "captured_elapsed_ms": 15328,
+          "video_timestamp_sec": 14.5
+        },
+        {
+          "frame_index": 117,
+          "captured_elapsed_ms": 15453,
+          "video_timestamp_sec": 14.625
+        },
+        {
+          "frame_index": 118,
+          "captured_elapsed_ms": 15578,
+          "video_timestamp_sec": 14.75
+        },
+        {
+          "frame_index": 119,
+          "captured_elapsed_ms": 15703,
+          "video_timestamp_sec": 14.875
+        },
+        {
+          "frame_index": 120,
+          "captured_elapsed_ms": 15828,
+          "video_timestamp_sec": 15
+        },
+        {
+          "frame_index": 121,
+          "captured_elapsed_ms": 15953,
+          "video_timestamp_sec": 15.125
+        },
+        {
+          "frame_index": 122,
+          "captured_elapsed_ms": 16078,
+          "video_timestamp_sec": 15.25
+        },
+        {
+          "frame_index": 123,
+          "captured_elapsed_ms": 16203,
+          "video_timestamp_sec": 15.375
+        },
+        {
+          "frame_index": 124,
+          "captured_elapsed_ms": 16328,
+          "video_timestamp_sec": 15.5
+        },
+        {
+          "frame_index": 125,
+          "captured_elapsed_ms": 16453,
+          "video_timestamp_sec": 15.625
+        },
+        {
+          "frame_index": 126,
+          "captured_elapsed_ms": 16594,
+          "video_timestamp_sec": 15.75
+        },
+        {
+          "frame_index": 127,
+          "captured_elapsed_ms": 16719,
+          "video_timestamp_sec": 15.875
+        },
+        {
+          "frame_index": 128,
+          "captured_elapsed_ms": 16844,
+          "video_timestamp_sec": 16
+        },
+        {
+          "frame_index": 129,
+          "captured_elapsed_ms": 16969,
+          "video_timestamp_sec": 16.125
+        },
+        {
+          "frame_index": 130,
+          "captured_elapsed_ms": 17109,
+          "video_timestamp_sec": 16.25
+        },
+        {
+          "frame_index": 131,
+          "captured_elapsed_ms": 17234,
+          "video_timestamp_sec": 16.375
+        },
+        {
+          "frame_index": 132,
+          "captured_elapsed_ms": 17375,
+          "video_timestamp_sec": 16.5
+        },
+        {
+          "frame_index": 133,
+          "captured_elapsed_ms": 17531,
+          "video_timestamp_sec": 16.625
+        },
+        {
+          "frame_index": 134,
+          "captured_elapsed_ms": 17656,
+          "video_timestamp_sec": 16.75
+        },
+        {
+          "frame_index": 135,
+          "captured_elapsed_ms": 17812,
+          "video_timestamp_sec": 16.875
+        },
+        {
+          "frame_index": 136,
+          "captured_elapsed_ms": 17937,
+          "video_timestamp_sec": 17
+        },
+        {
+          "frame_index": 137,
+          "captured_elapsed_ms": 18094,
+          "video_timestamp_sec": 17.125
+        },
+        {
+          "frame_index": 138,
+          "captured_elapsed_ms": 18234,
+          "video_timestamp_sec": 17.25
+        },
+        {
+          "frame_index": 139,
+          "captured_elapsed_ms": 18375,
+          "video_timestamp_sec": 17.375
+        },
+        {
+          "frame_index": 140,
+          "captured_elapsed_ms": 18500,
+          "video_timestamp_sec": 17.5
+        },
+        {
+          "frame_index": 141,
+          "captured_elapsed_ms": 18625,
+          "video_timestamp_sec": 17.625
+        },
+        {
+          "frame_index": 142,
+          "captured_elapsed_ms": 18750,
+          "video_timestamp_sec": 17.75
+        },
+        {
+          "frame_index": 143,
+          "captured_elapsed_ms": 18875,
+          "video_timestamp_sec": 17.875
+        },
+        {
+          "frame_index": 144,
+          "captured_elapsed_ms": 19031,
+          "video_timestamp_sec": 18
+        },
+        {
+          "frame_index": 145,
+          "captured_elapsed_ms": 19172,
+          "video_timestamp_sec": 18.125
+        },
+        {
+          "frame_index": 146,
+          "captured_elapsed_ms": 19312,
+          "video_timestamp_sec": 18.25
+        },
+        {
+          "frame_index": 147,
+          "captured_elapsed_ms": 19453,
+          "video_timestamp_sec": 18.375
+        },
+        {
+          "frame_index": 148,
+          "captured_elapsed_ms": 19578,
+          "video_timestamp_sec": 18.5
+        },
+        {
+          "frame_index": 149,
+          "captured_elapsed_ms": 19703,
+          "video_timestamp_sec": 18.625
+        },
+        {
+          "frame_index": 150,
+          "captured_elapsed_ms": 19828,
+          "video_timestamp_sec": 18.75
+        },
+        {
+          "frame_index": 151,
+          "captured_elapsed_ms": 19969,
+          "video_timestamp_sec": 18.875
+        },
+        {
+          "frame_index": 152,
+          "captured_elapsed_ms": 20078,
+          "video_timestamp_sec": 19
+        },
+        {
+          "frame_index": 153,
+          "captured_elapsed_ms": 20219,
+          "video_timestamp_sec": 19.125
+        },
+        {
+          "frame_index": 154,
+          "captured_elapsed_ms": 20359,
+          "video_timestamp_sec": 19.25
+        },
+        {
+          "frame_index": 155,
+          "captured_elapsed_ms": 20500,
+          "video_timestamp_sec": 19.375
+        },
+        {
+          "frame_index": 156,
+          "captured_elapsed_ms": 20656,
+          "video_timestamp_sec": 19.5
+        },
+        {
+          "frame_index": 157,
+          "captured_elapsed_ms": 20766,
+          "video_timestamp_sec": 19.625
+        },
+        {
+          "frame_index": 158,
+          "captured_elapsed_ms": 20906,
+          "video_timestamp_sec": 19.75
+        },
+        {
+          "frame_index": 159,
+          "captured_elapsed_ms": 21062,
+          "video_timestamp_sec": 19.875
+        },
+        {
+          "frame_index": 160,
+          "captured_elapsed_ms": 21172,
+          "video_timestamp_sec": 20
+        },
+        {
+          "frame_index": 161,
+          "captured_elapsed_ms": 21312,
+          "video_timestamp_sec": 20.125
+        },
+        {
+          "frame_index": 162,
+          "captured_elapsed_ms": 21453,
+          "video_timestamp_sec": 20.25
+        },
+        {
+          "frame_index": 163,
+          "captured_elapsed_ms": 21578,
+          "video_timestamp_sec": 20.375
+        },
+        {
+          "frame_index": 164,
+          "captured_elapsed_ms": 21703,
+          "video_timestamp_sec": 20.5
+        },
+        {
+          "frame_index": 165,
+          "captured_elapsed_ms": 21812,
+          "video_timestamp_sec": 20.625
+        },
+        {
+          "frame_index": 166,
+          "captured_elapsed_ms": 21969,
+          "video_timestamp_sec": 20.75
+        },
+        {
+          "frame_index": 167,
+          "captured_elapsed_ms": 22078,
+          "video_timestamp_sec": 20.875
+        },
+        {
+          "frame_index": 168,
+          "captured_elapsed_ms": 22219,
+          "video_timestamp_sec": 21
+        },
+        {
+          "frame_index": 169,
+          "captured_elapsed_ms": 22344,
+          "video_timestamp_sec": 21.125
+        },
+        {
+          "frame_index": 170,
+          "captured_elapsed_ms": 22469,
+          "video_timestamp_sec": 21.25
+        },
+        {
+          "frame_index": 171,
+          "captured_elapsed_ms": 22609,
+          "video_timestamp_sec": 21.375
+        },
+        {
+          "frame_index": 172,
+          "captured_elapsed_ms": 22750,
+          "video_timestamp_sec": 21.5
+        },
+        {
+          "frame_index": 173,
+          "captured_elapsed_ms": 22891,
+          "video_timestamp_sec": 21.625
+        },
+        {
+          "frame_index": 174,
+          "captured_elapsed_ms": 23031,
+          "video_timestamp_sec": 21.75
+        },
+        {
+          "frame_index": 175,
+          "captured_elapsed_ms": 23172,
+          "video_timestamp_sec": 21.875
+        },
+        {
+          "frame_index": 176,
+          "captured_elapsed_ms": 23297,
+          "video_timestamp_sec": 22
+        },
+        {
+          "frame_index": 177,
+          "captured_elapsed_ms": 23437,
+          "video_timestamp_sec": 22.125
+        },
+        {
+          "frame_index": 178,
+          "captured_elapsed_ms": 23578,
+          "video_timestamp_sec": 22.25
+        },
+        {
+          "frame_index": 179,
+          "captured_elapsed_ms": 23719,
+          "video_timestamp_sec": 22.375
+        },
+        {
+          "frame_index": 180,
+          "captured_elapsed_ms": 23859,
+          "video_timestamp_sec": 22.5
+        },
+        {
+          "frame_index": 181,
+          "captured_elapsed_ms": 23984,
+          "video_timestamp_sec": 22.625
+        },
+        {
+          "frame_index": 182,
+          "captured_elapsed_ms": 24125,
+          "video_timestamp_sec": 22.75
+        },
+        {
+          "frame_index": 183,
+          "captured_elapsed_ms": 24266,
+          "video_timestamp_sec": 22.875
+        },
+        {
+          "frame_index": 184,
+          "captured_elapsed_ms": 24406,
+          "video_timestamp_sec": 23
+        },
+        {
+          "frame_index": 185,
+          "captured_elapsed_ms": 24547,
+          "video_timestamp_sec": 23.125
+        },
+        {
+          "frame_index": 186,
+          "captured_elapsed_ms": 24672,
+          "video_timestamp_sec": 23.25
+        },
+        {
+          "frame_index": 187,
+          "captured_elapsed_ms": 24812,
+          "video_timestamp_sec": 23.375
+        },
+        {
+          "frame_index": 188,
+          "captured_elapsed_ms": 24953,
+          "video_timestamp_sec": 23.5
+        },
+        {
+          "frame_index": 189,
+          "captured_elapsed_ms": 25109,
+          "video_timestamp_sec": 23.625
+        },
+        {
+          "frame_index": 190,
+          "captured_elapsed_ms": 25234,
+          "video_timestamp_sec": 23.75
+        },
+        {
+          "frame_index": 191,
+          "captured_elapsed_ms": 25359,
+          "video_timestamp_sec": 23.875
+        },
+        {
+          "frame_index": 192,
+          "captured_elapsed_ms": 25500,
+          "video_timestamp_sec": 24
+        },
+        {
+          "frame_index": 193,
+          "captured_elapsed_ms": 25656,
+          "video_timestamp_sec": 24.125
+        },
+        {
+          "frame_index": 194,
+          "captured_elapsed_ms": 25797,
+          "video_timestamp_sec": 24.25
+        },
+        {
+          "frame_index": 195,
+          "captured_elapsed_ms": 25937,
+          "video_timestamp_sec": 24.375
+        },
+        {
+          "frame_index": 196,
+          "captured_elapsed_ms": 26062,
+          "video_timestamp_sec": 24.5
+        },
+        {
+          "frame_index": 197,
+          "captured_elapsed_ms": 26187,
+          "video_timestamp_sec": 24.625
+        },
+        {
+          "frame_index": 198,
+          "captured_elapsed_ms": 26312,
+          "video_timestamp_sec": 24.75
+        },
+        {
+          "frame_index": 199,
+          "captured_elapsed_ms": 26437,
+          "video_timestamp_sec": 24.875
+        },
+        {
+          "frame_index": 200,
+          "captured_elapsed_ms": 26578,
+          "video_timestamp_sec": 25
+        },
+        {
+          "frame_index": 201,
+          "captured_elapsed_ms": 26703,
+          "video_timestamp_sec": 25.125
+        },
+        {
+          "frame_index": 202,
+          "captured_elapsed_ms": 26844,
+          "video_timestamp_sec": 25.25
+        },
+        {
+          "frame_index": 203,
+          "captured_elapsed_ms": 26984,
+          "video_timestamp_sec": 25.375
+        },
+        {
+          "frame_index": 204,
+          "captured_elapsed_ms": 27125,
+          "video_timestamp_sec": 25.5
+        },
+        {
+          "frame_index": 205,
+          "captured_elapsed_ms": 27234,
+          "video_timestamp_sec": 25.625
+        },
+        {
+          "frame_index": 206,
+          "captured_elapsed_ms": 27375,
+          "video_timestamp_sec": 25.75
+        },
+        {
+          "frame_index": 207,
+          "captured_elapsed_ms": 27516,
+          "video_timestamp_sec": 25.875
+        },
+        {
+          "frame_index": 208,
+          "captured_elapsed_ms": 27656,
+          "video_timestamp_sec": 26
+        },
+        {
+          "frame_index": 209,
+          "captured_elapsed_ms": 27781,
+          "video_timestamp_sec": 26.125
+        },
+        {
+          "frame_index": 210,
+          "captured_elapsed_ms": 27906,
+          "video_timestamp_sec": 26.25
+        },
+        {
+          "frame_index": 211,
+          "captured_elapsed_ms": 28047,
+          "video_timestamp_sec": 26.375
+        },
+        {
+          "frame_index": 212,
+          "captured_elapsed_ms": 28172,
+          "video_timestamp_sec": 26.5
+        },
+        {
+          "frame_index": 213,
+          "captured_elapsed_ms": 28297,
+          "video_timestamp_sec": 26.625
+        },
+        {
+          "frame_index": 214,
+          "captured_elapsed_ms": 28422,
+          "video_timestamp_sec": 26.75
+        },
+        {
+          "frame_index": 215,
+          "captured_elapsed_ms": 28547,
+          "video_timestamp_sec": 26.875
+        },
+        {
+          "frame_index": 216,
+          "captured_elapsed_ms": 28672,
+          "video_timestamp_sec": 27
+        }
+      ]
+    }
+  ]
+}
