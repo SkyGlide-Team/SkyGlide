@@ -70,3 +70,62 @@ def test_stream_rejects_missing_consent_without_opening_source(monkeypatch):
     with pytest.raises(PermissionError, match="stream_consent_required"):
         with stream.WindowStream(17, consent=lambda: False):
             pass
+
+
+def test_static_windows_source_requires_a_new_native_callback(monkeypatch):
+    opened, closed = [], []
+    stop = Event()
+    now = 0
+    pixels = Image.new("RGB", (2, 2), "blue")
+
+    @contextmanager
+    def source(hwnd, *, expected_pid, **kwargs):
+        assert (hwnd, expected_pid) == (17, 55)
+        stamp = now
+        opened.append(stamp)
+        try:
+            yield lambda: (pixels, stamp)
+        finally:
+            closed.append(stamp)
+
+    monkeypatch.setattr(stream, "_windows_frame_source", source)
+    monkeypatch.setattr(stream, "monotonic_ns", lambda: now)
+    with stream._live_windows_source(17, 55, consent=lambda: True, stop=stop) as read:
+        assert read()[1] == 0
+        now = 100_000_000
+        assert read()[1] == 0 and opened == [0]
+        now = 400_000_000
+        assert read()[1] == now and closed == [0]
+        now = 800_000_000
+        assert read()[1] == now and closed == [0, 400_000_000]
+    assert closed == opened
+
+
+@pytest.mark.parametrize("reason", ["stop", "revoked", "identity"])
+def test_windows_refresh_fails_closed(monkeypatch, reason):
+    stop, grant = Event(), Event()
+    grant.set()
+    opened = []
+
+    @contextmanager
+    def source(hwnd, *, expected_pid, **kwargs):
+        assert (hwnd, expected_pid) == (17, 55)
+        if opened:
+            assert reason == "identity"
+            raise PermissionError("approved_window_changed")
+        opened.append(hwnd)
+        try:
+            yield lambda: (None, 0)
+        finally:
+            opened.pop()
+
+    monkeypatch.setattr(stream, "_windows_frame_source", source)
+    monkeypatch.setattr(stream, "monotonic_ns", lambda: 1_000_000_000)
+    with stream._live_windows_source(17, 55, consent=grant.is_set, stop=stop) as read:
+        if reason == "stop":
+            stop.set()
+        if reason == "revoked":
+            grant.clear()
+        with pytest.raises(PermissionError):
+            read()
+    assert not opened

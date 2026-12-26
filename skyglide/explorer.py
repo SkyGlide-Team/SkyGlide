@@ -455,6 +455,16 @@ class ExplorerAdapter:
                     return result("intent_changed_after_dispatch")
                 verified = self._effect(op, observed)
                 if verified:
+                    # Explorer can echo the query in the old directory before
+                    # switching to its results view. Give that read-only change
+                    # time to settle so the wire observation includes its proof.
+                    if (op == "type_filename" and not observed.stopped
+                            and not observed.file_exact_match
+                            and (observed.search_exact_count or 0) <= 1
+                            and (observed.disk_exact_count or 0) <= 1
+                            and monotonic() < deadline):
+                        sleep(0.08)
+                        continue
                     return result("stopped_with_effect" if observed.stopped else "verified", True)
                 if monotonic() >= deadline:
                     return result("stopped_after_dispatch" if observed.stopped else "unverified")

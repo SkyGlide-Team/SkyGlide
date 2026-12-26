@@ -46,23 +46,33 @@ def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
                        fps=fps, max_seconds=max_seconds, session_id=session_id)
 
 
+def _windows_capture_pid(hwnd):
+    """Apply LocalDive's foreground checks to just the approved handle on each read."""
+    from localdive.perception import win32
+
+    api = win32._user32
+    if api.GetForegroundWindow() != hwnd or not win32.Win32Windows._listed(hwnd, 0, True):
+        raise PermissionError("approved_window_unavailable")
+    _, _, width, height = win32._box(hwnd)
+    content = hwnd
+    if win32._class_name(hwnd) == win32._APP_FRAME:
+        content = api.FindWindowExW(hwnd, None, win32._APP_CONTENT, None) or hwnd
+    pid = win32._pid(content)
+    if not pid or min(width, height) <= 0 or (not win32._self_elevated() and win32._runs_elevated(pid)):
+        raise PermissionError("approved_window_unavailable")
+    return pid
+
+
 @contextmanager
-def _windows_frame_source(hwnd, *, consent, stop):
+def _windows_frame_source(hwnd, *, consent, stop, expected_pid=None):
     """Yield a reader for the latest native image and its monotonic timestamp."""
     from PIL import Image
-    from localdive.perception.win32 import Win32Windows
     from windows_capture import WindowsCapture
 
-    source = Win32Windows()
-
-    def find_window():
-        window = next((item for item in source.windows() if item.id == hwnd), None)
-        if window is None or not window.pid or window.elevated or not window.focused:
-            raise PermissionError("approved_window_unavailable")
-        return window
-
-    selected = find_window()
-    stream = WindowsCapture(window_hwnd=selected.id, secondary_window=False, cursor_capture=True)
+    pid = _windows_capture_pid(hwnd)
+    if expected_pid is not None and pid != expected_pid:
+        raise PermissionError("approved_window_changed")
+    stream = WindowsCapture(window_hwnd=hwnd, secondary_window=False, cursor_capture=True)
     closed, first_frame = Event(), Event()
     frame_lock = Lock()
     latest = None
@@ -86,7 +96,7 @@ def _windows_frame_source(hwnd, *, consent, stop):
         first_frame.set()
 
     def capture():
-        if closed.is_set() or find_window().pid != selected.pid:
+        if closed.is_set() or _windows_capture_pid(hwnd) != pid:
             raise PermissionError("approved_window_changed")
         with frame_lock:
             if latest is None:

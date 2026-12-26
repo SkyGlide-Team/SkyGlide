@@ -99,6 +99,12 @@ single latest frame in memory. Slow consumers skip intermediate frames. Native
 timestamps use the local monotonic clock. The stream creates no files and opens
 no network connections.
 
+On Windows a stationary window may stop producing Graphics Capture callbacks.
+After 250 ms without a new callback the live reader requests a fresh capture
+of that same foreground window and process. Only a native frame advances the
+timestamp. Focus loss, capture failure and permission withdrawal stop the stream.
+Consumers still enforce their frame age limit.
+
 ```python
 from skyglide.stream import WindowStream
 

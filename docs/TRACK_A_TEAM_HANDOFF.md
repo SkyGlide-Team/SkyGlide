@@ -79,13 +79,18 @@ an optional Enter proposal without dispatching a key.
 
 Track D's draft at `a6d79a3` blocks executable Explorer messages. The port
 uses the configured contract's `validate` method and respects that gate.
-The shape checks used in simulation grant no native authority. C still
-needs the v0.4 file skills and session mapping, including settlement of
-`partial_creation`, before the live A/C/D run.
+The shape checks used in simulation grant no native authority. The separate
+supervised validator at `6146725` pins Explorer sources from A at `423e6b9`.
+After an Explorer source change D must review the new hash and regenerate
+the supervised schema, then C must rebuild the pinned Windows kit. Keep
+diagnostic runs separate from official kit acceptance.
 
 For search, `search_exact_count` and `disk_exact_count` both must be one to
 report `file_exact_match`. Shell reports the full filename even with hidden
-extensions. Check `file_exact_match` after `type_filename` and fresh observation
+extensions. After `type_filename`, A waits within the existing settlement
+timeout for Explorer to switch from the query field to its result list.
+The wait only reads state. A matching query alone proves text entry.
+Check `file_exact_match` after `type_filename` and fresh observation
 before considering Enter. Treat a null count as unknown, and a count above one
 as ambiguous. For folder creation, inspect `folder_state`, `artifact_present`,
 `new_directory_count`, `folder_exact_count`, and `artifact_slot_ref`. After

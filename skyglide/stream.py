@@ -1,12 +1,13 @@
 """Local live frames from one approved native window."""
 
+from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
 from sys import platform
 from threading import Event, Lock, Thread
 from time import monotonic_ns
 from typing import Callable
 
-from .recording import _windows_frame_source
+from .recording import _windows_capture_pid, _windows_frame_source
 
 
 @dataclass(frozen=True)
@@ -21,12 +22,41 @@ class WindowFrame:
 
 def _open_source(window_id, *, consent, stop, fps):
     if platform == "win32":
-        return _windows_frame_source(window_id, consent=consent, stop=stop)
+        return _live_windows_source(window_id, _windows_capture_pid(window_id), consent=consent, stop=stop)
     if platform == "darwin":
         from .mac_recording import mac_frame_source
 
         return mac_frame_source(window_id, consent=consent, stop=stop, fps=fps)
     raise OSError("unsupported_desktop_platform")
+
+
+@contextmanager
+def _live_windows_source(window_id, pid, *, consent, stop):
+    """A static window can stop producing Graphics Capture callbacks entirely."""
+    def open_capture():
+        if stop.is_set() or not consent():
+            raise PermissionError("stream_consent_revoked")
+        return _windows_frame_source(window_id, consent=consent, stop=stop, expected_pid=pid)
+
+    with ExitStack() as active:
+        current = active.enter_context(open_capture())
+
+        def read():
+            nonlocal current
+            image, stamp = current()
+            if monotonic_ns() - stamp < 250_000_000:
+                return image, stamp
+            # Re-subscribe to the same approved HWND. Only a real native
+            # callback can advance the timestamp, even for identical pixels.
+            with ExitStack() as pending:
+                fresh = pending.enter_context(open_capture())
+                image, stamp = fresh()
+                active.close()
+                active.enter_context(pending.pop_all())
+                current = fresh
+                return image, stamp
+
+        yield read
 
 
 class WindowStream:

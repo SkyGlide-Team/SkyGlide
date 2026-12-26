@@ -157,6 +157,27 @@ def test_attempted_rename_is_never_dispatched_twice(tmp_path):
     assert [p.name for p in tmp_path.iterdir()] == ["New folder"]
 
 
+def test_delayed_results_are_attached_to_the_original_query_without_enter(tmp_path, monkeypatch):
+    target = tmp_path / "matched.txt"
+    target.touch()
+    adapter, backend = task(tmp_path, target.name, "files.find_file")
+    execute(adapter, "focus_search")
+    original = backend.read
+    results = iter([None, (), (target,)])
+
+    def read(query):
+        if backend.query:
+            backend.results = next(results)
+        return original(query)
+
+    monkeypatch.setattr(backend, "read", read)
+    monkeypatch.setattr("skyglide.explorer.sleep", lambda _: None)
+    result = execute(adapter, "type_filename")
+    assert result.effect_verified and result.observed.file_exact_match
+    assert result.snapshot.proof.path == target
+    assert backend.native_calls == ["focus_search", "type_filename"]
+
+
 def test_search_uses_full_filename_and_scope_and_skips_submit_for_unique_result(tmp_path):
     folder = tmp_path / "folder"
     folder.mkdir()
