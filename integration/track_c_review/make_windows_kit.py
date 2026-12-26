@@ -5,7 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from subprocess import check_output
 import json
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 C = Path(__file__).resolve().parents[2]
 REVIEW = "integration/track_c_review/"
@@ -48,9 +48,9 @@ def main():
                         continue
                     data = source.read(name)
                     target = prefix + "/" + name
-                    kit.writestr(target, data)
+                    kit.writestr(ZipInfo(target), data, compress_type=ZIP_DEFLATED)
                     hashes[target] = sha256(data).hexdigest()
-        kit.writestr("manifest.json", json.dumps({"commits":{k:v[0] for k,v in inputs.items()},
+        kit.writestr(ZipInfo("manifest.json"), json.dumps({"commits":{k:v[0] for k,v in inputs.items()},
                                                 "sha256":hashes}, indent=2, sort_keys=True))
     print(sha256(args.output.read_bytes()).hexdigest(), args.output)
 
