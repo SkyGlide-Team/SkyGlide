@@ -1,0 +1,39 @@
+{
+  "model": "Deixis-0.8B-Q4_K_M",
+  "runtime": "llama.cpp b13714 CPU",
+  "input": "WPF rendered image exported by the fixture",
+  "native_window_stream": false,
+  "clicks_executed": 0,
+  "cases": [
+    {
+      "case": "VisualUnique",
+      "native_uia_target_absent": true,
+      "visible_target_count": 1,
+      "result": {
+        "status": "candidate",
+        "image_point": [
+          311,
+          226
+        ],
+        "latency_ms": 6469
+      },
+      "in_fixture_target": true,
+      "passed": true
+    },
+    {
+      "case": "VisualDuplicate",
+      "native_uia_target_absent": true,
+      "visible_target_count": 2,
+      "result": {
+        "status": "candidate",
+        "image_point": [
+          226,
+          324
+        ],
+        "latency_ms": 4969
+      },
+      "in_fixture_target": true,
+      "passed": false
+    }
+  ]
+}

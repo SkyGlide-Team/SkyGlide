@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "platform": "Windows",
+  "app": "Chrome Bookmark Manager",
+  "page_zoom_percent": 150,
+  "before": {
+    "window_size": [
+      1557,
+      969
+    ],
+    "organize_bbox": [
+      1484,
+      149,
+      1532,
+      197
+    ]
+  },
+  "after": {
+    "window_size": [
+      1920,
+      1008
+    ],
+    "organize_bbox": [
+      1812,
+      158,
+      1884,
+      230
+    ]
+  },
+  "independent_original_count": 0,
+  "independent_corrected_count": 1,
+  "save_starts": 1,
+  "track_d_integration": false
+}

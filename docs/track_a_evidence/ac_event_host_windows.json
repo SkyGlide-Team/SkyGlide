@@ -1,0 +1,46 @@
+{
+  "mock": {
+    "passed": true,
+    "mode": "mock",
+    "host_closed_cleanly": true,
+    "unreconciled": false,
+    "actual_save_starts": 1,
+    "old_folder_count": 0,
+    "new_folder_count": 1,
+    "final_task_status": "completed",
+    "error": null,
+    "routes": [
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic"
+    ]
+  },
+  "windows": {
+    "passed": true,
+    "mode": "windows_sandbox",
+    "host_closed_cleanly": true,
+    "unreconciled": false,
+    "actual_save_starts": 1,
+    "old_folder_count": 0,
+    "new_folder_count": 1,
+    "final_task_status": "completed",
+    "error": null,
+    "routes": [
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic",
+      "symbolic"
+    ]
+  },
+  "a_commit": "60624726314d6cfb0ffa71c97f42488688f13514",
+  "c_commit": "bfd53d9",
+  "independent_bookmark_counts": {
+    "original": 0,
+    "corrected": 1
+  }
+}

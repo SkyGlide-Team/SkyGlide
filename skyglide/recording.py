@@ -1,12 +1,14 @@
 """Local, silent, window-scoped demonstration recording for Track B."""
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 from sys import platform
 from tempfile import TemporaryDirectory
 from threading import Event, Lock
-from time import monotonic
+from time import monotonic, monotonic_ns
 from typing import Callable
 from uuid import uuid4
 
@@ -18,11 +20,16 @@ class RecordedDemo:
 
 
 def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
-                  stop: Event, fps: int = 8, max_seconds: float = 60) -> RecordedDemo:
+                  stop: Event, fps: int = 8, max_seconds: float = 60,
+                  session_id: str | None = None) -> RecordedDemo:
     """Record an approved native window ID. Run on a worker and stop via Event."""
     if type(hwnd) is not int or hwnd <= 0:
         raise ValueError("invalid_window_id")
     _check_limits(fps, max_seconds)
+    if session_id is not None and (
+        not isinstance(session_id, str) or re.fullmatch(r"session_[0-9a-f]{3,32}", session_id) is None
+    ):
+        raise ValueError("invalid_recording_session_id")
     if not consent():
         raise PermissionError("recording_consent_required")
     if stop.is_set():
@@ -31,9 +38,17 @@ def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
         from .mac_recording import record_mac_window
 
         return record_mac_window(hwnd, output_root, consent=consent, stop=stop, fps=fps,
-                                 max_seconds=max_seconds)
+                                 max_seconds=max_seconds, session_id=session_id)
     if platform != "win32":
         raise OSError("unsupported_desktop_platform")
+    with _windows_frame_source(hwnd, consent=consent, stop=stop) as latest_frame:
+        return _record(lambda: latest_frame()[0], output_root, consent=consent, stop=stop,
+                       fps=fps, max_seconds=max_seconds, session_id=session_id)
+
+
+@contextmanager
+def _windows_frame_source(hwnd, *, consent, stop):
+    """Yield a reader for the latest native image and its monotonic timestamp."""
     from PIL import Image
     from localdive.perception.win32 import Win32Windows
     from windows_capture import WindowsCapture
@@ -55,13 +70,14 @@ def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
     @stream.event
     def on_frame_arrived(frame, control):
         nonlocal latest
+        captured_at_ns = monotonic_ns()
         if stop.is_set() or not consent():
             control.stop()
             first_frame.set()
             return
         pixels = frame.frame_buffer[:, :, 2::-1].copy()
         with frame_lock:
-            latest = Image.fromarray(pixels, "RGB")
+            latest = (Image.fromarray(pixels, "RGB"), captured_at_ns)
         first_frame.set()
 
     @stream.event
@@ -81,8 +97,7 @@ def record_window(hwnd: int, output_root: Path, *, consent: Callable[[], bool],
     try:
         if not first_frame.wait(3):
             raise RuntimeError("window_frame_timeout")
-        return _record(capture, output_root, consent=consent, stop=stop, fps=fps,
-                       max_seconds=max_seconds)
+        yield capture
     finally:
         if not session.is_finished():
             session.stop()
@@ -94,7 +109,7 @@ def _check_limits(fps, max_seconds):
         raise ValueError("invalid_recording_limits")
 
 
-def _record(capture, output_root, *, consent, stop, fps, max_seconds):
+def _record(capture, output_root, *, consent, stop, fps, max_seconds, session_id=None):
     from imageio_ffmpeg import write_frames
 
     _check_limits(fps, max_seconds)
@@ -103,6 +118,13 @@ def _record(capture, output_root, *, consent, stop, fps, max_seconds):
     output_root = Path(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
     destination = output_root / f"demo_{uuid4().hex}"
+    identity = {
+        "version": 1,
+        "session_id": session_id if session_id is not None else f"session_{uuid4().hex}",
+        "session_id_source": "host" if session_id is not None else "recorder",
+        "demonstration_id": destination.name,
+        "frame_manifest": "frames.json",
+    }
     timestamps = []
     started = monotonic()
     with TemporaryDirectory(prefix=".capture-", dir=output_root) as staging_root:
@@ -148,5 +170,10 @@ def _record(capture, output_root, *, consent, stop, fps, max_seconds):
             "version": 1, "scope": "approved_window", "video": video.name,
             "fps": fps, "width": size[0], "height": size[1], "frames": timestamps,
         }, indent=2), encoding="utf-8")
+        (staging / "recording_identity.json").write_text(
+            json.dumps(identity, indent=2) + "\n", encoding="utf-8",
+        )
+        if not consent():
+            raise PermissionError("recording_consent_revoked")
         staging.rename(destination)
     return RecordedDemo(destination / "video.mp4", destination / "frames.json", len(timestamps))

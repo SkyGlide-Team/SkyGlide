@@ -1,7 +1,9 @@
 """Capture a selected macOS window as a video stream, using ScreenCaptureKit."""
 
+from contextlib import contextmanager
 from io import BytesIO
 from threading import Event, Lock
+from time import monotonic_ns
 
 from .recording import _record
 
@@ -20,7 +22,14 @@ def _await_callback(start, *, error_code):
     return results[0] if len(results) > 1 else None
 
 
-def record_mac_window(window_id, output_root, *, consent, stop, fps, max_seconds):
+def record_mac_window(window_id, output_root, *, consent, stop, fps, max_seconds, session_id=None):
+    with mac_frame_source(window_id, consent=consent, stop=stop, fps=fps) as latest_frame:
+        return _record(lambda: latest_frame()[0], output_root, consent=consent, stop=stop,
+                       fps=fps, max_seconds=max_seconds, session_id=session_id)
+
+
+@contextmanager
+def mac_frame_source(window_id, *, consent, stop, fps):
     import AppKit
     import CoreMedia
     import Quartz
@@ -82,6 +91,7 @@ def record_mac_window(window_id, output_root, *, consent, stop, fps, max_seconds
         ready.set()
 
     def receive(sample):
+        captured_at_ns = monotonic_ns()
         try:
             if stop.is_set() or not consent():
                 return
@@ -101,7 +111,7 @@ def record_mac_window(window_id, output_root, *, consent, stop, fps, max_seconds
             fail_stream()
             return
         with lock:
-            mailbox["frame"] = frame
+            mailbox["frame"] = (frame, captured_at_ns)
         ready.set()
 
     sink.receive_frame = receive
@@ -125,8 +135,7 @@ def record_mac_window(window_id, output_root, *, consent, stop, fps, max_seconds
     try:
         if not ready.wait(3):
             raise RuntimeError("window_frame_timeout")
-        return _record(capture, output_root, consent=consent, stop=stop,
-                       fps=fps, max_seconds=max_seconds)
+        yield capture
     finally:
         _await_callback(stream.stopCaptureWithCompletionHandler_, error_code="screen_stream_stop_failed")
 

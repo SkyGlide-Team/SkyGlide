@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "wrong_window_refused": true,
+  "cases": [
+    {
+      "layout": "Standard",
+      "route": "menu",
+      "confirmed_name": "مصادري",
+      "passed": true
+    },
+    {
+      "layout": "Standard",
+      "route": "toolbar",
+      "confirmed_name": "أبحاثي",
+      "passed": true
+    },
+    {
+      "layout": "Alternate",
+      "route": "menu",
+      "confirmed_name": "أبحاثي",
+      "passed": true
+    },
+    {
+      "layout": "Alternate",
+      "route": "toolbar",
+      "confirmed_name": "مصادري",
+      "passed": true
+    }
+  ]
+}

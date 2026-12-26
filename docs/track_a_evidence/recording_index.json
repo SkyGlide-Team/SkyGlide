@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "skill": "bookmarks.add_bookmark",
+      "demonstration_id": "demo_72cd8a45e86e4028b4162f851a39b512",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "shared_package": "SkyGlide-4-Windows-Demos.zip",
+      "video_sha256": "94b597140b4e7f56d233b75ea5b77e51ebb0c776fc2a7bf3adc547ffa8127603",
+      "frame_manifest_sha256": "1bcf455fecfc43e609010f873e478061fdc7e04bf0703956ef12d12df9e7a57f",
+      "frame_manifest": "demo_72cd8a45e86e4028b4162f851a39b512.frames.json",
+      "frame_count": 255,
+      "frame_index_start": 0,
+      "frame_index_end": 254
+    },
+    {
+      "skill": "bookmarks.search",
+      "demonstration_id": "demo_e1b30adb5cbd4e7485dfdc4552b24dfc",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "shared_package": "SkyGlide-4-Windows-Demos.zip",
+      "video_sha256": "ef88cd889115b61696764ee5b9ef6b4caaa93cff702505242e49ee05a7220717",
+      "frame_manifest_sha256": "f6f80dfe9763e531fa5586b0ccdc509136f599b34a1885b3451ef3ceda18f4f2",
+      "frame_manifest": "demo_e1b30adb5cbd4e7485dfdc4552b24dfc.frames.json",
+      "frame_count": 167,
+      "frame_index_start": 0,
+      "frame_index_end": 166
+    },
+    {
+      "skill": "files.create_folder",
+      "demonstration_id": "demo_628c4ff9be814601bc11d27e4146fce3",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "shared_package": "SkyGlide-4-Windows-Demos.zip",
+      "video_sha256": "e724513d837a39d10813b36cbe68028dac652e0ac654fd6450599ed4ce560529",
+      "frame_manifest_sha256": "0c5cde930389fe165e89aa4d9202442901aead1cd4bbd12a923c8f55d32a78a8",
+      "frame_manifest": "demo_628c4ff9be814601bc11d27e4146fce3.frames.json",
+      "frame_count": 238,
+      "frame_index_start": 0,
+      "frame_index_end": 237
+    },
+    {
+      "skill": "files.find_file",
+      "demonstration_id": "demo_97641fa78ef043b2a95359f717675ca5",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "shared_package": "SkyGlide-4-Windows-Demos.zip",
+      "video_sha256": "7f3931f6f3c8aa2c88b98322561e55bc604455a989a4894a5595141be6e78ae1",
+      "frame_manifest_sha256": "c26390e175e90695db3b89adc10c4fb79e4a295a00cce9a7b6fa076b39e29c68",
+      "frame_manifest": "demo_97641fa78ef043b2a95359f717675ca5.frames.json",
+      "frame_count": 217,
+      "frame_index_start": 0,
+      "frame_index_end": 216
+    },
+    {
+      "skill": "bookmarks.create_folder",
+      "demonstration_id": "demo_9cd90f85e4d84efab8ecf84d70623c59",
+      "demonstration_id_source": "recorder_output_directory",
+      "session_id": null,
+      "session_id_state": "not_recorded",
+      "demonstrator": "computer_use_agent",
+      "shared_package": "Track-B-Chrome-Demo.zip",
+      "video_sha256": "d4ea1cf52b10cc3c3a3f0666ef9865a0f0e315ab7fa5bd9203def87e67ca60c5",
+      "frame_manifest_sha256": "400703c0647c0e1362af520e58660e0fb1e76c415cdce9408e594a2eca7f697c",
+      "frame_manifest": "demo_9cd90f85e4d84efab8ecf84d70623c59.frames.json",
+      "frame_count": 191,
+      "frame_index_start": 0,
+      "frame_index_end": 190
+    }
+  ]
+}

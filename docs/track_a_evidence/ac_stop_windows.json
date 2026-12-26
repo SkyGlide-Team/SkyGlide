@@ -1,0 +1,18 @@
+{
+  "a_commit": "60624726314d6cfb0ffa71c97f42488688f13514",
+  "c_commit": "9933de9",
+  "input": "official runner terminal STOP via EventHost.stop()",
+  "d_integrated": false,
+  "cases": {
+    "before": {
+      "independent_corrected_count": 0,
+      "independent_original_count": 0,
+      "save_starts": 0
+    },
+    "after": {
+      "independent_corrected_count": 1,
+      "independent_original_count": 0,
+      "save_starts": 1
+    }
+  }
+}

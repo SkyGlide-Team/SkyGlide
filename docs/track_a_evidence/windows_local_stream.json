@@ -1,0 +1,10 @@
+{
+  "platform": "Windows",
+  "source": "verified disposable Chrome window",
+  "passed": true,
+  "first_sequence": 1,
+  "next_delivered_sequence": 4,
+  "skipped_frames": 2,
+  "frames_after_revocation": 0,
+  "source_closed": true
+}

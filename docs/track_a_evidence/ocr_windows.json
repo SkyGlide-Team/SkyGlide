@@ -1,0 +1,36 @@
+{
+  "backend": "Windows OCR en-US",
+  "data": "native WPF fixture exports",
+  "native_window_stream": false,
+  "clicks_executed": 0,
+  "passed": true,
+  "cases": [
+    {
+      "fixture": "VisualUnique",
+      "label": "New folder",
+      "status": "candidate",
+      "matches": 1,
+      "image_point": [
+        124,
+        199
+      ],
+      "latency_ms": 875
+    },
+    {
+      "fixture": "VisualDuplicate",
+      "label": "New folder",
+      "status": "ambiguous",
+      "matches": 2,
+      "image_point": null,
+      "latency_ms": 1375
+    },
+    {
+      "fixture": "VisualUnique",
+      "label": "Export PDF",
+      "status": "not_found",
+      "matches": 0,
+      "image_point": null,
+      "latency_ms": 1422
+    }
+  ]
+}

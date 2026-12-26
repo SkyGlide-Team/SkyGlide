@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "source": "reviewed_video_frames",
+  "scope": "approved_window",
+  "timebase": "manifest_captured_elapsed_ms",
+  "native_input_events_recorded": false,
+  "frame_count": 191,
+  "visual_intervals": [
+    {
+      "before_frame": 89,
+      "after_frame": 90,
+      "elapsed_ms": [
+        11812.0,
+        11937.0
+      ],
+      "observation": "Organize menu becomes visible"
+    },
+    {
+      "before_frame": 110,
+      "after_frame": 111,
+      "elapsed_ms": [
+        14562.0,
+        14687.0
+      ],
+      "observation": "Add folder dialog becomes visible"
+    },
+    {
+      "before_frame": 135,
+      "after_frame": 136,
+      "elapsed_ms": [
+        17812.0,
+        17953.0
+      ],
+      "observation": "The folder name field changes from empty to filled"
+    },
+    {
+      "before_frame": 156,
+      "after_frame": 157,
+      "elapsed_ms": [
+        20640.0,
+        20765.0
+      ],
+      "observation": "Dialog closes and the new folder row appears under Bookmarks bar"
+    }
+  ]
+}

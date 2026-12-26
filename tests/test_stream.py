@@ -1,0 +1,72 @@
+from contextlib import contextmanager
+from threading import Event
+from time import monotonic, monotonic_ns, sleep
+
+from PIL import Image
+import pytest
+
+from skyglide import stream
+
+
+def next_frame(live, after):
+    deadline = monotonic() + 2
+    while monotonic() < deadline:
+        frame = live.latest(after_sequence=after)
+        if frame is not None:
+            return frame
+        sleep(.01)
+    pytest.fail("Timed out waiting for a new live frame")
+
+
+def test_latest_frame_skips_backlog_and_revocation_clears_capture(monkeypatch):
+    released = Event()
+    grant = Event()
+    grant.set()
+
+    @contextmanager
+    def source(window_id, **kwargs):
+        assert window_id == 17
+        try:
+            yield lambda: (Image.new("RGB", (2, 2), "blue"), monotonic_ns())
+        finally:
+            released.set()
+
+    monkeypatch.setattr(stream, "_open_source", source)
+    with stream.WindowStream(17, consent=grant.is_set, fps=30) as live:
+        first = next_frame(live, 0)
+        sleep(.25)
+        latest = next_frame(live, first.sequence)
+        assert latest.sequence >= first.sequence + 2
+        assert latest.captured_at_ns > first.captured_at_ns
+        assert len(latest.rgb) == latest.width * latest.height * 3
+        grant.clear()
+        assert released.wait(2)
+        assert live.latest() is None
+        grant.set()
+        assert live.latest() is None
+
+
+def test_duplicate_native_timestamp_never_refreshes_stale_frame(monkeypatch):
+    stamp = monotonic_ns()
+
+    @contextmanager
+    def source(window_id, **kwargs):
+        yield lambda: (Image.new("RGB", (2, 2), "blue"), stamp)
+
+    monkeypatch.setattr(stream, "_open_source", source)
+    with stream.WindowStream(17, consent=lambda: True) as live:
+        frame = next_frame(live, 0)
+        assert frame.captured_at_ns == stamp
+        assert live.latest(after_sequence=frame.sequence) is None
+        sleep(.02)
+        assert live.latest(max_age_ms=1) is None
+
+
+def test_stream_rejects_missing_consent_without_opening_source(monkeypatch):
+    def unexpected(*args, **kwargs):
+        pytest.fail("Opened a capture source without consent")
+
+    monkeypatch.setattr(stream, "_open_source", unexpected)
+    with pytest.raises(PermissionError, match="stream_consent_required"):
+        with stream.WindowStream(17, consent=lambda: False):
+            pass

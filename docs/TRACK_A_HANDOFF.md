@@ -37,6 +37,9 @@ applications fall outside this profile.
 
 ## Video handoff
 
+See [the current handoff to B, C and D](TRACK_A_TEAM_HANDOFF.md) for recording
+IDs, the available execution profile and the proposed Explorer contract.
+
 For a manual Windows sample, open a disposable window with fictional data and
 run the following from the checkout. Choose its listed HWND and confirm the
 recording. Switch to that window during the countdown and keep it foreground.
@@ -61,6 +64,58 @@ Install the optional recorder dependencies after the standard SkyGlide setup.
 On a host worker call `record_window(window_id, Path("recordings"), consent=consent_is_active, stop=stop_event)` after the user approves Teach Mode and selects the window. Keep it in the foreground. `consent_is_active` is the host's live consent check and must be safe to read from a capture thread. Stop the recording by setting the event. Revoking consent discards the staged recording.
 
 The host receives a local MP4 and `frames.json`. The manifest gives the video frame index and elapsed wall-clock sample time for each encoded frame. Windows Graphics Capture and macOS ScreenCaptureKit target the selected window. Static content can produce repeated samples. Window changes or loss of capture stop the recording. Keep the output and any extracted frames out of Git. Send metadata and reviewed evidence to B through the team's local handoff.
+
+New recordings also publish `recording_identity.json` alongside the video
+and timing manifest. Pass the current host `session_id` to `record_window`
+when the capture belongs to an existing session. Standalone capture creates
+its own ID. The demonstration ID is the capture's actual output folder name.
+Older captures have no recorded session ID. The index leaves those values
+unavailable and preserves the original demonstration and frame identifiers.
+
+### Review the video timing with Track B
+
+Write a local JSON list of visual intervals. Use the last frame showing the
+previous state and the first frame showing the change. Example for one clip:
+
+```json
+[{"before_frame": 89, "after_frame": 90, "observation": "Organize menu becomes visible"}]
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m skyglide.align_demo --manifest ..\demo\frames.json --annotations ..\demo\reviewed_frames.json --output ..\demo\visual_timeline.json
+```
+
+Give B the sidecar alongside its original recording and manifest. The tool uses
+the captured elapsed times from the manifest, including irregular sampling.
+Visual evidence brackets when a change became visible. The exact time of the
+click or other input remains unknown. Capture-approved event categories on the
+same monotonic clock are the next alignment step. Keep user input values and
+keystroke contents out of annotation files.
+
+## Local live stream
+
+`WindowStream` uses the same native window capture as Teach Mode. It keeps a
+single latest frame in memory. Slow consumers skip intermediate frames. Native
+timestamps use the local monotonic clock. The stream creates no files and opens
+no network connections.
+
+```python
+from skyglide.stream import WindowStream
+
+last_seen = 0
+with WindowStream(approved_window_id, consent=grant.is_set) as live:
+    frame = live.latest(after_sequence=last_seen, max_age_ms=1000)
+    if frame is not None:
+        last_seen = frame.sequence
+        # Use frame.width, frame.height and packed RGB frame.rgb locally.
+    # The host can call live.revoke() immediately on permission withdrawal.
+```
+
+Supply the current trusted window grant and discard previously received frames
+when it is withdrawn. Call `latest` again for each read. The frame is scoped to
+the selected window. Privacy filtering, any provider upload and binding this
+stream to live observations are separate integration steps. Use the macOS
+main run loop setup below when driving ScreenCaptureKit.
 
 ## macOS setup
 

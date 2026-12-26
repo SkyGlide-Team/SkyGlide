@@ -1,0 +1,1030 @@
+{
+  "version": 1,
+  "scope": "approved_window",
+  "video": "video.mp4",
+  "fps": 8,
+  "width": 1920,
+  "height": 1008,
+  "frames": [
+    {
+      "frame_index": 0,
+      "captured_elapsed_ms": 15.0
+    },
+    {
+      "frame_index": 1,
+      "captured_elapsed_ms": 281.0
+    },
+    {
+      "frame_index": 2,
+      "captured_elapsed_ms": 406.0
+    },
+    {
+      "frame_index": 3,
+      "captured_elapsed_ms": 562.0
+    },
+    {
+      "frame_index": 4,
+      "captured_elapsed_ms": 703.0
+    },
+    {
+      "frame_index": 5,
+      "captured_elapsed_ms": 844.0
+    },
+    {
+      "frame_index": 6,
+      "captured_elapsed_ms": 984.0
+    },
+    {
+      "frame_index": 7,
+      "captured_elapsed_ms": 1109.0
+    },
+    {
+      "frame_index": 8,
+      "captured_elapsed_ms": 1265.0
+    },
+    {
+      "frame_index": 9,
+      "captured_elapsed_ms": 1406.0
+    },
+    {
+      "frame_index": 10,
+      "captured_elapsed_ms": 1531.0
+    },
+    {
+      "frame_index": 11,
+      "captured_elapsed_ms": 1687.0
+    },
+    {
+      "frame_index": 12,
+      "captured_elapsed_ms": 1828.0
+    },
+    {
+      "frame_index": 13,
+      "captured_elapsed_ms": 1953.0
+    },
+    {
+      "frame_index": 14,
+      "captured_elapsed_ms": 2078.0
+    },
+    {
+      "frame_index": 15,
+      "captured_elapsed_ms": 2203.0
+    },
+    {
+      "frame_index": 16,
+      "captured_elapsed_ms": 2344.0
+    },
+    {
+      "frame_index": 17,
+      "captured_elapsed_ms": 2469.0
+    },
+    {
+      "frame_index": 18,
+      "captured_elapsed_ms": 2609.0
+    },
+    {
+      "frame_index": 19,
+      "captured_elapsed_ms": 2734.0
+    },
+    {
+      "frame_index": 20,
+      "captured_elapsed_ms": 2875.0
+    },
+    {
+      "frame_index": 21,
+      "captured_elapsed_ms": 3015.0
+    },
+    {
+      "frame_index": 22,
+      "captured_elapsed_ms": 3140.0
+    },
+    {
+      "frame_index": 23,
+      "captured_elapsed_ms": 3265.0
+    },
+    {
+      "frame_index": 24,
+      "captured_elapsed_ms": 3390.0
+    },
+    {
+      "frame_index": 25,
+      "captured_elapsed_ms": 3515.0
+    },
+    {
+      "frame_index": 26,
+      "captured_elapsed_ms": 3640.0
+    },
+    {
+      "frame_index": 27,
+      "captured_elapsed_ms": 3765.0
+    },
+    {
+      "frame_index": 28,
+      "captured_elapsed_ms": 3890.0
+    },
+    {
+      "frame_index": 29,
+      "captured_elapsed_ms": 4015.0
+    },
+    {
+      "frame_index": 30,
+      "captured_elapsed_ms": 4140.0
+    },
+    {
+      "frame_index": 31,
+      "captured_elapsed_ms": 4281.0
+    },
+    {
+      "frame_index": 32,
+      "captured_elapsed_ms": 4422.0
+    },
+    {
+      "frame_index": 33,
+      "captured_elapsed_ms": 4547.0
+    },
+    {
+      "frame_index": 34,
+      "captured_elapsed_ms": 4687.0
+    },
+    {
+      "frame_index": 35,
+      "captured_elapsed_ms": 4828.0
+    },
+    {
+      "frame_index": 36,
+      "captured_elapsed_ms": 4969.0
+    },
+    {
+      "frame_index": 37,
+      "captured_elapsed_ms": 5109.0
+    },
+    {
+      "frame_index": 38,
+      "captured_elapsed_ms": 5234.0
+    },
+    {
+      "frame_index": 39,
+      "captured_elapsed_ms": 5375.0
+    },
+    {
+      "frame_index": 40,
+      "captured_elapsed_ms": 5515.0
+    },
+    {
+      "frame_index": 41,
+      "captured_elapsed_ms": 5640.0
+    },
+    {
+      "frame_index": 42,
+      "captured_elapsed_ms": 5750.0
+    },
+    {
+      "frame_index": 43,
+      "captured_elapsed_ms": 5906.0
+    },
+    {
+      "frame_index": 44,
+      "captured_elapsed_ms": 6047.0
+    },
+    {
+      "frame_index": 45,
+      "captured_elapsed_ms": 6156.0
+    },
+    {
+      "frame_index": 46,
+      "captured_elapsed_ms": 6312.0
+    },
+    {
+      "frame_index": 47,
+      "captured_elapsed_ms": 6437.0
+    },
+    {
+      "frame_index": 48,
+      "captured_elapsed_ms": 6578.0
+    },
+    {
+      "frame_index": 49,
+      "captured_elapsed_ms": 6703.0
+    },
+    {
+      "frame_index": 50,
+      "captured_elapsed_ms": 6828.0
+    },
+    {
+      "frame_index": 51,
+      "captured_elapsed_ms": 6969.0
+    },
+    {
+      "frame_index": 52,
+      "captured_elapsed_ms": 7078.0
+    },
+    {
+      "frame_index": 53,
+      "captured_elapsed_ms": 7234.0
+    },
+    {
+      "frame_index": 54,
+      "captured_elapsed_ms": 7359.0
+    },
+    {
+      "frame_index": 55,
+      "captured_elapsed_ms": 7500.0
+    },
+    {
+      "frame_index": 56,
+      "captured_elapsed_ms": 7625.0
+    },
+    {
+      "frame_index": 57,
+      "captured_elapsed_ms": 7750.0
+    },
+    {
+      "frame_index": 58,
+      "captured_elapsed_ms": 7875.0
+    },
+    {
+      "frame_index": 59,
+      "captured_elapsed_ms": 8015.0
+    },
+    {
+      "frame_index": 60,
+      "captured_elapsed_ms": 8140.0
+    },
+    {
+      "frame_index": 61,
+      "captured_elapsed_ms": 8281.0
+    },
+    {
+      "frame_index": 62,
+      "captured_elapsed_ms": 8422.0
+    },
+    {
+      "frame_index": 63,
+      "captured_elapsed_ms": 8562.0
+    },
+    {
+      "frame_index": 64,
+      "captured_elapsed_ms": 8703.0
+    },
+    {
+      "frame_index": 65,
+      "captured_elapsed_ms": 8828.0
+    },
+    {
+      "frame_index": 66,
+      "captured_elapsed_ms": 8969.0
+    },
+    {
+      "frame_index": 67,
+      "captured_elapsed_ms": 9109.0
+    },
+    {
+      "frame_index": 68,
+      "captured_elapsed_ms": 9250.0
+    },
+    {
+      "frame_index": 69,
+      "captured_elapsed_ms": 9375.0
+    },
+    {
+      "frame_index": 70,
+      "captured_elapsed_ms": 9515.0
+    },
+    {
+      "frame_index": 71,
+      "captured_elapsed_ms": 9640.0
+    },
+    {
+      "frame_index": 72,
+      "captured_elapsed_ms": 9781.0
+    },
+    {
+      "frame_index": 73,
+      "captured_elapsed_ms": 9906.0
+    },
+    {
+      "frame_index": 74,
+      "captured_elapsed_ms": 10047.0
+    },
+    {
+      "frame_index": 75,
+      "captured_elapsed_ms": 10187.0
+    },
+    {
+      "frame_index": 76,
+      "captured_elapsed_ms": 10312.0
+    },
+    {
+      "frame_index": 77,
+      "captured_elapsed_ms": 10437.0
+    },
+    {
+      "frame_index": 78,
+      "captured_elapsed_ms": 10562.0
+    },
+    {
+      "frame_index": 79,
+      "captured_elapsed_ms": 10703.0
+    },
+    {
+      "frame_index": 80,
+      "captured_elapsed_ms": 10844.0
+    },
+    {
+      "frame_index": 81,
+      "captured_elapsed_ms": 10969.0
+    },
+    {
+      "frame_index": 82,
+      "captured_elapsed_ms": 11094.0
+    },
+    {
+      "frame_index": 83,
+      "captured_elapsed_ms": 11219.0
+    },
+    {
+      "frame_index": 84,
+      "captured_elapsed_ms": 11344.0
+    },
+    {
+      "frame_index": 85,
+      "captured_elapsed_ms": 11469.0
+    },
+    {
+      "frame_index": 86,
+      "captured_elapsed_ms": 11594.0
+    },
+    {
+      "frame_index": 87,
+      "captured_elapsed_ms": 11719.0
+    },
+    {
+      "frame_index": 88,
+      "captured_elapsed_ms": 11844.0
+    },
+    {
+      "frame_index": 89,
+      "captured_elapsed_ms": 11969.0
+    },
+    {
+      "frame_index": 90,
+      "captured_elapsed_ms": 12094.0
+    },
+    {
+      "frame_index": 91,
+      "captured_elapsed_ms": 12219.0
+    },
+    {
+      "frame_index": 92,
+      "captured_elapsed_ms": 12344.0
+    },
+    {
+      "frame_index": 93,
+      "captured_elapsed_ms": 12469.0
+    },
+    {
+      "frame_index": 94,
+      "captured_elapsed_ms": 12594.0
+    },
+    {
+      "frame_index": 95,
+      "captured_elapsed_ms": 12719.0
+    },
+    {
+      "frame_index": 96,
+      "captured_elapsed_ms": 12844.0
+    },
+    {
+      "frame_index": 97,
+      "captured_elapsed_ms": 12984.0
+    },
+    {
+      "frame_index": 98,
+      "captured_elapsed_ms": 13109.0
+    },
+    {
+      "frame_index": 99,
+      "captured_elapsed_ms": 13265.0
+    },
+    {
+      "frame_index": 100,
+      "captured_elapsed_ms": 13406.0
+    },
+    {
+      "frame_index": 101,
+      "captured_elapsed_ms": 13547.0
+    },
+    {
+      "frame_index": 102,
+      "captured_elapsed_ms": 13687.0
+    },
+    {
+      "frame_index": 103,
+      "captured_elapsed_ms": 13844.0
+    },
+    {
+      "frame_index": 104,
+      "captured_elapsed_ms": 13953.0
+    },
+    {
+      "frame_index": 105,
+      "captured_elapsed_ms": 14094.0
+    },
+    {
+      "frame_index": 106,
+      "captured_elapsed_ms": 14250.0
+    },
+    {
+      "frame_index": 107,
+      "captured_elapsed_ms": 14422.0
+    },
+    {
+      "frame_index": 108,
+      "captured_elapsed_ms": 14515.0
+    },
+    {
+      "frame_index": 109,
+      "captured_elapsed_ms": 14656.0
+    },
+    {
+      "frame_index": 110,
+      "captured_elapsed_ms": 14812.0
+    },
+    {
+      "frame_index": 111,
+      "captured_elapsed_ms": 14922.0
+    },
+    {
+      "frame_index": 112,
+      "captured_elapsed_ms": 15062.0
+    },
+    {
+      "frame_index": 113,
+      "captured_elapsed_ms": 15203.0
+    },
+    {
+      "frame_index": 114,
+      "captured_elapsed_ms": 15344.0
+    },
+    {
+      "frame_index": 115,
+      "captured_elapsed_ms": 15453.0
+    },
+    {
+      "frame_index": 116,
+      "captured_elapsed_ms": 15609.0
+    },
+    {
+      "frame_index": 117,
+      "captured_elapsed_ms": 15719.0
+    },
+    {
+      "frame_index": 118,
+      "captured_elapsed_ms": 15875.0
+    },
+    {
+      "frame_index": 119,
+      "captured_elapsed_ms": 16000.0
+    },
+    {
+      "frame_index": 120,
+      "captured_elapsed_ms": 16156.0
+    },
+    {
+      "frame_index": 121,
+      "captured_elapsed_ms": 16297.0
+    },
+    {
+      "frame_index": 122,
+      "captured_elapsed_ms": 16437.0
+    },
+    {
+      "frame_index": 123,
+      "captured_elapsed_ms": 16578.0
+    },
+    {
+      "frame_index": 124,
+      "captured_elapsed_ms": 16719.0
+    },
+    {
+      "frame_index": 125,
+      "captured_elapsed_ms": 16859.0
+    },
+    {
+      "frame_index": 126,
+      "captured_elapsed_ms": 16984.0
+    },
+    {
+      "frame_index": 127,
+      "captured_elapsed_ms": 17125.0
+    },
+    {
+      "frame_index": 128,
+      "captured_elapsed_ms": 17250.0
+    },
+    {
+      "frame_index": 129,
+      "captured_elapsed_ms": 17375.0
+    },
+    {
+      "frame_index": 130,
+      "captured_elapsed_ms": 17515.0
+    },
+    {
+      "frame_index": 131,
+      "captured_elapsed_ms": 17656.0
+    },
+    {
+      "frame_index": 132,
+      "captured_elapsed_ms": 17781.0
+    },
+    {
+      "frame_index": 133,
+      "captured_elapsed_ms": 17922.0
+    },
+    {
+      "frame_index": 134,
+      "captured_elapsed_ms": 18062.0
+    },
+    {
+      "frame_index": 135,
+      "captured_elapsed_ms": 18203.0
+    },
+    {
+      "frame_index": 136,
+      "captured_elapsed_ms": 18328.0
+    },
+    {
+      "frame_index": 137,
+      "captured_elapsed_ms": 18469.0
+    },
+    {
+      "frame_index": 138,
+      "captured_elapsed_ms": 18578.0
+    },
+    {
+      "frame_index": 139,
+      "captured_elapsed_ms": 18703.0
+    },
+    {
+      "frame_index": 140,
+      "captured_elapsed_ms": 18828.0
+    },
+    {
+      "frame_index": 141,
+      "captured_elapsed_ms": 18953.0
+    },
+    {
+      "frame_index": 142,
+      "captured_elapsed_ms": 19078.0
+    },
+    {
+      "frame_index": 143,
+      "captured_elapsed_ms": 19203.0
+    },
+    {
+      "frame_index": 144,
+      "captured_elapsed_ms": 19328.0
+    },
+    {
+      "frame_index": 145,
+      "captured_elapsed_ms": 19453.0
+    },
+    {
+      "frame_index": 146,
+      "captured_elapsed_ms": 19578.0
+    },
+    {
+      "frame_index": 147,
+      "captured_elapsed_ms": 19703.0
+    },
+    {
+      "frame_index": 148,
+      "captured_elapsed_ms": 19828.0
+    },
+    {
+      "frame_index": 149,
+      "captured_elapsed_ms": 19969.0
+    },
+    {
+      "frame_index": 150,
+      "captured_elapsed_ms": 20125.0
+    },
+    {
+      "frame_index": 151,
+      "captured_elapsed_ms": 20250.0
+    },
+    {
+      "frame_index": 152,
+      "captured_elapsed_ms": 20390.0
+    },
+    {
+      "frame_index": 153,
+      "captured_elapsed_ms": 20515.0
+    },
+    {
+      "frame_index": 154,
+      "captured_elapsed_ms": 20656.0
+    },
+    {
+      "frame_index": 155,
+      "captured_elapsed_ms": 20765.0
+    },
+    {
+      "frame_index": 156,
+      "captured_elapsed_ms": 20906.0
+    },
+    {
+      "frame_index": 157,
+      "captured_elapsed_ms": 21031.0
+    },
+    {
+      "frame_index": 158,
+      "captured_elapsed_ms": 21172.0
+    },
+    {
+      "frame_index": 159,
+      "captured_elapsed_ms": 21312.0
+    },
+    {
+      "frame_index": 160,
+      "captured_elapsed_ms": 21437.0
+    },
+    {
+      "frame_index": 161,
+      "captured_elapsed_ms": 21578.0
+    },
+    {
+      "frame_index": 162,
+      "captured_elapsed_ms": 21719.0
+    },
+    {
+      "frame_index": 163,
+      "captured_elapsed_ms": 21875.0
+    },
+    {
+      "frame_index": 164,
+      "captured_elapsed_ms": 22000.0
+    },
+    {
+      "frame_index": 165,
+      "captured_elapsed_ms": 22140.0
+    },
+    {
+      "frame_index": 166,
+      "captured_elapsed_ms": 22281.0
+    },
+    {
+      "frame_index": 167,
+      "captured_elapsed_ms": 22422.0
+    },
+    {
+      "frame_index": 168,
+      "captured_elapsed_ms": 22562.0
+    },
+    {
+      "frame_index": 169,
+      "captured_elapsed_ms": 22703.0
+    },
+    {
+      "frame_index": 170,
+      "captured_elapsed_ms": 22828.0
+    },
+    {
+      "frame_index": 171,
+      "captured_elapsed_ms": 22969.0
+    },
+    {
+      "frame_index": 172,
+      "captured_elapsed_ms": 23109.0
+    },
+    {
+      "frame_index": 173,
+      "captured_elapsed_ms": 23250.0
+    },
+    {
+      "frame_index": 174,
+      "captured_elapsed_ms": 23390.0
+    },
+    {
+      "frame_index": 175,
+      "captured_elapsed_ms": 23547.0
+    },
+    {
+      "frame_index": 176,
+      "captured_elapsed_ms": 23687.0
+    },
+    {
+      "frame_index": 177,
+      "captured_elapsed_ms": 23828.0
+    },
+    {
+      "frame_index": 178,
+      "captured_elapsed_ms": 23969.0
+    },
+    {
+      "frame_index": 179,
+      "captured_elapsed_ms": 24094.0
+    },
+    {
+      "frame_index": 180,
+      "captured_elapsed_ms": 24234.0
+    },
+    {
+      "frame_index": 181,
+      "captured_elapsed_ms": 24359.0
+    },
+    {
+      "frame_index": 182,
+      "captured_elapsed_ms": 24500.0
+    },
+    {
+      "frame_index": 183,
+      "captured_elapsed_ms": 24640.0
+    },
+    {
+      "frame_index": 184,
+      "captured_elapsed_ms": 24781.0
+    },
+    {
+      "frame_index": 185,
+      "captured_elapsed_ms": 24922.0
+    },
+    {
+      "frame_index": 186,
+      "captured_elapsed_ms": 25062.0
+    },
+    {
+      "frame_index": 187,
+      "captured_elapsed_ms": 25203.0
+    },
+    {
+      "frame_index": 188,
+      "captured_elapsed_ms": 25344.0
+    },
+    {
+      "frame_index": 189,
+      "captured_elapsed_ms": 25484.0
+    },
+    {
+      "frame_index": 190,
+      "captured_elapsed_ms": 25625.0
+    },
+    {
+      "frame_index": 191,
+      "captured_elapsed_ms": 25781.0
+    },
+    {
+      "frame_index": 192,
+      "captured_elapsed_ms": 25906.0
+    },
+    {
+      "frame_index": 193,
+      "captured_elapsed_ms": 26047.0
+    },
+    {
+      "frame_index": 194,
+      "captured_elapsed_ms": 26187.0
+    },
+    {
+      "frame_index": 195,
+      "captured_elapsed_ms": 26328.0
+    },
+    {
+      "frame_index": 196,
+      "captured_elapsed_ms": 26469.0
+    },
+    {
+      "frame_index": 197,
+      "captured_elapsed_ms": 26609.0
+    },
+    {
+      "frame_index": 198,
+      "captured_elapsed_ms": 26750.0
+    },
+    {
+      "frame_index": 199,
+      "captured_elapsed_ms": 26875.0
+    },
+    {
+      "frame_index": 200,
+      "captured_elapsed_ms": 27015.0
+    },
+    {
+      "frame_index": 201,
+      "captured_elapsed_ms": 27156.0
+    },
+    {
+      "frame_index": 202,
+      "captured_elapsed_ms": 27297.0
+    },
+    {
+      "frame_index": 203,
+      "captured_elapsed_ms": 27437.0
+    },
+    {
+      "frame_index": 204,
+      "captured_elapsed_ms": 27578.0
+    },
+    {
+      "frame_index": 205,
+      "captured_elapsed_ms": 27719.0
+    },
+    {
+      "frame_index": 206,
+      "captured_elapsed_ms": 27859.0
+    },
+    {
+      "frame_index": 207,
+      "captured_elapsed_ms": 27984.0
+    },
+    {
+      "frame_index": 208,
+      "captured_elapsed_ms": 28109.0
+    },
+    {
+      "frame_index": 209,
+      "captured_elapsed_ms": 28250.0
+    },
+    {
+      "frame_index": 210,
+      "captured_elapsed_ms": 28390.0
+    },
+    {
+      "frame_index": 211,
+      "captured_elapsed_ms": 28531.0
+    },
+    {
+      "frame_index": 212,
+      "captured_elapsed_ms": 28672.0
+    },
+    {
+      "frame_index": 213,
+      "captured_elapsed_ms": 28797.0
+    },
+    {
+      "frame_index": 214,
+      "captured_elapsed_ms": 28922.0
+    },
+    {
+      "frame_index": 215,
+      "captured_elapsed_ms": 29078.0
+    },
+    {
+      "frame_index": 216,
+      "captured_elapsed_ms": 29187.0
+    },
+    {
+      "frame_index": 217,
+      "captured_elapsed_ms": 29312.0
+    },
+    {
+      "frame_index": 218,
+      "captured_elapsed_ms": 29453.0
+    },
+    {
+      "frame_index": 219,
+      "captured_elapsed_ms": 29578.0
+    },
+    {
+      "frame_index": 220,
+      "captured_elapsed_ms": 29719.0
+    },
+    {
+      "frame_index": 221,
+      "captured_elapsed_ms": 29859.0
+    },
+    {
+      "frame_index": 222,
+      "captured_elapsed_ms": 29984.0
+    },
+    {
+      "frame_index": 223,
+      "captured_elapsed_ms": 30125.0
+    },
+    {
+      "frame_index": 224,
+      "captured_elapsed_ms": 30250.0
+    },
+    {
+      "frame_index": 225,
+      "captured_elapsed_ms": 30375.0
+    },
+    {
+      "frame_index": 226,
+      "captured_elapsed_ms": 30515.0
+    },
+    {
+      "frame_index": 227,
+      "captured_elapsed_ms": 30656.0
+    },
+    {
+      "frame_index": 228,
+      "captured_elapsed_ms": 30797.0
+    },
+    {
+      "frame_index": 229,
+      "captured_elapsed_ms": 30937.0
+    },
+    {
+      "frame_index": 230,
+      "captured_elapsed_ms": 31094.0
+    },
+    {
+      "frame_index": 231,
+      "captured_elapsed_ms": 31203.0
+    },
+    {
+      "frame_index": 232,
+      "captured_elapsed_ms": 31344.0
+    },
+    {
+      "frame_index": 233,
+      "captured_elapsed_ms": 31469.0
+    },
+    {
+      "frame_index": 234,
+      "captured_elapsed_ms": 31594.0
+    },
+    {
+      "frame_index": 235,
+      "captured_elapsed_ms": 31719.0
+    },
+    {
+      "frame_index": 236,
+      "captured_elapsed_ms": 31844.0
+    },
+    {
+      "frame_index": 237,
+      "captured_elapsed_ms": 31984.0
+    },
+    {
+      "frame_index": 238,
+      "captured_elapsed_ms": 32109.0
+    },
+    {
+      "frame_index": 239,
+      "captured_elapsed_ms": 32234.0
+    },
+    {
+      "frame_index": 240,
+      "captured_elapsed_ms": 32375.0
+    },
+    {
+      "frame_index": 241,
+      "captured_elapsed_ms": 32515.0
+    },
+    {
+      "frame_index": 242,
+      "captured_elapsed_ms": 32656.0
+    },
+    {
+      "frame_index": 243,
+      "captured_elapsed_ms": 32812.0
+    },
+    {
+      "frame_index": 244,
+      "captured_elapsed_ms": 32953.0
+    },
+    {
+      "frame_index": 245,
+      "captured_elapsed_ms": 33078.0
+    },
+    {
+      "frame_index": 246,
+      "captured_elapsed_ms": 33219.0
+    },
+    {
+      "frame_index": 247,
+      "captured_elapsed_ms": 33344.0
+    },
+    {
+      "frame_index": 248,
+      "captured_elapsed_ms": 33484.0
+    },
+    {
+      "frame_index": 249,
+      "captured_elapsed_ms": 33625.0
+    },
+    {
+      "frame_index": 250,
+      "captured_elapsed_ms": 33750.0
+    },
+    {
+      "frame_index": 251,
+      "captured_elapsed_ms": 33875.0
+    },
+    {
+      "frame_index": 252,
+      "captured_elapsed_ms": 34015.0
+    },
+    {
+      "frame_index": 253,
+      "captured_elapsed_ms": 34140.0
+    },
+    {
+      "frame_index": 254,
+      "captured_elapsed_ms": 34265.0
+    }
+  ]
+}
