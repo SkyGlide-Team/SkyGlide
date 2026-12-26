@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Quarterly report · Local test app</title>
+<style>
+body{background:#f3f1ea;color:#15342e;font:17px Arial;margin:46px}
+section{background:white;padding:28px;margin-top:20px;border-radius:10px}
+button{padding:12px 26px;margin-right:16px;font:16px Arial;border:1px solid #155348;
+border-radius:6px;color:#154237;background:white}
+.primary{color:white;background:#155348} dialog{padding:34px;border:0;border-radius:16px}
+dialog::backdrop{background:#26332a66} h1{font:36px Georgia;margin-bottom:32px}
+</style>
+<h1>Harbor · Quarterly reports</h1>
+<section><h2 id="name" dir="auto">تقرير المبيعات</h2>
+<p>Q4 · 3 reviewed entries</p>
+<button id="details" onclick="document.querySelector('aside').hidden=false">Details</button>
+<button class="primary" id="prepare" onclick="document.querySelector('dialog').showModal()">Prepare export</button>
+<aside hidden>North 52 • South 73 • East 24</aside></section>
+<section><strong>Previous downloads</strong> &nbsp; No recent files</section>
+<dialog><h2>Export this report?</h2><p>Choose a format for the report.</p>
+<button id="cancel" onclick="this.parentElement.close()">Cancel</button>
+<button id="csv" class="primary">Download CSV</button>
+<button id="text">Download TXT</button></dialog>
+<script>
+for(const format of ['csv','text']) document.getElementById(format).onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([document.getElementById('name').textContent+'\nNorth,52\nSouth,73\nEast,24\n']));
+ a.download='report.'+format; a.click(); document.querySelector('dialog').close();
+};
+</script></html>

@@ -9,7 +9,8 @@ class WindowChanges:
     The trusted nonblocking grant checks session, task, wire and native window
     ownership. A remains responsible for validating the target at native start.
     """
-    def __init__(self, stream, *, native_window, grant, max_age_ms=450, retries=3):
+    def __init__(self, stream, *, native_window, grant, max_age_ms=450, retries=3, semantics=None):
+        self.semantics = semantics
         if (type(native_window) is not int or native_window <= 0 or
                 type(max_age_ms) is not int or not 1 <= max_age_ms <= 1000 or
                 type(retries) is not int or not 1 <= retries <= 10):
@@ -29,6 +30,8 @@ class WindowChanges:
     def revoke(self):
         self._revoked = True
         self._digest = None
+        if self.semantics:
+            self.semantics.close()
         self._stream.revoke()
 
     def poll(self, session):
@@ -53,6 +56,8 @@ class WindowChanges:
         if not self.allowed(session):
             raise PermissionError("window grant ended")
         previous, self._digest = self._digest, signature
+        if self.semantics:
+            self.semantics.offer(session, frame, changed=previous != signature)
         if previous is None:
             return False
         if previous == signature:

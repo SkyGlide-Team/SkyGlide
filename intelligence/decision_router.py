@@ -17,14 +17,18 @@ class RouteTrace:
 
 class DecisionRouter:
     """Instant for provably forced direct goals, symbolic for normal search,
-    optional neural ranking only among independently feasible alternatives.
+    optional neural ranking or constrained recovery over reviewed operators.
     Model sees ordinal choices and structural metrics, not user values/UI text.
     Model selection cannot override the existing revision/approval/evidence gate.
     """
     interruptible = True
 
     def __init__(self, chooser=None, *, history=None, max_candidates=4, trace=None, shadow=True,
-                 timeout_s=.25):
+                 timeout_s=.25, recovery=None, symbolic_limit=None):
+        self.recovery = recovery
+        self.symbolic_limit = symbolic_limit
+        if symbolic_limit is not None and (type(symbolic_limit) is not int or symbolic_limit < 1):
+            raise ValueError("invalid symbolic search limit")
         if not .001 <= timeout_s <= 30:
             raise ValueError("invalid ranking deadline")
         self._timeout = timeout_s
@@ -34,7 +38,7 @@ class DecisionRouter:
         self.chooser, self.history, self.max_candidates, self.trace = chooser, history, max_candidates, trace
         self.shadow=shadow
 
-    def _choose(self, data, cancelled):
+    def _choose(self, data, cancelled, generate=None):
         # One outstanding call per router. A blocked transport cannot create a
         # queue. Its late answer has no path back into the task or next call.
         if cancelled() or not self._busy.acquire(blocking=False):
@@ -47,7 +51,7 @@ class DecisionRouter:
                 if self.history:
                     data["history"] = self.history()
                 if not cancelled() and monotonic() < deadline:
-                    answer.append(self.chooser(data))
+                    answer.append((generate or self.chooser)(data))
             except Exception:
                 pass
             finally:
@@ -80,7 +84,22 @@ class DecisionRouter:
             if holds_all(goal,predict(known,op.expected_effects,invalidates=op.invalidates)):
                 return finish(Plan(status="planned",transitions=(op,),explored_states=2,
                                    based_on_observation_id=state.observation_id),"instant",1)
-        base = plan(state,goal,operators,max_depth=max_depth,max_states=max_states)
+        budget = min(max_states, self.symbolic_limit or max_states)
+        base = plan(state,goal,operators,max_depth=max_depth,max_states=budget)
+        if self.recovery and base.status in {"no_plan","budget_exhausted"} and not cancelled():
+            request = self.recovery.request(state, goal, operators, max_depth)
+            if request is not None:
+                data, ops = request
+                proposed = self._choose(data, cancelled, self.recovery.generate)
+                if not cancelled():
+                    try:
+                        candidate = self.recovery.validate(proposed, ops, state, goal, max_depth)
+                    except Exception:
+                        candidate = None
+                    if candidate is not None:
+                        return finish(base if self.shadow else candidate,
+                                      "recovery_shadow" if self.shadow else "recovery", len(ops))
+                return finish(base, "recovery_rejected", len(ops), True)
         if self.chooser is None or base.status!="planned" or not 2 <= len(eligible) <= self.max_candidates:
             return finish(base,"symbolic",len(eligible))
         # Keep total alternative search bounded independently of baseline.

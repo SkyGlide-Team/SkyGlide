@@ -318,6 +318,8 @@ class AdaptiveEngine:
             current = self._state
             if result.based_on_observation_id != current.observation_id or result.status == "goal_satisfied":
                 return self._require_review("invalid_plan")
+            if result.status == "needs_clarification":
+                return self._require_review("clarification")
             if result.status != "planned":
                 self._search_block = result.status
                 self._status = result.status

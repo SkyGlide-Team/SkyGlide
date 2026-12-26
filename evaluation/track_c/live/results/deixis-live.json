@@ -1,0 +1,44 @@
+{
+  "source": [
+    "eschatialabs/Deixis-0.8B",
+    "14e7ae52255f535b90a48db754354e9af13e9151"
+  ],
+  "load_ms": 1875.8,
+  "symbolic_default": "planned",
+  "symbolic_two_states": "budget_exhausted",
+  "vision": [
+    {
+      "view": "missing",
+      "status": "absent",
+      "correct": true,
+      "ms": 1427.7,
+      "peak_mlx_mib": 2029,
+      "tokens": 7
+    },
+    {
+      "view": "dialog",
+      "status": "candidate",
+      "correct": true,
+      "ms": 420.0,
+      "peak_mlx_mib": 2371,
+      "tokens": 17
+    },
+    {
+      "view": "moved",
+      "status": "candidate",
+      "correct": true,
+      "ms": 418.8,
+      "peak_mlx_mib": 2371,
+      "tokens": 17
+    },
+    {
+      "view": "closed",
+      "status": "absent",
+      "correct": true,
+      "ms": 278.9,
+      "peak_mlx_mib": 2371,
+      "tokens": 7
+    }
+  ],
+  "semantic_context_frames": 4
+}

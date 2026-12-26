@@ -105,7 +105,7 @@ class Transition(InternalModel):
 
 
 class Plan(InternalModel):
-    status: Literal["goal_satisfied", "planned", "no_plan", "budget_exhausted"]
+    status: Literal["goal_satisfied", "planned", "no_plan", "budget_exhausted", "needs_clarification"]
     transitions: tuple[Transition, ...] = ()
     explored_states: int = Field(ge=0)
     based_on_observation_id: str
