@@ -1,0 +1,67 @@
+{
+  "status": "approved_final_freeze",
+  "artifact_commit": "ed21e98cd91a6163243716cc208d144f37e9abaf",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "float16",
+    "dtype": "float16"
+  },
+  "predictor": "v4",
+  "python_version": "3.13.18",
+  "runtime_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "team_confirmation_reference": "sha256:c8ae95830f4b3a89c49b549680509474b960a73b9c45b51acbc5524c17a26019",
+  "development_validation_reference": "sha256:28b99d2d15d3e97bcb0159fc302c3ed7606202510a74e85d2d68c474bf1ca64d",
+  "prediction_policy": {
+    "unsupported_decision": "unknown",
+    "clarify_skill_policy": "retain_known"
+  },
+  "output_columns": [
+    "case_id",
+    "predicted_skill",
+    "predicted_parameters_json",
+    "predicted_decision"
+  ],
+  "retrieval": {
+    "mode": "full_canonical_catalog_prompt",
+    "embedding_retrieval": false
+  },
+  "files": {
+    "candidate_guard.py": "9ebece925cb4aed04572a2b4321cc0f61ed8a448c8b88609d1a15bee396857c9",
+    "catalog.json": "faeb5114fb1085f4d4fbb1afde55fdf20489fa44886d213370c8960037bba01e",
+    "intake.py": "b5c671add03342bb5c883fc369fd336ae86428781a25d5e417f85d77f414f3e3",
+    "known_development_hashes.json": "c89724bdbd512ab9ccbc089909c1057cd417cc1f817552219e01a67ea52871d9",
+    "prediction_contract.py": "1a508b2bfd53a957591f21a5d24f05ad7396773b099760d27aac13ca8f4791b7",
+    "prompt_v4.txt": "9c3e2ee33de347afed46e8b2be2ea68241ad716141f642e0f5c734ba86129c18",
+    "recognition_v4.py": "3119956d42710c9836cbd5073fb5e8742ce14f27af4f7d8018e5957849bc01f5",
+    "run_blind.py": "0ccd95ecea8d67f216c88d5522e2910141a62e0de6b31125db4060fe4dec8eb1",
+    "run_blind_nb18.py": "eec96cbc21661224d0ab5d171e0ff74a2efb42a5c4ec904641ef8205ee935f4b",
+    "skill_registry.json": "fcb3e740ff8059623cd60a57d1a8c03dd1d03dc67eee3a36c96fee17cf6e4334",
+    "skyglide_skill_memory_v3_recovered.sqlite": "41537a941be3a49f43e5a0c7eb82b84f59f14f3f2e52a4364c187548a6cf84d2"
+  },
+  "gpu": "Tesla T4",
+  "development_validation": {
+    "status": "fresh_development_only",
+    "v4_pass": 9,
+    "guard_pass": 10,
+    "total": 10,
+    "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "independent_evaluation": false,
+    "freeze_approved": false
+  },
+  "decision_policy_reference": "Track C e4023a6",
+  "independent_data_seen": false,
+  "approved_date": "2026-12-27",
+  "original_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+  "approval_source": "Track C and Track D approval statements relayed by Track B owner",
+  "execution_evaluation_included": false
+}

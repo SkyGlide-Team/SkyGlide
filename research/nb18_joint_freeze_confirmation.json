@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-27",
+  "source": "Track C and Track D messages relayed verbatim by Track B owner in project conversation",
+  "track_C": {
+    "status": "approved",
+    "decision_policy_commit": "e4023a65037933a278da777f41bf75c66db6f5be",
+    "statement_summary": "Track C approves NB18 and V4 under the decision policy at e4023a6, with ready/clarify/unknown and agreed settings and hashes unchanged. Run 100 independent commands without changing model, prompt or library; NB20 and NB21 remain separate."
+  },
+  "track_D": {
+    "status": "approved_subject_to_C_confirmation",
+    "reviewed_manifest_commit": "947ec3e7289e24f6fb4f9f36c20bc24203154498",
+    "statement_summary": "Track D verified hashes 11/11, shared C files 9/9, B tests 17/17 and D tests 8/8; no exact overlap with 179 development fingerprints. D accepts case_id,predicted_skill,predicted_parameters_json,predicted_decision and ready/clarify/unknown. For a known skill with missing parameters, retain the known skill and confirmed partial parameters. D requests C approval then approved_final_freeze, before sharing 100 unlabeled inputs.",
+    "reported_checks": {
+      "freeze_hashes": "11/11",
+      "C_shared_files": "9/9",
+      "B_tests": "17/17",
+      "D_tests": "8/8",
+      "direct_text_overlap": 0
+    },
+    "contract_update_reference": "92d9ef3"
+  },
+  "condition_met": "Track C approval supplied after D's conditional approval",
+  "joint_scope": "NB18 V4 recognition only; NB20/NB21 and execution excluded",
+  "independent_inputs_received": false,
+  "reference_labels_received": false
+}
