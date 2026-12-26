@@ -24,6 +24,9 @@ def main():
     inputs = {
         "c": (head, ["intelligence", "tests/track_c", "integration/ac_event_host/*.py",
             "evaluation/track_c/fixtures/intent_catalog.v1.json",
+            "evaluation/track_c/catalog_cases.py", "evaluation/track_c/eval_catalog_qwen.py",
+            "evaluation/track_c/eval_qwen_brain.py", "evaluation/track_c/runtime_metrics.py",
+            "integration/bc_handoff/chrome_bookmarks_capabilities.json",
             "integration/bc_handoff/SkyGlide_Contracts_v0.3.json",
             *(REVIEW + f for f in ("windows_acceptance.py", "requirements.txt", "pins.json",
               "shared_explorer.py", "window_checks.py", "compiled_chrome.py", "stop_page_checks.py", "explorer_checks.py", "review_checks.py",
