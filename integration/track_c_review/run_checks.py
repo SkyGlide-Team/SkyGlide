@@ -61,6 +61,7 @@ def main():
         run("D supervised", "-m", "pytest", "-q", "-p", "no:cacheprovider",
             "test_supervised_v04.py", cwd=draft)
         run("Cross-track review", HERE / "review_checks.py", paths=(C, a, a / "tests", draft))
+        run("NB16 and decision lock", HERE / "alignment_checks.py", paths=(C, a, a / "tests", draft, interaction))
         run("Explorer integration", HERE / "explorer_checks.py", paths=(C, a, a / "tests", draft))
         run("Shared Explorer", HERE / "shared_explorer.py", "--report", root / "explorer.json",
             paths=(C, a, a / "tests", a / "vendor/localdive/src", draft, interaction))

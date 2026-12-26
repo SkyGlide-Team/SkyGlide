@@ -56,6 +56,9 @@
   "research": {
     "SkyGlide-Five-Recording-Evidence.zip": "a017e6736e3dc6b2c7f255e0f561d8cd22c734b8cb7316f8eb74901362d81e59",
     "SkyGlide_TrackB_Contract_v03_Handoff.zip": "ef67938df111ebcbe486403e3f6289f8f74daa166a94f49d7bc765334d67df80",
-    "SkyGlide_TrackB_NB15_Recovered_Memory.zip": "4e64e70706b3a4dfe326c12c3403c5fc222b6e0cdb50d1784a6a0b8411b9a2ab"
+    "SkyGlide_TrackB_NB15_Recovered_Memory.zip": "4e64e70706b3a4dfe326c12c3403c5fc222b6e0cdb50d1784a6a0b8411b9a2ab",
+    "SkyGlide_TrackB_NB16_Runtime_Aligned_Handoff.zip": "4a7aad674eb54cd459a00d840104449cc8964403ff9cafe965163a5a64a60f90",
+    "SkyGlide_TrackB_NB17_Recognition_Validation.zip": "9f3f3d6225fd61d0d80189a45f0094c9c8a8e78e3cef2e47426e55ccd619567f",
+    "SkyGlide_TrackB_NB15_Prefreeze_Kit.zip": "db8ef2ead6140d02a6a44fb207856bbafe752783e26ebb1d55f207af2c19d789"
   }
 }
