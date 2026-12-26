@@ -20,11 +20,14 @@ const privacy = new PrivacyGate({
   consent: document.querySelector("#screen-consent"), status: document.querySelector("#gate-status")
 });
 cloudConsent.addEventListener("change", () => {
-  if (!cloudConsent.checked && (session || interactionId)) end();
+  if (!cloudConsent.checked && (starting || session || interactionId)) void end();
 });
 screen.addEventListener("change", () => {
   screenGate.hidden = !screen.checked;
-  if (!screen.checked) privacy.revoke();
+  if (!screen.checked) {
+    privacy.revoke();
+    if (starting || session || interactionId) void end();
+  }
 });
 chooseWindow.addEventListener("click", async () => {
   try { await privacy.chooseWindow(); }
@@ -36,7 +39,13 @@ confirmScreen.addEventListener("click", () => {
 });
 revokeScreen.addEventListener("click", () => {
   privacy.revoke(); screen.checked = false; screenGate.hidden = true;
+  if (starting || session || interactionId) void end();
 });
+document.querySelector("#screen-consent").addEventListener("change", event => {
+  if (!event.target.checked && (starting || session || interactionId)) void end();
+});
+let starting = false;
+let startEpoch = 0;
 let session = null;
 let media = null;
 let interactionId = null;
@@ -55,8 +64,8 @@ function endTracks() {
   if (audioContext) audioContext.close(); audioContext = null;
   if (media) for (const track of media.getTracks()) track.stop(); media = null;
   privacy.stop();
-  screen.checked = false; screen.disabled = false; screenGate.hidden = true;
-  chooseWindow.disabled = false; confirmScreen.disabled = false;
+  screen.checked = false; screen.disabled = starting; screenGate.hidden = true;
+  chooseWindow.disabled = starting; confirmScreen.disabled = starting;
 }
 function notifyInputStarted() {
   if (!interactionId) return;
@@ -88,7 +97,7 @@ async function handleFunctionCall(event, userText, generation) {
     result = {status:"rejected",reason:error.message};
     const guidance = error.message === "missing_new_name" ? "قولي الاسم الجديد، مثل: سمّه مراجع." :
       error.message === "task_not_started" ? "ابدئي بطلب إنشاء مجلد جديد كاملًا." : "لم يُسجّل الطلب.";
-    intents.textContent += `${guidance}\n`;
+    intents.textContent += `${guidance} [${/^[a-z_]{1,80}$/.test(error.message) ? error.message : "request_failed"}]\n`;
     show(guidance);
   }
   if (session && generation === inputGeneration) {
@@ -117,8 +126,14 @@ function watchInput(audio) {
   }, 50);
 }
 let ending = false;
-async function end() {
-  if (ending) return;
+let closing = null;
+function end() {
+  if (closing) return closing;
+  closing = closeSession().finally(() => { closing = null; });
+  return closing;
+}
+async function closeSession() {
+  ++startEpoch;
   ending = true;
   stop.disabled = true;
   inputStart.disabled = true;
@@ -139,39 +154,61 @@ async function end() {
   } else {
     interactionId=null;
     show(outcome?.data?.stop?.message || "أُغلقت جلسة العرض الصوتي؛ لا يوجد تنفيذ محلي متصل.");
-    start.disabled=false;
+    start.disabled=starting;
   }
   ending=false;
 }
 stop.addEventListener("click", end);
 start.addEventListener("click", async () => {
+  if (starting || ending || session || interactionId) return;
+  starting = true;
+  const epoch = ++startEpoch;
+  const shareWindow = screen.checked;
+  const active = () => epoch === startEpoch && cloudConsent.checked &&
+    (!shareWindow || (screen.checked && privacy.ready && privacy.consent.checked));
+  const requireActive = () => { if (!active()) throw new Error("consent_revoked"); };
   start.disabled = true;
+  stop.disabled = false;
+  screen.disabled = true;
+  chooseWindow.disabled = true; confirmScreen.disabled = true;
   try {
     if (!cloudConsent.checked) throw new Error("وافقي على إرسال الصوت إلى Google أولًا");
     const {GoogleGenAI, InteractionWebRTCTransport} = await import("https://esm.sh/@google/genai@3.11.0");
-    if (!cloudConsent.checked) throw new Error("تم سحب الموافقة");
-    if (screen.checked && !privacy.ready) throw new Error("اعتمدي المنطقة المسموحة من النافذة أولًا");
+    requireActive();
     show("بانتظار موافقتك على المايك...");
     const audio = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-    if (!cloudConsent.checked) {
-      audio.getTracks().forEach(track=>track.stop());
-      throw new Error("تم سحب الموافقة");
+    if (!active()) {
+      audio.getTracks().forEach(track => track.stop());
+      throw new Error("consent_revoked");
     }
-    const tracks = [...audio.getAudioTracks()];
-    if (screen.checked) tracks.push(privacy.filteredTrack());
-    media = new MediaStream(tracks);
+    media = new MediaStream(audio.getAudioTracks());
+    if (shareWindow) media.addTrack(privacy.filteredTrack());
+    requireActive();
     const response = await fetch("/session", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model.value,voiceConsent:true})});
     const credentials = await response.json();
     if (!response.ok) throw new Error(credentials.error || "تعذر بدء الجلسة");
+    if (!active()) {
+      if (closing) await closing;
+      interactionId = credentials.interactionId;
+      await end(); return;
+    }
     interactionId = credentials.interactionId;
     hostConnected = credentials.hostConnected;
-    if (!cloudConsent.checked) { await end(); return; }
-    if (hostConnected && screen.checked) { await end(); return; }
+    if (hostConnected && shareWindow) { await end(); return; }
     const ai = new GoogleGenAI({apiKey:credentials.authToken,apiVersion:"v1beta"});
-    session = await ai.interactions.connect(credentials.interactionId, {
+    const connected = await ai.interactions.connect(credentials.interactionId, {
       transport:new InteractionWebRTCTransport({mediaStream:media,audioElement:reply}),
       api_version:"v1beta"
     }, {timeout_ms:30000});
+    if (!active()) {
+      reply.pause(); reply.srcObject = null;
+      if (closing) await closing;
+      if (interactionId) await end();
+      try { await connected.complete(); } catch { /* local tracks already stopped */ }
+      reply.pause(); reply.srcObject = null;
+      return;
+    }
+    session = connected;
     watchInput(audio);
     screen.disabled = true;
     chooseWindow.disabled = true; confirmScreen.disabled = true;
@@ -180,7 +217,8 @@ start.addEventListener("click", async () => {
     stop.disabled = false; show("متصل · "+credentials.model+" · المايك يعمل"+(screen.checked?" · نافذة تجريبية مشتركة":"")+" · "+(hostConnected?"C متصل":"عرض تجريبي دون C"));
     (async () => {
       try {
-        for await (const event of session.receive()) {
+        for await (const event of connected.receive()) {
+          if (session !== connected || epoch !== startEpoch) break;
           if (event.event_type === "output.transcript.start") {
             if (event.source === "user") lastUserText = null;
             transcripts.set(event.transcript_id,{source:event.source||"model",parts:[],generation:inputGeneration});
@@ -201,12 +239,20 @@ start.addEventListener("click", async () => {
             void handleFunctionCall(event, userText, inputGeneration);
           } else if (event.event_type === "error") show("خطأ في جلسة Gemini");
         }
-      } catch { show("انقطع اتصال Gemini"); }
-      finally { if (session) await end(); }
+      } catch { if (session === connected) show("انقطع اتصال Gemini"); }
+      finally { if (session === connected) await end(); }
     })();
   } catch (error) {
-    if (session || interactionId) await end(); else endTracks();
-    show("لم تبدأ الجلسة: "+error.message); start.disabled=false;
+    const cancelled = epoch !== startEpoch;
+    if (closing) await closing;
+    if (!cancelled || interactionId) await end();
+    if (!cancelled && !interactionId) show("لم تبدأ الجلسة: " + error.message);
+  } finally {
+    starting = false;
+    if (!ending && !interactionId && !session) {
+      start.disabled = false; stop.disabled = true;
+      screen.disabled = false;
+      chooseWindow.disabled = false; confirmScreen.disabled = false;
+    }
   }
 });
-
