@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "additional_mvp_passed": 8,
+    "gemini_live": "pending",
+    "including_c": 190,
+    "independent_recognition": "pending",
+    "native_windows": "pending",
+    "new_recording_in_mvp": "not_run",
+    "python_passed": 353,
+    "voice_node_passed": 12,
+    "voice_replay_save_starts": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "windows_uia_skipped": 1
+  },
+  "clock_fix": "2b82eb18f8091e9e8fe9a700864032d77473fbdb",
+  "commits": {
+    "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+    "app": "b784946b8add75dfff3fc05bd8d3f17146ab4f16",
+    "b": "c011977c0a1604cb45153f6a7026d115cd8f59a6",
+    "b_freeze": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+    "b_index": "304dc819d7fc8c294caf1c7b5a58bb7a104aff8f",
+    "c": "1afb4c61ff1457ef0a6836e32dde2f657e7394f3",
+    "d": "bbd79b249d605ddbc20b35dec63ed883c13e24ba",
+    "draft": "a343d7987046274d58342bf34dd1a25b031b95d9",
+    "mac_window": "b784946b8add75dfff3fc05bd8d3f17146ab4f16",
+    "rename": "d9fc96a57479ad6f40956d382f34371f0ab16ede"
+  },
+  "kits": {
+    "SkyGlide-MVP.zip": {
+      "manifest_sha256": "09d80adcb191fc64e0e7c4f64b6b4ef8f18a6f56268ab04046f49f915baf57d2",
+      "sha256": "47adb90c7cd25a18731309da56fa5a68bfa6f104079bfd4a6e5e3cb3245f5d19",
+      "verified_members": 246
+    },
+    "SkyGlide-Voice.zip": {
+      "manifest_sha256": "2e6cdeef3e7b4a5f9b83142746047497e39fa8851ef83e8a6c0786fe705465e5",
+      "sha256": "8f7f153fbe712721df355b8942da01da7553329f218f8609b0385671e2df21b2",
+      "verified_members": 220
+    },
+    "SkyGlide-Windows.zip": {
+      "manifest_sha256": "9c28ec14e76872f20e970eaf29c78595b1a4490983cfeccfcd703961d7b0463a",
+      "sha256": "82f1d0d451e0bdc91e383db0f2b15af52d63438902d55a182b5f077756cd9f14",
+      "verified_members": 246
+    }
+  },
+  "platform": {
+    "chrome": "159.0.8154.113",
+    "macOS": "26.7.1"
+  },
+  "reports": {
+    "calculator.json": "ed2c624f6ffc79ab105d2fbeba3ad26e5badfbc086e493a740c4d4324fd061fc",
+    "mac.json": "e419b7afe28907d646b435328edf3f6497c37adac5aff342c113ea81ce51eae5"
+  },
+  "voice_overlay_sha256": "1cad683e7d115f76df31374e4c29f9a2a5f657e912d8991724f6be49cc03be5e"
+}
