@@ -7,9 +7,9 @@ import sys
 from zipfile import ZipFile
 
 PINS = dict(a="24b07ba202d24b4b0ec2dd04821bdd3202900766",
-            c="a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
-            draft="92d9ef3ba2811da82b5ad9e2c1aa2778cc637d91",
-            interaction="54361e62e5ba09732359e19b4448c174d4ff6c4b")
+            c="1afb4c61ff1457ef0a6836e32dde2f657e7394f3",
+            draft="a343d7987046274d58342bf34dd1a25b031b95d9",
+            interaction="bbd79b249d605ddbc20b35dec63ed883c13e24ba")
 
 
 def check(condition, label):

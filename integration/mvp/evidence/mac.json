@@ -1,0 +1,154 @@
+{
+  "synthetic_approvals": true,
+  "real_mac_ax": true,
+  "visible_console": true,
+  "audio": false,
+  "cases": {
+    "correction": {
+      "actions": [
+        [
+          "open_organize",
+          1,
+          true
+        ],
+        [
+          "choose_add_folder",
+          1,
+          true
+        ],
+        [
+          "fill_name",
+          1,
+          true
+        ],
+        [
+          "fill_name",
+          2,
+          true
+        ],
+        [
+          "save",
+          2,
+          true
+        ]
+      ],
+      "disk_names": [
+        "مصادر العرض ٢"
+      ],
+      "same_parent": true,
+      "stale_rejected": true,
+      "status": "succeeded",
+      "stop_verified_before": null
+    },
+    "stop-before": {
+      "actions": [
+        [
+          "open_organize",
+          1,
+          true
+        ],
+        [
+          "choose_add_folder",
+          1,
+          true
+        ],
+        [
+          "fill_name",
+          1,
+          true
+        ]
+      ],
+      "disk_names": [],
+      "same_parent": true,
+      "stale_rejected": false,
+      "status": "cancelled",
+      "stop_verified_before": false
+    },
+    "stop-after": {
+      "actions": [
+        [
+          "open_organize",
+          1,
+          true
+        ],
+        [
+          "choose_add_folder",
+          1,
+          true
+        ],
+        [
+          "fill_name",
+          1,
+          true
+        ],
+        [
+          "save",
+          1,
+          true
+        ]
+      ],
+      "disk_names": [
+        "مسودة أولى"
+      ],
+      "same_parent": true,
+      "stale_rejected": false,
+      "status": "cancelled",
+      "stop_verified_before": true
+    },
+    "cancel": {
+      "actions": [
+        [
+          "open_organize",
+          1,
+          true
+        ],
+        [
+          "choose_add_folder",
+          1,
+          true
+        ],
+        [
+          "fill_name",
+          1,
+          true
+        ]
+      ],
+      "disk_names": [],
+      "same_parent": true,
+      "stale_rejected": false,
+      "status": "cancelled",
+      "stop_verified_before": null
+    }
+  },
+  "nb20": {
+    "post_exit_disk": true,
+    "alias_after_restart": true,
+    "unknown_refused": true,
+    "same_identity": true,
+    "ordered_children": 2,
+    "new_name": "ملفات مشروع الربيع ٧",
+    "retired": true,
+    "actions": [
+      [
+        "more",
+        1,
+        true
+      ],
+      [
+        "rename",
+        1,
+        true
+      ],
+      [
+        "name",
+        1,
+        true
+      ],
+      [
+        "save",
+        1,
+        true
+      ]
+    ]
+  }
+}

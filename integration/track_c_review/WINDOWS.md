@@ -1,6 +1,6 @@
 # Windows supervised acceptance
 
-The digest below identifies the original distribution. For a separately reviewed rebuild, use the digest from its trusted builder and keep its reports separate.
+Obtain the expected SHA-256 from C separately. The manifest records exact commits. Use only the coordinated release with A 24b07ba, C including clock fix 2b82eb1, D interaction bbd79b2 and D draft a343d79.
 
 Use the supplied SkyGlide-Windows.zip in Downloads. Use an English Windows 11 test desktop with x64 Python 3.11, the Python launcher and English Chrome. Close personal windows. The new Chrome profile must contain no user data. The source kit includes the pinned A, C and D code, license and software fixtures. Pip needs network access. There is no model, microphone, recording or cloud service requirement.
 
@@ -9,7 +9,8 @@ Run the blocks in one PowerShell session. Stop on errors. Check the supplied ZIP
 ```powershell
 $ErrorActionPreference = "Stop"
 $kit = "$HOME\Downloads\SkyGlide-Windows.zip"
-if ((Get-FileHash $kit -Algorithm SHA256).Hash -ne "1d50350eff37fbcb34625a52c32bfc3a20f307b41e7d0ad3f6eeff45a04917aa") {throw "Wrong ZIP"}
+$expected = (Read-Host "Paste C release SHA-256").Trim()
+if ($expected -notmatch "^[0-9a-f]{64}$" -or (Get-FileHash $kit -Algorithm SHA256).Hash -ne $expected) {throw "Wrong ZIP"}
 $work = Join-Path $env:TEMP ("SkyGlide-" + [guid]::NewGuid().ToString("N"))
 Expand-Archive -LiteralPath $kit -DestinationPath $work
 Set-Location $work
@@ -43,8 +44,8 @@ if (Test-Path "$work\SkyGlide-results.zip") {
     $r = Get-Content "$work\review\acceptance.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     $r | Select-Object passed,native_requested,platform,failure_class
     $r.explorer_native.cases | ConvertTo-Json -Depth 5
-    if (!$r.explorer_native.passed -or !$r.explorer_native.native) { throw "Missing native Explorer evidence" }
     Get-FileHash "$work\SkyGlide-results.zip" -Algorithm SHA256
+    if (!$r.explorer_native.passed -or !$r.explorer_native.native) { throw "Missing native Explorer evidence" }
     Write-Host "$work\SkyGlide-results.zip"
 }
 if ($code -or !$r.passed -or !$r.native_requested) { throw "Incomplete. Inspect state and do not retry Save." }
@@ -62,4 +63,4 @@ The runner verifies every source hash from manifest.json, records all four commi
 
 ## Joint result review
 
-Use the official a7a6ce6 kit for a single uninterrupted run. A refreshes the idle stream. C checks the host after potentially blocking UIA reads. Foreground loss must stop the test. In acceptance.json inspect port_starts and the intent revision for each case. No obsolete name confirmation or search Enter may start. Two matches must remain unselected. Return the original report and the failed stage if any. Do not pool separate runs.
+Use the clock-fixed kit for a single uninterrupted run of 3 Chrome, 5 shared Explorer and 7 standalone Explorer cases. Preserve the original ZIP on any failure, even if a later check throws. A refreshes the idle stream. C checks the host after potentially blocking UIA reads. Foreground loss must stop the test. In acceptance.json inspect port_starts and the intent revision for each case. No obsolete name confirmation or search Enter may start. Two matches must remain unselected. Return the original report and the failed stage if any. Do not pool separate runs.

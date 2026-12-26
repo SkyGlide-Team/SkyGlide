@@ -5,17 +5,15 @@ import json
 from pathlib import Path
 from subprocess import check_output
 import sys
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
 SHA = "1cad683e7d115f76df31374e4c29f9a2a5f657e912d8991724f6be49cc03be5e"
-PINS = dict(a="24b07ba202d24b4b0ec2dd04821bdd3202900766",
-            c="a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
-            d="54361e62e5ba09732359e19b4448c174d4ff6c4b")
 FILES = {
     "a": ["skyglide", "tests/test_runtime.py", "vendor/localdive/src", "vendor/localdive/LICENSE"],
     "c": ["intelligence", "tests/track_c/fixtures", "evaluation/track_c/fixtures/intent_catalog.v1.json",
           "integration/track_c_review/requirements.txt"],
+    "draft": ["integration/contracts/v04_draft"],
     "d": ["track_d","tests/track_d/test_privacy_gate.mjs","tests/track_d/test_startup_cancel.mjs"],
 }
 VERIFY = '''
@@ -35,6 +33,9 @@ def verify(root):
 
 
 def build(source, output):
+    head = check_output(["git","rev-parse","HEAD"],cwd=ROOT).decode().strip()
+    refs = json.loads(check_output(["git","show",head+":integration/track_c_review/pins.json"],cwd=ROOT))["refs"]
+    PINS = dict(a=refs["review/3"],c=head,d=refs["review/2"],draft=refs["review/5"])
     data=source.read_bytes()
     if sha256(data).hexdigest()!=SHA:
         raise ValueError("wrong D handoff")
@@ -69,11 +70,11 @@ def build(source, output):
     manifest=dict(commits=PINS, source=SHA, files={k:sha256(v).hexdigest() for k,v in files.items()})
     with ZipFile(output,"x",ZIP_DEFLATED) as z:
         for name,content in files.items():
-            z.writestr(name,content)
-        z.writestr("manifest.json",json.dumps(manifest,sort_keys=True))
-        z.writestr("verify.py","PINS="+repr(PINS)+"\nSHA="+repr(SHA)+"\n"+VERIFY+
+            z.writestr(ZipInfo(name),content,compress_type=ZIP_DEFLATED)
+        z.writestr(ZipInfo("manifest.json"),json.dumps(manifest,sort_keys=True))
+        z.writestr(ZipInfo("verify.py"),"PINS="+repr(PINS)+"\nSHA="+repr(SHA)+"\n"+VERIFY+
                    "\nprint(verify(Path(__file__).resolve().parent))\n")
-        z.write(Path(__file__).with_name("VOICE.md"),"VOICE.md")
+        z.writestr(ZipInfo("VOICE.md"),check_output(["git","show",head+":integration/track_c_review/VOICE.md"],cwd=ROOT))
     print(sha256(output.read_bytes()).hexdigest(), output)
 
 

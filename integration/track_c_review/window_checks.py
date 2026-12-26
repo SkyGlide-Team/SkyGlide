@@ -75,8 +75,16 @@ class StreamTests(unittest.TestCase):
             return stream.WindowFrame(17, seq, monotonic_ns(), 2, len(data)//6, data)
         session = self.h.session
         self.watch.semantics = pipe
-        with patch.object(self.live, "latest", side_effect=[
-                frame(1, b"a"*6+b"b"*6), frame(2, b"x"*6+b"b"*6)]):
+        first = frame(1, b"a"*6+b"b"*6)
+
+        def fresh_test_frames():
+            yield first
+            # A coarse host clock can stamp eagerly built frames identically.
+            wait_until(lambda: monotonic_ns() > first.captured_at_ns)
+            yield frame(2, b"x"*6+b"b"*6)
+
+        frames = fresh_test_frames()
+        with patch.object(self.live, "latest", side_effect=lambda **_: next(frames)):
             self.assertFalse(self.watch.poll(session))
             wait_until(pipe.context)
             with patch.object(session, "invalidate_observation", return_value=True) as invalidate:

@@ -1,13 +1,14 @@
 # Windows audio-only voice acceptance
 
-The digest below identifies the original distribution. For a separately reviewed rebuild, use the digest from its trusted builder and keep its reports separate.
+Obtain the expected SHA-256 from C separately. The manifest records exact commits. Use only the coordinated release with A 24b07ba, C including clock fix 2b82eb1, D interaction bbd79b2 and D draft a343d79.
 
-Use the original SkyGlide-Voice.zip in Downloads on Windows 11 with English Chrome, Node and Python 3.11. Its D source is 54361e6 plus the reviewed private overlay. A is 24b07ba and C is a7a6ce6. The Windows runner verifies the exported trees instead of Git worktrees. The coordinator, HTTP service and media code are unchanged. Use a dedicated directory and an authorized local key. Never print or upload the key or audio.
+Use the supplied SkyGlide-Voice.zip in Downloads on Windows 11 with English Chrome, Node and Python 3.11. It includes the private audio-only overlay and D's updated privacy controls. The Windows runner verifies the exported trees instead of Git worktrees. The coordinator, HTTP service and media code are unchanged. Use a dedicated directory and an authorized local key. Never print or upload the key or audio.
 
 ```powershell
 $ErrorActionPreference = "Stop"
 $zip = "$HOME\Downloads\SkyGlide-Voice.zip"
-if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf") {throw "Wrong ZIP"}
+$expected = (Read-Host "Paste C release SHA-256").Trim()
+if ($expected -notmatch "^[0-9a-f]{64}$" -or (Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) {throw "Wrong ZIP"}
 $work = Join-Path $env:TEMP ("SkyGlide-voice-"+[guid]::NewGuid().ToString("N"))
 Expand-Archive $zip $work
 Invoke-Item $work

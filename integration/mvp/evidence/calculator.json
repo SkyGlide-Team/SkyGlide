@@ -1,0 +1,57 @@
+{
+  "application": "macOS Calculator",
+  "source": "A ScopedAxSource + C NamedButtons",
+  "buttons": 53,
+  "unsupported_refused": true,
+  "trials": [
+    {
+      "goal": "6*3+4",
+      "original": "6*3+4",
+      "stale_rejected": false,
+      "actions": [
+        "6",
+        "Multiply",
+        "3",
+        "Add",
+        "4",
+        "Equals"
+      ],
+      "actual": "22",
+      "oracle": 22,
+      "last_expression": "6*3+4",
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "instant"
+      ],
+      "status": "succeeded"
+    },
+    {
+      "goal": "8+5",
+      "original": "8-2",
+      "stale_rejected": true,
+      "actions": [
+        "8",
+        "Subtract",
+        "Add",
+        "5",
+        "Equals"
+      ],
+      "actual": "13",
+      "oracle": 13,
+      "last_expression": "8+5",
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "instant"
+      ],
+      "status": "succeeded"
+    }
+  ]
+}

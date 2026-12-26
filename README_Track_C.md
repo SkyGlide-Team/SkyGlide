@@ -1,6 +1,6 @@
 # Track C · Shared Brain
 
-SkyGlide aims to let Arabic-speaking users direct, correct and teach a desktop assistant. Track C maintains task state, plans with reviewed operations and verifies the result of each action. **The supervised demo is qualified. The integrated desktop product is incomplete.** Start with the [readiness matrix and architecture diagram](docs/track_c/PRODUCT_READINESS.md).
+SkyGlide aims to let Arabic-speaking users direct, correct and teach a desktop assistant. Track C maintains task state, plans with reviewed operations and verifies the result of each action. The [supervised Mac MVP](integration/mvp/README.md) now connects Arabic input, local controls and reviewed skill reuse in one console. See its [release checks and limits](integration/mvp/ACCEPTANCE.md). The [earlier audit](docs/track_c/PRODUCT_READINESS.md) describes the state before this integration.
 
 ## How the runtime works
 

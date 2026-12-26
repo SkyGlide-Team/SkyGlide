@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-control-token" content="%%LOCAL_TOKEN%%">
+<title>SkyGlide · مساحة العمل</title>
+<link rel="stylesheet" href="/style.css">
+<header><strong dir="ltr"><span>◒</span> SkyGlide</strong><small>تجربة محلية بإشرافك</small>
+<button id="stop">إيقاف فوري · STOP</button><button id="exit" class="quiet">خروج</button></header>
+<main>
+<section class="top"><div><h1>مساحة العمل</h1><div id="scope">جارٍ التحقق من الأذونات…</div></div>
+<button id="reset" class="quiet">إنهاء المهمة وفتح جلسة جديدة</button></section>
+<p role="alert" id="result"></p>
+<div class="grid">
+<article>
+<h2>مفضلة Chrome</h2>
+<div id="empty">
+<p>يُفتح ملف تجريبي جديد ومعزول. لن تُستخدم مفضلتك الشخصية. بعد مراجعة الطلب سنعيد التركيز إلى النافذة المحددة.</p>
+<button id="select">فتح نافذة تجريبية والسماح بالتحكم فيها</button>
+</div>
+<div id="folder" hidden>
+<label for="text">الطلب أو التصحيح</label>
+<textarea id="text" rows="2" maxlength="1024" placeholder="سوي مجلد في المفضلة اسمه مصادر البحث"></textarea>
+<small>للتعديل اكتبي «لا، سمّه مراجع المشروع» قبل الحفظ. راجعي الطلب ثم اعتمديه.</small>
+<div class="row"><button id="send">مراجعة الطلب</button><button class="quiet" id="cancel">إلغاء المهمة</button></div>
+<div id="candidateBox" class="preview" hidden><p id="candidate"></p><button id="commit">اعتماد الطلب وعرض التنفيذ</button></div>
+</div>
+<div id="renaming" hidden>
+<p>سيُعاد تسمية «دفاتر ٢٠٢٦» في Chrome محلي معزول دون اتصال. لمراجعة التصحيح أرسلي اسمًا آخر قبل الموافقة.</p>
+<label for="name">الاسم الجديد</label><input id="name" maxlength="89" placeholder="دفاتر المشروع">
+<button id="rename">اقتراح إعادة التسمية</button>
+</div>
+<div id="approval" class="preview" hidden>
+<strong id="details"></strong><p>راجعي الاسم قبل الموافقة. تنتهي صلاحية العرض خلال ٢٠ ثانية.</p>
+<button id="approve">أوافق على الحفظ</button><button id="deny" class="quiet">رفض</button>
+</div>
+<div aria-live="polite"><h3 id="state">بانتظار الاختيار</h3><div id="disk"></div></div>
+<ol id="history"></ol><div id="progress"></div>
+<details id="talk" hidden><summary>التحدث بالعربية · Gemini Live</summary>
+<p>الصوت فقط يُرسل إلى Google. بدء كل دور يدوي. بعد الاتصال اضغطي «سأتكلم الآن» وانتظري «الدور جاهز».</p>
+<button id="audio">فتح لوحة الصوت</button><button id="arm" hidden>سأتكلم الآن</button>
+<div id="media"></div></details>
+</article>
+<aside>
+<h2>المهارات</h2>
+<strong>إعادة تسمية مجلد المفضلة</strong>
+<p id="status"></p>
+<details><summary>مصدر العرض وحدود الاعتماد</summary><p id="proof"></p>
+<p>فيديو NB20 البشري مرتبط ببصمة الاستخراج. لم يُتحقق من بكسلات الفيديو الأصلية أو هوية الجلسة. يقتصر الاعتماد على هذه التجربة المحلية.</p></details>
+<div id="teaching"><label for="alias">اسم المهارة بالعربية</label><input id="alias" maxlength="60">
+<button id="import">استيراد العرض المحلّل NB20</button>
+<button id="review" hidden>اعتماد الطريقة للتجربة فقط</button>
+<button id="learned" hidden>استرجاع وفتح مختبر Chrome المعزول</button>
+<button id="revoke" class="quiet" hidden>سحب اعتماد المهارة</button></div>
+<details><summary>مرشّحات بانتظار الأدلة</summary><p>لا يمكن تشغيلها. عرض NB21 دليل مساعد فقط.</p><div id="pending" dir="ltr"></div></details>
+<details><summary>تسجيل عرض محلي جديد</summary><p>النافذة التجريبية المحددة فقط لمدة ١٢ ثانية دون صوت. يبقى التسجيل على الجهاز للمراجعة، ولا يُستخرج منه إجراء تلقائيًا. يتطلب مهمة جديدة دون صوت.</p>
+<label><input id="consent" type="checkbox"> أسمح بتسجيل النافذة المحددة</label>
+<button id="record" disabled>بدء التسجيل</button><p id="recorded"></p></details>
+</aside>
+</div>
+</main><script type="module" src="/app.js"></script>
+</html>

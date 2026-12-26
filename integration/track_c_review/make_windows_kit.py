@@ -5,7 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from subprocess import check_output
 import json
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 C = Path(__file__).resolve().parents[2]
 REVIEW = "integration/track_c_review/"
@@ -24,6 +24,9 @@ def main():
     inputs = {
         "c": (head, ["intelligence", "tests/track_c", "integration/ac_event_host/*.py",
             "evaluation/track_c/fixtures/intent_catalog.v1.json",
+            "evaluation/track_c/catalog_cases.py", "evaluation/track_c/eval_catalog_qwen.py",
+            "evaluation/track_c/eval_qwen_brain.py", "evaluation/track_c/runtime_metrics.py",
+            "integration/bc_handoff/chrome_bookmarks_capabilities.json",
             "integration/bc_handoff/SkyGlide_Contracts_v0.3.json",
             *(REVIEW + f for f in ("windows_acceptance.py", "requirements.txt", "pins.json",
               "shared_explorer.py", "window_checks.py", "compiled_chrome.py", "stop_page_checks.py", "explorer_checks.py", "review_checks.py",
@@ -48,9 +51,9 @@ def main():
                         continue
                     data = source.read(name)
                     target = prefix + "/" + name
-                    kit.writestr(target, data)
+                    kit.writestr(ZipInfo(target), data, compress_type=ZIP_DEFLATED)
                     hashes[target] = sha256(data).hexdigest()
-        kit.writestr("manifest.json", json.dumps({"commits":{k:v[0] for k,v in inputs.items()},
+        kit.writestr(ZipInfo("manifest.json"), json.dumps({"commits":{k:v[0] for k,v in inputs.items()},
                                                 "sha256":hashes}, indent=2, sort_keys=True))
     print(sha256(args.output.read_bytes()).hexdigest(), args.output)
 
