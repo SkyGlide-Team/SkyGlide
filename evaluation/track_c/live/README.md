@@ -2,17 +2,15 @@
 
 [Results](results) · [Windows supervisor](../../../integration/track_c_review/WINDOWS.md) · [T4 instructions](T4.md) · [Research and sources](../../../docs/track_c/SHARED_BRAIN_DECISIONS.md)
 
-## [نتائج التأهيل الحالية](QUALIFICATION.md)
+## [Final model qualification](QUALIFICATION.md)
 
-نجح التخطيط الموجّه بالهدف دون استدلال في الاختبار المحجوز. يتقدّم Qwen 4B في التلميحات البصرية مع بقاء التحقق البنيوي ضروريًا. شغّلنا GUI-Actor محليًا. المقارنة أدناه توثّق تجربة التطوير الأولى بأربع صور فقط.
+The following early comparison used four development images in offline Chrome on Mac. Median inference includes the first image and excludes loading. Different weights and quantization prevent a controlled comparison of model size. The test used A's Deixis coordinate convention with a local parser.
 
-| النموذج المحلي | صحة موضع الزر أو غيابه | وسيط زمن العينة بالمللي ثانية | أعلى ذاكرة MLX بالـ MiB | تصدير CSV بعد نفاد ميزانية البحث | فقدان الربط وإعادة الفحص |
+| Local model | Correct / 4 | Median ms | Peak MLX MiB | CSV after budget exhaustion | Reinspection |
 |---|---:|---:|---:|---|---|
-| [Deixis 0.8B](https://huggingface.co/eschatialabs/Deixis-0.8B) | 4/4 | 419.4 | 2371 | لم يختبر | لم يختبر |
-| [Qwen3-VL 4B 4bit](https://huggingface.co/mlx-community/Qwen3-VL-4B-Instruct-4bit) | 4/4 | 711.5 | 3565 | تحقق مستقل | تحقق مستقل |
-| [GUI-Owl 1.5 4B Instruct](https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct) | 3/4 | 1683.8 | 9026 | تحقق مستقل | توقّف عند خطأ إدراك |
-
-قيس كل نموذج منفردًا على Mac مع MLX وChrome دون اتصال. تستعمل المقارنة أوزان Deixis وOwl الأصلية ونسخة Qwen المكممة، لذلك لا تعزل أثر حجم النموذج عن التكميم. يشمل الوسيط أول عينة ويستبعد تحميل النموذج. الذاكرة تخص MLX فقط. اختبرنا صيغة A لتحديد موضع Deixis ومحلل الإجابة المحلي، ولم نختبر خادم A على Windows.
+| Deixis 0.8B | 4 | 419.4 | 2371 | Untested | Untested |
+| Qwen3-VL 4B 4-bit | 4 | 711.5 | 3565 | Verified | Verified |
+| GUI-Owl 1.5 4B | 3 | 1683.8 | 9026 | Verified | Perception error |
 
 ## What the measurements mean
 

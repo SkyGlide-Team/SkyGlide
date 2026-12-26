@@ -1,6 +1,6 @@
 # A/C EventHost acceptance — supervised Chrome sandbox
 
-Use this **after** the RuntimeDriver baseline. Same reviewed v0.3 folder fixture, same five started actions and independent artifact-count oracle; no D, Gemini, learned-video skill or GPU needed. Includes the actual EventHost worker and opt-in DecisionRouter (instant/symbolic; no neural chooser). No A code or schema changes.
+This is the earlier isolated fixture procedure. For the qualified demo use the [package guide](../track_c_review/REHEARSAL.md). Same reviewed v0.3 folder fixture, same five started actions and independent artifact-count oracle; no D, Gemini, learned-video skill or GPU needed. Includes the actual EventHost worker and opt-in DecisionRouter (instant/symbolic; no neural chooser). No A code or schema changes.
 
 ## Windows run (Track A)
 

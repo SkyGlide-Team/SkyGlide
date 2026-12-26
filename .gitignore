@@ -254,3 +254,24 @@ checkpoints/
 
 # macOS Finder metadata
 .DS_Store
+
+# Local SkyGlide runs and private exports
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.gguf
+*.onnx
+*.pth
+*.pt
+*.mp4
+*.wav
+*.webm
+*.zip
+/fast_decisions_v2_results/
+/intent_eval_results.json
+/qwen_brain_results.json
+/skyglide_event_brain/

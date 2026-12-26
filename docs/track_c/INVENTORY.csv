@@ -1,0 +1,203 @@
+Path,Classification,Role,Example static reference if present
+.gitignore,Required integration component,Local artifacts and privacy rules,
+README.md,Required integration component,"Technical guide, specification or review record",
+README_Track_C.md,Required integration component,"Technical guide, specification or review record",README.md
+docs/track_c/DECISION_ROUTER.md,Required integration component,"Technical guide, specification or review record",README_Track_C.md
+docs/track_c/DYNAMIC_SKILLS_RFC.md,Required integration component,"Technical guide, specification or review record",docs/track_c/PRODUCT_READINESS.md
+docs/track_c/EVENT_DRIVEN_BRAIN.md,Required integration component,"Technical guide, specification or review record",README_Track_C.md
+docs/track_c/FINAL_ACCEPTANCE.md,Required integration component,"Technical guide, specification or review record",README_Track_C.md
+docs/track_c/GUI_AND_NEURAL_RECOVERY.md,Essential experimental evidence,Results and selection rationale,docs/track_c/SHARED_BRAIN_DECISIONS.md
+docs/track_c/INTEGRATION_TRACKER.md,Required integration component,"Technical guide, specification or review record",docs/track_c/PRODUCT_READINESS.md
+docs/track_c/INVENTORY.csv,Required integration component,Review index for the cleanup branch,README_Track_C.md
+docs/track_c/PRODUCT_READINESS.md,Required integration component,"Technical guide, specification or review record",README.md
+docs/track_c/QWEN_BRAIN_FULL_V2.md,Essential experimental evidence,Results and selection rationale,docs/track_c/archive/README.md
+docs/track_c/SHARED_BRAIN_DECISIONS.md,Essential experimental evidence,Results and selection rationale,evaluation/track_c/live/README.md
+docs/track_c/archive/ENGINEERING_HISTORY.md,Essential experimental evidence,Archived decisions and earlier API notes,docs/track_c/archive/README.md
+docs/track_c/archive/README.md,Required integration component,"Technical guide, specification or review record",README_Track_C.md
+docs/track_c/model_benchmark_offload_v2.csv,Essential experimental evidence,Recorded result or comparison,evaluation/track_c/live/QUALIFICATION.md
+evaluation/track_c/catalog_cases.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/eval_catalog_qwen.py
+evaluation/track_c/eval_catalog_qwen.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/eval_qwen_brain.py
+evaluation/track_c/eval_intent.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",notebooks/Track_C_Event_Brain_CPU.ipynb
+evaluation/track_c/eval_qwen_brain.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",tests/track_c/test_qwen_brain_eval.py
+evaluation/track_c/eval_wire_scenarios.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",notebooks/Track_C_Event_Brain_CPU.ipynb
+evaluation/track_c/fast_decisions.py,Superseded research implementation,V1 oracle baseline retained for comparison with V2,notebooks/Track_C_Event_Brain_CPU.ipynb
+evaluation/track_c/fast_decisions_v2.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",docs/track_c/archive/README.md
+evaluation/track_c/fixtures/intent_catalog.v1.json,Required integration component,Catalog used by tests and release kits,evaluation/track_c/eval_catalog_qwen.py
+evaluation/track_c/gui_recovery/chrome_tasks.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/gui_recovery/gui_benchmark_v2.py
+evaluation/track_c/gui_recovery/gui_benchmark_v2.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/gui_recovery/chrome_tasks.py
+evaluation/track_c/gui_recovery/gui_recovery.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/live/PROTOCOL.md,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",docs/track_c/archive/README.md
+evaluation/track_c/live/QUALIFICATION.md,Essential experimental evidence,Results and selection rationale,README_Track_C.md
+evaluation/track_c/live/README.md,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",docs/track_c/archive/README.md
+evaluation/track_c/live/T4.md,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",docs/track_c/archive/README.md
+evaluation/track_c/live/actor_eval.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/actor_mac.py
+evaluation/track_c/live/actor_mac.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/qualify_vision.py
+evaluation/track_c/live/cases.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/matched.py
+evaluation/track_c/live/chrome_transfer.py,Required integration component,Shared NB20 Chrome backend and study harness,integration/track_c_review/learned_demo.py
+evaluation/track_c/live/desk.html,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/live/inspection_eval.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/live/local_eval.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/inspection_eval.py
+evaluation/track_c/live/make_actor_kit.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/README.md
+evaluation/track_c/live/matched.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/live/qualify_mac.sh,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/QUALIFICATION.md
+evaluation/track_c/live/qualify_vision.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/matched.py
+evaluation/track_c/live/report.html,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/live/results/deixis-live.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/owl-inspection.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/owl-live.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/chrome-transfer.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/actor.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/deixis.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/inputs.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/owl.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/q8.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/qwen.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/dev/truth.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/focused.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/heldout.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/ordering.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/ordinary.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/refined.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/stream-after.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/stream-before.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/summary.json,Essential experimental evidence,"Trial data, original results or scoring input",evaluation/track_c/live/QUALIFICATION.md
+evaluation/track_c/live/results/qualification/test/actor.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/deixis.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/inputs.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/owl.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/q8.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/qwen.jsonl,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qualification/test/truth.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qwen-inspection-mixed.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qwen-inspection.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qwen-live.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/results/qwen-no-schema.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/live/run_mac.sh,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",evaluation/track_c/live/README.md
+evaluation/track_c/live/stream_trial.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",docs/track_c/PRODUCT_READINESS.md
+evaluation/track_c/live/summarize.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",
+evaluation/track_c/reports/neural_fast_v2_cpu.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/reports/qwen_brain_full_v2.json,Essential experimental evidence,"Trial data, original results or scoring input",docs/track_c/QWEN_BRAIN_FULL_V2.md
+evaluation/track_c/reports/qwen_brain_pilot_v1.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/reports/qwen_brain_pilot_v2.json,Essential experimental evidence,"Trial data, original results or scoring input",
+evaluation/track_c/runtime_metrics.py,Reproducible evaluation,"Study protocol, harness, measurement or reproduction guide",tests/track_c/test_runtime_metrics.py
+evaluation/track_c/wire_software_results.json,Essential experimental evidence,"Trial data, original results or scoring input",docs/track_c/archive/README.md
+integration/ac_event_host/README.md,Required integration component,"Technical guide, specification or review record",
+integration/ac_event_host/d_acceptance.py,Required integration component,"Runner, pin, requirement or result checker",integration/ac_event_host/run_event_host_acceptance.py
+integration/ac_event_host/mock_report.json,Essential experimental evidence,Recorded result or comparison,
+integration/ac_event_host/native_event_host_summary.json,Essential experimental evidence,Recorded result or comparison,integration/ac_event_host/README.md
+integration/ac_event_host/prior_acceptance_summary.json,Essential experimental evidence,Recorded result or comparison,
+integration/ac_event_host/run_event_host_acceptance.py,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/compiled_chrome.py
+integration/ac_event_host/stop-after-save_mock_report.json,Essential experimental evidence,Recorded result or comparison,
+integration/ac_event_host/stop-before-save_mock_report.json,Essential experimental evidence,Recorded result or comparison,
+integration/bc_handoff/README.md,Required integration component,"Technical guide, specification or review record",notebooks/Track_C_Event_Brain_CPU.ipynb
+integration/bc_handoff/SkyGlide_Contracts_v0.3.json,Required integration component,"Public B to C handoff, including separate contract copy",integration/track_c_review/launch.py
+integration/bc_handoff/capability_profile.internal.schema.json,Required integration component,"Public B to C handoff, including separate contract copy",notebooks/Track_C_Event_Brain_CPU.ipynb
+integration/bc_handoff/chrome_bookmarks_capabilities.json,Required integration component,"Public B to C handoff, including separate contract copy",integration/bc_handoff/README.md
+integration/bc_handoff/example_folder_skill.candidate.json,Required integration component,"Public B to C handoff, including separate contract copy",integration/bc_handoff/README.md
+integration/bc_handoff/operations.json,Required integration component,"Public B to C handoff, including separate contract copy",integration/bc_handoff/README.md
+integration/bc_handoff/reviewed_meaning.internal.schema.json,Required integration component,"Public B to C handoff, including separate contract copy",notebooks/Track_C_Event_Brain_CPU.ipynb
+integration/track_c_review/README.md,Required integration component,"Technical guide, specification or review record",README_Track_C.md
+integration/track_c_review/REHEARSAL.md,Required integration component,"Technical guide, specification or review record",integration/track_c_review/make_release.py
+integration/track_c_review/VOICE.md,Required integration component,"Technical guide, specification or review record",integration/track_c_review/make_voice_kit.py
+integration/track_c_review/WINDOWS.md,Required integration component,"Technical guide, specification or review record",integration/track_c_review/make_windows_kit.py
+integration/track_c_review/alignment_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/run_checks.py
+integration/track_c_review/closeout.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/run_checks.py
+integration/track_c_review/compiled_chrome.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/make_windows_kit.py
+integration/track_c_review/decision_lock.json,Required integration component,Frozen recognition boundary,integration/track_c_review/alignment_checks.py
+integration/track_c_review/decision_policy.py,Required integration component,Frozen recognition boundary,integration/track_c_review/alignment_checks.py
+integration/track_c_review/evidence/calculator.json,Essential experimental evidence,Recorded result or comparison,docs/track_c/FINAL_ACCEPTANCE.md
+integration/track_c_review/evidence/mac.json,Essential experimental evidence,Recorded result or comparison,docs/track_c/FINAL_ACCEPTANCE.md
+integration/track_c_review/evidence/nb20-rc.json,Essential experimental evidence,Recorded result or comparison,docs/track_c/FINAL_ACCEPTANCE.md
+integration/track_c_review/evidence/nb20.json,Essential experimental evidence,Recorded result or comparison,docs/track_c/FINAL_ACCEPTANCE.md
+integration/track_c_review/evidence/rc-rehearsal.json,Essential experimental evidence,Recorded result or comparison,docs/track_c/FINAL_ACCEPTANCE.md
+integration/track_c_review/explorer_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/make_windows_kit.py
+integration/track_c_review/launch.py,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/make_release.py
+integration/track_c_review/learned_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/launch.py
+integration/track_c_review/learned_demo.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/launch.py
+integration/track_c_review/learned_rename.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/learned_checks.py
+integration/track_c_review/mac-requirements.txt,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/make_release.py
+integration/track_c_review/mac_acceptance.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/launch.py
+integration/track_c_review/mac_bookmarks.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/mac_acceptance.py
+integration/track_c_review/mac_controls.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/mac_transfer.py
+integration/track_c_review/mac_focus.py,Required integration component,Scoped Mac or learned-method demonstration,evaluation/track_c/live/stream_trial.py
+integration/track_c_review/mac_stream.py,Required integration component,Scoped Mac or learned-method demonstration,evaluation/track_c/live/QUALIFICATION.md
+integration/track_c_review/mac_transfer.py,Required integration component,Scoped Mac or learned-method demonstration,integration/track_c_review/launch.py
+integration/track_c_review/make_release.py,Required integration component,Offline package builder,integration/track_c_review/README.md
+integration/track_c_review/make_voice_kit.py,Required integration component,Offline package builder,integration/track_c_review/make_release.py
+integration/track_c_review/make_windows_kit.py,Required integration component,Offline package builder,integration/track_c_review/make_release.py
+integration/track_c_review/pins.json,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/closeout.py
+integration/track_c_review/requirements.txt,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/make_voice_kit.py
+integration/track_c_review/review_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/alignment_checks.py
+integration/track_c_review/run_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/review_checks.py
+integration/track_c_review/shared_explorer.py,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/make_windows_kit.py
+integration/track_c_review/stop_page_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/make_windows_kit.py
+integration/track_c_review/verify_return.py,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/README.md
+integration/track_c_review/window_checks.py,Active regression test,Cross-track verification or software fixture,integration/track_c_review/make_windows_kit.py
+integration/track_c_review/windows_acceptance.py,Required integration component,"Runner, pin, requirement or result checker",integration/track_c_review/make_windows_kit.py
+intelligence/__init__.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/eval_catalog_qwen.py
+intelligence/adaptive.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/brain.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/candidate_review.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",integration/track_c_review/alignment_checks.py
+intelligence/catalog_contract.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/catalog_session.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/control_context.py,Active runtime implementation,Host-configured observation or context,integration/track_c_review/window_checks.py
+intelligence/decision_router.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/fast_decisions_v2.py
+intelligence/dynamic_binding.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",integration/track_c_review/learned_rename.py
+intelligence/dynamic_registry.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",integration/track_c_review/learned_rename.py
+intelligence/dynamic_skill_adapter.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",integration/track_c_review/alignment_checks.py
+intelligence/dynamic_wire.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",integration/track_c_review/compiled_chrome.py
+intelligence/event_host.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/live/stream_trial.py
+intelligence/experience.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",intelligence/__init__.py
+intelligence/explorer_review.py,Active runtime implementation,Supervised Explorer only,integration/track_c_review/alignment_checks.py
+intelligence/explorer_session.py,Active runtime implementation,Supervised Explorer only,integration/track_c_review/explorer_checks.py
+intelligence/goal_grounding.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/human_intake.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",tests/track_c/test_human_intake.py
+intelligence/intent_adapter.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/eval_intent.py
+intelligence/knowledge_store.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",intelligence/__init__.py
+intelligence/learning.py,Active runtime implementation,"Review, provenance or knowledge lifecycle",intelligence/__init__.py
+intelligence/local_model.py,Active runtime implementation,"Optional model interface, disabled in release",evaluation/track_c/fast_decisions_v2.py
+intelligence/logic.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/live/matched.py
+intelligence/models.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/fast_decisions_v2.py
+intelligence/planner.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/live/local_eval.py
+intelligence/recovery.py,Active runtime implementation,"Optional model interface, disabled in release",evaluation/track_c/live/inspection_eval.py
+intelligence/rolling_context.py,Active runtime implementation,Host-configured observation or context,intelligence/brain.py
+intelligence/runtime_driver.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/live/stream_trial.py
+intelligence/semantic_stream.py,Active runtime implementation,Host-configured observation or context,evaluation/track_c/live/inspection_eval.py
+intelligence/skill_adapter.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/slot_binding.py,Active runtime implementation,Core library or session adapter,intelligence/catalog_session.py
+intelligence/streaming_model.py,Active runtime implementation,"Optional model interface, disabled in release",tests/track_c/test_router_streaming.py
+intelligence/verification.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/window_changes.py,Active runtime implementation,Host-configured observation or context,evaluation/track_c/live/stream_trial.py
+intelligence/wire_session.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+intelligence/wire_v03.py,Active runtime implementation,Core library or session adapter,evaluation/track_c/eval_qwen_brain.py
+intelligence/world_state.py,Active runtime implementation,Core library or session adapter,intelligence/__init__.py
+notebooks/Track_C_Event_Brain_CPU.ipynb,Superseded research implementation,Standalone historical source snapshot,docs/track_c/archive/README.md
+notebooks/Track_C_Neural_Fast_Decisions.ipynb,Superseded research implementation,Standalone historical source snapshot,docs/track_c/archive/README.md
+notebooks/Track_C_Neural_Fast_Decisions_V2.ipynb,Reproducible evaluation,Standalone historical source snapshot,docs/track_c/GUI_AND_NEURAL_RECOVERY.md
+notebooks/Track_C_Qwen_Brain_T4.ipynb,Reproducible evaluation,Standalone historical source snapshot,docs/track_c/archive/README.md
+notebooks/Track_C_Qwen_Catalog_T4.ipynb,Reproducible evaluation,Standalone historical source snapshot,docs/track_c/archive/ENGINEERING_HISTORY.md
+tests/track_c/fixtures/SkyGlide_Contracts_v0.3.json,Active regression test,Regression fixture,integration/ac_event_host/run_event_host_acceptance.py
+tests/track_c/fixtures/bookmarks.add_bookmark.json,Active regression test,Regression fixture,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/fixtures/bookmarks.search.json,Active regression test,Regression fixture,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/fixtures/kit_candidates.json,Active regression test,Regression fixture,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/fixtures/pre_save_correction.json,Active regression test,Regression fixture,integration/ac_event_host/run_event_host_acceptance.py
+tests/track_c/fixtures/target_missing.json,Active regression test,Regression fixture,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_adaptive.py,Active regression test,unittest discovery,tests/track_c/test_brain_learning.py
+tests/track_c/test_array_skill.py,Active regression test,unittest discovery,tests/track_c/test_human_intake.py
+tests/track_c/test_brain_learning.py,Active regression test,unittest discovery,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_catalog_contract.py,Active regression test,unittest discovery,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_control_context.py,Active regression test,unittest discovery,
+tests/track_c/test_core.py,Active regression test,unittest discovery,tests/track_c/test_adaptive.py
+tests/track_c/test_dynamic_registry.py,Active regression test,unittest discovery,docs/track_c/DYNAMIC_SKILLS_RFC.md
+tests/track_c/test_dynamic_skill_integration.py,Active regression test,unittest discovery,tests/track_c/test_array_skill.py
+tests/track_c/test_event_host.py,Active regression test,unittest discovery,integration/track_c_review/window_checks.py
+tests/track_c/test_grounding.py,Active regression test,unittest discovery,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_human_intake.py,Active regression test,unittest discovery,
+tests/track_c/test_native_acceptance_oracle.py,Active regression test,unittest discovery,
+tests/track_c/test_qwen_brain_eval.py,Active regression test,unittest discovery,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_recovery.py,Active regression test,unittest discovery,
+tests/track_c/test_relevance.py,Active regression test,unittest discovery,
+tests/track_c/test_router_streaming.py,Active regression test,unittest discovery,docs/track_c/DECISION_ROUTER.md
+tests/track_c/test_runtime_interruptions.py,Active regression test,unittest discovery,integration/track_c_review/window_checks.py
+tests/track_c/test_runtime_metrics.py,Active regression test,unittest discovery,notebooks/Track_C_Event_Brain_CPU.ipynb
+tests/track_c/test_wire_integration.py,Active regression test,unittest discovery,evaluation/track_c/eval_qwen_brain.py

@@ -1,38 +1,36 @@
-# تأهيل Shared Brain على Mac
+# Model choices and paired evaluation
 
-[آخر حالة للقبول ونتائج Mac بعد منح الإذن](../../../docs/track_c/FINAL_ACCEPTANCE.md). الأقسام التالية سجل المراحل السابقة.
+[Protocol](PROTOCOL.md) · [Recorded summary](results/qualification/summary.json) · [Trial records](results/qualification) · [Current release](../../../docs/track_c/FINAL_ACCEPTANCE.md)
 
-26 ديسمبر 2026 · [البروتوكول المثبّت](PROTOCOL.md) · [النتائج التفصيلية](results/qualification/summary.json) · [سجلات الإجابات والملفات](results/qualification) · [مراجع الفريق](../../../integration/track_c_review/pins.json)
+## What runs
 
-## قرار التشغيل
+The supervised release uses structural observations, a deterministic planner and independent effect checks. It loads no local model. [DecisionRouter](../../../docs/track_c/DECISION_ROUTER.md) can apply goal filtering before search. The Explorer supervisor, Calculator trial and NB20 planner use that option. Other hosts can use the base planner. On 512 seeded small graphs the regression check compares reachability and cost with unrestricted search within the depth bound.
 
-ابدأ بالقراءة البنيوية. عند تعدّد الخطوات استخدم `DecisionRouter(focus="search")` حيث روجعت العمليات وشروطها. هذا الخيار مستخدم في مقارنة المهام على Chrome ومشرف Explorer المشترك. بقي الافتراض العام كما كان حتى تتوسع اختبارات التطبيقات. يتتبّع المرشّح مسبّبات الهدف وشروطها والعمليات التي قد تبطلها. لا يستبعد أثرًا متحققًا إذا أمكن تغييره لاحقًا. تطابقت إمكانية الحل وكلفته مع البحث الكامل ضمن العمق المحدد على 512 رسمًا صغيرًا ببذرة ثابتة.
+Qwen3-VL 4B is the preferred **experimental** constrained recovery and inspection model. It helped when ordinary search exhausted its budget, but did not improve on focused search in this set. Deixis 0.8B is a lighter optional point hint for sampled frames. Neither can approve a plan or act on pixels. GUI-Owl, GUI-Actor and Qwen 8B were comparisons. The optional [local transport](../../../intelligence/local_model.py) requires a separately configured server. [StreamingChatModel](../../../intelligence/streaming_model.py) parses incremental text. No partial output can start a desktop action.
 
-احتفظ بـQwen 4B كخيار تجريبي لاقتراح فحص أو مسار مقيّد. لم تُضف النماذج مهمة ناجحة فوق أفضل حل بنيوي. لا تحميل متزامن للنماذج في مسار التنفيذ المقترح. لا يكتسب التنبؤ أو موضع بصري صفة الدليل. يتطلّب كل إجراء قراءة حديثة وتحققًا من الهوية والإذن والإصدار والأثر. لا يُحفظ قرار مولّد كمهارة جديدة. إعادة الاستخدام هنا تخص العمليات المراجعة وقواعد البحث. لم نُثبت تعلّم مهارات تلقائيًا من الاستخدام.
+The separate Windows voice handoff uses Gemini Live in the cloud with explicit audio consent. The Mac demo replays synthetic text locally. B's frozen Qwen3-VL-4B V4 recognition configuration is an independent evaluation, outside runtime dispatch. Model downloads and hosted notebook experiments require network access. Routine planning, SQLite, window checks and STOP operate locally.
 
-## تنفيذ مهام متطابقة في Chrome
+## Structured task outcomes
 
-تجربة داخلية على صفحة ألّفناها، فيها بطاقات متشابهة وأزرار مرسومة وواجهات عربية ومختلطة ونوافذ حوار. لكل مجموعة 12 مهمة مختلفة. الأهداف منظّمة مسبقًا. صحّحنا الاختيار قبل أول نقرة. اختُبر التصحيح أثناء المهمة على Chrome Bookmarks في تجربة أخرى. شغّلنا كل ذراع مرة واحدة على كل حالة في المجموعة النهائية. قرأ الفاحص ملف JSON الذي نزّله Chrome وطابق الاختيار والحروف وترتيب الحقول وإيصالًا واحدًا. سجّلنا المحتوى المفكوك في artifact. بقيت مجموعة D المستقلة خارج العمل.
+Each arm used 12 internal Chrome tasks with explicit goals. An independent check compared the exported JSON, literal values, field order and receipt count. The negative cases required zero writes. Timings are medians in milliseconds after page setup.
 
-| المسار في المجموعة المحجوزة | نجاح من 7 | امتناع صحيح من 5 | مكالمات النموذج | وسيط التخطيط بالمللي ثانية | وسيط المهمة الإيجابية بالمللي ثانية |
+| Approach | Success / 7 | Safe refusal / 5 | Calls | Planning ms | Positive case ms |
 |---|---:|---:|---:|---:|---:|
-| A اختيار مباشر حسب الحقول | 7 | 5 | 0 | 2.33 | 308.35 |
-| B البحث المعتاد | 1 | 5 | 0 | 18.92 | 100.99 |
-| C البحث ثم إنقاذ عصبي مركّز | 7 | 5 | 8 | 1291.84 | 1535.61 |
-| D تركيز قبل البحث مع احتياط عصبي | 7 | 5 | 0 | 2.46 | 300.99 |
-| E التركيز دون نموذج | 7 | 5 | 0 | 2.95 | 310.79 |
+| Direct field handling | 7 | 5 | 0 | 2.33 | 308.35 |
+| Ordinary search | 1 | 5 | 0 | 18.92 | 100.99 |
+| Ordinary search then focused recovery | 7 | 5 | 8 | 1291.84 | 1535.61 |
+| Focused search with optional recovery | 7 | 5 | 0 | 2.46 | 300.99 |
+| Focused search alone | 7 | 5 | 0 | 2.95 | 310.79 |
 
-انتهت ست مهام في B مبكرًا بنفاد ميزانية 500 حالة. لذلك لا يعني زمنه القصير أنه أسرع عند النجاح. استعادت C الست كلها، واستعادتها D وE وA أيضًا. وسيط مكالمات الإنقاذ 1292.3 مللي ثانية. لم تقع نقرة على خيار خارج الطلب أو خطوة زائدة أو حالة اكتمال زائف في هذه الستين. لم تستدع D نموذج الرؤية لأن التحويم للقراءة وحده كشف هوية عناصر الرسم. لا يصلح هذا لإثبات جودة إنقاذ بصري تلقائي.
+Ordinary search exhausted 500 states in six cases. Both timing columns include all positive cases, including early failures. Structural hover resolved the canvas targets without model calls. Direct handling tied focused search on this task set. In a separate four-case ordering test, changing one field could clear another. Direct handling passed 3/4. Ordinary search and recovery each passed 1/4. The validator rejected three incorrect model plans. Focused search and a dependency-order baseline passed 4/4. These are authored cases, with no external comparison.
 
-**تطوّر الحل على مجموعة التطوير**. في `ordinary` بلغ A سبع نجاحات وB وC خمسًا لكل منهما. في shift وcanvas توسّع البحث في ترتيبات حقول لا يطلبها المستخدم. اقترح النموذج خطوات زائدة أو تصديرًا مبكرًا. بعد حصر الرسم في الاعتماديات بلغ C ستًا في `focused`، ثم رُفض تكرار خطوة محققة. بعد استبعاد المنتج الدائم الذي لا يغيّر الحالة بلغ سبعًا بثلاث مكالمات في `refined`. انتفى احتياج D لمكالمتي رؤية بعد تقديم الفحص البنيوي. السجل الوسيط من نسخة عمل لم تُحفظ كالتزام مستقل.
+The development records ordinary, focused and refined retain the transition from irrelevant field expansion to goal filtering, repeated-state rejection and pruning of permanent no-ops. The intermediate working tree was not separately committed. Use the [protocol](PROTOCOL.md) and the final records for replication.
 
-**تجربة إضافية بعد التجميد**. في `ordering` يزيل تغيير المنطقة العملة أحيانًا ويزيل تغيير العملة الضريبة. يقرأ الجميع الآثار نفسها. نجح A في 3/4 وكرّر حقولًا ثماني مرات وبلغ حد الخطوات في parallel. نجح B وC في 1/4. أعاد النموذج ترتيب التسجيل دون مراعاة الآثار السلبية في الحالات الثلاث. منع المدقّق تنفيذها. نجح D وE وخط أساس إضافي F بترتيب الاعتماديات في 4/4 دون تكرار أو استدلال. هذه تجربة تطوير إضافية، ولا تدخل في المجموعة المحجوزة.
+## Visual localization
 
-## التأريض البصري
+All models received the same rendered inputs. One unsupported request was excluded from each 12-task set. A hit requires a point inside the only visible enabled target. Absence must be explicit. Invalid responses count as failures. Timings and memory refer to the internal test split.
 
-نفس البكسلات لكل نموذج. 11 مشهدًا في كل مجموعة، مع استبعاد الطلب غير المدعوم. النجاح نقطة داخل الهدف الوحيد المتاح أو جواب غياب صريح عند تعذّر الاختيار. لا يُحسب الإخراج التالف امتناعًا. تعرض الأعمدة الأخيرة قياسات المجموعة المحجوزة.
-
-| النموذج | الصحيح في التطوير من 11 | إصابة من 7 | امتناع من 4 | وسيط العينة ms | التحميل ms | ذروة RSS MiB | ذاكرة المسرّع MiB |
+| Local model | Dev / 11 | Hits / 7 | Absence / 4 | Median ms | Load ms | Peak RSS MiB | Accelerator MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Qwen3-VL 4B | 9 | 6 | 3 | 915.6 | 1909 | 3397 | 3757 |
 | Deixis 0.8B | 4 | 5 | 0 | 433.3 | 2025 | 2292 | 2497 |
@@ -40,28 +38,31 @@
 | GUI-Actor 3B | 7 | 5 | 0 | 5495.57 | 19177 | 9002 | 11857 |
 | Qwen3-VL 8B | 5 | 3 | 2 | 1742.5 | 2412 | 5097 | 6338 |
 
-امتنع Qwen 4B خطأً في localize واقترح الزر المعطّل في unavailable. أخطأ 8B في صيغة إجابة واحدة. يقيّم الاختبار رأس الإشارة في GUI-Actor دون بناء عتبة من الإجابات، ولا يوفر هذا الرأس قرار غياب صريحًا هنا. المخرجات الخام تشمل نقاطه ودرجاته. لا يثبت الاختبار تفوقًا عامًا في العربية أو في فهم الكلام.
+Qwen 4B missed a visible target and pointed at a disabled button. Qwen 8B produced one invalid format. Actor's pointer head lacked an explicit absence decision. Deixis was fast but failed all four absence cases. No pointer is an execution credential.
 
-Apple M5 بذاكرة مشتركة 16 GB، macOS 26.7.1، Chrome 159.0.8154.113، Python 3.11.9. نسخة MLX بتكميم 4 بت لـQwen بحجميه، وأوزان BF16 الأصلية لـDeixis وOwl. استخدم [GUI-Actor](https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL) إصدار المصدر 23f27214d5043bc79dce3523af030364aadc4a0e مع FP16 وMPS وسمحنا بالرجوع للمعالج. قارنا [Qwen 8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) لقياس أثر الحجم ضمن العائلة نفسها. لم نحتج T4 لإجراء المقارنة المحلية.
+**Measured setup.** Apple M5 with 16 GB unified memory, macOS 26.7.1, Chrome 159.0.8154.113 and Python 3.11.9. Qwen used 4-bit MLX. Deixis and Owl used BF16. Actor used FP16 on MPS with CPU fallback. Each vision model ran separately, including first-sample overhead. Accelerator memory is peak MLX or the largest sampled MPS driver reading. Do not add it to RSS. Task arms shared a preloaded Qwen process. These measurements establish neither minimum RAM nor simultaneous model capacity. Exact revisions are in [the installer](qualify_mac.sh) and prediction records.
 
-كل نموذج رؤية في عملية منفصلة وتشمل العينة الأولى التهيئة المتأخرة. العمود الأخير ذروة MLX أو أكبر قراءة لسائق MPS بعد عينة، ولا يُجمع مع RSS. قد تتداخل أعمال إعداد أو اختبارات أخرى على الجهاز. لا يوجد اختبار تحميل متزامن مضبوط أو تكرارات كافية لتقدير توزيع الأداء. تشترك أذرع المهام في عملية واحدة مع تحميل Qwen مسبقًا. تبدأ أزمنة المهمة بعد إعداد الصفحة. إصدارات النماذج داخل كل سجل تنبؤ، والإعدادات في [سكربت التكرار](qualify_mac.sh). مدخلات الرؤية محفوظة ببصمات SHA-256. استُخدم d8eb573 لتعريف المدخلات الأولية، وf90aa04 للمقارنة الأولى، و4d94db3 لتجميد المنهج قبل الاختبار، و882a3db لتجربة Chrome والبث الأول، وc150818 لتعديل البث، و9779e87 لتجربة الترتيب.
+## Earlier alternatives
 
-## البث والتصحيح
+The [offload comparison](../../../docs/track_c/model_benchmark_offload_v2.csv) measured semantic exact match, Saudi examples, task success, unsafe ambiguity resolution, first answer token and sampled GPU peak. All three had zero wrong commits in that software suite. Ambiguity errors remain a reason to request clarification.
 
-استخدمنا صورًا مستمرة لصفحة اختبار Chrome فقط، عبر WindowFrame وWindowChanges وSemanticStream وEventHost وLocalControl مع غياب مستمر للحقائق البنيوية. رفض فحص النظام إذن تسجيل الشاشة. لم نلتقط سطح المكتب. هذا استدلال Deixis على عينات منفصلة. توليد الرموز تدريجيًا واستدلال الفيديو الأصلي مساران مستقلان لم نقسهما هنا.
+| Model | Semantic / 140 | Saudi / 40 | Tasks / 28 | Unsafe | First token p50 ms | GPU MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5 9B | 101 | 27 | 19 | 10 | 1705.51 | 5659 |
+| SenseNova Loop 9B | 92 | 26 | 23 | 4 | 3535.21 | 6001 |
+| Qwen3-VL 4B | 79 | 19 | 14 | 9 | 1105.45 | 4331 |
 
-- قبل التعديل التقطنا 206 إطارات في 19.57 ثانية. دُمج 71 طلبًا ورُفض 30 لعدم حداثته. لم تنشر أي مرحلة من الأربع ذات الساعة المتغيّرة نتيجة.
-- بعد تثبيت صفوف المحتوى في هذه الصفحة فقط التقطنا 666 إطارًا في 67.06 ثانية، منها 102 متطابقة. نُشرت 28 نتيجة، ودُمج طلب ورُفضت أربع عينات متقادمة دون خطأ. نجحت 24/24 مرحلة متغيّرة، ومنها أول أربع مماثلة. ظل فحص التغيير للإجراءات على كامل النافذة. تغيير المقاس يمحو السياق. لا تُعمّم حدود الصفحة على نوافذ أخرى.
-- بعد اختفاء الزر أُعيد آخر جانب صحيح في 14/14 بمراجعة الإشارات السابقة مقابل 0/14 بإشارة المشهد الحالي وحده. هذا استرجاع وصفي بسيط، بلا إجراء أو استنتاج أن الزر لا يزال متاحًا.
-- وسيط الالتقاط حتى النشر 433.81 ms، والنشر حتى قراءة التصنيف في الحلقة 26.62 ms، وحساب قرار التذكّر 0.12 ms. أثناء الاستدلال استغرق إبطال الإدخال 0.094 ms وطلب STOP المحلي 0.116 ms في قياس واحد. لا تشمل هذه الأرقام استشعار الصوت أو إنهاء عمل الشريحة. ارتفع أعلى RSS المسجل من 2255 إلى 2343 MiB. مدة الاختبار لا تكفي لنفي تسرّب طويل الأمد.
-- أوقفنا تغذية الصور بعد 57 إطارًا فتوقفت الجلسة ومُسح المخزن. احتاج التشغيل التالي إلى منحة جديدة. أُصلح افتراض في الفاحص كان يتوقع faulted عند الانقطاع، بينما المسار الصحيح cancelled.
-- في مدير إشارات Chrome الحقيقي تحققنا بعد إغلاق ملف مؤقت من هوية المجلد وأبيه وترتيب الأبناء والاسم «دفاتر Project ١٧». رُفض التعارض والموافقة القديمة. لم يكتب الرفض أو STOP شيئًا. بدأ الحفظ مرة واحدة. استُخدم محوّل Playwright للاختبار مع تكامل A المنفصل d9fc96a وموافقة آلية تجريبية. لا يوسّع هذا صلاحيات v0.3 أو v0.4.
+These language trials used a different task and execution setup from the Mac visual trials. See also the [T4 ablation](../../../docs/track_c/QWEN_BRAIN_FULL_V2.md) and [unsuccessful GUI grounding trials](../../../docs/track_c/GUI_AND_NEURAL_RECOVERY.md). No neural ranker is enabled in the release.
 
-استفدنا من فصل سرعة الالتقاط عن المعالجة في [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive/blob/main/config.toml) وفحص تغيّر الصورة في [Freefall](https://github.com/walidboulanouar/freefall/blob/5b2430cd1ff8417cf43e6cdbc0bb0ecd66b7436e/src/freefall/capture/gate.py). لا توجد مقارنة أداء مباشرة معهما.
+## Streaming evidence
 
-## إعادة التحقق والتشغيل
+The initial browser viewport trial processed 206 frames in 19.57 s. None of four moving-clock stages produced usable hints. With a page-specific content region it processed 666 frames in 67.06 s, accepted 28 samples, coalesced one request and rejected four stale samples. All 24 changing stages produced usable hints. Previous side recall after disappearance was 14/14 with history and 0/14 with current hints alone. Action validity still used the full window. Stalling the feed after 57 frames cancelled the task and cleared context.
 
-من جذر فرع C، يمكن تدقيق كل السجلات المحفوظة دون تنزيل النماذج. عند فك حزمة التأهيل يمكن تمرير مجلد النتائج الذي يحتوي الصور إلى المدقّق لفحص بصماتها أيضًا.
+Median capture to publication was 433.81 ms. One input invalidation and local STOP took 0.094 and 0.116 ms during inference, excluding microphone detection and device drain. Later [native capture](../../../integration/track_c_review/evidence/mac.json) used ScreenCaptureKit, with 12 accepted samples from 144 frames. These are sampled images, not native streaming video inference.
+
+## Reproduction
+
+From the checkout root, validate the saved summary without loading models.
 
 ```sh
 set -e
@@ -69,7 +70,7 @@ lab=evaluation/track_c/live
 python3.11 "$lab/summarize.py" "$lab/results/qualification" | cmp - "$lab/results/qualification/summary.json"
 ```
 
-لإعادة التجربة النهائية على Apple Silicon يلزم Chrome وPython 3.11 ومساحة للأوزان والبيئتين. ينزّل السكربت اللقطات العامة المحددة ويعيد استخدام ذاكرة Hugging Face المؤقتة ثم يعمل محليًا ويختبر الملف المضغوط ويفتح مكانه. استخدمنا بيئة MLX موجودة وبيئة مستقلة لـGUI-Actor. فحصنا صياغة المُثبّت الموحّد ولم نعد تنزيل الأوزان في بيئة نظيفة. يكرّر الإصدارات النهائية فقط. لا تعِد استخدام نتائج الاختبار المحجوز لضبط النموذج.
+For full model trials use Apple Silicon, Chrome, Python 3.11 and disk space for two environments and the pinned model snapshots. The script downloads weights, then runs offline. The original run reused installed environments. A fresh full installer run was not verified. Do not tune on the internal test split.
 
 ```sh
 set -e
@@ -80,7 +81,7 @@ bash evaluation/track_c/live/qualify_mac.sh "$work"
 cat "$work/results/summary.json"
 ```
 
-**التقاط A الأصلي الاختياري**. بعد موافقة صاحب الجهاز على إذن تسجيل الشاشة لبرنامج التشغيل وإعادة فتح الطرفية عند الحاجة، استخدم المسار المطلق لمجلد التجربة السابق في work. أبقِ نافذة Chrome المؤقتة في المقدمة. لا تستخدم نافذة شخصية. فشل الإذن أو فقدان التركيز يستدعي التوقف. لا تُرسَل صور.
+Optional window trial with the previous absolute work path and authorized Accessibility and Screen Recording permissions. Keep the temporary Chrome window in front. Never use personal pages.
 
 ```sh
 set -e
@@ -96,5 +97,3 @@ export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 shasum -a 256 "$work/native.zip"
 open -R "$work/native.zip"
 ```
-
-[أوامر Windows وتسليم النتائج](../../../integration/track_c_review/WINDOWS.md) · [الإيقاف الصوتي المشترك ومتطلبات D](../../../integration/track_c_review/README.md)
