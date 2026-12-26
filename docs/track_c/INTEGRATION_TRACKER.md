@@ -2,9 +2,11 @@
 
 ## Continued engineering · 26 December 2026
 
-Same [pinned dependencies](../../integration/track_c_review/pins.json) checked again before controller work. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.
+Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.
 
-## 26 December 2026 · Track C integration review
+The [updated pins](../../integration/track_c_review/pins.json) include A `423e6b9` (ExplorerRuntimePort, identity, geometry and wire approvals) and B `956f567` (NB14/15 and reconstructed V3 memory). Checked A with the real D draft, 74 passed and one Windows-only skip. All five recovered candidate rows remain inert. Verified the four exact ZIPs and payloads, SQLite integrity, row hashes and timing metadata. Only whole-valued frame times changed JSON number representation in recovery. D remains gated at `a6d79a3`.
+
+## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**
 C base `2df9cb5` includes the linked `6c54f2c` plus later EventHost work. The [pin file](../../integration/track_c_review/pins.json) records all branch and PR heads plus archive and JSON digests. Repeated fetches through final verification showed no head changes. PRs [#1](https://github.com/SkyGlide-Team/SkyGlide/pull/1), [#2](https://github.com/SkyGlide-Team/SkyGlide/pull/2), [#3](https://github.com/SkyGlide-Team/SkyGlide/pull/3) and [#5](https://github.com/SkyGlide-Team/SkyGlide/pull/5) were open. #4 was merged documentation.

@@ -26,11 +26,11 @@ def snapshot(ref, root, *paths):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--packages", required=True, type=Path)
+    parser.add_argument("--packages", type=Path, help="Optional additional check of supplied ZIPs")
     parser.add_argument("--loopback", action="store_true",
                         help="Also run D's HTTP control check on 127.0.0.1")
     args = parser.parse_args()
-    for name in PINS["packages"]:
+    for name in PINS["packages"] if args.packages else ():
         if not (args.packages / name).is_file():
             parser.error(f"Missing pinned input {name}")
     with tempfile.TemporaryDirectory() as workspace:
@@ -39,9 +39,14 @@ def main():
         snapshot("review/3", a, "skyglide", "docs", "tests", "vendor/localdive")
         snapshot("review/5", d, "integration/contracts/v04_draft")
         snapshot("review/2", interaction, "track_d", "tests/track_d")
+        snapshot("skyglide/track-b-research-v06", root / "b",
+                 *("research/" + name for name in (*PINS["packages"], *PINS["research"])))
+        research = root / "b/research"
         draft = d / "integration/contracts/v04_draft"
         env = dict(os.environ, SKYGLIDE_A_ROOT=str(a), SKYGLIDE_C_ROOT=str(C),
-                   SKYGLIDE_PACKAGES=str(args.packages.resolve()), PYTHONDONTWRITEBYTECODE="1",
+                   SKYGLIDE_PACKAGES=str((args.packages or research).resolve()),
+                   SKYGLIDE_RESEARCH=str(research), SKYGLIDE_D_DRAFT_DIR=str(draft),
+                   SKYGLIDE_C_BASE=str(C / "integration/bc_handoff/SkyGlide_Contracts_v0.3.json"), PYTHONDONTWRITEBYTECODE="1",
                    PYTHONUTF8="1", PYTHONOPTIMIZE="0")
 
         def run(label, *command, cwd=C, paths=()):

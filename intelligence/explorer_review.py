@@ -58,6 +58,8 @@ class ExplorerProfile:
             if (op != d["op"] or a["target"] != cap.target or cap.target != d["control_id"]
                     or a["role"] != cap.role or cap.role != draft["x-control-roles"][cap.target]
                     or a["expected_effect"] != cap.effect or a["requires_approval"] is not cap.approval
+                    or a.get("wire_expected_effect", cap.effect) != d["expected_effect"]
+                    or a.get("wire_requires_approval", cap.approval) is not (op in _APPROVALS)
                     or a.get("optional", False) is not optional
                     or a.get("first_filesystem_mutation", False) is not (op == "choose_new_folder")):
                 raise ValueError("incompatible Explorer operation")

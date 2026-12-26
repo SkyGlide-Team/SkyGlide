@@ -2,6 +2,8 @@
 from dataclasses import replace
 from copy import deepcopy
 import json
+from hashlib import sha256
+import sqlite3
 import os
 from pathlib import Path
 import tempfile
@@ -58,6 +60,56 @@ class Compatibility(unittest.TestCase):
         cls.validator = cls.fixture.v
         cls.draft = cls.validator.draft
         cls.folder, cls.search = cls.profiles[CREATE], cls.profiles[FIND]
+
+    def test_recovered_memory_is_inert_and_matches_the_five_sources(self):
+        research = Path(os.environ["SKYGLIDE_RESEARCH"])
+        for name, digest in PINS["research"].items():
+            self.assertEqual(sha256((research / name).read_bytes()).hexdigest(), digest)
+        for name, pin in PINS["packages"].items():
+            self.assertEqual(sha256((research / name).read_bytes()).hexdigest(), pin["sha256"])
+        with ZipFile(research / "SkyGlide_TrackB_NB15_Recovered_Memory.zip") as archive:
+            manifest = json.loads(archive.read("recovery_manifest.json"))
+            for name, digest in manifest["files"].items():
+                self.assertEqual(sha256(archive.read(name)).hexdigest(), digest)
+            records = json.loads(archive.read("nb14_8_canonical_skill_registry_recovered.json"))
+            db = sqlite3.connect(":memory:")
+            self.addCleanup(db.close)
+            db.deserialize(archive.read("skyglide_skill_memory_v3_recovered.sqlite"))
+        db.execute("PRAGMA query_only=ON")
+        self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+        stored = {}
+        for skill, raw, digest in db.execute("SELECT skill_id,payload,sha256 FROM canonical_skill_candidates"):
+            self.assertEqual(sha256(raw.encode()).hexdigest(), digest)
+            stored[skill] = json.loads(raw)
+        self.assertEqual(stored, {r["skill_id"]: r for r in records})
+        self.assertEqual(set(stored), set(self.profiles) | {"bookmarks.create_folder"})
+        for row in records:
+            self.assertIs(row["execution_allowed"], False)
+            self.assertIs(row["evidence"]["human_demonstration"], False)
+            self.assertEqual(row["review_status"], "pending_team_approval")
+        for pin in PINS["packages"].values():
+            for skill, identity in pin["candidates"].items():
+                self.assertEqual(canonical_digest(stored[skill]["payload"]), identity["payload_digest"])
+                # JS recovery serialized whole-valued timing floats as integers.
+                # Restore only those two fields on a copy, never change the source pin.
+                evidence = deepcopy(stored[skill]["evidence"])
+                for frame in evidence["recording_evidence"]["linked_frames"]:
+                    for key in ("captured_elapsed_ms", "video_timestamp_sec"):
+                        self.assertIn(type(frame[key]), (int, float))
+                        frame[key] = float(frame[key])
+                self.assertEqual(canonical_digest(evidence), identity["evidence_digest"])
+        folder = stored["bookmarks.create_folder"]
+        proof = folder["evidence"]
+        frames = json.loads((EVIDENCE / (proof["demonstration_id"] + ".frames.json")).read_bytes())["frames"]
+        for link in proof["linked_frames"]:
+            self.assertEqual(frames[link["frame_index"]], link)
+        with ZipFile(research / "SkyGlide_TrackB_Contract_v03_Handoff.zip") as handoff:
+            candidate = json.loads(handoff.read("skills.json"))
+        self.validator.validate(candidate)
+        self.assertEqual(candidate["review_status"], "candidate")
+        self.assertEqual(candidate["skill_id"], folder["skill_id"])
+        with self.assertRaises(ValueError):
+            SkillProfile(WireContract(CONTRACT), candidate, scope_id="chrome.english.bookmarks_bar")
 
     def test_packages(self):
         seen = set()

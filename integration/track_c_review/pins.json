@@ -2,14 +2,14 @@
   "refs": {
     "review/1": "63d5b00e3789c4293f584daf89136955592d8b61",
     "review/2": "89369573b48cd787fe67da4ebd055116e35cfe1b",
-    "review/3": "1cf9c82c55d9c4f74f75da3315070c94c0acd4b5",
+    "review/3": "423e6b9212e3a252ebce201c3e5e9fe39916454b",
     "review/4": "6605bfa63b860319315dc85cf7e66152c495d119",
     "review/5": "a6d79a32b7393329d0a095c252896c8fbf0c37cd",
     "skyglide/docs/team-architecture-guide": "6605bfa63b860319315dc85cf7e66152c495d119",
     "skyglide/main": "ce0a075aa24b8cd5c30479bb37270faade441644",
-    "skyglide/track-a/localdive-integration": "1cf9c82c55d9c4f74f75da3315070c94c0acd4b5",
+    "skyglide/track-a/localdive-integration": "423e6b9212e3a252ebce201c3e5e9fe39916454b",
     "skyglide/track-b-integration-v04": "63d5b00e3789c4293f584daf89136955592d8b61",
-    "skyglide/track-b-research-v06": "5fa514b3d32c8d318861d51e778fb5c2cd55399a",
+    "skyglide/track-b-research-v06": "956f5670e33230f3a9cadd8be00af84a07603ab7",
     "skyglide/track-c/ac-acceptance-handoff": "048f4346c008103b9148ff9c4a74206194e40f54",
     "skyglide/track-c/event-driven-brain": "2df9cb5fd30b2bb7c0ee37b8feaf3b3de6ba89bd",
     "skyglide/track-c/intelligence": "6c54f2c4320e87862792821fa24d9ede55d41e8a",
@@ -52,5 +52,10 @@
         }
       }
     }
+  },
+  "research": {
+    "SkyGlide-Five-Recording-Evidence.zip": "a017e6736e3dc6b2c7f255e0f561d8cd22c734b8cb7316f8eb74901362d81e59",
+    "SkyGlide_TrackB_Contract_v03_Handoff.zip": "ef67938df111ebcbe486403e3f6289f8f74daa166a94f49d7bc765334d67df80",
+    "SkyGlide_TrackB_NB15_Recovered_Memory.zip": "4e64e70706b3a4dfe326c12c3403c5fc222b6e0cdb50d1784a6a0b8411b9a2ab"
   }
 }
