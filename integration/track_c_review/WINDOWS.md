@@ -7,7 +7,7 @@ Run the blocks in one PowerShell session. Stop on errors. Check the supplied ZIP
 ```powershell
 $ErrorActionPreference = "Stop"
 $kit = "$HOME\Downloads\SkyGlide-Windows.zip"
-Get-FileHash $kit -Algorithm SHA256
+if ((Get-FileHash $kit -Algorithm SHA256).Hash -ne "1d50350eff37fbcb34625a52c32bfc3a20f307b41e7d0ad3f6eeff45a04917aa") {throw "Wrong ZIP"}
 $work = Join-Path $env:TEMP ("SkyGlide-" + [guid]::NewGuid().ToString("N"))
 Expand-Archive -LiteralPath $kit -DestinationPath $work
 Set-Location $work
@@ -58,6 +58,6 @@ if ($code -or !$r.passed -or !$r.native_requested) { throw "Incomplete. Inspect 
 
 The runner verifies every source hash from manifest.json, records all four commit IDs and automatically writes the results ZIP even on a failed stage. A passed software report uses synthetic frames and A's software UI. Only explorer_native is joint native Explorer evidence. D's bookmark-specific verified_before_stop flag is never used as Explorer proof.
 
-## إعادة القبول المشترك
+## Joint result review
 
-شغّل الحزمة الجديدة كاملة في جلسة واحدة. لا تدمج نتائج تشغيلات منفصلة. ثبتت A إصلاح انتظار النبضة الخاملة، وتتحقق C من حالة المضيف بعد كل قراءة UIA قد تنتظر. لا تنقل التركيز إلى الطرفية بعد فتح نافذة الحالة حتى طلب الحالة التالية. فقدان المقدمة يوقف الاختبار، ولا يبرر تجاوز شرط التركيز. افحص داخل acceptance.json قيم port_starts لكل حالة ونسخة النية. المتوقع عدم بدء تأكيد الاسم القديم أو Enter في البحث، وبقاء التطابقين دون اختيار في ambiguous. عند الفشل أرسل الملف كما هو مع مرحلة الفشل فقط.
+Use the official a7a6ce6 kit for a single uninterrupted run. A refreshes the idle stream. C checks the host after potentially blocking UIA reads. Foreground loss must stop the test. In acceptance.json inspect port_starts and the intent revision for each case. No obsolete name confirmation or search Enter may start. Two matches must remain unselected. Return the original report and the failed stage if any. Do not pool separate runs.

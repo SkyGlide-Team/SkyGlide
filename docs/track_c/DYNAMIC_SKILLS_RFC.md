@@ -3,7 +3,7 @@
 **Status:** proposed for A/B/C/D review • 2026-12-23  
 **Scope:** allow learning and safely executing a skill that was not pre-enumerated when the product was built. Preserve v0.3 compatibility while the team completes integration. No canonical contract, other branch, permission policy or live-execution setting has been changed.
 
-## Why now
+## Motivation
 
 The received B Integration Kit v0.4 contains team schema v0.3. In `definitions.Skill`, the `skill_id` enum is limited to four IDs and each ID has a constant sequence in `allOf`. `x-operation-plans` is fixed; `skyglide_contracts.py:from_notebook` selects `PLANS[sid]`. D's catalog has 20 static intents, three browser fixture adapters, `live_execution:false`. C's `WireSession` pins one supported browser skill. These are useful controlled integration boundaries, not proof of learning an unknown task from video.
 
@@ -57,7 +57,7 @@ The full skill must include enough reviewed operators for the goal; this deliber
 - Separate plan revision from intent revision; trace uses stable operation/attempt identity rather than assuming fixed step_index equals number completed. Do not alter existing v0.3 traces to make them pass by misreporting replan.
 - Maintain v0.3 path for controlled initial integration. Team must decide the future schema version and migration mechanism before adopting new public messages; scope, review and runtime authorities remain mandatory.
 
-## Questions that need an answer NOW (not after all tracks finish)
+## Open contract decisions
 
 1. **B:** Can extraction produce candidate goal/operators/conditions using evidence from a previously unseen demonstration rather than only select a known plan? Share actual example + function signature.
 2. **A:** What actual primitive actions, semantic targets and observed predicates are available on the first macOS/Windows runtime? How do we confirm independently a real artifact, not simply a returned success flag?

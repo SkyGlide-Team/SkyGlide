@@ -1,13 +1,11 @@
-# قبول D الصوتي على Windows
+# Windows audio-only voice acceptance
 
-الحزمة مستقلة. تستخدم D عند 54361e6 مع إضافة ملفات الصوت المحلية المراجعة من D، وA عند 24b07ba وC عند a7a6ce6. لم يتغيّر الجسر أو خادم الصوت أو شيفرة الوسائط. استبدلنا فحص مساري Git داخل مشغّل D بفحص جذري المصدر وجميع بصمات الملفات. لا تدمجها مع مجلد Windows السابق. تحتاج Windows 11 وChrome إنجليزيًا وPython 3.11 وNode لاختبارات المتصفح. استخدم جلستك المصرح لها ومفتاح Gemini المحلي فقط، ولا تكتبه في الدردشة أو السجل.
-
-افحص SHA256 مقابل البصمة المرسلة. نفّذ الأوامر التالية من PowerShell وأبقِ المجلدات a وc وd دون تعديلات.
+Use the original SkyGlide-Voice.zip in Downloads on Windows 11 with English Chrome, Node and Python 3.11. Its D source is 54361e6 plus the reviewed private overlay. A is 24b07ba and C is a7a6ce6. The Windows runner verifies the exported trees instead of Git worktrees. The coordinator, HTTP service and media code are unchanged. Use a dedicated directory and an authorized local key. Never print or upload the key or audio.
 
 ```powershell
 $ErrorActionPreference = "Stop"
 $zip = "$HOME\Downloads\SkyGlide-Voice.zip"
-Get-FileHash $zip -Algorithm SHA256
+if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf") {throw "Wrong ZIP"}
 $work = Join-Path $env:TEMP ("SkyGlide-voice-"+[guid]::NewGuid().ToString("N"))
 Expand-Archive $zip $work
 Invoke-Item $work
@@ -28,14 +26,14 @@ if (!$env:GEMINI_API_KEY) {throw "Local authorized key required"}
 $out = New-Item -ItemType Directory "$work\results"
 ```
 
-شغّل الحالات منفردة. يُفتح ملف Chrome جديد لكل حالة. اكتب TEST وأنشئ إشارة تجريبية واحدة دون مجلدات. افتح chrome://bookmarks/ وحدد Bookmarks bar في المقدمة خلال 40 ثانية. افتح http://127.0.0.1:8766/control في نافذة أخرى عند ظهور العنوان. وافق على إرسال صوت تجريبي فقط إلى Google، ولا تشارك الشاشة. اضغط «سأتكلم الآن» قبل كل دور وانتظر «الدور جاهز». قل «سوي مجلد في المفضلة اسمه مختبر أول». راجع النص واعتمد النية محليًا ثم عُد للنافذة التجريبية خلال ثماني ثوانٍ. لا تضغط Save داخل Chrome.
+Run the four calls below one at a time. For each case enter TEST, create a single harmless bookmark and no folders in the new profile, open chrome://bookmarks/ and select Bookmarks bar in the foreground within 40 seconds. When prompted, open http://127.0.0.1:8766/control in another browser window. Consent to sending synthetic audio to Google only. Screen sharing stays disabled. Before every turn press «سأتكلم الآن» and wait for «الدور جاهز». Say «سوي مجلد في المفضلة اسمه مختبر أول». Review and confirm the intent locally. Return to the test window within eight seconds after each approval. Never click Chrome Save directly.
 
-- correction عند انتظار الموافقة قل بعد تسليح الدور «لا، سمّه مختبر نهائي». اعتمد النية الجديدة ثم الموافقة الجديدة فقط. ارجع للنافذة بعد كل اعتماد. تحقق من succeeded.
-- cancel عند انتظار الحفظ سلّح الدور وقل «ألغ المهمة» ثم اعتمد الإلغاء.
-- stop-before اضغط STOP المحلي عند انتظار الحفظ.
-- stop-after اعتمد الحفظ وعُد فورًا. بعد succeeded اضغط STOP وتحقق من رسالة «تم الحفظ قبل الإيقاف».
+- **correction** At the pending Save, arm another turn and say «لا، سمّه مختبر نهائي». Confirm the update and approve only the new request. Wait for succeeded.
+- **cancel** Arm another turn at the pending Save, say «ألغ المهمة» and confirm cancellation.
+- **stop-before** Use trusted local STOP at the pending Save.
+- **stop-after** Approve Save, restore focus and wait for succeeded. Press STOP and check «تم الحفظ قبل الإيقاف».
 
-بعد انتهاء كل حالة اضغط Ctrl+C مرة في نافذة التشغيل لجمع النتيجة. أغلق الملف التجريبي بعد كتابة التقرير. لا تُعد تنفيذ أي حفظ غير محسوم.
+After each case press Ctrl+C once in the terminal to collect the result. Close the test profile after the report is written. Inspect uncertain outcomes without repeating a Save.
 
 ```powershell
 function Invoke-SkyGlideVoiceCase([string]$Scenario) {
@@ -57,4 +55,4 @@ Get-FileHash $archive -Algorithm SHA256
 Invoke-Item $work
 ```
 
-أعد التقارير الأربعة فقط بعد مراجعتها. لا مفاتيح أو تسجيلات. التفعيل يدوي قبل الكلام ولا يمثل Duplex. مهارة الإنشاء هنا من تجهيز القبول المراجع في C، ولا تُحسب كتنفيذ مرشح B.
+Review and return the four JSON reports only. This is a manually armed fixture with local review. It does not test full duplex or a B-derived skill.

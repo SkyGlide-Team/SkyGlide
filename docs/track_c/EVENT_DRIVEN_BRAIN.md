@@ -1,4 +1,4 @@
-# Track C — Event-driven Brain (increment 1)
+# Track C — Event-driven Brain
 
 **Status:** implemented in an isolated branch; software-tested on the existing
 v0.3 fixture. Not a live desktop/voice/video/model benchmark. The frozen C
@@ -101,16 +101,4 @@ retry; capture fault without raw error retention; bounded revision-filtered
 history. Repeated test suite is a concurrency smoke test, not proof of all
 thread interleavings. The existing C tests and baseline are retained.
 
-## Next, keep all changes inside C
-
-1. Verify the current model benchmark on the frozen baseline.
-2. Add a constrained decision interface (shadow neural ranking vs instant
-   validated route vs existing symbolic search). Do not remove the baseline.
-3. Extend the model adapter with bounded/cancellable SSE input/output handling;
-   completed, validated proposals only, no token-by-token execution.
-4. Compare host modes with identical models, tasks, timings, and A/D contracts.
-   Measure actual input-onset-to-gate closure, stale action count, p50/p95
-   settlement latency, model calls, verified success, and event backpressure.
-5. Connect real A runtime, real D intent and real B reviewed skill. Then test
-   desktop video/voice and Skydive-Arena. Do not claim streaming VLM perception
-   from an event-driven host or SSE text alone.
+See [routing](DECISION_ROUTER.md) and the [current integration status](FINAL_ACCEPTANCE.md) for later work.

@@ -1,11 +1,15 @@
-# SkyGlide | بروفة القبول على Mac
+# Supervised Mac demonstration
 
-هذه حزمة مراجعة خاصة تضم إضافة D المحلية. لا ترفعها أو مجلد النتائج إلى المستودع. طابق SHA256 قبل الفك. استخدم Chrome المثبّت بالإنجليزية وPython 3.11 وNode. تحتاج التجارب الأصلية إذن Accessibility لتطبيق التشغيل، والتسجيل يحتاج Screen Recording أيضًا. لا تتطلب البروفة مفتاحًا أو نماذج أو ميكروفونًا. لا تُشغّل واجهة مشاركة الشاشة القديمة.
+Use the original private release at C `52cfd82`. It contains D's local voice handoff. Keep the package and results private. The release includes an Arabic guide. These English instructions use the same modes. Run from a directory containing the original ZIP and SHA256SUMS. Use Python 3.11, Node, installed English Chrome and macOS Calculator. Grant Accessibility and Screen Recording to the application launching the commands. The test needs no microphone, model weights or Gemini key. Installation requires access to the pinned Python packages.
+
+## Verify and start
+
+Run the following blocks in the same terminal. Stop if a command fails. Each mode creates a new results directory.
 
 ```sh
 set -e
-zip="$HOME/Documents/ChatGPT/SkyGlide/track-c-next/logs/sprint/SkyGlide-RC.zip"
-shasum -a 256 "$zip"
+zip="$PWD/SkyGlide-RC.zip"
+echo "437e0b78129e93f674001208223bb165c7eda56213db4a5f6827a5e7f79c031a  $zip" | shasum -a 256 -c -
 work=$(mktemp -d)
 unzip -q "$zip" -d "$work"
 cd "$work"
@@ -15,19 +19,19 @@ py="$work/.venv/bin/python"
 "$py" -I -B launch.py preflight
 ```
 
-يفحص المشغّل الملفات ويولّد عقد Explorer تحت الإشراف ويتحقق من منع النسخة المعدّلة أو المسحوبة ومن اختبارات واجهة D والقناة المحلية. نتائج البرامج وحدها لا تثبت عمل سطح المكتب. استخدم نفس نافذة الطرفية للأوامر التالية.
+Preflight checks source integrity, builds the supervised Explorer contract, exercises NB20 release boundaries, and runs D's media and local HTTP tests. No desktop effect is verified at this point.
 
-## المهارة المتعلّمة والتصحيح
+## Review the learned method
 
 ```sh
 "$py" -I -B launch.py learned --select "تغيير اسم مجلد المفضلة" --new "مشاريع Sky ٢٦"
 ```
 
-استخدم اسمًا اصطناعيًا. تنشئ البروفة ملف Chrome مؤقتًا معزولًا بلا شبكة. تعرض مسار NB20 المختار والاسمين قبل الأثر. اكتب SAVE فقط إذا طابق العرض المطلوب. يوقف STOP أو أي رد آخر المهمة دون حفظ وينهي التشغيل دون علامة نجاح. لا تُعد المحاولة على ملف غير محسوم. خيار --rehearse يفعّل موافقة اختبار آلية في هذا الملف المؤقت. عند النجاح راجع learned.json وتحقق من no_plan لغياب الهدف وتكراره وتعارض الاسم، وإلغاء حالة STOP، ثم نجاح التصحيح بحفظ واحد مع بقاء المجلد وأبيه وترتيب محتوياته. يعمل التنفيذ هنا عبر Playwright وChrome الحقيقي خلف منفذ A المنفصل. لا يصدر التفويض من B أو من النموذج.
+Use synthetic names only. The runner opens a temporary offline Chrome profile through Playwright. Check the displayed old and new names. Enter SAVE only for the requested rename. STOP or any other reply cancels without a success receipt. The optional `--rehearse` switch supplies a synthetic test approval. Review learned.json for refusal of missing, duplicate and conflicting names, cancellation without a write, and one corrected Save. The post-close check compares the folder identity, parent and ordered children. The reviewed method is scoped to this test.
 
-## نافذة فعلية وإيقاف واستعادة
+## Exercise native windows
 
-بتنفيذ كل أمر تختار فقط نافذة الاختبار الجديدة التي يطلقها. لا تغيّر التركيز. يربط المضيف النافذة بالعملية وQuartz، ويرفض الاختيار الملتبس. تُطبَّق الموافقات والإيقافات تجريبيًا داخل ملفات مؤقتة منفصلة. كل حالة إنشاء تستخدم EventHost واحدًا ومنافذ A وD نفسها. لن تُفتح ملفاتك الشخصية.
+Run one mode at a time. Keep the newly launched window in front and avoid competing desktop activity. Only the new process and its unique window are eligible. The tests supply synthetic approvals and local stops. If the window guard fails, inspect the report and any effect before a fresh run. Never repeat an uncertain mutation.
 
 ```sh
 "$py" -I -B launch.py bookmarks
@@ -37,9 +41,9 @@ py="$work/.venv/bin/python"
 open "$work/results"
 ```
 
-- bookmarks يرفض الحفظ ثم يختبر موافقة جديدة في ملف مستقل. افحص disk_names وverified_before_stop.
-- interruptions يمرر إلغاء نصيًا ثم STOP قبل الحفظ ثم تصحيحًا بعد طلب الموافقة. يجب أن تكون أعداد الحفظ 0 و0 و1 وأن يبدأ الحفظ بالنسخة الثانية وحدها. هذه إعادة نصوص في جسر D. للصوت الفعلي استخدم حزمة Windows الصوتية المستقلة وموافقة المستخدم.
-- record يسجّل نحو 12 ثانية من نافذة الاختبار فقط ويقارن الإطارات بالملف المفكوك ويفحص غياب الصوت.
-- transfer يفتح عملية Calculator جديدة ويختبر تعبيري حساب وتصحيحًا. قد تعرض الحاسبة العمليات الاصطناعية في سجلها. تنتهي العملية بعد الاختبار.
+- **bookmarks** checks denial and approval in separate profiles. Inspect disk_names and verified_before_stop.
+- **interruptions** replays text through D for cancellation, STOP before Save and correction. Save counts must be 0, 0 and 1. Only revision 2 may save the correction.
+- **record** records one test window for about 12 seconds. Verify the frame count, identity, dimensions and absence of audio.
+- **transfer** tests a new Calculator process, a compound expression and a changed goal. Synthetic calculations may appear in Calculator history.
 
-النتائج محلية. لا تشارك المسارات أو ملفات Chrome أو المفاتيح. إذا فشل فحص المقدمة أو الهوية فتوقّف وافحص الأثر قبل أي تجربة جديدة. لا تقبل نتيجة جزئية.
+Do not share local paths, raw media, profiles or credentials. Windows and live voice require separate acceptance.

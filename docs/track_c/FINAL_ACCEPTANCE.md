@@ -1,65 +1,48 @@
-# إغلاق مرشح SkyGlide · 26 ديسمبر 2026
+# Supervised release status
 
-[بروفة النظام](../../integration/track_c_review/REHEARSAL.md) · [مراجع المصدر](../../integration/track_c_review/pins.json) · [السجل السابق](INTEGRATION_TRACKER.md) · [التأهيل](../../evaluation/track_c/live/QUALIFICATION.md)
+**Qualified for a supervised Mac demonstration.** No additional Track C development is required for that scope. The [product audit](PRODUCT_READINESS.md) describes what a new user still cannot do. The original release and draft PR #6 remain unchanged.
 
-**القرار** مرشح العرض 52cfd82 جاهز للعرض تحت الإشراف. لا يلزم تطوير إضافي في Track C لهذا العرض. يبقى PR #6 مسودة. لا دمج ولا اعتماد إنتاجي للمرشحات. كل حالة Chrome تستخدم مضيف EventHost واحدًا. الاختبار الحسابي المنفصل يستخدم AdaptiveEngine مباشرة.
+[Rehearsal](../../integration/track_c_review/REHEARSAL.md) · [Complete revisions and SHA256 values](../../integration/track_c_review/evidence/rc-rehearsal.json) · [Integration checks](../../integration/track_c_review/README.md)
 
-| المتطلب والمسؤول | معيار القبول | النتيجة والدليل | العائق والخطوة التالية |
-|---|---|---|---|
-| تكامل C مع A/B/D | تطابق العقود والبصمات وتوقف محلي | [الاختبارات](../../integration/track_c_review/run_checks.py) نجح 353، تخطّي UIA واحد على Mac. نجحت أيضًا صفحات STOP والتكامل. في النسخة المفكوكة نجحت 12 حالة Node وإعادة النصوص وHTTP | افحص أي تغيّر قبل إعادة التثبيت |
-| Windows مع A | Chrome ‏3 وExplorer مشترك 5 ومستقل 7 في تقرير واحد | [خطوات التشغيل](../../integration/track_c_review/WINDOWS.md) نجح فحص البرمجيات من الحزمة. التقرير القديم فشل قبل أول إنشاء | ينتظر تشغيل A الأصلي ومراجعة [التقرير](../../integration/track_c_review/verify_return.py) |
-| Mac مع A وD | رفض بلا حفظ، موافقة بحفظ واحد، إلغاء، تصحيح وSTOP قبل وبعد | [AX والالتقاط والبث](../../integration/track_c_review/evidence/mac.json) نجحت في ملفات مستقلة. أُعيدت المقاطعات من الحزمة | يحتاج A مراجعة تكييف تسميات Chrome ونافذة الالتقاط |
-| التقاط A وSemanticStream | نافذة محددة، 10–15 ث، إطارات متطابقة، لا صوت، STOP أثناء الاستدلال | [المضيف](../../integration/track_c_review/mac_acceptance.py) ‏81/81، ‏10.125 ث مشفّرة. 144 إطار بث و12 عيّنة مقبولة | مختبر صفحة ثابتة الأبعاد. لا ادعاء استدلال فيديو متصل |
-| Gemini Live مع D | أربع حالات بأصل صوتي مصرح وSTOP محلي ونتيجة قرص | [أوامر D](../../integration/track_c_review/VOICE.md) نجحت إعادة النصوص برمجيًا وعلى AX مع الجسر الحقيقي | لم يتوفر مفتاح محلي. يلزم إذن صوت صريح وأربعة تقارير، دون مشاركة الشاشة |
-| NB20 مع B وC وA وD | استرجاع وتنفيذ الطريقة المراجعة ثم إثبات الأثر | [الإيصال](../../integration/track_c_review/evidence/nb20.json) و[إعادة من الحزمة](../../integration/track_c_review/evidence/nb20-rc.json) نجحا باسمين مختلفين | تجربة محلية تحت إشراف. يبقى توثيق الجلسة الأصلية وقرار الفريق للإصدار |
-| تجميد B/C/D | ثبات V4 وسياسة C، فصل بيانات D | [فحص الأدلة](../../integration/track_c_review/closeout.py) نجحت المطابقة التقنية | انتظار القرار المشترك، ثم تنفّذ B وتصحّح D |
-| نقل محدود إلى الحاسبة | تغيير طلب أثناء التنفيذ والتحقق من التعبير والناتج | [الحاسبة](../../integration/track_c_review/evidence/calculator.json) ‏11 و21 مع رفض الخطوة القديمة | قارئ عرض ومعاني أزرار محلية، لا تعميم تلقائي على تطبيق مجهول |
+## Release evidence
 
-## تأهيل الحزمة بعد a1bd299
-
-[إيصال البروفة وبصمات الحزم](../../integration/track_c_review/evidence/rc-rehearsal.json) · [دليل التشغيل](../../integration/track_c_review/REHEARSAL.md)
-
-- شغّلنا نسخة SkyGlide-RC.zip المفكوكة مرتين ببيئتي Python 3.11.9 مستقلتين. نجحت الأوضاع الستة بالتسلسل في البروفة الثانية. تطابقت الاعتماديات والنتائج البنيوية. نجح 12 اختبار Node وفحص HTTP. أدخل وكيل الاختبار SAVE في الطرفية بعد مطابقة «مشاريع Sky ٢٦» في معاينة NB20 دون خيار الموافقة الآلية. تحقّق المشغّل من الملف بعد الإغلاق. بقي مسار NB20 عبر Playwright منفصلًا عن AX.
-- أكّد الملف المؤقت على القرص أعداد الحفظ 0 و1 و0 و0 و1 للرفض والموافقة والإلغاء والإيقاف قبل الحفظ والتصحيح. بدأ حفظ التصحيح بالإصدار الثاني فقط. تطابق التعبيران والنتيجتان 11 و21 مع حساب مستقل.
-- أخفق فحص نافذة التسجيل أول مرة رغم تفعيل الإذنين، فأوقف التسجيل ولم يحتفظ بفيديو. لم نحدّد سبب فقدان التحقق بدقة. أبقِ نافذة الاختبار في المقدمة وشغّل الأوامر بالتتابع دون أعمال موازية. نجحت إعادة التسجيل المنفردة ثم البروفة الكاملة. فكّ AVFoundation بصورة مستقلة 90 إطارًا خلال 11.25 ثانية ثم 84 خلال 10.5 ثانية، بمسار فيديو واحد ودون صوت. بقيت شروط الإذن والتركيز كما هي.
-- طابقت إعادة بناء RC الأرشيف بايتًا ببايت. طابقت جميع ملفات Windows وVoice المراجع والتعديلات الموثّقة والتعليمات، واقتصر فرق إعادة البناء على توقيت ZIP. نجح مشغّل Windows برمجيًا على Mac بخمس حالات Explorer وثلاث Chrome. نجح التحقق من حزمة Voice وأربعة ملفات اختبار Node وإعادة النصوص الأربع. لم يصل تقرير قبول خارجي أحدث. بقيت الحزم الأصلية دون تعديل.
-- حُفظت النتائج محليًا في `logs/sprint/SkyGlide-RC-Rehearsal.zip` وبصمتها `a90f176b8cbdb2383d2415434a9714d2ebcc83bd488a32936bdd6efda56e1285`. افحص الملفات الخمسة من مجلد الحزم بالأمر `shasum -a 256 -c SHA256SUMS-rehearsal`.
-
-## ما تغيّر في الأدلة
-
-- راجعنا محتويات الملفات الأربعة، وحُفظت الأصول خارج Git. كان تقرير Windows عند C ‏e4023a6 وA ‏423e6b9 ومسودة D ‏6146725 وتفاعل 8936957. اجتاز Chrome ‏3/3 بأعداد حفظ 1، 0، 1. ظهر CalledProcessError في stop-before-create. كشف تشخيص A انقطاع نبضة النافذة الساكنة. تشمل 24b07ba إصلاح 1b38422. نجح الإيقافان لاحقًا ثم فُقدت المقدمة قبل قائمة الإنشاء في التصحيح. نجح التصحيح والبحث عن تطابق وتطابقين في تشغيلات منفصلة. لم نضمّها. لم تكن رقعة إعادة قراءة المضيف مطبقة في b969546. أضاف a7a6ce6 الفحص بعد انتظار UIA ومنع التحديث المتكرر أثناء التخطيط وتدقيق كل بداية وإصدارها. بقي فقدان المقدمة سببًا للإيقاف.
-- macOS ‏26.7.1 وChrome ‏159.0.8154.113. عند فتح Bookmarks bar يتعرّف A على دور مختلف لزر Organize وحالة حرف مختلفة في Bookmarks Bar. قيّدت C التطبيع بزوجي AXPopUpButton/menuButton وAXRow/container في وثيقة النافذة المعتمدة. استخدمنا open_bookmarks وFolderRuntime وRuntimePort. طابقنا ملف Bookmarks للمجلد «مجلد اختبار الماك». رُفضت الموافقة السابقة عند بدء الدور وبعد التصحيح. جرت موافقات الاختبار آليًا. لا يستخدم مسار AX ‏Playwright.
-- عند بدء ScreenCaptureKit ظهر أحيانًا Window بالحجم 66×20 لنفس العملية فعُدّ في المقدمة. [مضيف الالتقاط](../../integration/track_c_review/mac_focus.py) يتطلب تطابق الموضع والعملية والهوية والنافذة الرئيسية والمركزة وواجهة النظام. لا يُستخدم لتفويض إدخال. سجّل عامل A نحو 11.875 ثانية زمنية مع استمرار الحلقة الرئيسية. في بث منفصل، كان عدد العينات المتقادمة 27 من تجربة 142 إطارًا ثم 4 في تجربة 144 إطارًا بعد استثناء رأس الصفحة من التحليل الدلالي فقط. نجحت معرفة الاتجاه السابق بعد الاختفاء 4/4، ولم تبدأ أي نقرة. Deixis محلي على إطارات منتقاة. يبقى البحث الرمزي أولًا وQwen 4B اختياريًا.
-- استخدم اختبار Calculator عملية جديدة وScopedAxSource مع مطابقة زر فريد متاح وقراءة حقل النتيجة. مُنع Delete بسياسة A. أعاد المخطط بناء المسار بعد تغير الهدف من ‎7+2‎ إلى ‎7×3‎ بتبديل العامل مباشرة. طابق التعبير الأخير والناتج حسابًا مستقلًا. لم نحفظ تسلسل نقرات كمهارة. قد تظهر العمليات الاختبارية في سجل الحاسبة.
-
-## قرار B على NB19 الإصدار الثالث
-
-طابقنا كل أصل NB16 وتصحيح NB19 ومراجعة وإضافة إغلاق وفهارس الإطارات وتوقيتها. فحصنا المعاملات ومطابقة عناصر A وعمليات Explorer وحدود الموافقات. بقيت الأعلام الثلاثة للتنفيذ والمترجم والمراجعة معطّلة. لا تمنح سجلات التوقيت بصمات بكسلات الإطارات. لا تنسخ بصمات بديلة أو أذونات تجهيزات الاختبار إلى السجل. القرار أدناه يخص المرشح ذاته، ويظل اختبار مسار التشغيل المماثل منفصلًا.
-
-| المرشح | القرار | الحد الأدنى المتبقي |
+| Item | Result | Remaining gate |
 |---|---|---|
-| bookmarks.create_folder | محظور كإصدار NB19، مسار A المماثل مُجاز للاختبار فقط | تطابقت العمليات الأربع. تحتاج B إثبات الأب والفرق المحفوظ أو ربطًا موثقًا بديلًا من NB21 وبصمات العينات وقرار معنى مستقل. بعدها تراجع C ربط الإصدار الثالث برسالة المهارة المغلقة |
-| bookmarks.add_bookmark | محظور | توثيق الرابط الحرفي والأثر قبل وبعد من B، وقدرة إضافة منشورة قابلة للربط من A |
-| bookmarks.search | محظور | قدرة بحث مرخصة من A وفصل التركيز عن الملء وفحص النتيجة مع صفر وجزئي ومتعدد |
-| files.create_folder | محظور كمرشح، مسار v0.4 للاختبار المشرف فقط | فتح New دون إطار وتأكيد الاسم مستنتج. يلزم فصل خريطة التشغيل عن الدليل وإثبات موافقات الاختيار والملء والتأكيد وpartial_creation في التشغيل المشترك |
-| files.find_file | محظور كمرشح، مسار v0.4 للاختبار المشرف فقط | يلزم إثبات هوية النتيجة وحالتي صفر وجزئي وقبول مشترك. Enter اختياري بموافقة مستقلة ويحظر عند الالتباس |
+| Source integration | 353 software tests passed, one Windows UIA skip on Mac. Additional local HTTP and scenario scripts completed. | Recheck any source changes against [the pins](../../integration/track_c_review/pins.json). |
+| Mac package | Two clean Python environments. The second run passed all six modes in order, including 12 Node checks. Dependencies and structured outcomes matched. | Use a foreground test window and run the commands sequentially. |
+| [Chrome AX](../../integration/track_c_review/evidence/mac.json) | On macOS 26.7.1 and Chrome 159.0.8154.113, disk checks found 0, 1, 0, 0 and 1 Saves for denial, approval, cancellation, STOP before Save and correction. Only revision 2 saved the correction. | Synthetic approvals and transcript replay. Review exact AX aliases with A. |
+| Recording and sampled inference | Earlier capture decoded 81/81 silent frames. The independent AVFoundation rehearsal checks decoded 90 frames in 11.25 s and 84 in 10.5 s, one video track and no audio. A separate stream trial accepted 12 hints from 144 frames. | No native video model inference. No capture during voice. |
+| [Learned rename](../../integration/track_c_review/evidence/nb20.json) | [A second name](../../integration/track_c_review/evidence/nb20-rc.json) also succeeded. The later rehearsal used the interactive SAVE prompt, answered by the test agent. | Lab release only. Human source identity and production approval remain open. |
+| [Calculator](../../integration/track_c_review/evidence/calculator.json) | Two AX tasks returned 11 and 21. Correction changed the operator and rejected a stale step. | Custom numeric grammar and display reader. |
+| [Windows](../../integration/track_c_review/WINDOWS.md) | Software preflight passed. Original joint report failed. | A must return three Chrome, five joint Explorer and seven A-only Explorer cases in one original report. |
+| [Voice](../../integration/track_c_review/VOICE.md) | Four Node scripts, text replay and trusted HTTP controls passed from the handoff. | D must return four consented live audio reports with verified disk effects and local STOP. |
 
-**NB20** منفصل عن الخمسة. اعتمدت C بصمة قالب واحدة لمختبر مؤقت فقط. [المحوّل](../../integration/track_c_review/learned_rename.py) يتحقق من الحزمة والتنبؤ ومراجع الإطارات ويترجم خطوات المرشح ومعاملاته. يحتفظ بمعرّف المصدر وحالة pending_team_approval. أُعيد فتح SQLite واستُرجعت المهارة بالاسم العربي ورُبطت بخانات D. يعيد [المشغّل](../../integration/track_c_review/learned_demo.py) التخطيط من الأثر المرصود بعد كل خطوة ضمن عملية A واحدة. طريقة النقاط الثلاث ثم Rename ثم Name ثم Save محفوظة. التجربة في Chrome حقيقي غير مرئي عبر Playwright مع ملف مؤقت وحجم نافذة متغيّر. رُفض الغياب والتكرار والتعارض والربط والموافقة المتقادمان. لم يكتب STOP شيئًا. حفظ التصحيح مرة واحدة مع بقاء الهوية والأب وترتيب الطفلين بعد الإغلاق. لا يوجد تأكيد مستقل لبكسلات الفيديو الأصلي أو session_id. يبقى NB21 دليلًا مساعدًا خارجيًا فقط. لا إثبات لتعلّم ذاتي أو مقارنة طريقتين.
+The first rehearsal recording lost window authorization. No partial video remained. The exact trigger is unknown. An isolated retry and a fresh sequential run passed without relaxing any guard. The [capture host](../../integration/track_c_review/mac_focus.py) accounts for a specific 66×20 same-process overlay only after AX and workspace checks agree. It never authorizes input. Chrome 159 exposed Organize as a popup and Bookmarks Bar with different capitalization. [The AX adapter](../../integration/track_c_review/mac_bookmarks.py) normalizes those two exact controls.
 
-## توقيع C التقني
+## Windows diagnostic history
 
-تحققنا من كائني B ‏947ec3e وed21e98. الإضافات اللاحقة عند c011977 لم تغيّر NB18. تطابقت 11/11 بصمة في البيان وكل 9/9 المشتركة مع [القفل](../../integration/track_c_review/decision_lock.json) بما فيها V4 والفهرس والموجّه. تطابقت إصدارات التشغيل وخصائص التوليد والاسترجاع في إيصال D المنشور والمحلي. [السياسة](../../integration/track_c_review/decision_policy.py) ثابتة عند e4023a6. نوافق تقنيًا على ready وclarify وunknown والمطابقة الحرفية، وفصل modify/cancel، واحتساب المخرجات المعيبة invalid بلا إصلاح. أفادت D بصفر تطابق مطبّع تام مع 179 بصمة استبعاد. لم تطّلع C على الأوامر المئة ولم تشغّل التقييم. لا تغيير بعد البدء. يبقى release_authorized=false حتى التثبيت المشترك.
+The old report used C e4023a6, A 423e6b9, D draft 6146725 and interaction 8936957. Chrome passed 3/3. Explorer failed before the first creation. A identified an idle heartbeat gap. A 24b07ba includes 1b38422. A later sequence passed both STOP cases then lost foreground before correction. Correction, unique search and ambiguous search passed separately. They cannot be pooled.
 
-## التسليم والمراجعة
+C a7a6ce6 rechecks the host after blocking UIA reads, avoids repeated refresh during planning and audits each port start and revision. Foreground loss still blocks execution. [A separate preflight fix](https://github.com/SkyGlide-Team/SkyGlide/commit/2b82eb18f8091e9e8fe9a700864032d77473fbdb) spaces synthetic timestamps on coarse clocks. Its six stream checks passed on Mac in isolation. This fix is outside the official kit and needs Windows verification. Do not patch the distributed ZIP. The official Windows kit pairs C a7a6ce6 and A 24b07ba with D 54361e6 and draft 92d9ef3. The voice kit uses the same A/C and D interaction revisions with the private audio overlay. The runner checks exported source hashes. Windows and Voice rebuilds matched all members, with ZIP times differing.
 
-- إصدار العرض C ‏`52cfd82a6a4b6f513fb210cee7a01f6b66c3bbe5` مع A ‏24b07ba وامتداده المعزول d9fc96a وB ‏c011977 وD ‏bbd79b2 وa343d79. جميع المراجع الكاملة في pins.json وmanifest.json. أضيفت ملفات D الصوتية الخاصة المطابقة للبصمة فقط محليًا. التحديثان الأخيران يخصان إبطال التقاط الوسائط في الواجهة القديمة، ولا يغيران العقد أو منفذ التحكم. لم نبدّل الحزمتين المرسلتين.
-- Windows وVoice عند C ‏`a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71` وA ‏24b07ba وتفاعل D ‏54361e6. يستخدم Windows مسودة 92d9ef3. يفحص مشغّل الصوت بصمات التصدير بدل مسارات Git ويحافظ على الجسر الأصلي. لا تُرفع الحزم أو الوسائط الخاصة.
-- قبل الدمج حدّث مراجع الفروع والطلبات وراجع الفروق. اطلب مراجعة PR #6 مقابل 2df9cb5. راجعوا أولًا امتداد إعادة التسمية مع A وتداخل نسختي D واعتماد ملفات الصوت من مالكتها. احتفظوا بمجلدي A منفصلين حتى التوحيد. أعيدوا run_checks.py --loopback ثم preflight وبروفة التصحيح وتحققوا من تقارير Windows والصوت والتجميد على النسخة المختارة. أي تغير في مصدر مؤثر يستلزم إعادة اختباره. بعد موافقة الفريق وحدها يمكن إعداد طلب دمج تكاملي وتثبيت معرف الإصدار وبصماته. لا تدمجوا أرشيفات البحث أو بيانات التقييم.
+## B candidate decisions
 
-## رسائل جاهزة للفريق
+The [closeout check](../../integration/track_c_review/closeout.py) links NB16, NB19 v3, semantic reviews, addenda and timing records. B's [source index](https://github.com/SkyGlide-Team/SkyGlide/commit/304dc81) supplies 64 historical sample hashes, 16 NB20 and 10 NB21 references. Its checksums matched. Pixel bytes and missing session identities were not recovered. All five NB19 releases remain blocked. A related supervised fixture does not approve its research candidate.
 
-**A** شغّلوا SkyGlide-Windows.zip بالبصمة المرسلة في جلسة إنجليزية واحدة دون تبديل المقدمة. أعيدوا SkyGlide-results.zip الأصلي حتى عند الفشل، مع المرحلة فقط. لا تعيدوا أثرًا غير محسوم. راجعوا أيضًا تسميتي AX ونافذة المشاركة الموضحتين أعلاه على Chrome 159.
+| Candidate | Minimum outstanding evidence or capability |
+|---|---|
+| bookmarks.create_folder | Four operations align. B must establish parent and persisted delta or an attested NB21 alternative, frame hashes and semantic review. C must verify the version-to-wire mapping. |
+| bookmarks.add_bookmark | B must verify literal URL and persisted change. A needs a published executable add capability. |
+| bookmarks.search | A needs an authorized search capability and UI checks for zero, partial and ambiguous results. Keep focus, fill and verification distinct. |
+| files.create_folder | B must separate inferred steps from observed evidence. A/C/D need joint approval traces and partial creation evidence. |
+| files.find_file | Verify result identity, zero and partial cases, and joint execution. Optional Enter requires separate approval and is forbidden on ambiguity. |
 
-**B** أكّدوا ثبات NB18 وفصل NB20 وNB21. أرسلوا بصمات العينات المتاحة وقرار المعنى والإثبات الناقص لكل صف أعلاه من المواد الحالية، وربط هوية جلسة NB20 إن وُجد. لا نطلب تسجيلًا جديدًا. شغّلوا التقييم بعد الموافقة المشتركة وسلّموا التنبؤات الخام إلى D فقط.
+NB20 uses one reviewed template digest outside the five-skill library. The source remains pending team approval. [Compilation](../../integration/track_c_review/learned_rename.py) links the prediction and sampled frame references. The [runner](../../integration/track_c_review/learned_demo.py) reopens SQLite, retrieves an Arabic alias and binds D slots. It preserves the three-dot menu, Rename, Name and Save method through A's separate rename port. Missing, duplicate and conflicting names refuse execution. The corrected name persists once with the same folder identity, parent and ordered children. This uses offline Chrome through Playwright. Original video pixels and session ID were not independently attested. NB21 remains assisted evidence.
 
-**D** ثبّتوا إضافة الصوت المراجعة بمصدر قابل للإحالة. شغّلوا حالات الصوت الأربع بالموافقة الصريحة وأعيدوا تقارير JSON فقط. احتفظوا بالمراجع والتصحيح المستقل وقرار التجميد، دون إرسال الأوامر إلى C.
+## Freeze and release control
+
+C verified B objects 947ec3e and ed21e98. Later research at c011977 left NB18 unchanged. All 11 manifest files and nine common C fingerprints matched. D reported zero exact normalized matches against 179 exclusion fingerprints. C did not inspect the independent commands. Keep the [policy](../../integration/track_c_review/decision_policy.py) and [configuration](../../integration/track_c_review/decision_lock.json) at e4023a6. [B recorded joint approval](https://github.com/SkyGlide-Team/SkyGlide/blob/99c9ecc/research/nb18_final_freeze_receipt.json) for NB18 V4 recognition only. The confirmation hash, all 11 pinned file hashes and nine C fingerprints match. [Independent results](https://github.com/SkyGlide-Team/SkyGlide/blob/99c9ecc/research/Track_B_FINAL_REPORT.md) remain pending. B runs recognition and D scores without repairing predictions.
+
+The Mac release at 52cfd82 pins A 24b07ba, isolated rename d9fc96a, B c011977, D bbd79b2 and draft a343d79. D's privacy updates did not change the supervised contract. A byte-identical Mac rebuild passed. The private rehearsal archive SHA256 is `a90f176b8cbdb2383d2415434a9714d2ebcc83bd488a32936bdd6efda56e1285`.
+
+Before release, inspect upstream differences, review the separate rename extension and obtain D's versioned voice source. Recheck affected packages and scenarios. Keep acceptance evidence and private media separate. Release integration needs team approval.

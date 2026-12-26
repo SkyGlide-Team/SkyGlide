@@ -1,4 +1,4 @@
-"""Supervised A–C EventHost acceptance, fixed v0.3 fixture; no D or LLM.
+"""Supervised A–C EventHost acceptance, fixed v0.3 fixture with optional D controls and no LLM.
 Only EventHost drives the RuntimeDriver; native input requires explicit approval.
 """
 import argparse
