@@ -14,6 +14,8 @@ Typed skill milestone, no upstream change. C-only `string[]` and explicit `set_o
 
 Grounding and learning milestone, no upstream change. Optional trusted container relations disambiguate repeated controls. A visual point alone stays unknown. A regression revealed redundant typing to predict Save availability. Both symbolic and ranked plans now require a potential change in an expected effect. Partial evidence replay and persistence of task slots in experience are refused. 179 C, 11 Explorer and five stream/point tests passed.
 
+Windows handoff milestone, unchanged heads. The C supervisor uses D TaskSlots and LocalControl on the same EventHost, including a STOP-only page. The historical D native runner requires older A/C commits. No pin checks changed. Three A/C/D Chrome software scenarios, the page and D's existing controls passed. [Windows instructions](../../integration/track_c_review/WINDOWS.md) separate supervised Chrome from A-only native Explorer.
+
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

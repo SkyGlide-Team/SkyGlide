@@ -168,6 +168,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a-root", type=Path, required=True)
     parser.add_argument("--c-root", type=Path, required=True)
+    parser.add_argument("--d-root", type=Path, help="Use pinned D TaskSlots and LocalControl")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mock", action="store_true")
     mode.add_argument("--windows-sandbox", action="store_true")
@@ -202,11 +203,16 @@ def main():
     original, revised = f"دراستي_{suffix}", f"مصادري_{suffix}"
     hwnd, backend, mac = None, None, None
     sid, tid, wid = ident("session"), ident("task"), ident("win")
-    slots = LocalTextSlots(sid, tid)
+    if args.d_root:
+        sys.path.insert(0, str(args.d_root.resolve()))
+        from d_acceptance import Slots, supervised_stop
+        slots = Slots(sid, tid)
+    else:
+        slots = LocalTextSlots(sid, tid)
     report = {"mode": "mock" if args.mock else ("macos_sandbox" if args.macos_sandbox else "windows_sandbox"), "synthetic_test_inputs": True,
               "skill_source": "existing pre_save_correction fixture; not video-derived",
               "contract_sha256": contract.digest, "events": [], "passed": False,
-              "llm_inference": False, "d_integration": False, "approved_test_skill": profile.digest,
+              "llm_inference": False, "d_integration": bool(args.d_root), "approved_test_skill": profile.digest,
               "scenario": args.scenario, "synthetic_original_name": original, "synthetic_corrected_name": revised, "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
               "host_history": [], "old_approval_held_not_submitted": True}
     port = None
@@ -362,6 +368,8 @@ def main():
             return end.folder_names.count(revised), end.folder_names.count(original)
 
         def operator_stop():
+            if args.d_root:
+                return supervised_stop(host, slots, report, args)
             # Trusted local acceptance control; D's UI will call the same
             # EventHost method, never route emergency stop through an LLM.
             if not args.mock:
@@ -459,6 +467,8 @@ def main():
                 report["passed"]=False
                 report["unreconciled"]=True
                 report["error"]=f"Host cleanup: {type(exc).__name__}"
+        if args.d_root:
+            slots.actual.close()
         if port is not None:
             port.close()
         if hasattr(backend, "close"):

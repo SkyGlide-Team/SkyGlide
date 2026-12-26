@@ -64,6 +64,8 @@ def main():
         run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
         if args.loopback:
             run("D HTTP control", "tests/track_d/check_event_host_control.py", "--c-root", C, cwd=interaction)
+            run("Supervised STOP page", HERE / "stop_page_checks.py", paths=(
+                C, C / "tests/track_c", C / "integration/ac_event_host", interaction, interaction / "tests/track_d"))
         else:
             print("D HTTP control omitted (use --loopback to include it)", flush=True)
         for scenario in ("correction", "stop-before-save", "stop-after-save"):
@@ -74,6 +76,14 @@ def main():
             if (result["passed"] is not True or result["unreconciled"] is not False
                     or result["host_closed_cleanly"] is not True):
                 raise RuntimeError("EventHost did not settle cleanly")
+            run(f"A/C/D Chrome mock {scenario}", "integration/ac_event_host/run_event_host_acceptance.py",
+                "--a-root", a, "--c-root", C, "--d-root", interaction, "--mock", "--scenario", scenario,
+                "--report", root / f"d-{scenario}.json")
+            result = json.loads((root / f"d-{scenario}.json").read_bytes())
+            if (not result["d_integration"] or not result["passed"] or result["unreconciled"]
+                    or not result["host_closed_cleanly"] or (scenario.startswith("stop-") and
+                    (not result["same_event_host"] or result["d_stop"] != "local_call"))):
+                raise RuntimeError("D control failed on the shared host")
     print("Selected software checks passed. No desktop execution or candidate authorization.")
 
 
