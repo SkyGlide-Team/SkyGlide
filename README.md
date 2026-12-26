@@ -1,5 +1,7 @@
 # SkyGlide
 
+**Track C review** · [Shared Brain guide](README_Track_C.md) · [Product readiness](docs/track_c/PRODUCT_READINESS.md). The shared roadmap below describes project goals.
+
 > Beyond automation — an intelligent agent that observes, learns, adapts, and acts.
 
 ## Overview
