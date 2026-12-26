@@ -39,7 +39,8 @@ def main():
         a, d, interaction = root / "a", root / "d", root / "interaction"
         snapshot("review/3", a, "skyglide", "docs", "tests", "vendor/localdive")
         snapshot("review/5", d, "integration/contracts/v04_draft")
-        snapshot("review/2", interaction, "track_d", "tests/track_d", "evaluation/track_d/bc_alignment_03")
+        snapshot("review/2", interaction, "track_d", "tests/track_d", "evaluation/track_d/bc_alignment_03",
+                 "docs/track_d/closeout/evidence/freeze_verification.json")
         previous, rename = root/"previous", root/"rename"
         snapshot("nb16/a", previous, "skyglide", "docs")
         snapshot("skyglide/integration/nb20-rename-approval", rename, "skyglide", "integration/nb20_rename", "vendor/localdive")
@@ -72,7 +73,8 @@ def main():
         alignment = interaction/"evaluation/track_d/bc_alignment_03"
         run("D policy", alignment/"test_score_v3.py")
         run("Candidate and freeze evidence", HERE/"closeout.py", previous, alignment, rename,
-            paths=(draft,alignment))
+            interaction/"docs/track_d/closeout/evidence/freeze_verification.json", paths=(draft,alignment))
+        run("NB20 release boundaries", HERE/"learned_checks.py", research, paths=(C,))
         run("NB20 isolated rename","-m","pytest","-q","-p","no:cacheprovider",
             "integration/nb20_rename/test_shared.py",cwd=rename,paths=(rename,rename/"vendor/localdive/src",C,interaction))
         run("Window stream", HERE / "window_checks.py", paths=(C, a, a / "vendor/localdive/src", C / "tests/track_c"))
