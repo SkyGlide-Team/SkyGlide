@@ -61,6 +61,41 @@ class StreamTests(unittest.TestCase):
         print(f"Software RGB change to structural block {latency/1e6:.1f} ms, "
               f"{self.watch.refreshes} refreshes, {self.watch.duplicates} identical frames skipped")
 
+    def test_semantic_band_never_masks_window_change(self):
+        from intelligence.semantic_stream import SemanticStream, VisualHint
+        images = []
+        def infer(frame, previous, cancelled):
+            images.append((frame.width, frame.height, frame.rgb))
+            return (VisualHint("hint"),)
+        scope = lambda *_: self.grant.is_set()
+        pipe = SemanticStream(infer, labels=["hint"], authorize=scope,
+                              interval_s=.01, content_rows=(2, 2, 1, 2))
+        self.addCleanup(pipe.close)
+        def frame(seq, data):
+            return stream.WindowFrame(17, seq, monotonic_ns(), 2, len(data)//6, data)
+        session = self.h.session
+        self.watch.semantics = pipe
+        with patch.object(self.live, "latest", side_effect=[
+                frame(1, b"a"*6+b"b"*6), frame(2, b"x"*6+b"b"*6)]):
+            self.assertFalse(self.watch.poll(session))
+            wait_until(pipe.context)
+            with patch.object(session, "invalidate_observation", return_value=True) as invalidate:
+                self.assertTrue(self.watch.poll(session))
+                invalidate.assert_called_once()
+        self.assertEqual(images, [(2, 1, b"b"*6)])
+        self.assertTrue(pipe.context())
+        pipe.offer(session, frame(3, b"x"*18), changed=True)
+        self.assertFalse(pipe.context())
+        pipe.offer(session, frame(4, b"x"*6+b"b"*6), changed=True)
+        wait_until(pipe.context)
+        self.assertEqual(pipe.calls, 2)
+        self.grant.clear()
+        self.assertFalse(pipe.context())
+        pipe.offer(session, frame(5, b"x"*12), changed=True)
+        self.grant.set()
+        self.assertFalse(pipe.context())
+        self.assertEqual(pipe.calls, 2)
+
     def test_sustained_loss_bounded_until_trusted_refresh(self):
         self.h.env.hide.update(("name_input", "save"))
         self.host.start()

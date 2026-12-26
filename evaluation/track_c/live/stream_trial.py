@@ -122,7 +122,8 @@ def experiment(page,model,args,stack):
     infer=PointHints(predict,target="Download CSV",label="csv",absent_label="gone",deixis=True)
     def scope(s,w):
         return s is session and grant.is_set() and w==wid
-    pipe=SemanticStream(infer,labels=("csv","gone"),authorize=scope,interval_s=.12,max_age_s=9,max_calls=300)
+    pipe=SemanticStream(infer,labels=("csv","gone"),authorize=scope,interval_s=.12,max_age_s=9,max_calls=300,
+                        content_rows=(960,620,36,620) if args.content else None)
     watch=WindowChanges(feed,native_window=wid,max_age_ms=1000,semantics=pipe,
                         grant=lambda *ids:grant.is_set() and ids==("session_001","local","lab",wid))
     host=EventHost(RuntimeDriver(session,session),window_changes=watch,poll_interval=.015)
@@ -144,8 +145,10 @@ def experiment(page,model,args,stack):
             start=monotonic_ns()
             history=pipe.context()
             if history:
+                label=history[-1][0].label if history[-1] else None
+                lag=(monotonic_ns()-pipe.published_ns)/1e6
                 samples.append(dict(t=round(monotonic()-started,3),
-                    age_ms=round(pipe.last_latency_ms,2),region=[h.region for h in history[-1]],
+                    label=label,age_ms=round(pipe.last_latency_ms,2),lag_ms=round(lag,2),region=[h.region for h in history[-1]],
                     context_read_ms=round((monotonic_ns()-start)/1e6,3),
                     rss_peak=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20)))
     def stage(mode,noise,seconds):
@@ -183,6 +186,13 @@ def experiment(page,model,args,stack):
         noise=i>=2
         probes.append(stage(side,noise,3 if i==0 else 2.4))
         probes.append(stage("gone",noise,2.2))
+    if args.stall:
+        end=monotonic()+3
+        while grant.is_set() and monotonic()<end:
+            sleep(.02)
+        if host.view().status!="cancelled" or not host.close() or pipe.context() or grant.is_set() or feed.frame:
+            raise RuntimeError("capture stall did not revoke")
+        return dict(cancelled=True,revoked=True,frames=watch.frames,accepted=pipe.accepted)
     # A fresh image starts real model work. Invalidate synchronously then STOP.
     page.evaluate("()=>document.querySelector('dialog').showModal()")
     end=monotonic()+4
@@ -204,6 +214,7 @@ def experiment(page,model,args,stack):
     if not receipt["gate_closed"] or not closed or not slots.closed or pipe.context() or host.view().faulted:
         raise RuntimeError("local STOP did not close cleanly")
     return dict(source="A.ScreenCaptureKit" if args.native else "Chrome.viewport",frames=watch.frames,
+        content=args.content,skipped=watch.skipped,duplicates=watch.duplicates,
         seconds=round(monotonic()-started,2),changes=watch.refreshes,suppressed=watch.suppressed,
         accepted=pipe.accepted,stale=pipe.stale,errors=pipe.errors,coalesced=pipe.coalesced,
         during_input=during,during_stop=during_stop,input_ms=round(invalidated,3),stop_ms=round(stop,3),
@@ -213,16 +224,30 @@ def experiment(page,model,args,stack):
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("--native",action="store_true")
+    p.add_argument("--content",action="store_true")
+    p.add_argument("--stall",action="store_true")
     p.add_argument("--cycles",type=int,default=4)
     p.add_argument("weights",type=Path)
     p.add_argument("output",type=Path)
     args=p.parse_args()
+    if args.native and (args.content or args.stall):
+        p.error("viewport-only options")
     model=Local(args.weights)
     with sync_playwright() as pw, ExitStack() as stack:
         browser=pw.chromium.launch(channel="chrome",headless=not args.native)
         stack.callback(browser.close)
         page=browser.new_page(viewport={"width":960,"height":620},offline=True)
+        if args.stall:
+            from copy import copy
+            attempt=copy(args)
+            attempt.cycles=1
+            with ExitStack() as first:
+                lost=experiment(page,model,attempt,first)
+            args.stall=False
+        else:
+            lost=None
         data=experiment(page,model,args,stack)
+        data["interrupted_attempt"]=lost
         with args.output.open("x") as f:
             json.dump(data,f,indent=2)
         print({k:v for k,v in data.items() if k not in ("calls","samples","routes")})

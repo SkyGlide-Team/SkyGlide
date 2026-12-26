@@ -1,6 +1,7 @@
 """Task-local visual hypotheses. No images or model text enter task storage."""
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from hashlib import sha256
 from threading import Condition, Thread
 from time import monotonic_ns
 
@@ -19,7 +20,18 @@ class SemanticStream:
     Only trusted local processors may be installed. A non-cooperative provider
     may finish a running call after revocation, but it cannot publish.
     """
-    def __init__(self, infer, *, labels, authorize, max_age_s=2., interval_s=.3, max_calls=120):
+    def __init__(self, infer, *, labels, authorize, max_age_s=2., interval_s=.3, max_calls=120,
+                 content_rows=None):
+        # Optional host-fixed (width, height, top, bottom) in physical pixels.
+        # This affects hints only. WindowChanges still hashes the entire frame.
+        if content_rows is not None and not (
+                type(content_rows) is tuple and len(content_rows)==4 and
+                all(type(x) is int for x in content_rows) and content_rows[0]>0 and
+                0 <= content_rows[2] < content_rows[3] <= content_rows[1]):
+            raise ValueError("invalid semantic rows")
+        self._rows = content_rows
+        self._digest = None
+        self.published_ns = 0
         self._labels = frozenset(labels)
         if (not self._labels or len(self._labels) > 128 or
                 any(type(x) is not str or not 1 <= len(x) <= 64 for x in self._labels)
@@ -55,7 +67,7 @@ class SemanticStream:
                 return
             self._session = session
             if generation is None or self._authorize(session, frame.window_id) is not True:
-                self._work = self._latest = None
+                self._work = self._latest = self._digest = None
                 self._tail.clear()
                 return
             if self._window is None:
@@ -64,6 +76,17 @@ class SemanticStream:
                 self.stale += 1
                 return
             self._sequence = frame.sequence
+            if self._rows:
+                width, height, top, bottom = self._rows
+                if (frame.width, frame.height) != (width, height):
+                    self._tail.clear()
+                    self._work = self._latest = self._digest = None
+                    return
+                data = frame.rgb[3*width*top:3*width*bottom]
+                digest = sha256(data).digest()
+                changed = digest != self._digest
+                self._digest = digest
+                frame = replace(frame, rgb=data, height=bottom-top)
             if self._latest and self._latest[0][:2] != generation[:2]:
                 self._tail.clear()
             # On a static view reacquire evidence after expiry or a failed
@@ -127,8 +150,9 @@ class SemanticStream:
                 self.stale += 1
                 return
             self._tail.append((key, frame.captured_at_ns, frame.window_id, hints))
+            self.published_ns = monotonic_ns()
+            self.last_latency_ms = (self.published_ns - frame.captured_at_ns) / 1e6
             self.accepted += 1
-            self.last_latency_ms = (monotonic_ns() - frame.captured_at_ns) / 1e6
 
     def _run(self):
         while True:
@@ -151,7 +175,7 @@ class SemanticStream:
     def close(self):
         with self._cv:
             self._closed = True
-            self._work = self._latest = None
+            self._work = self._latest = self._digest = None
             self._tail.clear()
             self._cv.notify_all()
 

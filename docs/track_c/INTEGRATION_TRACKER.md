@@ -10,6 +10,8 @@
 
 - Chrome on Mac verified NB20 correction and persisted identity in a disposable profile using A’s separate integration and D control. Synthetic approvals only. With a moving header, Deixis published zero samples across four noisy stages. Mac screen recording preflight denied, viewport only.
 
+- Fixed semantic starvation with optional exact-size content rows while retaining whole-frame invalidation. Chrome viewport 666 frames in 67.06 s, 28 accepted, 4 stale, 14/14 previous sides recalled. Explicit restart after stall. Six A/C stream checks passed. No native or video VLM claim.
+
 ## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
 
 - Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.
