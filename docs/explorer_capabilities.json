@@ -1,0 +1,101 @@
+{
+  "schema": "skyglide.track-a.explorer-capabilities.1",
+  "application": "files",
+  "backend": "Windows File Explorer UIA and Shell",
+  "host_entry_point": "skyglide.windows_explorer.open_explorer",
+  "integration": "local_host_pending_v0.4_wire_mapping",
+  "native_evidence": "track_a_evidence/explorer_windows.json",
+  "skills": {
+    "files.create_folder": {
+      "scope_id": "folder_lab",
+      "local_slot": "folder_name",
+      "operations": [
+        {
+          "op": "open_new_menu",
+          "target": "files_new_menu",
+          "role": "button",
+          "requires_approval": false,
+          "before": ["approved_window", "approved_directory", "no_name_conflict"],
+          "after": ["files_new_folder_visible"],
+          "expected_effect": "new_folder_option_visible"
+        },
+        {
+          "op": "choose_new_folder",
+          "target": "files_new_folder",
+          "role": "menuitem",
+          "requires_approval": true,
+          "first_filesystem_mutation": true,
+          "before": ["approved_window", "approved_directory", "no_name_conflict", "current_action_approval"],
+          "after": ["new_directory_count", "artifact_present", "folder_state"],
+          "expected_effect": "folder_partially_created"
+        },
+        {
+          "op": "fill_folder_name",
+          "target": "files_folder_name",
+          "role": "textbox",
+          "requires_approval": false,
+          "before": ["approved_directory", "tracked_folder_identity", "focused_rename_editor", "current_intent"],
+          "after": ["name_entered", "folder_state"],
+          "expected_effect": "folder_name_entered"
+        },
+        {
+          "op": "confirm_folder_name",
+          "target": "files_folder_name",
+          "role": "textbox",
+          "requires_approval": true,
+          "before": ["approved_directory", "tracked_folder_identity", "name_entered", "current_action_approval"],
+          "after": ["folder_exact_count", "artifact_slot_ref", "folder_state"],
+          "expected_effect": "folder_exact_name"
+        }
+      ],
+      "goal": {"folder_state": "exact", "folder_exact_count": 1, "artifact_slot_ref": "current_name_slot"}
+    },
+    "files.find_file": {
+      "scope_id": "search_lab",
+      "local_slot": "filename",
+      "operations": [
+        {
+          "op": "focus_search",
+          "target": "search_input",
+          "role": "textbox",
+          "requires_approval": false,
+          "before": ["approved_window", "approved_directory", "FileExplorerSearchBox_ancestry"],
+          "after": ["search_focused"],
+          "expected_effect": "search_focused"
+        },
+        {
+          "op": "type_filename",
+          "target": "search_input",
+          "role": "textbox",
+          "requires_approval": false,
+          "before": ["search_focused", "FileExplorerSearchBox_ancestry", "current_filename_slot"],
+          "after": ["search_query_entered", "search_result_count", "search_exact_count", "disk_exact_count", "file_exact_match"],
+          "expected_effect": "search_query_entered",
+          "may_satisfy_goal": true
+        },
+        {
+          "op": "submit_search",
+          "target": "search_input",
+          "role": "textbox",
+          "requires_approval": false,
+          "optional": true,
+          "native_enter_verified": true,
+          "before": ["search_focused", "FileExplorerSearchBox_ancestry", "search_query_entered"],
+          "after": ["search_result_count", "search_exact_count", "disk_exact_count", "file_exact_match"],
+          "expected_effect": "search_submitted",
+          "skip_if": "file_exact_match",
+          "reject_if": "ambiguous_results"
+        }
+      ],
+      "goal": {"file_exact_match": true, "search_exact_count": 1, "disk_exact_count": 1}
+    }
+  },
+  "observation_notes": {
+    "folder_state": ["none", "partial", "exact", "renamed", "unknown"],
+    "renamed": "A previously authorized slot is persisted under its prior name after a correction.",
+    "unknown": "An attempted create or rename could not be conclusively reconciled.",
+    "counts": "Null means the source could not establish the count. Search evidence uses full Shell paths and an independent recursive scan under the approved directory.",
+    "stop": "A pending dispatch is blocked. Existing artifacts remain visible in the observation. A dispatched or uncertain mutation must be reconciled before another action.",
+    "privacy": "Only scope IDs, slot references, states and counts leave the local host."
+  }
+}

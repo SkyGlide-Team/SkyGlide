@@ -1,0 +1,149 @@
+{
+  "schema": "skyglide.track-a.explorer-uia-probe.1",
+  "kind": "observed_selectors_for_coordination",
+  "environment": {
+    "platform": "Windows",
+    "build": "26300.10251",
+    "explorer_file_version": "10.0.26100.1713",
+    "observed_ui_language": "Arabic",
+    "window_class": "CabinetWClass"
+  },
+  "wire_control_ids_proposed": true,
+  "capability_manifest": false,
+  "controls": {
+    "files_new_menu": {
+      "observed_name": "جديد",
+      "automation_id": null,
+      "class_name": "AppBarButton",
+      "role": "button",
+      "control_type": 50000,
+      "parent_automation_id": "FileExplorerCommandBar",
+      "parent_class": "ApplicationBar",
+      "advertised_patterns": [
+        "Invoke",
+        "ExpandCollapse",
+        "LegacyIAccessible"
+      ]
+    },
+    "files_new_folder": {
+      "observed_name": "مجلد",
+      "automation_id": null,
+      "class_name": "MenuFlyoutItem",
+      "role": "menuitem",
+      "control_type": 50011,
+      "parent_automation_id": null,
+      "parent_class": "MenuFlyout",
+      "advertised_patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ]
+    },
+    "files_folder_name": {
+      "observed_name": "مجلد جديد",
+      "automation_id": null,
+      "class_name": "UIRenameTextElement",
+      "role": "textbox",
+      "control_type": 50004,
+      "parent_automation_id": null,
+      "parent_class": "UIItemsView",
+      "advertised_patterns": [
+        "Value",
+        "Text",
+        "LegacyIAccessible"
+      ]
+    },
+    "search_input": {
+      "observed_name": "بحث في SkyGlide-Search-Lab",
+      "automation_id": "TextBox",
+      "class_name": "TextBox",
+      "role": "textbox",
+      "control_type": 50004,
+      "parent_automation_id": "FileExplorerSearchBox",
+      "parent_class": "AutoSuggestBox",
+      "advertised_patterns": [
+        "Value",
+        "Text",
+        "LegacyIAccessible"
+      ]
+    }
+  },
+  "evidence_elements": {
+    "folder_row": {
+      "observed_name": "SkyGlide UIA Inspection",
+      "automation_id": "1",
+      "class_name": "UIItem",
+      "role": "listitem",
+      "control_type": 50007,
+      "parent_automation_id": null,
+      "parent_class": "UIItemsView",
+      "advertised_patterns": [
+        "Invoke",
+        "Value",
+        "SelectionItem",
+        "LegacyIAccessible"
+      ]
+    },
+    "file_row": {
+      "observed_name": "skyglide-test-notes",
+      "automation_id": "0",
+      "class_name": "UIItem",
+      "role": "listitem",
+      "control_type": 50007,
+      "parent_automation_id": null,
+      "parent_class": "UIItemsView",
+      "advertised_patterns": [
+        "Invoke",
+        "Value",
+        "SelectionItem",
+        "LegacyIAccessible"
+      ]
+    },
+    "result_display_name": {
+      "observed_name": "‏‏الاسم",
+      "automation_id": "System.ItemNameDisplay",
+      "class_name": "UISmartProperty",
+      "role": "textbox",
+      "control_type": 50004,
+      "parent_automation_id": "0",
+      "parent_class": "UIItem",
+      "advertised_patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ]
+    },
+    "result_parent_path": {
+      "observed_name": "موقع الملف",
+      "automation_id": "System.ItemFolderPathDisplay",
+      "class_name": "UISmartProperty",
+      "role": "textbox",
+      "control_type": 50004,
+      "parent_automation_id": "0",
+      "parent_class": "UIItem",
+      "advertised_patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ]
+    }
+  },
+  "selector_constraints": {
+    "search_input_requires_parent_automation_id": "FileExplorerSearchBox",
+    "search_input_excluded_parent_automation_id": "PART_AutoSuggestBox",
+    "item_automation_id_is_position_dependent": true
+  },
+  "verified_behavior": {
+    "folder_command_created_directory_before_entering_name": true,
+    "default_directory_name": "مجلد جديد",
+    "independent_final_folder_count": 1,
+    "localdive_search_value_pattern_exact_readback": true,
+    "search_result_appeared_after_setvalue_without_enter": true,
+    "visible_search_row_may_omit_extension": true,
+    "independent_exact_file_count_in_approved_root": 1
+  },
+  "not_yet_tested": [
+    "Explorer RuntimePort end-to-end",
+    "v0.4 execution",
+    "locale portability",
+    "duplicate names and ambiguity",
+    "changed intent and STOP before or after Explorer mutation"
+  ]
+}

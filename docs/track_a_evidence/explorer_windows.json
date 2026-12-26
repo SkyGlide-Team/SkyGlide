@@ -1,0 +1,226 @@
+{
+  "windows_build": 26300,
+  "application": "File Explorer",
+  "adapter": "Track A local host",
+  "scenarios": {
+    "corrected_folder_and_stop_after_rename": {
+      "passed": true,
+      "evidence": {
+        "stale_create_approval_rejected": true,
+        "stale_rename_approval_rejected": true,
+        "read_after_create": {
+          "scope_id": "folder_lab",
+          "revision": 2,
+          "controls": [
+            "files_folder_name",
+            "files_new_menu",
+            "search_input"
+          ],
+          "in_directory": true,
+          "duplicate_name": false,
+          "name_entered": false,
+          "search_focused": false,
+          "search_query_entered": false,
+          "search_result_count": null,
+          "search_exact_count": null,
+          "disk_exact_count": null,
+          "file_exact_match": false,
+          "folder_state": "partial",
+          "artifact_present": true,
+          "folder_exact_count": 0,
+          "artifact_slot_ref": null,
+          "new_directory_count": 1,
+          "stopped": false
+        },
+        "read_after_stop": {
+          "scope_id": "folder_lab",
+          "revision": 3,
+          "controls": [
+            "files_new_menu",
+            "search_input"
+          ],
+          "in_directory": true,
+          "duplicate_name": false,
+          "name_entered": false,
+          "search_focused": false,
+          "search_query_entered": false,
+          "search_result_count": null,
+          "search_exact_count": null,
+          "disk_exact_count": null,
+          "file_exact_match": false,
+          "folder_state": "exact",
+          "artifact_present": true,
+          "folder_exact_count": 1,
+          "artifact_slot_ref": "test.slot.3",
+          "new_directory_count": 1,
+          "stopped": true
+        }
+      }
+    },
+    "duplicate_folder": {
+      "passed": true,
+      "evidence": {
+        "scope_id": "folder_lab",
+        "revision": 1,
+        "controls": [
+          "files_new_menu",
+          "search_input"
+        ],
+        "in_directory": true,
+        "duplicate_name": true,
+        "name_entered": false,
+        "search_focused": false,
+        "search_query_entered": false,
+        "search_result_count": null,
+        "search_exact_count": null,
+        "disk_exact_count": null,
+        "file_exact_match": false,
+        "folder_state": "none",
+        "artifact_present": null,
+        "folder_exact_count": 1,
+        "artifact_slot_ref": null,
+        "new_directory_count": null,
+        "stopped": false
+      }
+    },
+    "stop_before_create": {
+      "passed": true,
+      "evidence": {
+        "scope_id": "folder_lab",
+        "revision": 1,
+        "controls": [
+          "files_new_folder",
+          "files_new_menu",
+          "search_input"
+        ],
+        "in_directory": true,
+        "duplicate_name": false,
+        "name_entered": false,
+        "search_focused": false,
+        "search_query_entered": false,
+        "search_result_count": null,
+        "search_exact_count": null,
+        "disk_exact_count": null,
+        "file_exact_match": false,
+        "folder_state": "none",
+        "artifact_present": null,
+        "folder_exact_count": 0,
+        "artifact_slot_ref": null,
+        "new_directory_count": null,
+        "stopped": true
+      }
+    },
+    "stop_after_create": {
+      "passed": true,
+      "evidence": {
+        "scope_id": "folder_lab",
+        "revision": 1,
+        "controls": [
+          "files_folder_name",
+          "files_new_menu",
+          "search_input"
+        ],
+        "in_directory": true,
+        "duplicate_name": false,
+        "name_entered": false,
+        "search_focused": false,
+        "search_query_entered": false,
+        "search_result_count": null,
+        "search_exact_count": null,
+        "disk_exact_count": null,
+        "file_exact_match": false,
+        "folder_state": "partial",
+        "artifact_present": true,
+        "folder_exact_count": 0,
+        "artifact_slot_ref": null,
+        "new_directory_count": 1,
+        "stopped": true
+      }
+    },
+    "unique_search_without_submit": {
+      "passed": true,
+      "evidence": {
+        "submit_search_dispatched": false,
+        "observation": {
+          "scope_id": "search_lab",
+          "revision": 1,
+          "controls": [
+            "search_input"
+          ],
+          "in_directory": false,
+          "duplicate_name": false,
+          "name_entered": false,
+          "search_focused": true,
+          "search_query_entered": true,
+          "search_result_count": 1,
+          "search_exact_count": 1,
+          "disk_exact_count": 1,
+          "file_exact_match": true,
+          "folder_state": "none",
+          "artifact_present": null,
+          "folder_exact_count": null,
+          "artifact_slot_ref": null,
+          "new_directory_count": null,
+          "stopped": false
+        }
+      }
+    },
+    "ambiguous_search_without_submit": {
+      "passed": true,
+      "evidence": {
+        "submit_search_dispatched": false,
+        "observation": {
+          "scope_id": "search_lab",
+          "revision": 1,
+          "controls": [
+            "files_new_menu",
+            "search_input"
+          ],
+          "in_directory": false,
+          "duplicate_name": false,
+          "name_entered": false,
+          "search_focused": true,
+          "search_query_entered": true,
+          "search_result_count": 2,
+          "search_exact_count": 2,
+          "disk_exact_count": 2,
+          "file_exact_match": false,
+          "folder_state": "none",
+          "artifact_present": null,
+          "folder_exact_count": null,
+          "artifact_slot_ref": null,
+          "new_directory_count": null,
+          "stopped": false
+        }
+      }
+    },
+    "optional_submit_stays_unverified_without_result": {
+      "passed": true,
+      "evidence": {
+        "submit_search_dispatched": true,
+        "observation": {
+          "scope_id": "search_lab",
+          "revision": 1,
+          "controls": [
+            "search_input"
+          ],
+          "in_directory": false,
+          "duplicate_name": false,
+          "name_entered": false,
+          "search_focused": false,
+          "search_query_entered": true,
+          "search_result_count": 0,
+          "search_exact_count": 0,
+          "disk_exact_count": 0,
+          "file_exact_match": false,
+          "folder_state": "none",
+          "artifact_present": null,
+          "folder_exact_count": null,
+          "artifact_slot_ref": null,
+          "new_directory_count": null,
+          "stopped": false
+        }
+      }
+    }
+  }
+}

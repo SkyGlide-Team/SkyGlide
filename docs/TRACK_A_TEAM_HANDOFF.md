@@ -14,8 +14,8 @@ and scope. Its two routes are evaluation fixtures.
 | `bookmarks.create_folder` | A/C on Chrome. Fresh observations, stale approval rejection, exact folder and save count checked. | Current fixed profile |
 | `bookmarks.add_bookmark` | Recorded UI demonstration on Chrome. | Implement and run through A before registering a new capability |
 | `bookmarks.search` | Recorded search on Chrome, with the expected result visible. | Implement and verify result through A before registering a new capability |
-| `files.create_folder` | Recorded Explorer folder creation in a disposable directory. | Requires a scoped A backend and a compatible contract extension |
-| `files.find_file` | Recorded Explorer search with the expected result visible. | Existing v0.3 operation names can guide the backend. Native execution and result verification are pending. |
+| `files.create_folder` | Real Windows Explorer, including correction and STOP under a disposable test scope. | Local Explorer adapter. Wire integration with C/D is pending. |
+| `files.find_file` | Real Windows Explorer verified exact and ambiguous results. | Local Explorer adapter with early completion after typing. Wire integration with C/D is pending. |
 
 For Chrome use the existing v0.3 documented operation and control IDs when
 adding the executor. Record fresh pre/post Observations. For add bookmark,
@@ -24,12 +24,15 @@ new-row result. For search, verify that the expected saved URL is visible in
 the current results while performing no writes. Treat multiple matching rows
 as an ambiguity to resolve.
 
-## Explorer contract proposal for C and D
+## Explorer integration for C and D
 
-The names below are proposals for the v0.4 discussion. The v0.3 schema remains
-unchanged. Use opaque references to approved directories and task literals.
-Explorer names and IDs can vary by language, build and UI Automation provider.
-Finalize actual selectors after capturing them from the native backend.
+See [the native Explorer UIA inspection](EXPLORER_UIA_HANDOFF.md) for the
+observed control IDs, classes, roles and mutation boundary.
+
+Use the [Explorer capability manifest](explorer_capabilities.json) as Track A's
+local mapping for v0.4. See the [native Windows acceptance report](track_a_evidence/explorer_windows.json)
+for the tested operations and environment. The Chrome v0.3 route continues to
+use its existing runtime and schema.
 
 | Operation | Proposed control and role | Observation before | Evidence after |
 |---|---|---|---|
@@ -49,10 +52,30 @@ arrives after creation, report the observed directory and its state to C.
 Keep automation from issuing a second create or silently deleting anything.
 An existing same-name item is a conflict, not evidence of task success.
 
-Native acceptance should cover scoped path checks, existing name, a correction
-that invalidates old approval, STOP before and after the first mutation and
-correct versus duplicate search results. Compare the observed directory
-listing with an independent read scoped to the disposable test root.
+Open an adapter with `open_explorer(hwnd, approved_root, scope_id, skill)` from
+`skyglide.windows_explorer`. The trusted host resolves the approved directory
+and binds each literal using `set_intent(revision, slot_ref, value)`.
+`observe()` returns the current scoped controls and evidence. For each planned
+operation, call `propose(operation)` and retain the issued action identity.
+Call `execute(action, approval)` for that identity. For filesystem mutations,
+construct `ExplorerApproval(action, True)` only after the exact action and
+revision receive authorization. Bind a higher revision immediately on
+correction to invalidate pending approvals. Call `stop()` on local STOP and
+settle any in-flight result before reporting the current state. Always close
+the adapter when its host task ends.
+
+For search, `search_exact_count` and `disk_exact_count` both must be one to
+report `file_exact_match`. Shell reports the full filename even with hidden
+extensions. Check `file_exact_match` after `type_filename` and fresh observation
+before considering Enter. Treat a null count as unknown, and a count above one
+as ambiguous. For folder creation, inspect `folder_state`, `artifact_present`,
+`new_directory_count`, `folder_exact_count`, and `artifact_slot_ref`. After
+STOP or correction, reconcile any directory whose creation or rename reached
+the dispatch boundary. The v0.4 mapper can publish these facts without raw
+paths, filenames or folder names.
+
+Run the native check on an interactive Windows desktop with
+`python -m examples.track_a_explorer_windows --report .venv/explorer_acceptance.json`.
 
 ## Recording references for B
 
