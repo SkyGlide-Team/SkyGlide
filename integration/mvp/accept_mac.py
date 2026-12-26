@@ -62,8 +62,7 @@ def rejected(page, old):
     body = dict(id=last["id"],approved=True,identity={k:old[k] for k in
         ("session_id","task_id","intent_revision","plan_revision","action_id","observation_id","approval_id")})
     status = page.evaluate("""async body=>(await fetch('/control/approval',{method:'POST',
-        headers:{'Content-Type':'application/json','X-Local-Control':document.querySelector('meta').parentNode
-        .querySelector('[name=local-control-token]').content},body:JSON.stringify(body)})).status""",body)
+        headers:{'Content-Type':'application/json','X-Local-Control':document.querySelector('[name=local-control-token]').content},body:JSON.stringify(body)})).status""",body)
     assert status==409
 
 
@@ -151,7 +150,7 @@ def run(page, first):
             report["nb20"] = dict(post_exit_disk=True,alias_after_restart=True,unknown_refused=True,
                 same_identity=True,ordered_children=2,new_name=new_name,retired=True,actions=state["actions"])
     except BaseException:
-        print("Last UI state",last,flush=True)
+        print("Last UI state",last and last.get("task"),flush=True)
         if proc.poll() is None:
             try:
                 page.locator("#exit").click(timeout=1200)

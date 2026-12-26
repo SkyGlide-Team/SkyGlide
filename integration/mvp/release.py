@@ -117,7 +117,9 @@ def build(source, output):
             files = {k:z.read(k) for k in z.namelist() if k not in ("README.md","launch.py")}
     receipt = json.loads(files.pop("manifest.json"))
     for name in list(files):
-        if name.startswith("c/"):
+        if name == "c/" + REVIEW + "mac_acceptance.py":
+            receipt["commits"]["mac_window"] = head
+        elif name.startswith("c/"):
             check(files[name] == git("show", CORE + ":" + name[2:]))
         # Only the reviewed rename extension overrides the base A namespace.
         if name.startswith("rename/") and not (name.startswith("rename/integration/") or

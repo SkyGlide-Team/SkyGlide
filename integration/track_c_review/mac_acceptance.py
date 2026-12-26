@@ -48,7 +48,12 @@ def window(page):
             # Seed only this newly created empty store before Chrome is started.
             store=profile/"Default"/"Bookmarks"
             store.parent.mkdir(parents=True)
-            roots={k:dict(type="folder",name=title,children=[],id=str(i),guid=str(uuid4()),
+            # Chrome canonicalizes permanent root IDs on the first disk write.
+            # Seed the same IDs observed in a fresh offline Chrome 159 profile.
+            permanent = ("0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+                         "82b081ec-3dd3-529c-8475-ab6c344590dd",
+                         "4cf2e351-0e85-532b-bb37-df045d8f8d0f")
+            roots={k:dict(type="folder",name=title,children=[],id=str(i),guid=permanent[i-1],
                           date_added="0",date_modified="0")
                    for i,(k,title) in enumerate([("bookmark_bar","Bookmarks bar"),
                                 ("other","Other bookmarks"),("synced","Mobile bookmarks")],1)}
