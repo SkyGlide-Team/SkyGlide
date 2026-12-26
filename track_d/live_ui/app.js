@@ -17,7 +17,11 @@ const reply = document.querySelector("#reply");
 const privacy = new PrivacyGate({
   rawPreview: document.querySelector("#raw-preview"),
   safeCanvas: document.createElement("canvas"), safePreview: document.querySelector("#safe-preview"),
-  consent: document.querySelector("#screen-consent"), status: document.querySelector("#gate-status")
+  consent: document.querySelector("#screen-consent"), status: document.querySelector("#gate-status"),
+  onCaptureEnded: () => {
+    screen.checked = false; screenGate.hidden = true;
+    if (starting || session || interactionId) void end();
+  }
 });
 cloudConsent.addEventListener("change", () => {
   if (!cloudConsent.checked && (starting || session || interactionId)) void end();
