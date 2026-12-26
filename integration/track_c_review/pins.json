@@ -1,7 +1,7 @@
 {
   "refs": {
     "review/1": "63d5b00e3789c4293f584daf89136955592d8b61",
-    "review/2": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "review/2": "54361e62e5ba09732359e19b4448c174d4ff6c4b",
     "review/3": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
     "review/4": "6605bfa63b860319315dc85cf7e66152c495d119",
     "review/5": "92d9ef3ba2811da82b5ad9e2c1aa2778cc637d91",
@@ -14,7 +14,7 @@
     "skyglide/track-c/event-driven-brain": "2df9cb5fd30b2bb7c0ee37b8feaf3b3de6ba89bd",
     "skyglide/track-c/intelligence": "6c54f2c4320e87862792821fa24d9ede55d41e8a",
     "skyglide/track-d/contracts-v04-draft": "92d9ef3ba2811da82b5ad9e2c1aa2778cc637d91",
-    "skyglide/track-d/interaction": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "skyglide/track-d/interaction": "54361e62e5ba09732359e19b4448c174d4ff6c4b",
     "skyglide/integration/nb20-rename-approval": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
     "nb16/a": "423e6b9212e3a252ebce201c3e5e9fe39916454b"
   },

@@ -196,6 +196,14 @@ def scenario(name, native, base, stack):
         return bound == (action,decision) and not slots.closed
     port = ExplorerRuntimePort(adapter,TID,WID,SCOPE,contract=validator,check_approval=approved)
     stack.callback(port.close)
+    starts = []
+    authorize = port.authorize_and_start
+    def audited_start(action, approval):
+        ok = authorize(action, approval)
+        if ok:
+            starts.append((action["op"],action["intent_revision"]))
+        return ok
+    port.authorize_and_start = audited_start
     capture, poll = port.capture, port.poll_result
     def read():
         data = capture()
@@ -261,10 +269,14 @@ def scenario(name, native, base, stack):
         action = view.approval_proposal
         if skill==FIND:
             proof = adapter.observe()
+            # UIA reads can outlast a planning cycle. Recheck the current view.
+            view = host.view()
+            require(not view.faulted and view.status!="cancelled" and not keys.stopped.is_set(),
+                    "stop during UIA read")
             if (proof.search_query_entered and proof.disk_exact_count==proof.search_exact_count==len(matches)):
                 if (name,view.status) in {("ambiguous","no_plan"), ("search","succeeded")}:
                     break
-                if not view.requires_reconciliation and view.status!="succeeded":
+                if not view.requires_reconciliation and view.status in {"no_plan", "action_pending", "budget_exhausted"}:
                     host.request_refresh()
             sleep(.15)
             continue
@@ -308,7 +320,18 @@ def scenario(name, native, base, stack):
         require(not approvals and len(list(root.rglob(TARGET)))==len(matches), "search effect")
         require(name=="ambiguous" or state["total_steps"]==2, "unexpected Enter")
     require(host.close() and changes.frames and pipe.accepted and not pipe.errors,"stream or close failed")
-    return dict(state=state["status"],stop_ms=keys.ms,gate_closed=True,approvals=approvals,
+    # Audit port acceptance, not just approvals shown. No optional Enter is
+    # needed in these two search labs. A refused/stale proposal cannot count.
+    create = [("open_new_menu",1),("choose_new_folder",1)]
+    expected_starts = {
+        "stop-before-create": create[:1],
+        "stop-after-create": create,
+        "correction": create+[("fill_folder_name",1),("fill_folder_name",2),("confirm_folder_name",2)],
+        "search": [("focus_search",1),("type_filename",1)],
+        "ambiguous": [("focus_search",1),("type_filename",1)],
+    }
+    require(starts==expected_starts[name],"unexpected operation or revision")
+    return dict(port_starts=starts,state=state["status"],stop_ms=keys.ms,gate_closed=True,approvals=approvals,
         stale_rejected=corrected,frames=changes.frames,semantic_samples=pipe.accepted,
         routes=list(routes), distinct_region_labels=len(visible), visual_refreshes=changes.refreshes,coalesced=pipe.coalesced,exact_files=len(matches),
         folders=len(folders),passed=True)
@@ -327,5 +350,13 @@ if __name__=="__main__":
             with TemporaryDirectory() as tmp, ExitStack() as stack:
                 data["cases"][case] = scenario(case,args.native,Path(tmp),stack)
         data["passed"] = True
+    except Exception as exc:
+        data["failure_class"] = type(exc).__name__
+        # Never include arbitrary exception text, native titles or paths.
+        if str(exc) in {"unexpected operation or revision","no stable outcome","unexpected stop",
+                        "stop during UIA read","explorer_window_not_in_foreground",
+                        "no unique disposable Explorer window","initial semantic capture failed"}:
+            data["reason"] = str(exc)
+        raise
     finally:
         args.report.write_text(json.dumps(data,indent=2),encoding="utf8")

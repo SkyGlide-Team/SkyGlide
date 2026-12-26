@@ -57,3 +57,7 @@ if ($code -or !$r.passed -or !$r.native_requested) { throw "Incomplete. Inspect 
 6. Review acceptance.json locally. Return only **SkyGlide-results.zip** to C. A failed stage may be incomplete. Return software.zip if preflight alone failed. Share the stage and sanitized failure class separately. Keep personal paths, desktop images, browser data and tokens private. Close the disposable profile manually. Never rerun an uncertain mutation.
 
 The runner verifies every source hash from manifest.json, records all four commit IDs and automatically writes the results ZIP even on a failed stage. A passed software report uses synthetic frames and A's software UI. Only explorer_native is joint native Explorer evidence. D's bookmark-specific verified_before_stop flag is never used as Explorer proof.
+
+## إعادة القبول المشترك
+
+شغّل الحزمة الجديدة كاملة في جلسة واحدة. لا تدمج نتائج تشغيلات منفصلة. ثبتت A إصلاح انتظار النبضة الخاملة، وتتحقق C من حالة المضيف بعد كل قراءة UIA قد تنتظر. لا تنقل التركيز إلى الطرفية بعد فتح نافذة الحالة حتى طلب الحالة التالية. فقدان المقدمة يوقف الاختبار، ولا يبرر تجاوز شرط التركيز. افحص داخل acceptance.json قيم port_starts لكل حالة ونسخة النية. المتوقع عدم بدء تأكيد الاسم القديم أو Enter في البحث، وبقاء التطابقين دون اختيار في ambiguous. عند الفشل أرسل الملف كما هو مع مرحلة الفشل فقط.
