@@ -70,7 +70,7 @@ class WireContract:
 # every currently true value needed at commit, even when an earlier step
 # entered it. A final fact is authoritative only via a trusted evidence port.
 _EFFECT_ARGS = {
-    "menu_visible": (), "folder_dialog_visible": (), "bookmark_dialog_visible": (),
+    "explorer_folder_created": (), "menu_visible": (), "folder_dialog_visible": (), "bookmark_dialog_visible": (),
     "name_entered": None, "url_entered": ("url",),
     "folder_exact_name": ("folder_name",),
     "bookmark_exact_title_and_url": ("bookmark_name", "url"),
@@ -92,7 +92,7 @@ def control_key(control_id: str) -> str:
 def _args(predicate: str, skill_id: str) -> tuple[str, ...]:
     args = _EFFECT_ARGS[predicate]
     if args is None:
-        return ("folder_name",) if skill_id == "bookmarks.create_folder" else ("bookmark_name",)
+        return ("folder_name",) if skill_id in {"bookmarks.create_folder", "files.create_folder"} else ("bookmark_name",)
     return args
 
 
@@ -107,11 +107,14 @@ class SkillProfile:
     Approval is separate, via KnowledgeStore.review; a field in incoming JSON
     cannot confer permission. Review scope is supplied by the trusted host.
     """
+    wire_version = "0.3"
+    supported = {"browser": _DIALOG.keys() | {"bookmarks.search"}}
+
     def __init__(self, contract: WireContract, skill: Mapping[str, Any], *, scope_id: str):
         msg = contract.validate(skill, "Skill")
         if msg["review_status"] != "reviewed":
             raise ValueError("candidate skill requires independent review")
-        if msg["application"] != "browser" or msg["skill_id"] not in _DIALOG.keys() | {"bookmarks.search"}:
+        if msg["skill_id"] not in self.supported.get(msg["application"], ()):
             raise ValueError("no runtime profile for skill")
         if not scope_id:
             raise ValueError("trusted scope required")
@@ -130,6 +133,26 @@ class SkillProfile:
         if set(self.parameters) != {c.value.removeprefix("$slot.") for c in self._goal.upserts
                                    if isinstance(c.value, str) and c.value.startswith("$slot.")}:
             raise ValueError("goal must verify every parameter")
+
+    @staticmethod
+    def explorer_review(skill_id, *, manifest, operations, draft):
+        """Return a read-only profile with no live operators or registration."""
+        from .explorer_review import ExplorerProfile
+        return ExplorerProfile.from_sources(skill_id, manifest=manifest,
+                                            operations=operations, draft=draft)
+
+    @property
+    def application(self):
+        return self._message["application"]
+
+    def current(self):
+        return True
+
+    def start_if_current(self, start):
+        return start()
+
+    def requires_approval(self, step_index):
+        return self._message["steps"][step_index]["op"] == "save"
 
     @property
     def goal(self):
@@ -203,7 +226,7 @@ class SkillProfile:
                         "predicted":[x.model_dump() for x in unique.values()],
                         "invalidates":sorted(invalidates),"operation":step}
             operators.append(Transition(
-                transition_id="wire_"+fingerprint(semantic), application="browser",
+                transition_id="wire_"+fingerprint(semantic), application=self.application,
                 scope_id=self.scope_id,action=ActionTemplate(type=step["action_type"],target=target,arguments=arguments),
                 preconditions=tuple(conditions),expected_effects=effects,
                 predicted_effects=tuple(unique.values()),invalidates=tuple(sorted(invalidates)),
@@ -244,14 +267,14 @@ class SkillProfile:
 
 def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, session_id: str,
                        window_id: str, trusted_observation, slot_authority, logical_timestamp_ms: int,
-                       minimum_confidence: float=.8):
+                       minimum_confidence: float=.8, control_context=None):
     """Ground fresh evidence from A, never from an ActionResult or prediction.
 
     trusted_observation must authenticate origin and privacy sanitation in
     the app. The schema's approved_window field alone is not that proof.
     """
     msg=contract.validate(raw,"Observation")
-    if (msg["session_id"],msg["window_id"],msg["active_app"])!=(session_id,window_id,"browser"):
+    if (msg["session_id"],msg["window_id"],msg["active_app"])!=(session_id,window_id,profile.application):
         raise ValueError("wrong observation scope")
     if not trusted_observation(msg):
         raise PermissionError("untrusted or unsanitized observation")
@@ -275,8 +298,24 @@ def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, se
         seen.add(eid)
         groups.setdefault(element["control_id"],[]).append(element)
     targets={}
+    relations = control_context.index(deepcopy(msg)) if control_context else {}
     for cid, group in groups.items():
         candidates=[e for e in group if e["enabled"]]
+        if control_context and cid in control_context.containers:
+            chosen = control_context.resolve(cid, candidates, relations, minimum_confidence)
+            key = control_key(cid)
+            if chosen is not None:
+                link = relations[chosen["element_id"]]
+                targets[cid] = link.element_id
+                facts[key] = EvidenceFact(key=key, value=True, observation_id=oid,
+                    element_ids=(link.element_id,), modality=link.source, container=link.container,
+                    confidence=min(link.confidence, chosen["confidence"]))
+            elif candidates:
+                ids = tuple(e["element_id"] for e in candidates)
+                hints = [relations[i] for i in ids if i in relations and relations[i].source == "vision"]
+                facts[key] = EvidenceFact(key=key, value=None, observation_id=oid, element_ids=ids,
+                    source="inferred", modality="vision" if hints else "runtime", confidence=0)
+            continue
         # Even a low confidence second target is ambiguous.
         if len(candidates)==1 and candidates[0]["confidence"]>=minimum_confidence:
             targets[cid]=candidates[0]["element_id"]
@@ -296,5 +335,5 @@ def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, se
             add(fact_key(predicate),True)
     if all(fact_key(p) in facts for p in ("folder_dialog_visible","bookmark_dialog_visible")):
         raise ValueError("conflicting active dialog evidence")
-    return WorldState(application="browser",scope_id=profile.scope_id,window_id=window_id,
+    return WorldState(application=profile.application,scope_id=profile.scope_id,window_id=window_id,
                       observation_id=oid,timestamp_ms=logical_timestamp_ms,facts=facts),targets

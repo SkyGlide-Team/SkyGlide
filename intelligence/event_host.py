@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass
-from threading import Condition, Thread, current_thread
+from threading import Condition, Event, Thread, current_thread
 from time import monotonic
 
 from .rolling_context import EventKind, RollingContext
@@ -37,7 +37,7 @@ class EventHost:
     """
 
     def __init__(self, driver: RuntimeDriver, *, poll_interval: float = .05,
-                 history_capacity: int = 128, history: RollingContext | None = None):
+                 history_capacity: int = 128, history: RollingContext | None = None, window_changes=None):
         if not .005 <= poll_interval <= 1:
             raise ValueError("poll interval out of range")
         self._driver = driver
@@ -51,6 +51,9 @@ class EventHost:
         self._closing = False
         self._faulted = False
         self._worker: Thread | None = None
+        self._changes = window_changes
+        self._monitor = None
+        self._end = Event()
         self._tick: Tick | None = None
 
     @property
@@ -82,8 +85,29 @@ class EventHost:
         with self._cv:
             if self._closing or self._faulted or self._worker is not None:
                 raise RuntimeError("host is single-use")
+            if self._changes is not None:
+                # Read the baseline before allowing any proposal.
+                try:
+                    self._changes.poll(self._driver.session)
+                except Exception:
+                    self._changes.revoke()
+                    self.stop()
+                    raise
+                self._monitor = Thread(target=self._watch, name="skyglide-c-window", daemon=True)
+                self._monitor.start()
             self._worker = Thread(target=self._run, name="skyglide-c-task", daemon=True)
             self._worker.start()
+
+    def _watch(self):
+        try:
+            while not self._end.wait(self._poll):
+                if self._changes.poll(self._driver.session):
+                    self._signal(control=True, refresh=True)
+        except Exception:
+            if not self._end.is_set():
+                self.stop()
+        finally:
+            self._changes.revoke()
 
     def begin_input(self) -> int:
         self._require_open()
@@ -114,6 +138,7 @@ class EventHost:
         return accepted
 
     def stop(self):
+        self._end.set()
         # Not queued behind capture, polling, or neural reasoning.
         try:
             return self._driver.stop()
@@ -128,7 +153,8 @@ class EventHost:
     def request_refresh(self):
         """Trusted host/UI refresh, coalesced. Not one event per video frame."""
         self._require_open()
-        self._signal(refresh=True)
+        if self._driver.session.invalidate_observation():
+            self._signal(control=True, refresh=True)
 
     def view(self) -> HostView:
         """Display only. Existing session must still validate exact approval."""
@@ -141,7 +167,8 @@ class EventHost:
         if (proposal is None or not proposal.get("requires_approval") or
                 s.status != "action_pending" or s.in_flight_action_id or
                 proposal["intent_revision"] != s.intent_revision or
-                proposal["plan_revision"] != s.plan_revision):
+                proposal["plan_revision"] != s.plan_revision or
+                not self._driver.session.current_approval(proposal)):
             proposal = None
         return HostView(s.status, s.intent_revision, s.plan_revision, s.input_epoch,
                         s.in_flight_action_id is not None, deepcopy(proposal), faulted)
@@ -155,6 +182,8 @@ class EventHost:
             self._cv.notify_all()
         if tick.outcome is not None:
             kind = EventKind.EFFECT_VERIFIED if tick.outcome == "verified" else EventKind.EFFECT_UNVERIFIED
+        elif tick.status == "settlement_overdue":
+            kind = EventKind.SETTLEMENT_OVERDUE
         elif tick.status == "in_flight":
             kind = EventKind.ACTION_STARTED
         elif tick.status == "approval_or_refresh_required" and tick.proposal and tick.proposal.get("requires_approval"):
@@ -163,7 +192,11 @@ class EventHost:
             kind = EventKind.STATE_CHANGED
         else:
             return
-        self._record(kind, s)
+        if tick.origin is None:
+            self._record(kind, s)
+        else:
+            epoch, intent, plan = tick.origin
+            self._history.append(kind, input_epoch=epoch, intent_revision=intent, plan_revision=plan)
 
     def _run(self):
         seen = -1
@@ -192,7 +225,12 @@ class EventHost:
                     self._record(EventKind.OBSERVATION_REFRESH, s)
                     tick = self._driver.refresh()
                 else:
-                    tick = self._driver.tick()
+                    if (self._changes is not None and not s.in_flight_action_id
+                            and not self._changes.allowed(self._driver.session)):
+                        self.stop()
+                        return
+                    tick = (self._driver.tick() if self._changes is None else self._driver.tick(
+                        start_guard=lambda: self._changes.allowed(self._driver.session)))
                 self._publish(tick, generation)
                 if tick.status == "observation_refresh_required" and automatic_refresh and not closing:
                     automatic_refresh = False
@@ -214,6 +252,7 @@ class EventHost:
                 self._tick = None
                 self._cv.notify_all()
             try:
+                self._end.set()
                 self._driver.stop()
             except Exception:
                 # The worker is faulted and will never dispatch again. The
@@ -242,5 +281,9 @@ class EventHost:
             raise RuntimeError("close cannot join its own worker")
         if worker is not None:
             worker.join(max(0, deadline - monotonic()))
+        if self._monitor is not None:
+            self._monitor.join(max(0, deadline - monotonic()))
+            if self._monitor.is_alive():
+                return False
         settled = self._driver.session.snapshot().in_flight_action_id is None
         return settled and (worker is None or not worker.is_alive())

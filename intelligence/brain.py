@@ -127,6 +127,7 @@ class TaskBrain:
         self._catalog_skill_id: str | None = None
         self._catalog_bindings: tuple = ()
         self._dynamic_binding: DynamicBinding | None = None
+        self._dynamic_flight: DynamicBinding | None = None
         self._dynamic_used_slots: set[str] = set()
         self.history = RollingContext()
         router = brain._decision_router_factory(self.history) if brain._decision_router_factory else plan
@@ -198,7 +199,7 @@ class TaskBrain:
                               skill_id: str, version: int, digest: str,
                               slots: Mapping[str, str],
                               capability_authority: CapabilityAuthority,
-                              slot_authority: TypedSlotAuthority) -> IntentDecision:
+                              slot_authority: TypedSlotAuthority, read_array=None, observe_array=None) -> IntentDecision:
         """Trusted host-only internal entry until the team approves dynamic wire.
 
         D authenticates and resolves the intent and owns slot lifecycle. A
@@ -233,7 +234,11 @@ class TaskBrain:
                 binding = bind_dynamic(self._brain.dynamic_skills, task_id=snap.task_id,
                     application=self._application, scope_id=self._scope_id,
                     skill_id=skill_id, version=version, digest=digest, slots=slots,
-                    capability_authority=capability_authority, slot_authority=slot_authority)
+                    capability_authority=capability_authority, slot_authority=slot_authority,
+                    read_array=read_array, observe_array=observe_array)
+                if old and any(previous.get(name) == ref and (name, ref, digest_) not in old.arrays
+                               for name, ref, digest_ in binding.arrays):
+                    return IntentDecision(status="stale_or_invalid")
             except (ValueError, KeyError, TypeError, PermissionError, sqlite3.Error):
                 return IntentDecision(status="clarify", question="Skill or parameters not authorized.")
             def commit():
@@ -250,6 +255,9 @@ class TaskBrain:
                 capture_token: int):
         world = build_world_state(observation, scope_id=self._scope_id,
                                   grounded_facts=grounded_facts)
+        binding = self._dynamic_binding
+        if binding is not None:
+            world = binding.checked_world(world)
         self.controller.observe(world, capture_token=capture_token)
 
     def next_action(self) -> ActionLease | None:
@@ -260,8 +268,11 @@ class TaskBrain:
         with self._settlement_lock:
             binding = self._dynamic_binding
             if binding is not None:
-                return self.controller.dispatch(lease, start_authorized=lambda item: binding.start(
+                started = self.controller.dispatch(lease, start_authorized=lambda item: binding.start(
                     self._brain.dynamic_skills, lambda: start_authorized(item)))
+                if started:
+                    self._dynamic_flight = binding
+                return started
             return self.controller.dispatch(lease, start_authorized=start_authorized)
 
     def finish_action(self, *, action_id: str, intent_revision: int, plan_revision: int,
@@ -272,8 +283,11 @@ class TaskBrain:
         """Settle the runtime first; learning failures cannot replay the action."""
         with self._settlement_lock:
             flight = self.controller.in_flight_evidence()
+            if self._dynamic_flight is not None:
+                after = self._dynamic_flight.checked_world(after)
             outcome = self.controller.finish_action(action_id=action_id, intent_revision=intent_revision,
                                                     plan_revision=plan_revision, status=status, after=after)
+            self._dynamic_flight = None
             if (self._dynamic_binding is not None or self._catalog_skill_id is not None or not approved_for_learning_storage or not learnable_facts or status != "completed"
                 or flight is None):
                 return Settlement(outcome=outcome, learning="not_recorded")

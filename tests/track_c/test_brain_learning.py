@@ -59,6 +59,19 @@ class EvidenceTests(unittest.TestCase):
             self.db.record_experience(experience(1).model_copy(update={"action_id":"renamed"}),
                                       approved_for_storage=True)
 
+    def test_partial_replay_cannot_inflate_learning_support(self):
+        one = self.record(1)
+        for field in ("before_id", "after_id"):
+            replay = experience(2).model_copy(update={field: getattr(experience(1), field)})
+            with self.assertRaises(ValueError):
+                self.db.record_experience(replay, approved_for_storage=True)
+        self.assertEqual(self.db.experience_summary(one.pattern_id).supports, 1)
+
+    def test_task_slot_cannot_become_a_persistent_literal(self):
+        with self.assertRaises(ValueError):
+            make_experience(state(1, {"saved":False}), ACTION, state(2, {"saved":"slot_secret"}),
+                action_id="example", learnable_facts=frozenset({"saved"}))
+
     def test_no_change_is_counterevidence_and_suspends_rule(self):
         self.record(1)
         second = self.record(2)

@@ -22,6 +22,11 @@ def holds_all(conditions, values) -> bool:
     return all(holds(c, values) for c in conditions)
 
 
+def would_change(effects: tuple[Effect, ...], values: Mapping[str, Scalar]) -> bool:
+    """A prediction about a future target cannot alone justify another start."""
+    return any(e.fact not in values or not same_value(values[e.fact], e.value) for e in effects)
+
+
 def predict(values: Mapping[str, Scalar], effects: tuple[Effect, ...], *,
             invalidates: tuple[str, ...] = ()) -> dict[str, Scalar]:
     # Predicted facts are for search only; never write these as observed facts.

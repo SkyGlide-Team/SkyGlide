@@ -35,6 +35,10 @@ class Experience(InternalModel):
             any(c.operator != "equals" or c.value is None for c in self.preconditions) or
             any(e.value is None for e in self.observed_after)):
             raise ValueError("invalid typed experience")
+        values = (*self.action.arguments.values(), self.action.target,
+                  *(x.value for x in self.preconditions), *(x.value for x in self.observed_after))
+        if any(isinstance(v, str) and v.startswith(("slot_", "$slot.")) for v in values):
+            raise ValueError("ephemeral parameters cannot become reusable literals")
         payload = {
             "application":self.application, "scope":self.scope_id,
             "action":self.action.model_dump(mode="json"),

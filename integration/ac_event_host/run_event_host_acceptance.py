@@ -164,10 +164,11 @@ def bookmark_file_counts(path, revised, original):
     return names.count(revised), names.count(original)
 
 
-def main():
+def main(*, software_profile=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a-root", type=Path, required=True)
     parser.add_argument("--c-root", type=Path, required=True)
+    parser.add_argument("--d-root", type=Path, help="Use pinned D TaskSlots and LocalControl")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mock", action="store_true")
     mode.add_argument("--windows-sandbox", action="store_true")
@@ -179,6 +180,7 @@ def main():
     args = parser.parse_args()
     a, c = args.a_root.resolve(), args.c_root.resolve()
     verify_paths(a, c)
+    require(software_profile is None or args.mock, "Synthetic compiler inputs require mock mode")
     require(not args.windows_sandbox or sys.platform == "win32", "Windows required")
     require(not args.macos_sandbox or sys.platform == "darwin", "macOS required")
     require(1 <= args.focus_wait <= 8, "Focus wait must be 1–8 seconds")
@@ -202,11 +204,16 @@ def main():
     original, revised = f"دراستي_{suffix}", f"مصادري_{suffix}"
     hwnd, backend, mac = None, None, None
     sid, tid, wid = ident("session"), ident("task"), ident("win")
-    slots = LocalTextSlots(sid, tid)
+    if args.d_root:
+        sys.path.insert(0, str(args.d_root.resolve()))
+        from d_acceptance import Slots, supervised_stop
+        slots = Slots(sid, tid)
+    else:
+        slots = LocalTextSlots(sid, tid)
     report = {"mode": "mock" if args.mock else ("macos_sandbox" if args.macos_sandbox else "windows_sandbox"), "synthetic_test_inputs": True,
               "skill_source": "existing pre_save_correction fixture; not video-derived",
               "contract_sha256": contract.digest, "events": [], "passed": False,
-              "llm_inference": False, "d_integration": False, "approved_test_skill": profile.digest,
+              "llm_inference": False, "d_integration": bool(args.d_root), "approved_test_skill": profile.digest,
               "scenario": args.scenario, "synthetic_original_name": original, "synthetic_corrected_name": revised, "scheduler": "EventHost", "router": "instant_symbolic", "router_traces": [],
               "host_history": [], "old_approval_held_not_submitted": True}
     port = None
@@ -252,12 +259,16 @@ def main():
             decision_router_factory=lambda history: DecisionRouter(
                 history=history.decision_context,
                 trace=lambda trace: report["router_traces"].append(asdict(trace))))
+        if software_profile is not None:
+            profile = software_profile(brain, contract, skill, a)
+            report["skill_source"] = "authored compiler fixture linked to reviewed wire profile"
+            report["compiled"] = True
         local_review = ("supervised-acceptance-fixture",)
         profile.register(brain, storage_authorized=True, reviewer="local-acceptance-operator",
                          review_refs=local_review,
                          review_authority=lambda digest, reviewer, refs:
                          digest == profile.digest and reviewer == "local-acceptance-operator" and refs == local_review)
-        task = brain.create_task(task_id=tid, application="browser", scope_id="sandbox", window_id=wid)
+        task = brain.create_task(task_id=tid, application="browser", scope_id=profile.scope_id, window_id=wid)
         runtime = FolderRuntime(backend, sid, wid, tid)
         port = RuntimePort(runtime)
         observations = {}
@@ -362,6 +373,8 @@ def main():
             return end.folder_names.count(revised), end.folder_names.count(original)
 
         def operator_stop():
+            if args.d_root:
+                return supervised_stop(host, slots, report, args)
             # Trusted local acceptance control; D's UI will call the same
             # EventHost method, never route emergency stop through an LLM.
             if not args.mock:
@@ -459,6 +472,8 @@ def main():
                 report["passed"]=False
                 report["unreconciled"]=True
                 report["error"]=f"Host cleanup: {type(exc).__name__}"
+        if args.d_root:
+            slots.actual.close()
         if port is not None:
             port.close()
         if hasattr(backend, "close"):

@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<title>Harbor — Dispatch desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#152d38;font:17px Arial}
+header{background:#153142;color:white;display:flex;justify-content:space-between;padding:18px 5%}
+main{margin:auto;width:92%;max-width:1160px}h1{font:32px Georgia;margin:20px 0}
+section{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(202px,1fr))}
+article,form,dialog{background:white;border:1px solid #cbd7db;border-radius:10px;padding:16px}
+article{display:flex;flex-direction:column;align-items:start;gap:14px}
+button{background:#16564f;color:white;font:16px Arial;border:0;border-radius:6px;padding:13px 19px;cursor:pointer}
+button:disabled{background:#b7bcc0;color:#596770}button:hover:enabled{background:#963e1c}
+canvas{display:block}form{margin-top:18px}label{display:inline-block;margin:6px 12px}dialog::backdrop{background:#10223088}
+input{font:17px Arial;accent-color:#16564f}output{display:block;padding:15px;color:#146453}
+.rows{grid-template-columns:1fr}.rows article{flex-direction:row;align-items:center;justify-content:space-between}
+.dark{background:#20323d;color:white}.dark article,.dark form{background:#394d55}.dark output{color:#93e0ce}
+</style>
+<header><strong>Harbor / Operations</strong><span>تقارير • Workspace</span></header>
+<main><h1>Dispatch desk</h1><section></section><output aria-live="polite"></output>
+<form hidden><h2>Include in report</h2><div></div><p><button type=button>Export JSON</button></p></form>
+<dialog><p>Session restored. Review the report before export.</p><button>Continue</button></dialog></main>
+<script>
+const section=document.querySelector('section'), out=document.querySelector('output'), form=document.querySelector('form');
+const modal=document.querySelector('dialog');
+modal.querySelector('button').onclick=()=>modal.close();
+function mount(config) {
+ document.body.className=config.theme||'';section.className=config.layout||'';
+ section.replaceChildren();out.textContent='';form.hidden=true;form.querySelector('div').replaceChildren();
+ let selected=null;const receipts=[];
+ for(const item of config.items) {
+  const a=document.createElement('article'),h=document.createElement('strong'),b=document.createElement('button');
+  h.textContent=item.group;h.dir='auto';a.append(h,b);section.append(a);
+  if(config.canvas) {
+   const c=document.createElement('canvas');c.width=152;c.height=26;
+   b.append(c);const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.font='17px Arial';ctx.textAlign='center';
+   ctx.fillText(item.name,76,19,150);
+   b.onmouseenter=()=>out.textContent=item.group+' / '+item.name;
+   b.onmouseleave=()=>out.textContent='';
+  } else {b.textContent=item.name;b.dir='auto'}
+  b.disabled=!!item.disabled;b.hidden=!!item.hidden;
+  b.onclick=()=>{
+   selected=item.group+' / '+item.name;receipts.push(selected);out.textContent=selected;
+   form.hidden=false;form.querySelector('h2').textContent=selected;
+   if(config.interrupt)modal.showModal()
+  }
+ }
+ for(const name of config.fields){
+  const l=document.createElement('label'), check=document.createElement('input');
+  check.type='checkbox';check.value=name;l.append(check,name);form.querySelector('div').append(l);
+ }
+ form.querySelector('button').onclick=()=>{
+  const fields=Array.from(form.querySelectorAll(':checked'),x=>x.value);
+  const a=document.createElement('a');a.download='dispatch.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({selected,fields,receipts})]));a.click();
+ }
+}
+</script></html>

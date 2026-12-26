@@ -1,5 +1,13 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
+## Track C integration review · 26 December 2026
+
+Start with the [integration guide and team messages](integration/track_c_review/README.md), [integration tracker](docs/track_c/INTEGRATION_TRACKER.md) and [architecture and model decisions](docs/track_c/SHARED_BRAIN_DECISIONS.md). The isolated continuation branch is `track-c/shared-brain-next` from `2df9cb5`.
+
+The v0.3 EventHost remains the control path. C now consumes A's approved window stream, cancels stale ranking, checks semantic parent evidence, supports typed ordered lists internally and links reviewed dynamic templates to matching wire profiles. The latest A Explorer port is exercised with D's offline checker and a simulated UI. D's live gate remains closed. The five B registry rows are still pending. [Windows acceptance](integration/track_c_review/WINDOWS.md) separates the Chrome fixture from A's standalone Explorer lab.
+
+## Historical checkpoints
+
 ## Model quality recovery — 25 Dec 2026
 
 - **No GUI model approved:** Qwen3-VL-4B 14/36 and UI-TARS-1.5-7B 5/36 on matched ScreenSpot-Pro; both 0/6 on Chrome artifact tasks. Corrected parsing alone does not solve this. [Recovery methodology and run commands](docs/track_c/GUI_AND_NEURAL_RECOVERY.md).

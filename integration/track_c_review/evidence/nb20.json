@@ -1,0 +1,64 @@
+{
+  "provenance": {
+    "candidate": "1d192572bac64a23c80b961af5edcfc5fc6d9ad4aca36e4a94f156d97da93c07",
+    "video": "95658d3acd5758d08e4e4d1a3ae77f8861e47ecdf35c7eadbdc848d2034d5034",
+    "source": "108066a7b6896fddcc9cf46e9b6fb0ba8a0e37ad6cd4e6812c96b2e80b747e93",
+    "manifest": "0a83018d1a422f137b0cbe34368f2381835f580f4148e33792827497a21fb527",
+    "raw": "aac5cb0a5596f147ed0d581c1b5161386d830a31c03806b616fc25f3d2217151",
+    "projection": "991d9a7513077417cc9a3e213ed85acb4cfa17bf6eb675aa6a23db6d19a05f75",
+    "frame_ids": [
+      [
+        112,
+        168
+      ],
+      [
+        168,
+        280
+      ],
+      [
+        280,
+        560
+      ],
+      [
+        560,
+        672
+      ]
+    ],
+    "source_status": "pending_team_approval",
+    "original_media_reverified": false,
+    "session_id": null,
+    "template": "446be1dd30f676615f703c404413c1a2d3b10d7c3cf2ccd2459121c809c0f904"
+  },
+  "registry_reopened": true,
+  "skill": "bookmarks.rename_folder",
+  "scope": "offline.nb20.disposable",
+  "reviewed_by": "track-c.disposable-method-review",
+  "plan": [
+    "bound_0e93033ceff494a7ea4bcf063289a61a05d67c67a464dcf620b78f40a00d8713",
+    "bound_52f8f45e9d0feddec327a4829108c62fb6748faa5da8f640cf0ff05c1eac863c",
+    "bound_85b7067643f277661d6c7732d45cbd459e6b441d330216801c0b3fb5a2e76211",
+    "bound_ea52384aa7854cbc149d85ad374315280f8f42239d0fb0f5c76c6552df935dcc"
+  ],
+  "method": [
+    "more",
+    "rename",
+    "name",
+    "save"
+  ],
+  "cases": {
+    "missing": "no_plan",
+    "ambiguous": "no_plan",
+    "collision": "no_plan",
+    "stop": "cancelled",
+    "correction": "succeeded"
+  },
+  "save_starts": 1,
+  "stale_binding_rejected": true,
+  "stale_approval_rejected": true,
+  "same_parent": true,
+  "ordered_children": 2,
+  "same_identity": true,
+  "verified_after_close": true,
+  "synthetic_approval": true,
+  "backend": "Offline Chrome UI via Playwright and A RenameRuntimePort"
+}

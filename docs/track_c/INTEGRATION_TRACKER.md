@@ -1,5 +1,77 @@
 # SkyGlide — Integration tracker
 
+[آخر حالة للقبول ونتائج Mac بعد منح الإذن](FINAL_ACCEPTANCE.md). الأقسام التالية سجل المراحل السابقة.
+
+## Qualification · Draft PR #6
+
+- Qualification fetch. A 24b07ba passed 69 standalone tests but D 6146725 rejects the new Explorer source fingerprint. Keep 423e6b9 for supervised files. NB20 d9fc96a automated Windows evidence inspected and two rename tests passed. D 754811a policy and revocation passed. B c011977 NB18 hashes match V4, NB19 sidecars linked, NB20 human-assisted, NB21 externally assisted. No approvals or private inputs.
+
+- D repinned Explorer during qualification. Adopted 92d9ef3 plus A 24b07ba after all six source hashes matched and software suites passed. The old Explorer source is now a negative compatibility test. No draft or production gate changed.
+
+- Development Chrome export tasks. Direct structural 7/7, ordinary search and unfiltered recovery 5/7. Backward dependency selection plus pruning only provably permanent no-ops yielded 7/7 for both constrained recovery and symbolic search alone. Select focused search before optional inference. Separate internal test protocol frozen before rendering.
+
+- Chrome on Mac verified NB20 correction and persisted identity in a disposable profile using A’s separate integration and D control. Synthetic approvals only. With a moving header, Deixis published zero samples across four noisy stages. Mac screen recording preflight denied, viewport only.
+
+- Fixed semantic starvation with optional exact-size content rows while retaining whole-frame invalidation. Chrome viewport 666 frames in 67.06 s, 28 accepted, 4 stale, 14/14 previous sides recalled. Explicit restart after stall. Six A/C stream checks passed. No native or video VLM claim.
+
+- Rehearsed Arabic final transcript, ambiguous correction, stale approval refusal and local HTTP STOP on one D-bound EventHost. 352 counted software tests passed and one UIA test skipped, plus integration scenarios. Real Gemini audio adapter remains external to the bound host.
+
+- Additional development transfer under cascading resets. Direct 3/4, ordinary and rescue 1/4, focused and topological 4/4. Rejected three invalid model orders. Filter and full search matched feasible costs on 512 seeded small graphs.
+
+- Final review at the same A/B/D pins. [M5 report and reproduction](../../evaluation/track_c/live/QUALIFICATION.md). 353 counted tests passed, one Windows UIA skip. Internal holdout D and E both 7/7 and 5/5 abstentions, no neural advantage. Qwen 4B 9/11 visual, one disabled-target point. Await joint native Windows, macOS capture permission and a bound audio session. No new B reply or automatic promotion.
+
+## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
+
+- Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.
+
+- Same A/B/D pins. Added bounded sampled semantics and interruptible constrained recovery. 183 C tests passed. Real offline Chrome development app and MLX saw 4/4 correct views for both Deixis and Qwen. Qwen with schema recovered after the two-state budget and produced a checked Arabic CSV. Default symbolic also passed. No held-out or native claim.
+
+- Shared Explorer runner passed five software cases on real disposable disk through D TaskSlots, LocalControl, C EventHost, D supervised validator and A RuntimePort plus WindowStream with synthetic RGB. Native capture, approvals and STOP on Windows remain external.
+
+- B fdb3500 NB16 matched five original payloads, 69 links and 1,068 timing rows. All inert. [Corrections sent](https://github.com/SkyGlide-Team/SkyGlide/pull/1#issuecomment-8095241886). C locked base V4 and scoring, verified the 179-entry exclusion list and NB17 replay limitations. Team freeze, environment receipt, human evidence and D independent evaluation pending.
+
+- Same upstream. Added non-executable inspection after exhaustive no-plan. With a lost Chrome binding Qwen selected the moved control for fresh structural verification, then the ordinary gate produced a checked CSV. Mixed prompt failed closed. Nine frames, two accepted, six coalesced, one stale. Prepared separate GUI-Actor T4 evaluation.
+
+- Final fetch unchanged for A, B and D. 326 software tests passed, one Windows UIA skip, plus shared Explorer and Chrome scripts and D loopback checks. Static view expiry now needs a fresh sample. [Measured development results](../../evaluation/track_c/live/README.md) favor Qwen for optional recovery and Deixis for point hints. GUI-Owl 3/4, CSV verified, lost-binding trial blocked. T4 scorer preflight only. Windows, actual human demonstration and joint freeze remain pending.
+
+## Continued engineering · 26 December 2026
+
+Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.
+
+The [updated pins](../../integration/track_c_review/pins.json) include A `423e6b9` (ExplorerRuntimePort, identity, geometry and wire approvals) and B `956f567` (NB14/15 and reconstructed V3 memory). Checked A with the real D draft, 74 passed and one Windows-only skip. All five recovered candidate rows remain inert. Verified the three candidate ZIPs and four payloads, SQLite integrity, row hashes and timing metadata. Only whole-valued frame times changed JSON number representation in recovery. D remains gated at `a6d79a3`.
+
+Rechecked PRs before binding the new A port. No further changes. C now reuses EventHost / WireSession with D-validated Explorer profiles. 11 software scenarios use A's actual port, temporary directories, simulated UI and D's offline shape checker. Includes in-flight correction, approval boundaries, STOP, identity drift, Arabic, duplicates and optional Enter. A repeated query discovered in testing is now blocked. Both D validation and C catalog gates stay closed outside tests. No B registration.
+
+Streaming milestone, same upstream heads. EventHost consumes A's latest frame, skips duplicates, checks grant and heartbeat, bounds no-plan retries and invalidates pending work synchronously. A single optional ranking call per router has a deadline and loses authority on revision. 168 C tests and four A stream integration cases passed with synthetic frames. No model or native latency claim.
+
+Typed skill milestone, no upstream change. C-only `string[]` and explicit `set_options` require an ordered host binding and independent read-back. A synthetic board skill was retrieved and reused with new Arabic options. Malformed lists, mutation, wrong order and missing evidence were rejected. 173 C tests passed. No generic NB13 array coercion, A array executor or shared contract change.
+
+Grounding and learning milestone, no upstream change. Optional trusted container relations disambiguate repeated controls. A visual point alone stays unknown. A regression revealed redundant typing to predict Save availability. Both symbolic and ranked plans now require a potential change in an expected effect. Partial evidence replay and persistence of task slots in experience are refused. 179 C, 11 Explorer and five stream/point tests passed.
+
+Windows handoff milestone, unchanged heads. The C supervisor uses D TaskSlots and LocalControl on the same EventHost, including a STOP-only page. The historical D native runner requires older A/C commits. No pin checks changed. Three A/C/D Chrome software scenarios, the page and D's existing controls passed. [Windows instructions](../../integration/track_c_review/WINDOWS.md) separate supervised Chrome from A-only native Explorer.
+
+Compiler bridge milestone, no new upstream heads. DynamicWireProfile checks the reviewed template, profile and capability digests, maps exact ordered semantics and rechecks release at start. An independently authored test fixture passed the three correction/STOP scenarios through compiler, SQLite, retrieval, D slots, EventHost and A software runtime. Explicitly blocked candidate and revoked mappings. No real B or human execution.
+
+Final compatibility review found no further head changes across the tracked branches and PRs. D's offline approval and state/evidence checks also pass against C's real proposals and A's software observations. **302 passed, one Windows-only skip**, plus D control scripts and nine Chrome software runs. The source kit passed its software preflight on macOS. Pending native acceptance, real human demonstration and actual model comparison. [Current guide, gates and separate owner messages](../../integration/track_c_review/README.md) · [Decisions](SHARED_BRAIN_DECISIONS.md).
+
+## Prior checkpoint · 26 December 2026 · superseded by updates above
+
+**v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**
+C base `2df9cb5` includes the linked `6c54f2c` plus later EventHost work. The [pin file](../../integration/track_c_review/pins.json) records all branch and PR heads plus archive and JSON digests. Repeated fetches through final verification showed no head changes. PRs [#1](https://github.com/SkyGlide-Team/SkyGlide/pull/1), [#2](https://github.com/SkyGlide-Team/SkyGlide/pull/2), [#3](https://github.com/SkyGlide-Team/SkyGlide/pull/3) and [#5](https://github.com/SkyGlide-Team/SkyGlide/pull/5) were open. #4 was merged documentation.
+
+| Interface | Integrated and checked | Remaining gate |
+|---|---|---|
+| A ↔ C · `1cf9c82` | Compared seven local operations with D. Replayed all seven reported Windows cases. Exercised A's adapter on temporary files with A's software backend. | A must attest opaque identity and freshness. Native A/C/D Explorer acceptance is outstanding. |
+| B ↔ C · `5fa514b` and three separate ZIPs | The Git checkpoint ends at NB13.5. The four newer research-04.1 inputs passed provenance and parameter checks. The compiler rejected all four for unresolved uncertainty. | B must resolve the mappings in the review guide, supply reviewed semantics and retain original evidence. No registration or execution. |
+| D ↔ C · `a6d79a3`, `8936957` | Reused D's validator and local HTTP control. Checked partial results, optional search and stale identities. | D and A must agree on approval differences and attestation before D enables any file messages. |
+| Full system | C `b5fc865` on macOS, Python 3.11.9. **155 C + 66 A + 21 D draft + 11 integration tests passed**, one Windows-only UIA test skipped. D handoff, two HTTP STOP cases and three A/C Chrome mock scenarios also passed. | No new native Windows run, live voice test, model inference or end-to-end demonstration execution. |
+
+[Reproduction and owner handoffs](../../integration/track_c_review/README.md) · [Compatibility tests](../../integration/track_c_review/review_checks.py)
+
+<details>
+<summary>Historical handoffs from 24 December · superseded where the table above differs</summary>
+
+
 Last checked: 2026-12-24 (Riyadh). This documents the C-side handoff; it is not a claim about teammates' unpushed work. Keep branches independent until interface review. Source of truth: team contract v0.3; the dynamic skill RFC is not yet approved.
 
 ## Scope freeze — 24 December
@@ -88,3 +160,5 @@ Maintain independent mic VAD/echo cancellation and interruptible playback; at au
 2. Integrate modification while a proposal is pending, while an action has already started, cancellation/denial, and ambiguous or changed target. Assert zero stale/unauthorized new starts, report actual committed side effects and independently verify final values. Test real video/voice grounding of deictic reference with authorized frame identity; fail closed on ambiguity.
 3. Freeze multiple independent demonstrations and unseen tasks/values/UI layouts; compare same model/runtime against no-demo/reactive, fixed replay, and our reviewed symbolic skill. Separate language/ASR/grounding/plan/verification/permission failure buckets. Measure actual task success, skill adherence, generalization, wrong commits, intervention rate, calls, elapsed p50/p95, WER/CER, slot/revision exact, dialect ratings by Saudi speakers, interruption latency and egress. Report denominators and failures. No superiority claim over SkyDive without matched actual comparison.
 4. Package a Windows runnable app with explicit teaching/session controls, local model configuration and optional cloud adapter, readable TaskState progress and stop/approval UI, clean install on another machine, documented requirements/models/licenses. Do not merge main until acceptance/contract review. Keep raw demo and mic data out of Git.
+
+</details>

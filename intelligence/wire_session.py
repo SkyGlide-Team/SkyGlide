@@ -25,23 +25,29 @@ class WireSession:
     A can report a completed action even after cancellation/input revision: the
     old side effect must be reconciled, not replayed or hidden.
     """
+    wire_version = "0.3"
+    catalog_session = CatalogSession
+
     def __init__(self, task, *, contract: WireContract, catalog, profile: SkillProfile,
                  session_id: str, window_id: str, trusted_observation, slot_authority,
                  evidence_slot_authority, approval_authority, reference_authority=None,
-                 clock=lambda:datetime.now(timezone.utc), max_age_s=20):
+                 clock=lambda:datetime.now(timezone.utc), max_age_s=20, control_context=None):
         if not 0 < max_age_s <= 30:
             raise ValueError("invalid observation freshness limit")
-        if (task._application,task._scope_id)!=("browser",profile.scope_id):
+        if not isinstance(profile, SkillProfile) or profile.wire_version != self.wire_version:
+            raise ValueError("wire session and skill version mismatch")
+        if (task._application,task._scope_id)!=(profile.application,profile.scope_id):
             raise ValueError("profile and task scope mismatch")
         self._task, self.contract, self.profile=task,contract,profile
         self.session_id,self.window_id=session_id,window_id
         self._clock,self._max_age=clock,max_age_s
+        self._control_context = control_context
         self._trusted_observation,self._slot_authority=trusted_observation,slot_authority
         self._evidence_slot_authority=evidence_slot_authority
         self._approval_authority,self._reference_authority=approval_authority,reference_authority
         self._lock=RLock()
         self._last,self._world,self._targets=None,None,{}
-        self._seen_obs=set()
+        self._reference_stale = False
         self._clock_ms=-1
         self._pending=None       # (internal ActionLease, wire proposal)
         self._inflight=None      # exact dispatched pair, even after input/cancel
@@ -52,14 +58,20 @@ class WireSession:
         self._used_slots=set()
         self._template_inflight=None
         self.learning_error=False
-        self._session=CatalogSession(task,catalog=catalog,session_id=session_id,
+        self._session=self.catalog_session(task,catalog=catalog,session_id=session_id,
             fixture_runtime=True,slot_authority=slot_authority,
             resolve_binding=self._resolve_profile,
             reference_authority=self._check_reference,skill_version=profile.version)
 
+    @staticmethod
+    def review_explorer_evidence(profile, **context):
+        """Offline draft comparison only. Never settles a v0.3 action."""
+        from .explorer_review import check_evidence
+        return check_evidence(profile, **context)
+
     def _resolve_profile(self,event,ops):
         expected={t.transition_id for t in self.profile.operators}
-        if event.skill_id!=self.profile.skill_id or {t.transition_id for t in ops}!=expected:
+        if not self.profile.current() or event.skill_id!=self.profile.skill_id or {t.transition_id for t in ops}!=expected:
             return None
         return self.profile.goal
 
@@ -81,7 +93,7 @@ class WireSession:
         ref=event.references
         if ref is None:
             return True
-        if self._last is None or ref.observation_id!=self._last["observation_id"]:
+        if self._reference_stale or self._last is None or ref.observation_id!=self._last["observation_id"]:
             return False
         if not self._fresh(self._last):
             return False
@@ -89,8 +101,10 @@ class WireSession:
             return True
         # Presence alone does not resolve a user's deictic meaning. D must
         # attest the referenced element and semantic intent before accepting.
-        return (ref.element_id in self._targets.values() and self._reference_authority is not None
-                and bool(self._reference_authority(event,self._last)))
+        controls = {step["control_id"] for step in self.profile.steps}
+        return (any(cid in controls and eid == ref.element_id for cid, eid in self._targets.items())
+                and self._reference_authority is not None
+                and self._reference_authority(event, deepcopy(self._last)) is True)
 
     def _fresh(self,msg):
         # The wire format is second precision; future-stamped frames are refused.
@@ -99,8 +113,6 @@ class WireSession:
 
     def _decode(self,raw,*,settlement=False):
         data=self.contract.validate(raw,"Observation")
-        if data["observation_id"] in self._seen_obs:
-            raise ValueError("replayed observation")
         if not self._fresh(data):
             raise ValueError("stale observation")
         physical=int(utc(data["timestamp"]).timestamp()*1000)
@@ -116,11 +128,11 @@ class WireSession:
              session_id=self.session_id,window_id=self.window_id,
              trusted_observation=self._trusted_observation,
              slot_authority=lambda ref:self._evidence_slot_authority(self.session_id,self.task_id,ref),
-             logical_timestamp_ms=logical)
+             logical_timestamp_ms=logical, control_context=self._control_context)
         return data,world,targets
 
     def _remember(self,data,world,targets):
-        self._seen_obs.add(data["observation_id"])
+        self._reference_stale = False
         self._clock_ms=world.timestamp_ms
         self._last,self._world,self._targets=data,world,targets
 
@@ -150,11 +162,21 @@ class WireSession:
                 return CatalogDecision(status="invalid",skill_id=event["skill_id"])
             verdict=self._session.submit(event,input_epoch=input_epoch)
             if verdict.status in {"accepted_fixture","cancelled"}:
-                self._intent=event
+                if verdict.status != "cancelled":
+                    self._intent=event
                 self._used_slots.update(event["parameters"].values())
                 self._pending=self._approval=None
                 self._last_verified_indices.clear()
             return verdict
+
+    def invalidate_observation(self):
+        with self._lock:
+            self._reference_stale = True
+            if not self._task.controller.invalidate_observation():
+                return False
+            self._pending = self._approval = None
+            self._targets = {}
+            return True
 
     def capture_token(self):
         return self._session.observation_token()
@@ -188,12 +210,12 @@ class WireSession:
             if target is None:
                 return None
             parameters={step["parameter"]:lease.transition.action.arguments[step["parameter"]]} if step["parameter"] else {}
-            requires=step["op"]=="save"
+            requires=self.profile.requires_approval(i)
             now=self._now()
             expiry=min(now+timedelta(seconds=20),utc(self._last["timestamp"])+timedelta(seconds=self._max_age))
             if expiry<=now or stamp(expiry)<=stamp(now):
                 return None
-            msg=dict(schema_version="0.3",message_type="Action",session_id=self.session_id,
+            msg=dict(schema_version=self.wire_version,message_type="Action",session_id=self.session_id,
                 timestamp=stamp(now),task_id=self.task_id,intent_revision=lease.intent_revision,
                 plan_revision=lease.plan_revision,action_id="act_"+lease.action_id.replace("-",""),
                 observation_id=lease.observation_id,skill_id=self.profile.skill_id,skill_version=self.profile.version,
@@ -207,6 +229,14 @@ class WireSession:
 
     def _unexpired(self,msg):
         return self._last is not None and self._fresh(self._last) and self._now()<utc(msg["expires_at"])
+
+    def current_approval(self, proposal):
+        """Read-only display check, including expiry while the worker sleeps."""
+        with self._lock:
+            return (self._pending is not None and self._approval is None
+                    and proposal == self._pending[1] and proposal["requires_approval"]
+                    and self._unexpired(proposal)
+                    and self._task.snapshot().pending_action_id == self._pending[0].action_id)
 
     def approve(self,decision):
         """D supplies independently authenticated consent for precisely one proposal."""
@@ -246,11 +276,18 @@ class WireSession:
                     not all(self._slot_authority(self.session_id,self.task_id,ref)
                             for ref in self._intent["parameters"].values())):
                 return False
+            refused_release = False
             def start(_lease):
+                nonlocal refused_release
                 if not self._unexpired(msg):
                     return False
                 # A owns permissions and physical click atomicity.
-                return authorize_and_start(deepcopy(msg),deepcopy(self._approval))
+                refused_release = True
+                def release():
+                    nonlocal refused_release
+                    refused_release = False
+                    return authorize_and_start(deepcopy(msg), deepcopy(self._approval))
+                return self.profile.start_if_current(release)
             # Retain identity before callback: a thrown error is ambiguous and
             # must be reconciled with an actual fresh observation, not retried.
             self._inflight=self._pending
@@ -267,7 +304,13 @@ class WireSession:
             self._pending=self._approval=None
             if not started:
                 self._inflight=self._template_inflight=None
+                if refused_release:
+                    self.stop()
             return started
+
+    def _result_status(self, result, after, action):
+        return {"success":"completed","failed":"failed","blocked":"failed",
+                "cancelled":"cancelled"}[result["status"]]
 
     def settle(self,result,after,*,learning_storage_authorized=False):
         """Link exact action and independently attested post-state. A failed
@@ -291,7 +334,7 @@ class WireSession:
                 raise ValueError("result observation or ordering mismatch")
             outcome=self._session.finish_action(action_id=lease.action_id,
                  intent_revision=lease.intent_revision,plan_revision=lease.plan_revision,
-                 status={"success":"completed","failed":"failed","blocked":"failed","cancelled":"cancelled"}[r["status"]],
+                 status=self._result_status(r, data, msg),
                  after=world)
             self._inflight=None
             self._remember(data,world,targets)
@@ -314,6 +357,9 @@ class WireSession:
                 db.record_rule_feedback(original.transition_id,original.revision,
                                         lease.action_id,outcome,approved_for_storage=True)
 
+    def _task_state(self, message):
+        return self.contract.validate(message, "TaskState")
+
     def state(self):
         """Wire status for D. Detailed internal status is available via snapshot.
         completed_steps counts currently satisfied/verified logical stages, not
@@ -331,15 +377,15 @@ class WireSession:
             elif pending and pending["requires_approval"] and self._approval is None and self._unexpired(pending):
                 status="awaiting_approval"
             total=len(self.profile.steps)
-            return self.contract.validate(dict(schema_version="0.3",message_type="TaskState",
+            return self._task_state(dict(schema_version=self.wire_version,message_type="TaskState",
                 session_id=self.session_id,timestamp=stamp(self._now()),task_id=self.task_id,
                 intent_revision=snap.intent_revision,plan_revision=snap.plan_revision,status=status,
                 skill_id=self.profile.skill_id,skill_version=self.profile.version,
-                parameters=self._intent["parameters"],active_app="browser",
+                parameters=self._intent["parameters"],active_app=self.profile.application,
                 completed_steps=total if status=="completed" else len(self._last_verified_indices),
                 total_steps=total,success_conditions=self.profile._message["expected_effects"],
                 pending_approval=pending["approval_id"] if status=="awaiting_approval" else None,
-                last_observation_id=self._last["observation_id"]),"TaskState")
+                last_observation_id=self._last["observation_id"]))
 
     def snapshot(self):
         return self._task.snapshot()

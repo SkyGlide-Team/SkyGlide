@@ -19,4 +19,10 @@ def verify_effects(operator: Transition, before: WorldState,
             missing = True
         elif not same_value(actual[effect.fact], effect.value):
             return "mismatch"
-    return "unknown" if missing else "verified"
+    # A matching after-state alone cannot attribute a pre-existing effect
+    # to this attempt. Predicted availability of a control is never proof.
+    prior = before.known_values()
+    if missing or all(e.fact in prior and same_value(prior[e.fact], e.value)
+                      for e in operator.expected_effects):
+        return "unknown"
+    return "verified"

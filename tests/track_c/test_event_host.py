@@ -129,6 +129,27 @@ class EventHostTests(unittest.TestCase):
         self.assertTrue(host.close())
         self.assertEqual(h.env.history,[])
 
+    def test_refresh_invalidates_proposal_before_planner_returns(self):
+        h,p,host=self.setup_host()
+        entered,release=Event(),Event()
+        original=h.session.propose
+        def slow():
+            proposal=original()
+            entered.set()
+            release.wait(2)
+            return proposal
+        h.session.propose=slow
+        host.start()
+        try:
+            self.assertTrue(entered.wait(2))
+            h.env.hide.update(("save","name_input"))
+            host.request_refresh()
+            self.assertIsNone(h.session.snapshot().pending_action_id)
+        finally:
+            release.set()
+        wait_until(lambda: host.view().status=="no_plan")
+        self.assertEqual(h.env.history,[])
+
     def test_close_waits_for_actual_result_not_cancellation_ack(self):
         h,p,host=self.setup_host()
         h.env.name="slot_001"
@@ -144,6 +165,27 @@ class EventHostTests(unittest.TestCase):
         self.assertTrue(host.close(timeout=2))
         self.assertEqual(h.env.artifacts,[("المشاريع",None)])
         self.assertFalse(host.view().requires_reconciliation)
+
+    def test_expired_approval_is_hidden_even_without_a_wakeup(self):
+        h,p,host=self.setup_host()
+        h.env.name="slot_001"
+        host.start()
+        old=self.approval(host)
+        h.clock.tick(21)
+        self.assertIsNone(host.view().approval_proposal)
+        self.assertFalse(host.approve(h.decision(old)))
+
+    def test_late_effect_keeps_original_revision_in_task_memory(self):
+        h,p,host=self.setup_host()
+        host.start()
+        wait_until(lambda: host.view().requires_reconciliation)
+        self.assertEqual(self.change(h,host).decision.status, "accepted_fixture")
+        p.settle_ready=True
+        host.notify_runtime_result()
+        self.approval(host)
+        events=host.history.recall(kind=EventKind.EFFECT_VERIFIED)
+        self.assertEqual([e.intent_revision for e in events], [1, 2])
+        self.assertEqual(host.history.decision_context()["current_revision"], 2)
 
     def test_runtime_denial_no_retry(self):
         h,p,host=self.setup_host()

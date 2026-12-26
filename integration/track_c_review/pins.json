@@ -1,0 +1,72 @@
+{
+  "refs": {
+    "review/1": "63d5b00e3789c4293f584daf89136955592d8b61",
+    "review/2": "bbd79b249d605ddbc20b35dec63ed883c13e24ba",
+    "review/3": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+    "review/4": "6605bfa63b860319315dc85cf7e66152c495d119",
+    "review/5": "a343d7987046274d58342bf34dd1a25b031b95d9",
+    "skyglide/docs/team-architecture-guide": "6605bfa63b860319315dc85cf7e66152c495d119",
+    "skyglide/main": "ce0a075aa24b8cd5c30479bb37270faade441644",
+    "skyglide/track-a/localdive-integration": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+    "skyglide/track-b-integration-v04": "63d5b00e3789c4293f584daf89136955592d8b61",
+    "skyglide/track-b-research-v06": "c011977c0a1604cb45153f6a7026d115cd8f59a6",
+    "skyglide/track-c/ac-acceptance-handoff": "048f4346c008103b9148ff9c4a74206194e40f54",
+    "skyglide/track-c/event-driven-brain": "2df9cb5fd30b2bb7c0ee37b8feaf3b3de6ba89bd",
+    "skyglide/track-c/intelligence": "6c54f2c4320e87862792821fa24d9ede55d41e8a",
+    "skyglide/track-d/contracts-v04-draft": "a343d7987046274d58342bf34dd1a25b031b95d9",
+    "skyglide/track-d/interaction": "bbd79b249d605ddbc20b35dec63ed883c13e24ba",
+    "skyglide/integration/nb20-rename-approval": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
+    "nb16/a": "423e6b9212e3a252ebce201c3e5e9fe39916454b"
+  },
+  "packages": {
+    "SkyGlide_B_Add_Bookmark_Candidate.zip": {
+      "sha256": "4aaab628a5300114b199037f5835e889ef564981c5d1bc88be11ab382d77ee65",
+      "candidates": {
+        "bookmarks.add_bookmark": {
+          "member": "bookmarks.add_bookmark.candidate.json",
+          "payload_digest": "72b61bc0edc24d7e59f73f47691c7f23f8e80feb67b1a95269fd6f78aef4171b",
+          "evidence_digest": "ff9b87543ff2f561a5ed87fc9213a3bb7af8b70a593a89fcb656313cfe9bb259"
+        }
+      }
+    },
+    "SkyGlide_B_File_Skill_Candidates.zip": {
+      "sha256": "461f5663ec79882931c0f24685f1f304701e430640cc203a7029bd86f77e9129",
+      "candidates": {
+        "files.create_folder": {
+          "member": "nb14_5_candidates/files.create_folder.candidate.json",
+          "payload_digest": "07ca91195bd4293e31c8a522d846e6bbfde5189bb67769c8a1a39f3dd22fe805",
+          "evidence_digest": "573d3bf3937febf969a40c2b4962782ce4ceca9d9cc738e6ffbacd8aa2210ad7"
+        },
+        "files.find_file": {
+          "member": "nb14_5_candidates/files.find_file.candidate.json",
+          "payload_digest": "2aa658f7a01f8826907a71fcf10fbdc6baec20ed65461f030c3ab18cd090c3ed",
+          "evidence_digest": "70f85258b9d8a12ea09ef786fe70a6e6a0fea14c964a816917a7327a5e7ba2fc"
+        }
+      }
+    },
+    "SkyGlide_B_Search_Bookmark_Candidate.zip": {
+      "sha256": "20bd614f41d07bb321d2c65b3bb990768fedc5903552f2ef56146ea72b692873",
+      "candidates": {
+        "bookmarks.search": {
+          "member": "bookmarks.search.candidate.json",
+          "payload_digest": "64d82a0f9101e8fdb3dfeae2237105ead9d677748ce62a35c2171eed8a34f3d8",
+          "evidence_digest": "e72ecff01c7849b477f638a3060f0de862df2ef58b49019e587614b05ced0824"
+        }
+      }
+    }
+  },
+  "research": {
+    "SkyGlide-Five-Recording-Evidence.zip": "a017e6736e3dc6b2c7f255e0f561d8cd22c734b8cb7316f8eb74901362d81e59",
+    "SkyGlide_TrackB_Contract_v03_Handoff.zip": "ef67938df111ebcbe486403e3f6289f8f74daa166a94f49d7bc765334d67df80",
+    "SkyGlide_TrackB_NB15_Recovered_Memory.zip": "4e64e70706b3a4dfe326c12c3403c5fc222b6e0cdb50d1784a6a0b8411b9a2ab",
+    "SkyGlide_TrackB_NB16_Runtime_Aligned_Handoff.zip": "4a7aad674eb54cd459a00d840104449cc8964403ff9cafe965163a5a64a60f90",
+    "SkyGlide_TrackB_NB17_Recognition_Validation.zip": "9f3f3d6225fd61d0d80189a45f0094c9c8a8e78e3cef2e47426e55ccd619567f",
+    "SkyGlide_TrackB_NB15_Prefreeze_Kit.zip": "db8ef2ead6140d02a6a44fb207856bbafe752783e26ebb1d55f207af2c19d789",
+    "SkyGlide_NB18_Freeze_Evidence.zip": "9ec0ce42b40747d84b6e6914e63455bfc05e2aeab5e612c248d00e56adcdc4cb",
+    "SkyGlide_NB18_Prefreeze_Compatibility.zip": "6cc96c419635166f787bca58475a34615fd7f5395973a8fd3eda1757e9662db8",
+    "SkyGlide_NB19_Candidate_Correction_Draft.zip": "157453dc1dfbde850a18d12b0e1e9f08d073fd5bbac7581451f484b69e6be8f3",
+    "SkyGlide_NB20_Learn_by_Watching.zip": "108066a7b6896fddcc9cf46e9b6fb0ba8a0e37ad6cd4e6812c96b2e80b747e93",
+    "SkyGlide_NB21_Cross_Demonstrator_Evidence.zip": "29c0a9b5640711718010839a3084bbb23c298da23967b307e2923cd114601fa4",
+    "SkyGlide_TrackB_Closeout_Evidence_Addenda.zip": "a5dc5d8bffe56e21eb7b042b3d688b41cf7cf4a2d92a3b04ce811a8929f604fc"
+  }
+}

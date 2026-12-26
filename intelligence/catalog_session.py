@@ -52,12 +52,15 @@ class CatalogSession:
     def begin_input(self):
         return self._task.begin_input()
 
+    def _validate_update(self, payload):
+        return validate_update(self._catalog, payload)
+
     def submit(self, payload: Mapping[str,Any], *, input_epoch: int) -> CatalogDecision:
         # Serialize binding decisions, but input onset/stop can invalidate them
         # while the resolver runs. The task's revision check is the final gate.
         with self._lock:
             try:
-                event, verdict = validate_update(self._catalog,payload)
+                event, verdict = self._validate_update(payload)
             except (ValueError,TypeError,KeyError):
                 return CatalogDecision(status="invalid")
             snap = self._task.snapshot()

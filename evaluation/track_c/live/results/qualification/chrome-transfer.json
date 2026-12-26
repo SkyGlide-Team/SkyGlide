@@ -1,0 +1,13 @@
+{
+  "collision": "no_plan",
+  "deny": "blocked",
+  "stop": "cancelled",
+  "stale_rejected": true,
+  "correct": "succeeded",
+  "verified": true,
+  "ordered_children": 2,
+  "save_starts": 1,
+  "synthetic_approval": true,
+  "name": "دفاتر Project ١٧",
+  "source": "offline Chrome on macOS"
+}

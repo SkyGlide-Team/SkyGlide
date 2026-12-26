@@ -1,0 +1,328 @@
+{
+  "source": "Chrome.viewport",
+  "frames": 206,
+  "seconds": 19.57,
+  "changes": 3,
+  "suppressed": 98,
+  "accepted": 4,
+  "stale": 30,
+  "errors": 0,
+  "coalesced": 71,
+  "during_input": true,
+  "during_stop": true,
+  "input_ms": 0.047,
+  "stop_ms": 0.08,
+  "closed": true,
+  "decisions": [
+    {
+      "view": "left",
+      "noise": false,
+      "accepted": 1,
+      "current": "csv",
+      "last": "left",
+      "rolling": "left",
+      "decision_ms": 0.084
+    },
+    {
+      "view": "gone",
+      "noise": false,
+      "accepted": 1,
+      "current": "gone",
+      "last": null,
+      "rolling": "left",
+      "decision_ms": 0.093
+    },
+    {
+      "view": "right",
+      "noise": false,
+      "accepted": 1,
+      "current": "csv",
+      "last": "right",
+      "rolling": "right",
+      "decision_ms": 0.075
+    },
+    {
+      "view": "gone",
+      "noise": false,
+      "accepted": 1,
+      "current": "gone",
+      "last": null,
+      "rolling": "right",
+      "decision_ms": 0.091
+    },
+    {
+      "view": "left",
+      "noise": true,
+      "accepted": 0,
+      "current": null,
+      "last": null,
+      "rolling": null,
+      "decision_ms": 0.052
+    },
+    {
+      "view": "gone",
+      "noise": true,
+      "accepted": 0,
+      "current": null,
+      "last": null,
+      "rolling": null,
+      "decision_ms": 0.14
+    },
+    {
+      "view": "right",
+      "noise": true,
+      "accepted": 0,
+      "current": null,
+      "last": null,
+      "rolling": null,
+      "decision_ms": 0.036
+    },
+    {
+      "view": "gone",
+      "noise": true,
+      "accepted": 0,
+      "current": null,
+      "last": null,
+      "rolling": null,
+      "decision_ms": 0.053
+    }
+  ],
+  "samples": [
+    {
+      "t": 0.81,
+      "age_ms": 680.05,
+      "region": [
+        0
+      ],
+      "context_read_ms": 0.035,
+      "rss_peak": 2198
+    },
+    {
+      "t": 3.527,
+      "age_ms": 347.93,
+      "region": [
+        null
+      ],
+      "context_read_ms": 0.026,
+      "rss_peak": 2260
+    },
+    {
+      "t": 5.929,
+      "age_ms": 490.23,
+      "region": [
+        2
+      ],
+      "context_read_ms": 0.04,
+      "rss_peak": 2273
+    },
+    {
+      "t": 8.126,
+      "age_ms": 355.82,
+      "region": [
+        null
+      ],
+      "context_read_ms": 0.017,
+      "rss_peak": 2299
+    }
+  ],
+  "calls": [
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 356.5,
+      "peak_mlx_mib": 2396,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"x\": 162, \"y\": 155}",
+      "ms": 422.9,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 313.1,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"x\": 729, \"y\": 155}",
+      "ms": 441.7,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 312.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"x\": 162, \"y\": 155}",
+      "ms": 442.3,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 122, \"y\": 162}",
+      "ms": 420.3,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 122, \"y\": 162}",
+      "ms": 417.6,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 162, \"y\": 162}",
+      "ms": 417.5,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 122, \"y\": 162}",
+      "ms": 420.3,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 129, \"y\": 162}",
+      "ms": 418.0,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 288.6,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 288.3,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 287.6,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 287.8,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 289.6,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 299.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 309.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 294.9,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"x\": 729, \"y\": 155}",
+      "ms": 424.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 724, \"y\": 155}",
+      "ms": 460.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 723, \"y\": 155}",
+      "ms": 439.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 723, \"y\": 155}",
+      "ms": 432.5,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 724, \"y\": 162}",
+      "ms": 422.1,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"x\": 723, \"y\": 155}",
+      "ms": 424.6,
+      "peak_mlx_mib": 2398,
+      "tokens": 17
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 291.7,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 289.3,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 290.2,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 291.4,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 291.4,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 291.0,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    },
+    {
+      "raw": "{\"not_found\": true}",
+      "ms": 291.1,
+      "peak_mlx_mib": 2398,
+      "tokens": 7
+    }
+  ],
+  "routes": [
+    "symbolic",
+    "symbolic",
+    "symbolic",
+    "symbolic"
+  ]
+}

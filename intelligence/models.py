@@ -3,7 +3,7 @@ from typing import Literal, TypeAlias
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Scalar: TypeAlias = str | int | float | bool | None
-ActionType = Literal["click", "double_click", "type_text", "press_key", "scroll", "drag", "wait"]
+ActionType = Literal["click", "double_click", "type_text", "press_key", "scroll", "drag", "wait", "set_options"]
 
 
 class InternalModel(BaseModel):
@@ -27,6 +27,9 @@ class EvidenceFact(InternalModel):
     observation_id: str
     element_ids: tuple[str, ...] = ()
     source: Literal["observed", "inferred"] = "observed"
+    modality: Literal["accessibility", "independent_read", "vision", "runtime"] = "runtime"
+    container: str | None = None
+    confidence: float = Field(default=1.0, ge=0, le=1)
 
 
 class WorldState(InternalModel):
@@ -47,7 +50,7 @@ class WorldState(InternalModel):
     def known_values(self) -> dict[str, Scalar]:
         # Inference is not a verified fact. None means unknown.
         return {k: f.value for k, f in self.facts.items()
-                if f.source == "observed" and f.value is not None}
+                if f.source == "observed" and f.modality != "vision" and f.value is not None}
 
 
 class ActionTemplate(InternalModel):
@@ -57,7 +60,7 @@ class ActionTemplate(InternalModel):
 
     @model_validator(mode="after")
     def require_target(self):
-        if self.type in {"click", "double_click", "type_text", "drag"} and not self.target:
+        if self.type in {"click", "double_click", "type_text", "drag", "set_options"} and not self.target:
             raise ValueError("action needs a semantic target")
         return self
 
@@ -102,7 +105,8 @@ class Transition(InternalModel):
 
 
 class Plan(InternalModel):
-    status: Literal["goal_satisfied", "planned", "no_plan", "budget_exhausted"]
+    status: Literal["goal_satisfied", "planned", "no_plan", "budget_exhausted", "needs_clarification"]
     transitions: tuple[Transition, ...] = ()
     explored_states: int = Field(ge=0)
     based_on_observation_id: str
+    inspection_target: str | None = None

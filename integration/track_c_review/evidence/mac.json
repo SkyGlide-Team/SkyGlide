@@ -1,0 +1,421 @@
+{
+  "mac-ax1": {
+    "macOS": "26.7.1",
+    "chrome": "159.0.8154.113",
+    "ax": true,
+    "screen": true,
+    "mode": "AX + D transcript replay",
+    "passed": true,
+    "cases": {
+      "deny": {
+        "status": "cancelled",
+        "stop": {
+          "gate_closed": true,
+          "requires_reconciliation": false,
+          "verified_before_stop": false,
+          "faulted": false,
+          "runtime_request": "not_needed",
+          "before_status": "cancelled",
+          "after_status": "cancelled",
+          "before_intent_revision": 2,
+          "after_intent_revision": 2,
+          "message": "أُغلقت بوابة التنفيذ؛ لا يوجد تأكيد للحفظ قبل الإيقاف."
+        },
+        "disk_names": [],
+        "starts": [
+          [
+            "open_organize",
+            1,
+            true
+          ],
+          [
+            "choose_add_folder",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            1,
+            true
+          ]
+        ],
+        "closed": true
+      },
+      "approve": {
+        "status": "succeeded",
+        "stop": {
+          "gate_closed": true,
+          "requires_reconciliation": false,
+          "verified_before_stop": true,
+          "faulted": false,
+          "runtime_request": "not_needed",
+          "before_status": "succeeded",
+          "after_status": "cancelled",
+          "before_intent_revision": 1,
+          "after_intent_revision": 2,
+          "message": "تم الحفظ قبل الإيقاف"
+        },
+        "disk_names": [
+          "مجلد اختبار الماك"
+        ],
+        "starts": [
+          [
+            "open_organize",
+            1,
+            true
+          ],
+          [
+            "choose_add_folder",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            1,
+            true
+          ],
+          [
+            "save",
+            1,
+            true
+          ]
+        ],
+        "closed": true
+      }
+    },
+    "synthetic_approval": true,
+    "adapter": "A open_bookmarks, Chrome159 exact AX aliases",
+    "gemini": false
+  },
+  "mac-ax2": {
+    "macOS": "26.7.1",
+    "chrome": "159.0.8154.113",
+    "ax": true,
+    "screen": true,
+    "mode": "AX + D transcript replay",
+    "passed": true,
+    "cases": {
+      "cancel": {
+        "rejected_at_onset": true,
+        "status": "cancelled",
+        "stop": {
+          "gate_closed": true,
+          "requires_reconciliation": false,
+          "verified_before_stop": false,
+          "faulted": false,
+          "runtime_request": "not_needed",
+          "before_status": "cancelled",
+          "after_status": "cancelled",
+          "before_intent_revision": 2,
+          "after_intent_revision": 2,
+          "message": "أُغلقت بوابة التنفيذ؛ لا يوجد تأكيد للحفظ قبل الإيقاف."
+        },
+        "disk_names": [],
+        "starts": [
+          [
+            "open_organize",
+            1,
+            true
+          ],
+          [
+            "choose_add_folder",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            1,
+            true
+          ]
+        ],
+        "closed": true,
+        "save_starts": 0
+      },
+      "stop-before": {
+        "stop": {
+          "gate_closed": true,
+          "requires_reconciliation": false,
+          "verified_before_stop": false,
+          "faulted": false,
+          "runtime_request": "not_needed",
+          "before_status": "action_pending",
+          "after_status": "cancelled",
+          "before_intent_revision": 1,
+          "after_intent_revision": 2,
+          "message": "أُغلقت بوابة التنفيذ؛ لا يوجد تأكيد للحفظ قبل الإيقاف."
+        },
+        "status": "cancelled",
+        "disk_names": [],
+        "starts": [
+          [
+            "open_organize",
+            1,
+            true
+          ],
+          [
+            "choose_add_folder",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            1,
+            true
+          ]
+        ],
+        "closed": true,
+        "save_starts": 0
+      },
+      "correction": {
+        "rejected_at_onset": true,
+        "rejected_after_update": true,
+        "status": "succeeded",
+        "stop": {
+          "gate_closed": true,
+          "requires_reconciliation": false,
+          "verified_before_stop": true,
+          "faulted": false,
+          "runtime_request": "not_needed",
+          "before_status": "succeeded",
+          "after_status": "cancelled",
+          "before_intent_revision": 2,
+          "after_intent_revision": 3,
+          "message": "تم الحفظ قبل الإيقاف"
+        },
+        "disk_names": [
+          "مجلد اختبار الماك"
+        ],
+        "starts": [
+          [
+            "open_organize",
+            1,
+            true
+          ],
+          [
+            "choose_add_folder",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            1,
+            true
+          ],
+          [
+            "fill_name",
+            2,
+            true
+          ],
+          [
+            "save",
+            2,
+            true
+          ]
+        ],
+        "closed": true,
+        "save_starts": 1
+      }
+    },
+    "synthetic_approval": true,
+    "adapter": "A open_bookmarks, Chrome159 exact AX aliases",
+    "gemini": false
+  },
+  "mac-record11": {
+    "macOS": "26.7.1",
+    "chrome": "159.0.8154.113",
+    "ax": true,
+    "screen": true,
+    "mode": "record",
+    "passed": true,
+    "dimensions": [
+      960,
+      680
+    ],
+    "bound_to_launched_pid": true,
+    "decoded": 81,
+    "manifest_frames": 81,
+    "distinct_frames": 81,
+    "audio": false,
+    "duration_s": 10.125,
+    "capture_ms": 11875.339,
+    "video_sha256": "0b211dfea70843ec723b62526ef1d7bbe42f2fa5963d628d83b42d74322b356f"
+  },
+  "mac-stream1": {
+    "source": "A.ScreenCaptureKit",
+    "frames": 142,
+    "content": false,
+    "seconds": 19.67,
+    "accepted": 8,
+    "stale": 27,
+    "errors": 0,
+    "coalesced": 44,
+    "during_input": true,
+    "during_stop": true,
+    "input_ms": 0.206,
+    "stop_ms": 0.167,
+    "closed": true,
+    "decisions": [
+      {
+        "view": "left",
+        "noise": false,
+        "accepted": 2,
+        "current": "csv",
+        "last": "left",
+        "rolling": "left",
+        "decision_ms": 0.025
+      },
+      {
+        "view": "gone",
+        "noise": false,
+        "accepted": 2,
+        "current": "gone",
+        "last": null,
+        "rolling": "left",
+        "decision_ms": 0.032
+      },
+      {
+        "view": "right",
+        "noise": false,
+        "accepted": 2,
+        "current": "csv",
+        "last": "right",
+        "rolling": "right",
+        "decision_ms": 0.028
+      },
+      {
+        "view": "gone",
+        "noise": false,
+        "accepted": 2,
+        "current": "gone",
+        "last": null,
+        "rolling": "right",
+        "decision_ms": 0.025
+      },
+      {
+        "view": "left",
+        "noise": true,
+        "accepted": 0,
+        "current": null,
+        "last": null,
+        "rolling": null,
+        "decision_ms": 0.058
+      },
+      {
+        "view": "gone",
+        "noise": true,
+        "accepted": 0,
+        "current": null,
+        "last": null,
+        "rolling": null,
+        "decision_ms": 0.062
+      },
+      {
+        "view": "right",
+        "noise": true,
+        "accepted": 0,
+        "current": null,
+        "last": null,
+        "rolling": null,
+        "decision_ms": 0.022
+      },
+      {
+        "view": "gone",
+        "noise": true,
+        "accepted": 0,
+        "current": null,
+        "last": null,
+        "rolling": null,
+        "decision_ms": 0.024
+      }
+    ]
+  },
+  "mac-stream3": {
+    "source": "A.ScreenCaptureKit",
+    "frames": 144,
+    "content": true,
+    "seconds": 20.1,
+    "accepted": 12,
+    "stale": 4,
+    "errors": 0,
+    "coalesced": 1,
+    "during_input": true,
+    "during_stop": true,
+    "input_ms": 0.064,
+    "stop_ms": 0.051,
+    "closed": true,
+    "decisions": [
+      {
+        "view": "left",
+        "noise": false,
+        "accepted": 2,
+        "current": "csv",
+        "last": "left",
+        "rolling": "left",
+        "decision_ms": 0.059
+      },
+      {
+        "view": "gone",
+        "noise": false,
+        "accepted": 2,
+        "current": "gone",
+        "last": null,
+        "rolling": "left",
+        "decision_ms": 0.07
+      },
+      {
+        "view": "right",
+        "noise": false,
+        "accepted": 2,
+        "current": "csv",
+        "last": "right",
+        "rolling": "right",
+        "decision_ms": 0.055
+      },
+      {
+        "view": "gone",
+        "noise": false,
+        "accepted": 2,
+        "current": "gone",
+        "last": null,
+        "rolling": "right",
+        "decision_ms": 0.033
+      },
+      {
+        "view": "left",
+        "noise": true,
+        "accepted": 1,
+        "current": "csv",
+        "last": "left",
+        "rolling": "left",
+        "decision_ms": 0.042
+      },
+      {
+        "view": "gone",
+        "noise": true,
+        "accepted": 1,
+        "current": "gone",
+        "last": null,
+        "rolling": "left",
+        "decision_ms": 0.025
+      },
+      {
+        "view": "right",
+        "noise": true,
+        "accepted": 1,
+        "current": "csv",
+        "last": "right",
+        "rolling": "right",
+        "decision_ms": 0.024
+      },
+      {
+        "view": "gone",
+        "noise": true,
+        "accepted": 1,
+        "current": "gone",
+        "last": null,
+        "rolling": "right",
+        "decision_ms": 0.042
+      }
+    ]
+  }
+}

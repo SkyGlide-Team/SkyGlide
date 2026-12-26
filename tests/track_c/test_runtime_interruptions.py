@@ -57,6 +57,24 @@ class InterruptTests(unittest.TestCase):
                     base_intent_revision=h.session.snapshot().intent_revision,
                     update_type=kind,parameters=params,references=None)
 
+    def test_settlement_timeout_keeps_identity_until_late_effect(self):
+        h,p,_ = self.make()
+        now = [0.0]
+        driver = RuntimeDriver(h.session, p, settlement_timeout_s=2, clock=lambda: now[0])
+        driver.tick()
+        self.assertEqual(driver.tick().status, "in_flight")
+        now[0] = 2
+        self.assertEqual(driver.tick().status, "settlement_overdue")
+        self.assertEqual(h.session.snapshot().status, "cancelled")
+        self.assertEqual(driver.tick().status, "waiting_runtime")
+        self.assertIsNotNone(h.session.in_flight_identity())
+        self.assertEqual(len(p.cancellations), 1)
+        p.settle_ready = True
+        late = driver.tick()
+        self.assertEqual((late.status, late.outcome), ("cancelled", "verified"))
+        self.assertIsNone(h.session.in_flight_identity())
+        self.assertEqual(h.env.history, ["fill_name"])
+
     def test_direct_stop_invalidates_approved_unstarted_action(self):
         h,p,d=self.make()
         h.env.name="slot_001"

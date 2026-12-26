@@ -17,7 +17,7 @@ from .models import ActionTemplate, Condition, Effect, InternalModel, Transition
 from .dynamic_registry import SkillRecord, SkillTemplate
 from .planner import plan
 
-ParameterType = Literal["string", "number", "integer", "boolean"]
+ParameterType = Literal["string", "number", "integer", "boolean", "string[]"]
 _SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_.:-]{0,127}\Z")
 _SHA = re.compile(r"[0-9a-f]{64}\Z")
 _ROLES = {"button", "menuitem", "textbox", "checkbox", "radio", "combobox", "tab",
@@ -65,7 +65,7 @@ def _validate_b(payload, frame_count):
         raise ValueError("invalid candidate description")
     params = x["parameters"]
     if (type(params) is not dict or len(params) > 12 or
-            any(not re.fullmatch(r"[a-z][a-z_]{0,39}", k) or v not in ("string", "number")
+            any(not re.fullmatch(r"[a-z][a-z_]{0,39}", k) or v not in ("string", "number", "string[]")
                 for k, v in params.items())):
         raise ValueError("invalid candidate parameter declaration")
     for key in ("preconditions", "verification"):
@@ -79,8 +79,9 @@ def _validate_b(payload, frame_count):
     if (type(x["expected_effects"]) is not list or not 1 <= len(x["expected_effects"]) <= 12
             or not all(_phrase(v) for v in x["expected_effects"])):
         raise ValueError("missing candidate effects")
-    if type(x["uncertainties"]) is not list or x["uncertainties"]:
-        raise ValueError("unresolved candidate uncertainty; return to review")
+    if (type(x["uncertainties"]) is not list or len(x["uncertainties"]) > 16
+            or not all(_phrase(item) for item in x["uncertainties"])):
+        raise ValueError("invalid uncertainty list")
     if type(x["steps"]) is not list or not 1 <= len(x["steps"]) <= 20:
         raise ValueError("missing candidate steps")
     previous = -1
@@ -99,6 +100,14 @@ def _validate_b(payload, frame_count):
                 or (op != "press" and step["key"] is not None)):
             raise ValueError("invalid parameter or key")
     return x
+
+
+def inspect_research_source(payload, *, frame_hashes):
+    """Shared compiler intake. Return a detached, untrusted description only."""
+    if not all(type(h) is str and _SHA.fullmatch(h) for h in frame_hashes):
+        raise ValueError("invalid frame evidence digest")
+    payload = json.loads(json.dumps(payload, ensure_ascii=False, allow_nan=False))
+    return canonical_digest(payload), _validate_b(payload, len(frame_hashes))
 
 
 class FactCapability(InternalModel):
@@ -121,14 +130,14 @@ class FactCapability(InternalModel):
 
 def _typed(value, kind):
     return type(value) in {"string": (str,), "number": (int, float), "integer": (int,),
-                           "boolean": (bool,)}[kind]
+                           "boolean": (bool,), "string[]": ()}[kind]
 
 
 class ActionCapability(InternalModel):
     role: str
     name: str  # exact demonstrated accessible label; A resolves semantics afresh at runtime.
     target: str  # durable semantic ID
-    operation: Literal["click", "type_text", "press_key"]
+    operation: Literal["click", "type_text", "press_key", "set_options"]
     effect_facts: tuple[str, ...] = Field(min_length=1)
     invalidatable_facts: tuple[str, ...] = ()
     keys: tuple[str, ...] = ()
@@ -175,13 +184,16 @@ class CapabilityProfile(InternalModel):
         return canonical_digest(self.model_dump(mode="json"))
 
     def map_action(self, step):
-        op = {"click": "click", "fill": "type_text", "press": "press_key"}.get(step["action"])
+        op = {"click": "click", "fill": "type_text", "press": "press_key",
+              "select": "set_options"}.get(step["action"])
         matches = [a for a in self.actions if (a.role, a.name, a.operation) ==
                    (step["target"]["role"], step["target"]["name"], op)]
         if len(matches) != 1:
             raise ValueError("unsupported or ambiguous B action; no guessed primitive")
         cap = matches[0]
         args = {}
+        if op == "set_options":
+            args = {"options": "$slot." + step["parameter"]}
         if op == "type_text":
             args = {"text": "$slot." + step["parameter"]}
         if op == "press_key":
@@ -225,6 +237,12 @@ class CapabilityProfile(InternalModel):
             args = op.action.arguments
             if op.action.type == "click" and args:
                 raise ValueError("unexpected click arguments")
+            if op.action.type == "set_options":
+                ref = args.get("options")
+                if (set(args) != {"options"} or type(ref) is not str or not ref.startswith("$slot.")
+                        or template.parameters.get(ref[6:]) != "string[]"
+                        or not any(e.value == ref for e in op.expected_effects)):
+                    raise ValueError("ordered option list and observable effect required")
             if op.action.type == "type_text" and (
                     set(args) != {"text"} or not isinstance(args["text"], str)
                     or not args["text"].startswith("$slot.")
@@ -276,16 +294,15 @@ def compile_research_candidate(payload: dict, *, frame_hashes: tuple[str, ...],
     step semantics, unsupported operation or unreachable reviewed goal blocks
     compilation, not automatic repair. Result remains a candidate.
     """
-    # Copy input to prevent concurrent mutation, then bind the exact canonical digest.
-    payload = json.loads(json.dumps(payload, ensure_ascii=False, allow_nan=False))
+    digest, data = inspect_research_source(payload, frame_hashes=frame_hashes)
+    if data["uncertainties"]:
+        raise ValueError("unresolved candidate uncertainty; return to review")
+    if not isinstance(meaning, ReviewedMeaning) or not isinstance(capabilities, CapabilityProfile):
+        raise ValueError("reviewed meaning and supported capability profile required")
     meaning = ReviewedMeaning.model_validate_json(meaning.model_dump_json())
     capabilities = CapabilityProfile.model_validate_json(capabilities.model_dump_json())
-    digest = canonical_digest(payload)
     if meaning.candidate_digest != digest:
         raise ValueError("review is for a different candidate")
-    if not all(type(h) is str and _SHA.fullmatch(h) for h in frame_hashes):
-        raise ValueError("invalid frame evidence digest")
-    data = _validate_b(payload, len(frame_hashes))
     if tuple(a.step_index for a in meaning.steps) != tuple(range(len(data["steps"]))):
         raise ValueError("missing or reordered reviewed step semantics")
     if not all(_valid_name(r) for r in meaning.review_evidence_refs):
