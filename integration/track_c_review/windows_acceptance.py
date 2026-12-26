@@ -86,6 +86,19 @@ def chrome(temp, report, bookmarks=None):
         results[scenario] = data
 
 
+def shared(temp, report, *, native=False):
+    key = "explorer_native" if native else "explorer_software"
+    path = temp / (key + ".json")
+    try:
+        run(HERE / "shared_explorer.py", "--report", path, *(["--native"] if native else []))
+    finally:
+        if path.exists():
+            report[key] = json.loads(path.read_bytes())
+    result = report[key]
+    require(result["native"] is native and result["passed"] and len(result["cases"]) == 5,
+            "Shared Explorer acceptance failed")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
@@ -104,9 +117,12 @@ def main():
             for script in ("explorer_checks.py", "window_checks.py", "stop_page_checks.py"):
                 run(HERE / script)
                 report[script] = "software passed"
+            shared(temp, report)
             chrome(temp, report)
             if args.native_bookmarks:
                 chrome(temp, report, args.native_bookmarks.resolve())
+                print("Shared Explorer lab. Use Ctrl+Alt+Y for a shown action, Ctrl+Alt+S for STOP.")
+                shared(temp, report, native=True)
                 print("A-only Explorer suite creates test folders and files under the Windows temp directory.")
                 require(input("Type EXPLORER to run all seven native scenarios: ").strip() == "EXPLORER",
                         "operator declined")

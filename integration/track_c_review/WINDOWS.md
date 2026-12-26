@@ -15,7 +15,7 @@ py -3.11 -m venv .venv
 if ($LASTEXITCODE) { throw "Python 3.11 required" }
 $python = "$work\.venv\Scripts\python.exe"
 $review = "$work\c\integration\track_c_review"
-& $python -m pip install -r "$review\requirements.txt" comtypes==1.5.0 pynput==1.8.2 six==1.17.0 colorama==0.4.6
+& $python -m pip install -r "$review\requirements.txt" windows-capture==2.0.1 comtypes==1.5.0 pynput==1.8.2 six==1.17.0 colorama==0.4.6
 if ($LASTEXITCODE) { throw "Installation failed" }
 & $python -X utf8 "$review\windows_acceptance.py" --output "$work\software.zip"
 if ($LASTEXITCODE) { throw "Stop after software failure" }
@@ -37,6 +37,8 @@ if (Test-Path "$work\SkyGlide-results.zip") {
     Expand-Archive "$work\SkyGlide-results.zip" "$work\review"
     $r = Get-Content "$work\review\acceptance.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     $r | Select-Object passed,native_requested,platform,failure_class
+    $r.explorer_native.cases | ConvertTo-Json -Depth 5
+    if (!$r.explorer_native.passed -or !$r.explorer_native.native) { throw "Missing native Explorer evidence" }
     Get-FileHash "$work\SkyGlide-results.zip" -Algorithm SHA256
     Write-Host "$work\SkyGlide-results.zip"
 }
@@ -45,5 +47,10 @@ if ($code -or !$r.passed -or !$r.native_requested) { throw "Incomplete. Inspect 
 
 1. After automatic software preflight, confirm READY and TEST only in this disposable profile. Return to the approved Chrome window within six seconds when asked. HOLD stages the old approval. Review the revised Arabic name before typing SAVE. The first and third cases each create one new folder. The middle case requires zero Saves.
 2. For STOP before Save and after verified Save use the printed loopback URL in the other window. Click STOP, verify the Arabic status and type DISPLAYED. Refocus the original window. After the before-Save case dismiss the uncommitted dialog manually before the next READY. Never click a native Save outside the test.
-3. The runner checks exact direct-child folder counts both through A and from the disposable Bookmarks file. Confirm EXPLORER only for A's standalone seven-case lab. It creates temporary test data. Do not interact with Explorer during the run. Native C/D file dispatch remains gated.
-4. Review acceptance.json locally. Return only **SkyGlide-results.zip** to C. If preflight alone failed, return software.zip if present. A failed stage may have no detailed report. Share the stage and sanitized failure class separately. Keep personal paths, desktop images, browser data and tokens private. Close the disposable profile manually. Never rerun an uncertain mutation.
+3. The runner checks exact direct-child folder counts both through A and from the disposable Bookmarks file.
+
+4. Arrange the terminal beside Explorer. Type TEST once per system-authored file scenario to allow capture of the newly opened temporary window and test-only profile registration. Leave Explorer focused and the mouse still. No recording is saved. Use **Ctrl+Alt+Y** once per displayed action only after checking the name and operation. Expiry or changed pixels require a fresh proposal. **Ctrl+Alt+S** calls D LocalControl directly at any time while the case is active. When prompted to stop, press it even after success. The first case stops before creation, the second just after creation. The third fills Original draft, supersedes its confirmation, then fills and confirms مجلد المراجعة ٢. The final two search cases require no approval or Enter. Stop if any prompt is unexpected. The runner fails closed on missing shortcuts, focus loss or stalled frames. Inspect remaining temporary folders before any new run.
+5. Confirm EXPLORER for A's standalone seven-case comparison. It creates separate test data. Do not interact with Explorer during this comparison.
+6. Review acceptance.json locally. Return only **SkyGlide-results.zip** to C. A failed stage may be incomplete. Return software.zip if preflight alone failed. Share the stage and sanitized failure class separately. Keep personal paths, desktop images, browser data and tokens private. Close the disposable profile manually. Never rerun an uncertain mutation.
+
+The runner verifies every source hash from manifest.json, records all four commit IDs and automatically writes the results ZIP even on a failed stage. A passed software report uses synthetic frames and A's software UI. Only explorer_native is joint native Explorer evidence. D's bookmark-specific verified_before_stop flag is never used as Explorer proof.

@@ -6,6 +6,8 @@
 
 - Same A/B/D pins. Added bounded sampled semantics and interruptible constrained recovery. 183 C tests passed. Real offline Chrome development app and MLX saw 4/4 correct views for both Deixis and Qwen. Qwen with schema recovered after the two-state budget and produced a checked Arabic CSV. Default symbolic also passed. No held-out or native claim.
 
+- Shared Explorer runner passed five software cases on real disposable disk through D TaskSlots, LocalControl, C EventHost, D supervised validator and A RuntimePort plus WindowStream with synthetic RGB. Native capture, approvals and STOP on Windows remain external.
+
 ## Continued engineering · 26 December 2026
 
 Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.

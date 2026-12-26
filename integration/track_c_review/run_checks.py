@@ -62,6 +62,8 @@ def main():
             "test_supervised_v04.py", cwd=draft)
         run("Cross-track review", HERE / "review_checks.py", paths=(C, a, a / "tests", draft))
         run("Explorer integration", HERE / "explorer_checks.py", paths=(C, a, a / "tests", draft))
+        run("Shared Explorer", HERE / "shared_explorer.py", "--report", root / "explorer.json",
+            paths=(C, a, a / "tests", a / "vendor/localdive/src", draft, interaction))
         run("Window stream", HERE / "window_checks.py", paths=(C, a, a / "vendor/localdive/src", C / "tests/track_c"))
         run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
         if args.loopback:
