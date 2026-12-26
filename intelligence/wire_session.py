@@ -31,7 +31,9 @@ class WireSession:
                  clock=lambda:datetime.now(timezone.utc), max_age_s=20):
         if not 0 < max_age_s <= 30:
             raise ValueError("invalid observation freshness limit")
-        if (task._application,task._scope_id)!=("browser",profile.scope_id):
+        if not isinstance(profile, SkillProfile):
+            raise ValueError("live wire requires a v0.3 SkillProfile")
+        if (task._application,task._scope_id)!=(profile.application,profile.scope_id):
             raise ValueError("profile and task scope mismatch")
         self._task, self.contract, self.profile=task,contract,profile
         self.session_id,self.window_id=session_id,window_id
@@ -56,6 +58,12 @@ class WireSession:
             fixture_runtime=True,slot_authority=slot_authority,
             resolve_binding=self._resolve_profile,
             reference_authority=self._check_reference,skill_version=profile.version)
+
+    @staticmethod
+    def review_explorer_evidence(profile, **context):
+        """Offline draft comparison only. Never settles a v0.3 action."""
+        from .explorer_review import check_evidence
+        return check_evidence(profile, **context)
 
     def _resolve_profile(self,event,ops):
         expected={t.transition_id for t in self.profile.operators}
@@ -188,7 +196,7 @@ class WireSession:
             if target is None:
                 return None
             parameters={step["parameter"]:lease.transition.action.arguments[step["parameter"]]} if step["parameter"] else {}
-            requires=step["op"]=="save"
+            requires=self.profile.requires_approval(i)
             now=self._now()
             expiry=min(now+timedelta(seconds=20),utc(self._last["timestamp"])+timedelta(seconds=self._max_age))
             if expiry<=now or stamp(expiry)<=stamp(now):
@@ -335,7 +343,7 @@ class WireSession:
                 session_id=self.session_id,timestamp=stamp(self._now()),task_id=self.task_id,
                 intent_revision=snap.intent_revision,plan_revision=snap.plan_revision,status=status,
                 skill_id=self.profile.skill_id,skill_version=self.profile.version,
-                parameters=self._intent["parameters"],active_app="browser",
+                parameters=self._intent["parameters"],active_app=self.profile.application,
                 completed_steps=total if status=="completed" else len(self._last_verified_indices),
                 total_steps=total,success_conditions=self.profile._message["expected_effects"],
                 pending_approval=pending["approval_id"] if status=="awaiting_approval" else None,

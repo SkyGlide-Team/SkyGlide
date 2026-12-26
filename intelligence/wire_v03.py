@@ -131,6 +131,20 @@ class SkillProfile:
                                    if isinstance(c.value, str) and c.value.startswith("$slot.")}:
             raise ValueError("goal must verify every parameter")
 
+    @staticmethod
+    def explorer_review(skill_id, *, manifest, operations, draft):
+        """Return a read-only profile with no live operators or registration."""
+        from .explorer_review import ExplorerProfile
+        return ExplorerProfile.from_sources(skill_id, manifest=manifest,
+                                            operations=operations, draft=draft)
+
+    @property
+    def application(self):
+        return self._message["application"]
+
+    def requires_approval(self, step_index):
+        return self._message["steps"][step_index]["op"] == "save"
+
     @property
     def goal(self):
         return self._goal.model_copy(deep=True)
@@ -203,7 +217,7 @@ class SkillProfile:
                         "predicted":[x.model_dump() for x in unique.values()],
                         "invalidates":sorted(invalidates),"operation":step}
             operators.append(Transition(
-                transition_id="wire_"+fingerprint(semantic), application="browser",
+                transition_id="wire_"+fingerprint(semantic), application=self.application,
                 scope_id=self.scope_id,action=ActionTemplate(type=step["action_type"],target=target,arguments=arguments),
                 preconditions=tuple(conditions),expected_effects=effects,
                 predicted_effects=tuple(unique.values()),invalidates=tuple(sorted(invalidates)),
@@ -251,7 +265,7 @@ def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, se
     the app. The schema's approved_window field alone is not that proof.
     """
     msg=contract.validate(raw,"Observation")
-    if (msg["session_id"],msg["window_id"],msg["active_app"])!=(session_id,window_id,"browser"):
+    if (msg["session_id"],msg["window_id"],msg["active_app"])!=(session_id,window_id,profile.application):
         raise ValueError("wrong observation scope")
     if not trusted_observation(msg):
         raise PermissionError("untrusted or unsanitized observation")
@@ -296,5 +310,5 @@ def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, se
             add(fact_key(predicate),True)
     if all(fact_key(p) in facts for p in ("folder_dialog_visible","bookmark_dialog_visible")):
         raise ValueError("conflicting active dialog evidence")
-    return WorldState(application="browser",scope_id=profile.scope_id,window_id=window_id,
+    return WorldState(application=profile.application,scope_id=profile.scope_id,window_id=window_id,
                       observation_id=oid,timestamp_ms=logical_timestamp_ms,facts=facts),targets
