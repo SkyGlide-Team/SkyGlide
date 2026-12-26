@@ -11,6 +11,8 @@ Get-FileHash $kit -Algorithm SHA256
 $work = Join-Path $env:TEMP ("SkyGlide-" + [guid]::NewGuid().ToString("N"))
 Expand-Archive -LiteralPath $kit -DestinationPath $work
 Set-Location $work
+Invoke-Item $work
+Get-Content .\manifest.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty commits
 py -3.11 -m venv .venv
 if ($LASTEXITCODE) { throw "Python 3.11 required" }
 $python = "$work\.venv\Scripts\python.exe"
@@ -34,6 +36,7 @@ if (!(Test-Path $bookmarks)) { throw "Disposable Bookmarks file missing" }
 & $python -X utf8 "$review\windows_acceptance.py" --native-bookmarks $bookmarks --output "$work\SkyGlide-results.zip"
 $code = $LASTEXITCODE
 if (Test-Path "$work\SkyGlide-results.zip") {
+    Start-Process explorer.exe -ArgumentList ('/select,"' + "$work\SkyGlide-results.zip" + '"')
     Expand-Archive "$work\SkyGlide-results.zip" "$work\review"
     $r = Get-Content "$work\review\acceptance.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     $r | Select-Object passed,native_requested,platform,failure_class
