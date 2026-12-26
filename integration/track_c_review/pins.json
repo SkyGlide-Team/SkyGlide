@@ -1,20 +1,21 @@
 {
   "refs": {
     "review/1": "63d5b00e3789c4293f584daf89136955592d8b61",
-    "review/2": "89369573b48cd787fe67da4ebd055116e35cfe1b",
+    "review/2": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
     "review/3": "423e6b9212e3a252ebce201c3e5e9fe39916454b",
     "review/4": "6605bfa63b860319315dc85cf7e66152c495d119",
     "review/5": "6146725d7e9ee902626b4fdb5753b2fd127196d3",
     "skyglide/docs/team-architecture-guide": "6605bfa63b860319315dc85cf7e66152c495d119",
     "skyglide/main": "ce0a075aa24b8cd5c30479bb37270faade441644",
-    "skyglide/track-a/localdive-integration": "423e6b9212e3a252ebce201c3e5e9fe39916454b",
+    "skyglide/track-a/localdive-integration": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
     "skyglide/track-b-integration-v04": "63d5b00e3789c4293f584daf89136955592d8b61",
-    "skyglide/track-b-research-v06": "fdb350037ad1ea99f49b0c2f8d4d2604b7d13cb3",
+    "skyglide/track-b-research-v06": "c011977c0a1604cb45153f6a7026d115cd8f59a6",
     "skyglide/track-c/ac-acceptance-handoff": "048f4346c008103b9148ff9c4a74206194e40f54",
     "skyglide/track-c/event-driven-brain": "2df9cb5fd30b2bb7c0ee37b8feaf3b3de6ba89bd",
     "skyglide/track-c/intelligence": "6c54f2c4320e87862792821fa24d9ede55d41e8a",
     "skyglide/track-d/contracts-v04-draft": "6146725d7e9ee902626b4fdb5753b2fd127196d3",
-    "skyglide/track-d/interaction": "89369573b48cd787fe67da4ebd055116e35cfe1b"
+    "skyglide/track-d/interaction": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "skyglide/integration/nb20-rename-approval": "d9fc96a57479ad6f40956d382f34371f0ab16ede"
   },
   "packages": {
     "SkyGlide_B_Add_Bookmark_Candidate.zip": {
@@ -59,6 +60,12 @@
     "SkyGlide_TrackB_NB15_Recovered_Memory.zip": "4e64e70706b3a4dfe326c12c3403c5fc222b6e0cdb50d1784a6a0b8411b9a2ab",
     "SkyGlide_TrackB_NB16_Runtime_Aligned_Handoff.zip": "4a7aad674eb54cd459a00d840104449cc8964403ff9cafe965163a5a64a60f90",
     "SkyGlide_TrackB_NB17_Recognition_Validation.zip": "9f3f3d6225fd61d0d80189a45f0094c9c8a8e78e3cef2e47426e55ccd619567f",
-    "SkyGlide_TrackB_NB15_Prefreeze_Kit.zip": "db8ef2ead6140d02a6a44fb207856bbafe752783e26ebb1d55f207af2c19d789"
+    "SkyGlide_TrackB_NB15_Prefreeze_Kit.zip": "db8ef2ead6140d02a6a44fb207856bbafe752783e26ebb1d55f207af2c19d789",
+    "SkyGlide_NB18_Freeze_Evidence.zip": "9ec0ce42b40747d84b6e6914e63455bfc05e2aeab5e612c248d00e56adcdc4cb",
+    "SkyGlide_NB18_Prefreeze_Compatibility.zip": "6cc96c419635166f787bca58475a34615fd7f5395973a8fd3eda1757e9662db8",
+    "SkyGlide_NB19_Candidate_Correction_Draft.zip": "157453dc1dfbde850a18d12b0e1e9f08d073fd5bbac7581451f484b69e6be8f3",
+    "SkyGlide_NB20_Learn_by_Watching.zip": "108066a7b6896fddcc9cf46e9b6fb0ba8a0e37ad6cd4e6812c96b2e80b747e93",
+    "SkyGlide_NB21_Cross_Demonstrator_Evidence.zip": "29c0a9b5640711718010839a3084bbb23c298da23967b307e2923cd114601fa4",
+    "SkyGlide_TrackB_Closeout_Evidence_Addenda.zip": "a5dc5d8bffe56e21eb7b042b3d688b41cf7cf4a2d92a3b04ce811a8929f604fc"
   }
 }

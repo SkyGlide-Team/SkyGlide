@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -38,7 +39,10 @@ def main():
         a, d, interaction = root / "a", root / "d", root / "interaction"
         snapshot("review/3", a, "skyglide", "docs", "tests", "vendor/localdive")
         snapshot("review/5", d, "integration/contracts/v04_draft")
-        snapshot("review/2", interaction, "track_d", "tests/track_d")
+        snapshot("review/2", interaction, "track_d", "tests/track_d", "evaluation/track_d/bc_alignment_03")
+        latest, rename = root/"latest", root/"rename"
+        snapshot("skyglide/track-a/localdive-integration", latest, "skyglide", "docs", "tests", "vendor/localdive")
+        snapshot("skyglide/integration/nb20-rename-approval", rename, "skyglide", "integration/nb20_rename", "vendor/localdive")
         snapshot("skyglide/track-b-research-v06", root / "b",
                  *("research/" + name for name in (*PINS["packages"], *PINS["research"])))
         research = root / "b/research"
@@ -65,8 +69,21 @@ def main():
         run("Explorer integration", HERE / "explorer_checks.py", paths=(C, a, a / "tests", draft))
         run("Shared Explorer", HERE / "shared_explorer.py", "--report", root / "explorer.json",
             paths=(C, a, a / "tests", a / "vendor/localdive/src", draft, interaction))
+        alignment = interaction/"evaluation/track_d/bc_alignment_03"
+        run("D policy", alignment/"test_score_v3.py")
+        run("Candidate and freeze evidence", HERE/"closeout.py", latest, alignment, rename,
+            paths=(draft,alignment))
+        run("A latest independently", "-m","pytest","-q","-p","no:cacheprovider","tests",
+            cwd=latest,paths=(latest/"vendor/localdive/src",))
+        run("NB20 isolated rename","-m","pytest","-q","-p","no:cacheprovider",
+            "integration/nb20_rename/test_shared.py",cwd=rename,paths=(rename,rename/"vendor/localdive/src",C,interaction))
         run("Window stream", HERE / "window_checks.py", paths=(C, a, a / "vendor/localdive/src", C / "tests/track_c"))
         run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
+        if shutil.which("node"):
+            for script in ("test_privacy_gate.mjs","test_startup_cancel.mjs"):
+                subprocess.run(["node", "tests/track_d/" + script],cwd=interaction,check=True)
+        else:
+            print("D media revocation skipped (Node required)")
         if args.loopback:
             run("D HTTP control", "tests/track_d/check_event_host_control.py", "--c-root", C, cwd=interaction)
             run("Supervised STOP page", HERE / "stop_page_checks.py", paths=(
