@@ -1,0 +1,4278 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SkyGlide contract v0.4-DRAFT (offline, pending Track A)",
+  "description": "Compatibility draft, not a production wire contract. File creation executable messages are deliberately rejected until A's actual capability and C's adapter are reviewed.",
+  "x-routing": {
+    "Observation": {
+      "producers": [
+        "A"
+      ],
+      "consumers": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "Demonstration": {
+      "producers": [
+        "A",
+        "D"
+      ],
+      "consumers": [
+        "B"
+      ]
+    },
+    "Skill": {
+      "producers": [
+        "B"
+      ],
+      "consumers": [
+        "C"
+      ]
+    },
+    "IntentUpdate": {
+      "producers": [
+        "D"
+      ],
+      "consumers": [
+        "C"
+      ]
+    },
+    "Action": {
+      "producers": [
+        "C"
+      ],
+      "consumers": [
+        "A"
+      ]
+    },
+    "ActionResult": {
+      "producers": [
+        "A"
+      ],
+      "consumers": [
+        "C",
+        "B"
+      ]
+    },
+    "TaskState": {
+      "producers": [
+        "C"
+      ],
+      "consumers": [
+        "D",
+        "B"
+      ]
+    },
+    "ApprovalDecision": {
+      "producers": [
+        "D"
+      ],
+      "consumers": [
+        "C"
+      ]
+    }
+  },
+  "x-intent-registry": {
+    "bookmarks.create_folder": {
+      "application": "browser",
+      "parameters": [
+        "folder_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available"
+    },
+    "bookmarks.add_bookmark": {
+      "application": "browser",
+      "parameters": [
+        "bookmark_name",
+        "url"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available"
+    },
+    "bookmarks.search": {
+      "application": "browser",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "browser_adapter_available"
+    },
+    "excel.create_sheet": {
+      "application": "excel",
+      "parameters": [
+        "sheet_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "excel.rename_sheet": {
+      "application": "excel",
+      "parameters": [
+        "sheet_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "excel.write_cell": {
+      "application": "excel",
+      "parameters": [
+        "value"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "excel.sum_range": {
+      "application": "excel",
+      "parameters": [
+        "range"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "excel.filter_table": {
+      "application": "excel",
+      "parameters": [
+        "filter_value"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "excel.sort_column": {
+      "application": "excel",
+      "parameters": [
+        "direction"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "gmail.search": {
+      "application": "gmail",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "gmail.draft": {
+      "application": "gmail",
+      "parameters": [
+        "subject"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter"
+    },
+    "gmail.apply_label": {
+      "application": "gmail",
+      "parameters": [
+        "label"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter"
+    },
+    "gmail.send": {
+      "application": "gmail",
+      "parameters": [
+        "recipient"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter"
+    },
+    "word.create_document": {
+      "application": "word",
+      "parameters": [
+        "document_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "word.insert_text": {
+      "application": "word",
+      "parameters": [
+        "text"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "word.find_text": {
+      "application": "word",
+      "parameters": [
+        "query"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "files.create_folder": {
+      "application": "files",
+      "parameters": [
+        "folder_name"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "files.find_file": {
+      "application": "files",
+      "parameters": [
+        "filename"
+      ],
+      "fixture_policy": "allow_fixture",
+      "adapter": "pending_adapter"
+    },
+    "files.rename_file": {
+      "application": "files",
+      "parameters": [
+        "new_name"
+      ],
+      "fixture_policy": "confirm",
+      "adapter": "pending_adapter"
+    },
+    "files.delete": {
+      "application": "files",
+      "parameters": [
+        "filename"
+      ],
+      "fixture_policy": "block",
+      "adapter": "blocked_by_policy"
+    }
+  },
+  "x-operation-plans": {
+    "bookmarks.create_folder": {
+      "preconditions": [
+        "bookmarks_bar_selected"
+      ],
+      "steps": [
+        {
+          "op": "open_organize",
+          "action_type": "click",
+          "control_id": "organize",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_add_folder",
+          "action_type": "click",
+          "control_id": "add_folder",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_dialog_visible"
+        },
+        {
+          "op": "fill_name",
+          "action_type": "type_text",
+          "control_id": "name_input",
+          "parameter": "folder_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "save",
+          "action_type": "click",
+          "control_id": "save",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_exact_name"
+        }
+      ],
+      "expected_effects": [
+        "folder_exact_name"
+      ]
+    },
+    "bookmarks.add_bookmark": {
+      "preconditions": [
+        "bookmarks_bar_selected"
+      ],
+      "steps": [
+        {
+          "op": "open_organize",
+          "action_type": "click",
+          "control_id": "organize",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_add_bookmark",
+          "action_type": "click",
+          "control_id": "add_bookmark",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "bookmark_dialog_visible"
+        },
+        {
+          "op": "fill_name",
+          "action_type": "type_text",
+          "control_id": "name_input",
+          "parameter": "bookmark_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "fill_url",
+          "action_type": "type_text",
+          "control_id": "url_input",
+          "parameter": "url",
+          "key": null,
+          "expected_effect": "url_entered"
+        },
+        {
+          "op": "save",
+          "action_type": "click",
+          "control_id": "save",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "bookmark_exact_title_and_url"
+        }
+      ],
+      "expected_effects": [
+        "bookmark_exact_title_and_url"
+      ]
+    },
+    "bookmarks.search": {
+      "preconditions": [
+        "target_bookmark_exists"
+      ],
+      "steps": [
+        {
+          "op": "fill_search",
+          "action_type": "type_text",
+          "control_id": "search_input",
+          "parameter": "query",
+          "key": null,
+          "expected_effect": "exact_row_visible"
+        }
+      ],
+      "expected_effects": [
+        "exact_row_visible"
+      ]
+    },
+    "files.find_file": {
+      "preconditions": [
+        "app_is_open"
+      ],
+      "steps": [
+        {
+          "op": "focus_search",
+          "action_type": "click",
+          "control_id": "search_input",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "element_is_focused"
+        },
+        {
+          "op": "type_filename",
+          "action_type": "type_text",
+          "control_id": "search_input",
+          "parameter": "filename",
+          "key": null,
+          "expected_effect": "query_entered"
+        },
+        {
+          "op": "submit_search",
+          "action_type": "press_key",
+          "control_id": "search_input",
+          "parameter": null,
+          "key": "Enter",
+          "expected_effect": "document_found"
+        }
+      ],
+      "expected_effects": [
+        "document_found"
+      ]
+    }
+  },
+  "x-control-roles": {
+    "organize": "button",
+    "add_folder": "menuitem",
+    "add_bookmark": "menuitem",
+    "name_input": "textbox",
+    "url_input": "textbox",
+    "save": "button",
+    "search_input": "textbox"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/Observation"
+    },
+    {
+      "$ref": "#/definitions/Demonstration"
+    },
+    {
+      "$ref": "#/definitions/Skill"
+    },
+    {
+      "$ref": "#/definitions/IntentUpdate"
+    },
+    {
+      "$ref": "#/definitions/Action"
+    },
+    {
+      "$ref": "#/definitions/ActionResult"
+    },
+    {
+      "$ref": "#/definitions/TaskState"
+    },
+    {
+      "$ref": "#/definitions/ApprovalDecision"
+    }
+  ],
+  "definitions": {
+    "ParameterRefs": {
+      "type": "object",
+      "properties": {
+        "bookmark_name": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "direction": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "document_name": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "filename": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "filter_value": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "folder_name": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "new_name": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "query": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "range": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "recipient": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "sheet_name": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^slot_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        }
+      },
+      "additionalProperties": false
+    },
+    "Step": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "open_organize",
+            "choose_add_folder",
+            "choose_add_bookmark",
+            "fill_name",
+            "fill_url",
+            "save",
+            "fill_search",
+            "focus_search",
+            "type_filename",
+            "submit_search"
+          ]
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "click",
+            "type_text",
+            "press_key"
+          ]
+        },
+        "control_id": {
+          "type": "string",
+          "enum": [
+            "organize",
+            "add_folder",
+            "add_bookmark",
+            "name_input",
+            "url_input",
+            "save",
+            "search_input"
+          ]
+        },
+        "parameter": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "bookmark_name",
+                "direction",
+                "document_name",
+                "filename",
+                "filter_value",
+                "folder_name",
+                "label",
+                "new_name",
+                "query",
+                "range",
+                "recipient",
+                "sheet_name",
+                "subject",
+                "text",
+                "url",
+                "value"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key": {
+          "anyOf": [
+            {
+              "const": "Enter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_effect": {
+          "type": "string",
+          "enum": [
+            "bookmark_dialog_visible",
+            "bookmark_exact_title_and_url",
+            "document_found",
+            "element_is_focused",
+            "exact_row_visible",
+            "folder_dialog_visible",
+            "folder_exact_name",
+            "menu_visible",
+            "name_entered",
+            "query_entered",
+            "url_entered"
+          ]
+        }
+      },
+      "required": [
+        "op",
+        "action_type",
+        "control_id",
+        "parameter",
+        "key",
+        "expected_effect"
+      ],
+      "additionalProperties": false
+    },
+    "Element": {
+      "type": "object",
+      "properties": {
+        "element_id": {
+          "type": "string",
+          "pattern": "^el_[0-9a-f]{3,32}$",
+          "maxLength": 35
+        },
+        "control_id": {
+          "type": "string",
+          "enum": [
+            "organize",
+            "add_folder",
+            "add_bookmark",
+            "name_input",
+            "url_input",
+            "save",
+            "search_input"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "button",
+            "menuitem",
+            "textbox"
+          ]
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32768
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": false
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "element_id",
+        "control_id",
+        "role",
+        "bbox",
+        "enabled",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "Fact": {
+      "type": "object",
+      "properties": {
+        "predicate": {
+          "type": "string",
+          "enum": [
+            "bookmark_dialog_visible",
+            "bookmark_exact_title_and_url",
+            "document_found",
+            "element_is_focused",
+            "exact_row_visible",
+            "folder_dialog_visible",
+            "folder_exact_name",
+            "menu_visible",
+            "name_entered",
+            "query_entered",
+            "url_entered"
+          ]
+        },
+        "arguments": {
+          "$ref": "#/definitions/ParameterRefs"
+        }
+      },
+      "required": [
+        "predicate",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "timestamp_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "click",
+            "type_text",
+            "press_key"
+          ]
+        },
+        "element_id": {
+          "type": "string",
+          "pattern": "^el_[0-9a-f]{3,32}$",
+          "maxLength": 35
+        },
+        "parameter": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "bookmark_name",
+                "direction",
+                "document_name",
+                "filename",
+                "filter_value",
+                "folder_name",
+                "label",
+                "new_name",
+                "query",
+                "range",
+                "recipient",
+                "sheet_name",
+                "subject",
+                "text",
+                "url",
+                "value"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "timestamp_ms",
+        "observation_id",
+        "action_type",
+        "element_id",
+        "parameter"
+      ],
+      "additionalProperties": false
+    },
+    "Parameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "bookmark_name",
+            "direction",
+            "document_name",
+            "filename",
+            "filter_value",
+            "folder_name",
+            "label",
+            "new_name",
+            "query",
+            "range",
+            "recipient",
+            "sheet_name",
+            "subject",
+            "text",
+            "url",
+            "value"
+          ]
+        },
+        "type": {
+          "const": "string"
+        },
+        "required": {
+          "const": true
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "demonstration_id": {
+          "type": "string",
+          "pattern": "^demo_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "frame_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99999
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": false
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "demonstration_id",
+        "frame_indices",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "Binding": {
+      "type": "object",
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "element_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^el_[0-9a-f]{3,32}$",
+              "maxLength": 35
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "observation_id",
+        "element_id"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "Observation"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "active_app": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "excel",
+            "files",
+            "gmail",
+            "word"
+          ]
+        },
+        "window_id": {
+          "type": "string",
+          "pattern": "^win_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "screenshot_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^frame_[0-9a-f]{3,32}$",
+              "maxLength": 38
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "screen_size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32768
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Element"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": false
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Fact"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": false
+        },
+        "capture_scope": {
+          "const": "approved_window"
+        },
+        "conditions": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "app_is_open",
+              "bookmarks_bar_selected",
+              "target_bookmark_exists"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "observation_id",
+        "active_app",
+        "window_id",
+        "screenshot_ref",
+        "screen_size",
+        "elements",
+        "facts",
+        "capture_scope",
+        "conditions"
+      ],
+      "additionalProperties": false
+    },
+    "Demonstration": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "Demonstration"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "demonstration_id": {
+          "type": "string",
+          "pattern": "^demo_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "application": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "excel",
+            "files",
+            "gmail",
+            "word"
+          ]
+        },
+        "video_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^video_[0-9a-f]{3,32}$",
+              "maxLength": 38
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audio_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^audio_[0-9a-f]{3,32}$",
+              "maxLength": 38
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "video_only",
+            "assisted"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Event"
+          },
+          "minItems": 0,
+          "maxItems": 1000,
+          "uniqueItems": false
+        },
+        "privacy_reviewed": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "demonstration_id",
+        "application",
+        "video_ref",
+        "audio_ref",
+        "frame_count",
+        "mode",
+        "events",
+        "privacy_reviewed"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "video_only"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "events": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/Event"
+                },
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": false
+              },
+              "audio_ref": {
+                "const": null
+              },
+              "video_ref": {
+                "type": "string",
+                "pattern": "^video_[0-9a-f]{3,32}$",
+                "maxLength": 38
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Skill": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "Skill"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "skill_id": {
+          "type": "string",
+          "enum": [
+            "bookmarks.create_folder",
+            "bookmarks.add_bookmark",
+            "bookmarks.search",
+            "files.find_file",
+            "files.create_folder"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "application": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "excel",
+            "files",
+            "gmail",
+            "word"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Parameter"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "app_is_open",
+              "bookmarks_bar_selected",
+              "target_bookmark_exists"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Step"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": false
+        },
+        "expected_effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "bookmark_dialog_visible",
+              "bookmark_exact_title_and_url",
+              "document_found",
+              "element_is_focused",
+              "exact_row_visible",
+              "folder_dialog_visible",
+              "folder_exact_name",
+              "menu_visible",
+              "name_entered",
+              "query_entered",
+              "url_entered"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "$ref": "#/definitions/Evidence"
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "reviewed"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "skill_id",
+        "version",
+        "application",
+        "parameters",
+        "preconditions",
+        "steps",
+        "expected_effects",
+        "evidence",
+        "review_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "application": {
+                "const": "browser"
+              },
+              "parameters": {
+                "const": [
+                  {
+                    "name": "folder_name",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              },
+              "preconditions": {
+                "const": [
+                  "bookmarks_bar_selected"
+                ]
+              },
+              "steps": {
+                "const": [
+                  {
+                    "op": "open_organize",
+                    "action_type": "click",
+                    "control_id": "organize",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "menu_visible"
+                  },
+                  {
+                    "op": "choose_add_folder",
+                    "action_type": "click",
+                    "control_id": "add_folder",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "folder_dialog_visible"
+                  },
+                  {
+                    "op": "fill_name",
+                    "action_type": "type_text",
+                    "control_id": "name_input",
+                    "parameter": "folder_name",
+                    "key": null,
+                    "expected_effect": "name_entered"
+                  },
+                  {
+                    "op": "save",
+                    "action_type": "click",
+                    "control_id": "save",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "folder_exact_name"
+                  }
+                ]
+              },
+              "expected_effects": {
+                "const": [
+                  "folder_exact_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "application": {
+                "const": "browser"
+              },
+              "parameters": {
+                "const": [
+                  {
+                    "name": "bookmark_name",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              },
+              "preconditions": {
+                "const": [
+                  "bookmarks_bar_selected"
+                ]
+              },
+              "steps": {
+                "const": [
+                  {
+                    "op": "open_organize",
+                    "action_type": "click",
+                    "control_id": "organize",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "menu_visible"
+                  },
+                  {
+                    "op": "choose_add_bookmark",
+                    "action_type": "click",
+                    "control_id": "add_bookmark",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "bookmark_dialog_visible"
+                  },
+                  {
+                    "op": "fill_name",
+                    "action_type": "type_text",
+                    "control_id": "name_input",
+                    "parameter": "bookmark_name",
+                    "key": null,
+                    "expected_effect": "name_entered"
+                  },
+                  {
+                    "op": "fill_url",
+                    "action_type": "type_text",
+                    "control_id": "url_input",
+                    "parameter": "url",
+                    "key": null,
+                    "expected_effect": "url_entered"
+                  },
+                  {
+                    "op": "save",
+                    "action_type": "click",
+                    "control_id": "save",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "bookmark_exact_title_and_url"
+                  }
+                ]
+              },
+              "expected_effects": {
+                "const": [
+                  "bookmark_exact_title_and_url"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.search"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "application": {
+                "const": "browser"
+              },
+              "parameters": {
+                "const": [
+                  {
+                    "name": "query",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              },
+              "preconditions": {
+                "const": [
+                  "target_bookmark_exists"
+                ]
+              },
+              "steps": {
+                "const": [
+                  {
+                    "op": "fill_search",
+                    "action_type": "type_text",
+                    "control_id": "search_input",
+                    "parameter": "query",
+                    "key": null,
+                    "expected_effect": "exact_row_visible"
+                  }
+                ]
+              },
+              "expected_effects": {
+                "const": [
+                  "exact_row_visible"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "application": {
+                "const": "files"
+              },
+              "parameters": {
+                "const": [
+                  {
+                    "name": "filename",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              },
+              "preconditions": {
+                "const": [
+                  "app_is_open"
+                ]
+              },
+              "steps": {
+                "const": [
+                  {
+                    "op": "focus_search",
+                    "action_type": "click",
+                    "control_id": "search_input",
+                    "parameter": null,
+                    "key": null,
+                    "expected_effect": "element_is_focused"
+                  },
+                  {
+                    "op": "type_filename",
+                    "action_type": "type_text",
+                    "control_id": "search_input",
+                    "parameter": "filename",
+                    "key": null,
+                    "expected_effect": "query_entered"
+                  },
+                  {
+                    "op": "submit_search",
+                    "action_type": "press_key",
+                    "control_id": "search_input",
+                    "parameter": null,
+                    "key": "Enter",
+                    "expected_effect": "document_found"
+                  }
+                ]
+              },
+              "expected_effects": {
+                "const": [
+                  "document_found"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "application": {
+                "const": "files"
+              },
+              "parameters": {
+                "const": [
+                  {
+                    "name": "folder_name",
+                    "type": "string",
+                    "required": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          }
+        }
+      ]
+    },
+    "IntentUpdate": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "IntentUpdate"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "intent_id": {
+          "type": "string",
+          "pattern": "^intent_[0-9a-f]{3,32}$",
+          "maxLength": 39
+        },
+        "update_type": {
+          "type": "string",
+          "enum": [
+            "new",
+            "modify",
+            "cancel"
+          ]
+        },
+        "base_intent_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "text",
+            "voice"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "ar",
+            "ar-SA",
+            "en",
+            "mul",
+            "ar-Latn"
+          ]
+        },
+        "skill_id": {
+          "type": "string",
+          "enum": [
+            "bookmarks.create_folder",
+            "bookmarks.add_bookmark",
+            "bookmarks.search",
+            "excel.create_sheet",
+            "excel.rename_sheet",
+            "excel.write_cell",
+            "excel.sum_range",
+            "excel.filter_table",
+            "excel.sort_column",
+            "gmail.search",
+            "gmail.draft",
+            "gmail.apply_label",
+            "gmail.send",
+            "word.create_document",
+            "word.insert_text",
+            "word.find_text",
+            "files.create_folder",
+            "files.find_file",
+            "files.rename_file",
+            "files.delete"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/definitions/ParameterRefs"
+        },
+        "references": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "task_id",
+        "intent_id",
+        "update_type",
+        "base_intent_revision",
+        "source",
+        "language",
+        "skill_id",
+        "parameters",
+        "references",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "update_type": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "else": {
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "bookmarks.create_folder"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "folder_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "folder_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "bookmarks.add_bookmark"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "bookmark_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        },
+                        "url": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "bookmark_name",
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "bookmarks.search"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.create_sheet"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "sheet_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "sheet_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.rename_sheet"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "sheet_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "sheet_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.write_cell"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.sum_range"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "range": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "range"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.filter_table"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "filter_value": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "filter_value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "excel.sort_column"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "direction": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "direction"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "gmail.search"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "gmail.draft"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "subject": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "subject"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "gmail.apply_label"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "gmail.send"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "recipient": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "recipient"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "word.create_document"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "document_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "document_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "word.insert_text"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "word.find_text"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "query"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "files.create_folder"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "folder_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "folder_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "files.find_file"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "filename"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "files.rename_file"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "new_name": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "new_name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "skill_id": {
+                      "const": "files.delete"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string",
+                          "pattern": "^slot_[0-9a-f]{3,32}$",
+                          "maxLength": 37
+                        }
+                      },
+                      "required": [
+                        "filename"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "update_type": {
+                "const": "new"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "base_intent_revision": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Action": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "Action"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "plan_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^act_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "skill_id": {
+          "type": "string",
+          "enum": [
+            "bookmarks.create_folder",
+            "bookmarks.add_bookmark",
+            "bookmarks.search",
+            "files.find_file",
+            "files.create_folder"
+          ]
+        },
+        "skill_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "step_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "window_id": {
+          "type": "string",
+          "pattern": "^win_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "target_element_id": {
+          "type": "string",
+          "pattern": "^el_[0-9a-f]{3,32}$",
+          "maxLength": 35
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "open_organize",
+            "choose_add_folder",
+            "choose_add_bookmark",
+            "fill_name",
+            "fill_url",
+            "save",
+            "fill_search",
+            "focus_search",
+            "type_filename",
+            "submit_search"
+          ]
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "click",
+            "type_text",
+            "press_key"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/definitions/ParameterRefs"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "const": "Enter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_effect": {
+          "type": "string",
+          "enum": [
+            "bookmark_dialog_visible",
+            "bookmark_exact_title_and_url",
+            "document_found",
+            "element_is_focused",
+            "exact_row_visible",
+            "folder_dialog_visible",
+            "folder_exact_name",
+            "menu_visible",
+            "name_entered",
+            "query_entered",
+            "url_entered"
+          ]
+        },
+        "requires_approval": {
+          "type": "boolean"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^approval_[0-9a-f]{3,32}$",
+              "maxLength": 41
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "task_id",
+        "intent_revision",
+        "plan_revision",
+        "action_id",
+        "observation_id",
+        "skill_id",
+        "skill_version",
+        "step_index",
+        "window_id",
+        "target_element_id",
+        "op",
+        "action_type",
+        "parameters",
+        "key",
+        "expected_effect",
+        "requires_approval",
+        "approval_id",
+        "expires_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "requires_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "pattern": "^approval_[0-9a-f]{3,32}$",
+                "maxLength": 41
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requires_approval": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "approval_id": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              },
+              "step_index": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "open_organize"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "menu_visible"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              },
+              "step_index": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "choose_add_folder"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "folder_dialog_visible"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              },
+              "step_index": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "folder_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "folder_name"
+                ],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "fill_name"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "expected_effect": {
+                "const": "name_entered"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              },
+              "step_index": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "save"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "folder_exact_name"
+              },
+              "key": {
+                "const": null
+              },
+              "requires_approval": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              },
+              "step_index": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "open_organize"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "menu_visible"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              },
+              "step_index": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "choose_add_bookmark"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "bookmark_dialog_visible"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              },
+              "step_index": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "bookmark_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "bookmark_name"
+                ],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "fill_name"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "expected_effect": {
+                "const": "name_entered"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              },
+              "step_index": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "fill_url"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "expected_effect": {
+                "const": "url_entered"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              },
+              "step_index": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "save"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "bookmark_exact_title_and_url"
+              },
+              "key": {
+                "const": null
+              },
+              "requires_approval": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.search"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.search"
+              },
+              "step_index": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "fill_search"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "expected_effect": {
+                "const": "exact_row_visible"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              },
+              "step_index": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "focus_search"
+              },
+              "action_type": {
+                "const": "click"
+              },
+              "expected_effect": {
+                "const": "element_is_focused"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              },
+              "step_index": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "filename"
+                ],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "type_filename"
+              },
+              "action_type": {
+                "const": "type_text"
+              },
+              "expected_effect": {
+                "const": "query_entered"
+              },
+              "key": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              },
+              "step_index": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "op": {
+                "const": "submit_search"
+              },
+              "action_type": {
+                "const": "press_key"
+              },
+              "expected_effect": {
+                "const": "document_found"
+              },
+              "key": {
+                "const": "Enter"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "submit_search"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "requires_approval": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          }
+        }
+      ]
+    },
+    "ApprovalDecision": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "ApprovalDecision"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "plan_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^act_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "approval_id": {
+          "type": "string",
+          "pattern": "^approval_[0-9a-f]{3,32}$",
+          "maxLength": 41
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "denied"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "task_id",
+        "intent_revision",
+        "plan_revision",
+        "action_id",
+        "observation_id",
+        "approval_id",
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "ActionResult": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "ActionResult"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "plan_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^act_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failed",
+            "cancelled",
+            "blocked"
+          ]
+        },
+        "observation_before": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        },
+        "observation_after": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^obs_[0-9a-f]{3,32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_time_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300000
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "timeout",
+                "target_missing",
+                "policy_denied",
+                "cancelled",
+                "unverified",
+                "adapter_error"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "task_id",
+        "intent_revision",
+        "plan_revision",
+        "action_id",
+        "status",
+        "observation_before",
+        "observation_after",
+        "execution_time_ms",
+        "error_code"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "success"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error_code": {
+                "const": null
+              },
+              "observation_after": {
+                "type": "string",
+                "pattern": "^obs_[0-9a-f]{3,32}$",
+                "maxLength": 36
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "error_code": {
+                "type": "string",
+                "enum": [
+                  "timeout",
+                  "target_missing",
+                  "policy_denied",
+                  "cancelled",
+                  "unverified",
+                  "adapter_error"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error_code": {
+                "enum": [
+                  "adapter_error",
+                  "timeout",
+                  "unverified",
+                  "target_missing"
+                ]
+              },
+              "observation_after": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "cancelled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error_code": {
+                "enum": [
+                  "cancelled"
+                ]
+              },
+              "observation_after": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "blocked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error_code": {
+                "enum": [
+                  "policy_denied"
+                ]
+              },
+              "observation_after": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TaskState": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.4"
+        },
+        "message_type": {
+          "const": "TaskState"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session_[0-9a-f]{3,32}$",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^task_[0-9a-f]{3,32}$",
+          "maxLength": 37
+        },
+        "intent_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "plan_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "executing",
+            "awaiting_approval",
+            "completed",
+            "failed",
+            "cancelled",
+            "blocked"
+          ]
+        },
+        "skill_id": {
+          "type": "string",
+          "enum": [
+            "bookmarks.create_folder",
+            "bookmarks.add_bookmark",
+            "bookmarks.search",
+            "files.find_file",
+            "files.create_folder"
+          ]
+        },
+        "skill_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "parameters": {
+          "$ref": "#/definitions/ParameterRefs"
+        },
+        "active_app": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "excel",
+            "files",
+            "gmail",
+            "word"
+          ]
+        },
+        "completed_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "total_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "success_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "bookmark_dialog_visible",
+              "bookmark_exact_title_and_url",
+              "document_found",
+              "element_is_focused",
+              "exact_row_visible",
+              "folder_dialog_visible",
+              "folder_exact_name",
+              "menu_visible",
+              "name_entered",
+              "query_entered",
+              "url_entered"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "pending_approval": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^approval_[0-9a-f]{3,32}$",
+              "maxLength": 41
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_observation_id": {
+          "type": "string",
+          "pattern": "^obs_[0-9a-f]{3,32}$",
+          "maxLength": 36
+        }
+      },
+      "required": [
+        "schema_version",
+        "message_type",
+        "session_id",
+        "timestamp",
+        "task_id",
+        "intent_revision",
+        "plan_revision",
+        "status",
+        "skill_id",
+        "skill_version",
+        "parameters",
+        "active_app",
+        "completed_steps",
+        "total_steps",
+        "success_conditions",
+        "pending_approval",
+        "last_observation_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "awaiting_approval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pending_approval": {
+                "type": "string",
+                "pattern": "^approval_[0-9a-f]{3,32}$",
+                "maxLength": 41
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "pending_approval": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.create_folder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "browser"
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "folder_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "folder_name"
+                ],
+                "additionalProperties": false
+              },
+              "total_steps": {
+                "const": 4
+              },
+              "completed_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "success_conditions": {
+                "const": [
+                  "folder_exact_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.add_bookmark"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "browser"
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "bookmark_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "bookmark_name",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "total_steps": {
+                "const": 5
+              },
+              "completed_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "success_conditions": {
+                "const": [
+                  "bookmark_exact_title_and_url"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "bookmarks.search"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "browser"
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "total_steps": {
+                "const": 1
+              },
+              "completed_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "success_conditions": {
+                "const": [
+                  "exact_row_visible"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.find_file"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "files"
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "filename"
+                ],
+                "additionalProperties": false
+              },
+              "total_steps": {
+                "const": 3
+              },
+              "completed_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "success_conditions": {
+                "const": [
+                  "document_found"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "active_app": {
+                "const": "files"
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "folder_name": {
+                    "type": "string",
+                    "pattern": "^slot_[0-9a-f]{3,32}$",
+                    "maxLength": 37
+                  }
+                },
+                "required": [
+                  "folder_name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "skill_id": {
+                "const": "files.create_folder"
+              }
+            },
+            "required": [
+              "skill_id"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.4",
+      "message_type": "Demonstration",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:00Z",
+      "demonstration_id": "demo_001",
+      "application": "browser",
+      "video_ref": "video_001",
+      "audio_ref": null,
+      "frame_count": 12,
+      "mode": "video_only",
+      "events": [],
+      "privacy_reviewed": true
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Skill",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:01Z",
+      "skill_id": "bookmarks.create_folder",
+      "version": 1,
+      "application": "browser",
+      "parameters": [
+        {
+          "name": "folder_name",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "preconditions": [
+        "bookmarks_bar_selected"
+      ],
+      "steps": [
+        {
+          "op": "open_organize",
+          "action_type": "click",
+          "control_id": "organize",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "menu_visible"
+        },
+        {
+          "op": "choose_add_folder",
+          "action_type": "click",
+          "control_id": "add_folder",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_dialog_visible"
+        },
+        {
+          "op": "fill_name",
+          "action_type": "type_text",
+          "control_id": "name_input",
+          "parameter": "folder_name",
+          "key": null,
+          "expected_effect": "name_entered"
+        },
+        {
+          "op": "save",
+          "action_type": "click",
+          "control_id": "save",
+          "parameter": null,
+          "key": null,
+          "expected_effect": "folder_exact_name"
+        }
+      ],
+      "expected_effects": [
+        "folder_exact_name"
+      ],
+      "evidence": {
+        "demonstration_id": "demo_001",
+        "frame_indices": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "confidence": null
+      },
+      "review_status": "reviewed"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Observation",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:02Z",
+      "observation_id": "obs_001",
+      "active_app": "browser",
+      "window_id": "win_001",
+      "screenshot_ref": null,
+      "screen_size": {
+        "width": 960,
+        "height": 640
+      },
+      "elements": [
+        {
+          "element_id": "el_001",
+          "control_id": "organize",
+          "role": "button",
+          "bbox": [
+            100,
+            80,
+            350,
+            130
+          ],
+          "enabled": true,
+          "confidence": 1
+        }
+      ],
+      "facts": [],
+      "capture_scope": "approved_window",
+      "conditions": [
+        "bookmarks_bar_selected"
+      ]
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "IntentUpdate",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:03Z",
+      "task_id": "task_001",
+      "intent_id": "intent_001",
+      "update_type": "new",
+      "base_intent_revision": 0,
+      "source": "text",
+      "language": "ar-SA",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "references": {
+        "observation_id": "obs_001",
+        "element_id": null
+      },
+      "confidence": null
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "TaskState",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:04Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "status": "executing",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "active_app": "browser",
+      "completed_steps": 0,
+      "total_steps": 4,
+      "success_conditions": [
+        "folder_exact_name"
+      ],
+      "pending_approval": null,
+      "last_observation_id": "obs_001"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Action",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:05Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_001",
+      "observation_id": "obs_001",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "step_index": 0,
+      "window_id": "win_001",
+      "target_element_id": "el_001",
+      "op": "open_organize",
+      "action_type": "click",
+      "parameters": {},
+      "key": null,
+      "expected_effect": "menu_visible",
+      "requires_approval": false,
+      "approval_id": null,
+      "expires_at": "2026-12-23T12:00:25Z"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Observation",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:06Z",
+      "observation_id": "obs_002",
+      "active_app": "browser",
+      "window_id": "win_001",
+      "screenshot_ref": null,
+      "screen_size": {
+        "width": 960,
+        "height": 640
+      },
+      "elements": [
+        {
+          "element_id": "el_002",
+          "control_id": "add_folder",
+          "role": "menuitem",
+          "bbox": [
+            100,
+            80,
+            350,
+            130
+          ],
+          "enabled": true,
+          "confidence": 1
+        }
+      ],
+      "facts": [
+        {
+          "predicate": "menu_visible",
+          "arguments": {}
+        }
+      ],
+      "capture_scope": "approved_window",
+      "conditions": []
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "ActionResult",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:07Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_001",
+      "status": "success",
+      "observation_before": "obs_001",
+      "observation_after": "obs_002",
+      "execution_time_ms": 350,
+      "error_code": null
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Action",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:08Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_002",
+      "observation_id": "obs_002",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "step_index": 1,
+      "window_id": "win_001",
+      "target_element_id": "el_002",
+      "op": "choose_add_folder",
+      "action_type": "click",
+      "parameters": {},
+      "key": null,
+      "expected_effect": "folder_dialog_visible",
+      "requires_approval": false,
+      "approval_id": null,
+      "expires_at": "2026-12-23T12:00:28Z"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Observation",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:09Z",
+      "observation_id": "obs_003",
+      "active_app": "browser",
+      "window_id": "win_001",
+      "screenshot_ref": null,
+      "screen_size": {
+        "width": 960,
+        "height": 640
+      },
+      "elements": [
+        {
+          "element_id": "el_003",
+          "control_id": "name_input",
+          "role": "textbox",
+          "bbox": [
+            100,
+            80,
+            350,
+            130
+          ],
+          "enabled": true,
+          "confidence": 1
+        }
+      ],
+      "facts": [
+        {
+          "predicate": "folder_dialog_visible",
+          "arguments": {}
+        }
+      ],
+      "capture_scope": "approved_window",
+      "conditions": []
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "ActionResult",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:10Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_002",
+      "status": "success",
+      "observation_before": "obs_002",
+      "observation_after": "obs_003",
+      "execution_time_ms": 350,
+      "error_code": null
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Action",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:11Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_003",
+      "observation_id": "obs_003",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "step_index": 2,
+      "window_id": "win_001",
+      "target_element_id": "el_003",
+      "op": "fill_name",
+      "action_type": "type_text",
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "key": null,
+      "expected_effect": "name_entered",
+      "requires_approval": false,
+      "approval_id": null,
+      "expires_at": "2026-12-23T12:00:31Z"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Observation",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:12Z",
+      "observation_id": "obs_004",
+      "active_app": "browser",
+      "window_id": "win_001",
+      "screenshot_ref": null,
+      "screen_size": {
+        "width": 960,
+        "height": 640
+      },
+      "elements": [
+        {
+          "element_id": "el_004",
+          "control_id": "save",
+          "role": "button",
+          "bbox": [
+            100,
+            80,
+            350,
+            130
+          ],
+          "enabled": true,
+          "confidence": 1
+        }
+      ],
+      "facts": [
+        {
+          "predicate": "name_entered",
+          "arguments": {
+            "folder_name": "slot_001"
+          }
+        }
+      ],
+      "capture_scope": "approved_window",
+      "conditions": []
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "ActionResult",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:13Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_003",
+      "status": "success",
+      "observation_before": "obs_003",
+      "observation_after": "obs_004",
+      "execution_time_ms": 350,
+      "error_code": null
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Action",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:14Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_004",
+      "observation_id": "obs_004",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "step_index": 3,
+      "window_id": "win_001",
+      "target_element_id": "el_004",
+      "op": "save",
+      "action_type": "click",
+      "parameters": {},
+      "key": null,
+      "expected_effect": "folder_exact_name",
+      "requires_approval": true,
+      "approval_id": "approval_004",
+      "expires_at": "2026-12-23T12:00:34Z"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "TaskState",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:15Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "status": "awaiting_approval",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "active_app": "browser",
+      "completed_steps": 3,
+      "total_steps": 4,
+      "success_conditions": [
+        "folder_exact_name"
+      ],
+      "pending_approval": "approval_004",
+      "last_observation_id": "obs_004"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "ApprovalDecision",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:16Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_004",
+      "observation_id": "obs_004",
+      "approval_id": "approval_004",
+      "decision": "approved"
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "Observation",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:17Z",
+      "observation_id": "obs_005",
+      "active_app": "browser",
+      "window_id": "win_001",
+      "screenshot_ref": null,
+      "screen_size": {
+        "width": 960,
+        "height": 640
+      },
+      "elements": [],
+      "facts": [
+        {
+          "predicate": "folder_exact_name",
+          "arguments": {
+            "folder_name": "slot_001"
+          }
+        }
+      ],
+      "capture_scope": "approved_window",
+      "conditions": []
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "ActionResult",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:18Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "action_id": "act_004",
+      "status": "success",
+      "observation_before": "obs_004",
+      "observation_after": "obs_005",
+      "execution_time_ms": 350,
+      "error_code": null
+    },
+    {
+      "schema_version": "0.4",
+      "message_type": "TaskState",
+      "session_id": "session_001",
+      "timestamp": "2026-12-23T12:00:19Z",
+      "intent_revision": 1,
+      "plan_revision": 1,
+      "task_id": "task_001",
+      "status": "completed",
+      "skill_id": "bookmarks.create_folder",
+      "skill_version": 1,
+      "parameters": {
+        "folder_name": "slot_001"
+      },
+      "active_app": "browser",
+      "completed_steps": 4,
+      "total_steps": 4,
+      "success_conditions": [
+        "folder_exact_name"
+      ],
+      "pending_approval": null,
+      "last_observation_id": "obs_005"
+    }
+  ],
+  "x-draft-status": {
+    "status": "blocked_pending_A_capability_and_C_adapter",
+    "base_schema_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
+    "blocked_skill": "files.create_folder",
+    "blocked_message_types": [
+      "Skill",
+      "Action",
+      "TaskState"
+    ],
+    "confirmed": {
+      "application": "files",
+      "required_parameter": {
+        "folder_name": "string"
+      },
+      "wire_parameter": "slot_reference"
+    },
+    "activation_requires": [
+      "A actual operations, controls, roles, preconditions, postconditions and fact arguments",
+      "A first filesystem mutation boundary and native evidence",
+      "C adapter and approval/STOP behavior; reviewed B skill and native cross-track tests"
+    ]
+  }
+}
