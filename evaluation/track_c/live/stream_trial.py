@@ -94,7 +94,13 @@ def source(page,stack,consent,native):
     page.bring_to_front()
     page.wait_for_timeout(500)
     window,=[w for w in MacWindows().windows() if w.focused and w.title.startswith(tag)]
-    feed=stack.enter_context(WindowStream(window.id,consent=consent.is_set,fps=8))
+    # Native only. Playwright supplies authored page states, never frames.
+    from integration.track_c_review.mac_focus import capture_focus
+    checked=stack.enter_context(capture_focus(window))
+    def grant():
+        return consent.is_set() and any(w.id==window.id and w.pid==window.pid and
+            w.title.startswith(tag) and w.focused for w in checked.windows())
+    feed=stack.enter_context(WindowStream(window.id,consent=grant,fps=8))
     return window.id,feed
 
 
@@ -108,6 +114,17 @@ def experiment(page,model,args,stack):
     grant=Event()
     grant.set()
     wid,feed=source(page,stack,grant,args.native)
+    rows=None
+    if args.content:
+        # This test page alone has a fixed 960x620 content viewport and 36px
+        # clock margin. Reject mismatched geometry, including resized frames.
+        frame=feed.latest(after_sequence=0,max_age_ms=1000)
+        print("Capture size", (frame.width,frame.height) if frame else None,flush=True)
+        if (frame is None or page.viewport_size!={"width":960,"height":620}
+                or not 960<=frame.width<=1024 or not 620<=frame.height<=900):
+            raise RuntimeError("unverified authored viewport")
+        rows=(frame.width,frame.height,frame.height-620+36,frame.height)
+        del frame
     session=ReadOnly()
     raw=[]
     active=Event()
@@ -123,7 +140,7 @@ def experiment(page,model,args,stack):
     def scope(s,w):
         return s is session and grant.is_set() and w==wid
     pipe=SemanticStream(infer,labels=("csv","gone"),authorize=scope,interval_s=.12,max_age_s=9,max_calls=300,
-                        content_rows=(960,620,36,620) if args.content else None)
+                        content_rows=rows)
     watch=WindowChanges(feed,native_window=wid,max_age_ms=1000,semantics=pipe,
                         grant=lambda *ids:grant.is_set() and ids==("session_001","local","lab",wid))
     host=EventHost(RuntimeDriver(session,session),window_changes=watch,poll_interval=.015)
@@ -140,6 +157,8 @@ def experiment(page,model,args,stack):
         nonlocal last
         if not args.native:
             feed.acquire()
+        else:
+            page.wait_for_timeout(20)
         if pipe.accepted>last:
             last=pipe.accepted
             start=monotonic_ns()
@@ -214,7 +233,7 @@ def experiment(page,model,args,stack):
     if not receipt["gate_closed"] or not closed or not slots.closed or pipe.context() or host.view().faulted:
         raise RuntimeError("local STOP did not close cleanly")
     return dict(source="A.ScreenCaptureKit" if args.native else "Chrome.viewport",frames=watch.frames,
-        content=args.content,skipped=watch.skipped,duplicates=watch.duplicates,
+        content=args.content,content_rows=rows,skipped=watch.skipped,duplicates=watch.duplicates,
         seconds=round(monotonic()-started,2),changes=watch.refreshes,suppressed=watch.suppressed,
         accepted=pipe.accepted,stale=pipe.stale,errors=pipe.errors,coalesced=pipe.coalesced,
         during_input=during,during_stop=during_stop,input_ms=round(invalidated,3),stop_ms=round(stop,3),
@@ -230,7 +249,7 @@ if __name__=="__main__":
     p.add_argument("weights",type=Path)
     p.add_argument("output",type=Path)
     args=p.parse_args()
-    if args.native and (args.content or args.stall):
+    if args.native and args.stall:
         p.error("viewport-only options")
     model=Local(args.weights)
     with sync_playwright() as pw, ExitStack() as stack:
