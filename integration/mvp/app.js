@@ -6,7 +6,7 @@ const show=(id,on)=>$(id).hidden=!on;
 const put=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s;};
 const message=(s,bad=false)=>{put("result",s);$("result").classList.toggle("error",bad);};
 const labels={succeeded:"اكتملت المهمة",cancelled:"توقفت المهمة",blocked:"تعذر التنفيذ",action_pending:"بانتظار القرار",
-  no_plan:"لم أجد هدفًا مطابقًا",idle:"جاهز",waiting_input:"بانتظار الطلب",in_flight:"جارٍ التنفيذ",
+  grounding_intent:"بانتظار اعتماد الطلب",no_plan:"لم أجد هدفًا مطابقًا",idle:"جاهز",waiting_input:"بانتظار الطلب",in_flight:"جارٍ التنفيذ",
   open_organize:"فتح التنظيم",choose_add_folder:"إضافة مجلد",fill_name:"كتابة الاسم",save:"حفظ",more:"المزيد",
   name:"الاسم",rename:"إعادة تسمية",modify:"تصحيح",new:"طلب جديد",cancel:"إلغاء"};
 async function request(op,b={}){
@@ -94,7 +94,7 @@ async function end(op){
   ++sequence;const result=request(op);silence();
   try{await result;message(op==="stop"?"توقّف إرسال الأوامر. راجعي الأثر على القرص.":"أُغلقت الجلسة.");}
   catch{message("تعذّر تأكيد الإيقاف. تحققي من التطبيق.",true);}
-  if(op==="stop")void refresh();
+  if(op==="stop")void refresh();else busy=true;
 }
 $("stop").onclick=()=>end("stop");$("exit").onclick=()=>end("shutdown");
 window.addEventListener("keydown",e=>{if(e.key==="Escape")void end("stop");});

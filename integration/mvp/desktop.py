@@ -1,13 +1,11 @@
 """One disposable task at a time. No personal profiles or arbitrary window IDs."""
 from contextlib import ExitStack
 import json
-from pathlib import Path
 import re
-from threading import Event
 from time import monotonic, sleep
 from uuid import uuid4
 
-from mac_acceptance import window, ax, AppKit, Quartz, MacWindows, record_window
+from mac_acceptance import window, ax, Quartz, MacWindows, record_window
 from mac_bookmarks import native
 from mac_focus import capture_focus
 from track_d.shared_voice import compose, literal
@@ -65,8 +63,8 @@ class Folder:
         require(not self.revoked.is_set() and ax.AXIsProcessTrusted(), "permission revoked")
         rows = [w for w in MacWindows().windows() if w.pid == self.w.pid and w.id == self.w.id]
         require(len(rows)==1 and "Bookmarks" in rows[0].title, "scope lost")
-        app = AppKit.NSRunningApplication.runningApplicationWithProcessIdentifier_(self.w.pid)
-        app.activateWithOptions_(AppKit.NSApplicationActivateIgnoringOtherApps)
+        if not self.allowed():
+            MacWindows().activate(rows[0])
         end = monotonic()+3
         while not self.allowed():
             require(not self.revoked.is_set() and monotonic()<end, "focus lost")

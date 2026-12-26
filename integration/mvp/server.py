@@ -147,7 +147,9 @@ class Console(TrustedHandler):
         with objc.autorelease_pool():
             try:
                 result = self.server.session.command(self.path[9:],read_json(self))
-            except (ValueError,TypeError,KeyError,PermissionError):
+            except (ValueError,TypeError,KeyError,PermissionError) as error:
+                if self.server.debug:
+                    traceback.print_tb(error.__traceback__)
                 return send(self,409,{"error":"refused"})
             except Exception as error:
                 self.server.session.stop()
@@ -159,6 +161,7 @@ class Console(TrustedHandler):
 
 def serve(root, home, ready, done):
     with objc.autorelease_pool(), ThreadingHTTPServer(("127.0.0.1",8766),Console) as local:
+        local.debug = home==root/"test-user"
         local.session = s = Session(root,home)
         local.token = secrets.token_urlsafe(32)
         loop = Thread(target=local.serve_forever,daemon=True)

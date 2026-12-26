@@ -32,6 +32,8 @@ def main():
     from mac_acceptance import CHROME, AppKit, NSRunLoop, NSDate
     AppKit.NSApplication.sharedApplication()
     home = Path.home()/"Library/Application Support/SkyGlide/MVP"
+    if sys.argv[1:]==["--control-only"]:
+        home = ROOT/"test-user"
     home.mkdir(parents=True,exist_ok=True,mode=0o700)
     if home.is_symlink() or home.stat().st_uid!=os.getuid() or home.stat().st_mode & 0o077:
         raise PermissionError("Private application directory required")
