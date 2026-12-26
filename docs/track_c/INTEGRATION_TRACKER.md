@@ -10,6 +10,8 @@ Rechecked PRs before binding the new A port. No further changes. C now reuses Ev
 
 Streaming milestone, same upstream heads. EventHost consumes A's latest frame, skips duplicates, checks grant and heartbeat, bounds no-plan retries and invalidates pending work synchronously. A single optional ranking call per router has a deadline and loses authority on revision. 168 C tests and four A stream integration cases passed with synthetic frames. No model or native latency claim.
 
+Typed skill milestone, no upstream change. C-only `string[]` and explicit `set_options` require an ordered host binding and independent read-back. A synthetic board skill was retrieved and reused with new Arabic options. Malformed lists, mutation, wrong order and missing evidence were rejected. 173 C tests passed. No generic NB13 array coercion, A array executor or shared contract change.
+
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

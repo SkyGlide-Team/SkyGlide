@@ -33,7 +33,7 @@ class SkillTemplate(InternalModel):
     application: str
     scope_id: str
     aliases: tuple[str, ...] = Field(min_length=1, max_length=32)
-    parameters: dict[str, Literal["string", "integer", "number", "boolean"]]
+    parameters: dict[str, Literal["string", "integer", "number", "boolean", "string[]"]]
     goal: tuple[Condition, ...] = Field(min_length=1, max_length=32)
     operators: tuple[Transition, ...] = Field(min_length=1, max_length=128)
 

@@ -3,7 +3,7 @@ from typing import Literal, TypeAlias
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Scalar: TypeAlias = str | int | float | bool | None
-ActionType = Literal["click", "double_click", "type_text", "press_key", "scroll", "drag", "wait"]
+ActionType = Literal["click", "double_click", "type_text", "press_key", "scroll", "drag", "wait", "set_options"]
 
 
 class InternalModel(BaseModel):
@@ -57,7 +57,7 @@ class ActionTemplate(InternalModel):
 
     @model_validator(mode="after")
     def require_target(self):
-        if self.type in {"click", "double_click", "type_text", "drag"} and not self.target:
+        if self.type in {"click", "double_click", "type_text", "drag", "set_options"} and not self.target:
             raise ValueError("action needs a semantic target")
         return self
 

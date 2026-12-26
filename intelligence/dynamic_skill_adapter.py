@@ -17,7 +17,7 @@ from .models import ActionTemplate, Condition, Effect, InternalModel, Transition
 from .dynamic_registry import SkillRecord, SkillTemplate
 from .planner import plan
 
-ParameterType = Literal["string", "number", "integer", "boolean"]
+ParameterType = Literal["string", "number", "integer", "boolean", "string[]"]
 _SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_.:-]{0,127}\Z")
 _SHA = re.compile(r"[0-9a-f]{64}\Z")
 _ROLES = {"button", "menuitem", "textbox", "checkbox", "radio", "combobox", "tab",
@@ -65,7 +65,7 @@ def _validate_b(payload, frame_count):
         raise ValueError("invalid candidate description")
     params = x["parameters"]
     if (type(params) is not dict or len(params) > 12 or
-            any(not re.fullmatch(r"[a-z][a-z_]{0,39}", k) or v not in ("string", "number")
+            any(not re.fullmatch(r"[a-z][a-z_]{0,39}", k) or v not in ("string", "number", "string[]")
                 for k, v in params.items())):
         raise ValueError("invalid candidate parameter declaration")
     for key in ("preconditions", "verification"):
@@ -130,14 +130,14 @@ class FactCapability(InternalModel):
 
 def _typed(value, kind):
     return type(value) in {"string": (str,), "number": (int, float), "integer": (int,),
-                           "boolean": (bool,)}[kind]
+                           "boolean": (bool,), "string[]": ()}[kind]
 
 
 class ActionCapability(InternalModel):
     role: str
     name: str  # exact demonstrated accessible label; A resolves semantics afresh at runtime.
     target: str  # durable semantic ID
-    operation: Literal["click", "type_text", "press_key"]
+    operation: Literal["click", "type_text", "press_key", "set_options"]
     effect_facts: tuple[str, ...] = Field(min_length=1)
     invalidatable_facts: tuple[str, ...] = ()
     keys: tuple[str, ...] = ()
@@ -184,13 +184,16 @@ class CapabilityProfile(InternalModel):
         return canonical_digest(self.model_dump(mode="json"))
 
     def map_action(self, step):
-        op = {"click": "click", "fill": "type_text", "press": "press_key"}.get(step["action"])
+        op = {"click": "click", "fill": "type_text", "press": "press_key",
+              "select": "set_options"}.get(step["action"])
         matches = [a for a in self.actions if (a.role, a.name, a.operation) ==
                    (step["target"]["role"], step["target"]["name"], op)]
         if len(matches) != 1:
             raise ValueError("unsupported or ambiguous B action; no guessed primitive")
         cap = matches[0]
         args = {}
+        if op == "set_options":
+            args = {"options": "$slot." + step["parameter"]}
         if op == "type_text":
             args = {"text": "$slot." + step["parameter"]}
         if op == "press_key":
@@ -234,6 +237,12 @@ class CapabilityProfile(InternalModel):
             args = op.action.arguments
             if op.action.type == "click" and args:
                 raise ValueError("unexpected click arguments")
+            if op.action.type == "set_options":
+                ref = args.get("options")
+                if (set(args) != {"options"} or type(ref) is not str or not ref.startswith("$slot.")
+                        or template.parameters.get(ref[6:]) != "string[]"
+                        or not any(e.value == ref for e in op.expected_effects)):
+                    raise ValueError("ordered option list and observable effect required")
             if op.action.type == "type_text" and (
                     set(args) != {"text"} or not isinstance(args["text"], str)
                     or not args["text"].startswith("$slot.")
