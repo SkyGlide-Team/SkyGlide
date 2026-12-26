@@ -1,5 +1,23 @@
 # SkyGlide — Integration tracker
 
+## 26 December 2026 · Track C integration review
+
+**v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**
+C base `2df9cb5` includes the linked `6c54f2c` plus later EventHost work. The [pin file](../../integration/track_c_review/pins.json) records all branch and PR heads plus archive and JSON digests. Repeated fetches through final verification showed no head changes. PRs [#1](https://github.com/SkyGlide-Team/SkyGlide/pull/1), [#2](https://github.com/SkyGlide-Team/SkyGlide/pull/2), [#3](https://github.com/SkyGlide-Team/SkyGlide/pull/3) and [#5](https://github.com/SkyGlide-Team/SkyGlide/pull/5) were open. #4 was merged documentation.
+
+| Interface | Integrated and checked | Remaining gate |
+|---|---|---|
+| A ↔ C · `1cf9c82` | Compared seven local operations with D. Replayed all seven reported Windows cases. Exercised A's adapter on temporary files with A's software backend. | A must attest opaque identity and freshness. Native A/C/D Explorer acceptance is outstanding. |
+| B ↔ C · `5fa514b` and three separate ZIPs | The Git checkpoint ends at NB13.5. The four newer research-04.1 inputs passed provenance and parameter checks. The compiler rejected all four for unresolved uncertainty. | B must resolve the mappings in the review guide, supply reviewed semantics and retain original evidence. No registration or execution. |
+| D ↔ C · `a6d79a3`, `8936957` | Reused D's validator and local HTTP control. Checked partial results, optional search and stale identities. | D and A must agree on approval differences and attestation before D enables any file messages. |
+| Full system | C `b5fc865` on macOS, Python 3.11.9. **155 C + 66 A + 21 D draft + 11 integration tests passed**, one Windows-only UIA test skipped. D handoff, two HTTP STOP cases and three A/C Chrome mock scenarios also passed. | No new native Windows run, live voice test, model inference or end-to-end demonstration execution. |
+
+[Reproduction and owner handoffs](../../integration/track_c_review/README.md) · [Compatibility tests](../../integration/track_c_review/review_checks.py)
+
+<details>
+<summary>Historical handoffs from 24 December · superseded where the table above differs</summary>
+
+
 Last checked: 2026-12-24 (Riyadh). This documents the C-side handoff; it is not a claim about teammates' unpushed work. Keep branches independent until interface review. Source of truth: team contract v0.3; the dynamic skill RFC is not yet approved.
 
 ## Scope freeze — 24 December
@@ -88,3 +106,5 @@ Maintain independent mic VAD/echo cancellation and interruptible playback; at au
 2. Integrate modification while a proposal is pending, while an action has already started, cancellation/denial, and ambiguous or changed target. Assert zero stale/unauthorized new starts, report actual committed side effects and independently verify final values. Test real video/voice grounding of deictic reference with authorized frame identity; fail closed on ambiguity.
 3. Freeze multiple independent demonstrations and unseen tasks/values/UI layouts; compare same model/runtime against no-demo/reactive, fixed replay, and our reviewed symbolic skill. Separate language/ASR/grounding/plan/verification/permission failure buckets. Measure actual task success, skill adherence, generalization, wrong commits, intervention rate, calls, elapsed p50/p95, WER/CER, slot/revision exact, dialect ratings by Saudi speakers, interruption latency and egress. Report denominators and failures. No superiority claim over SkyDive without matched actual comparison.
 4. Package a Windows runnable app with explicit teaching/session controls, local model configuration and optional cloud adapter, readable TaskState progress and stop/approval UI, clean install on another machine, documented requirements/models/licenses. Do not merge main until acceptance/contract review. Keep raw demo and mic data out of Git.
+
+</details>

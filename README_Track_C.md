@@ -1,5 +1,9 @@
 # SkyGlide | Track C — Symbolic World Model & Adaptive Intelligence
 
+## Track C integration review · 26 December 2026
+
+Start with the [current integration tracker](docs/track_c/INTEGRATION_TRACKER.md) and [pinned review guide](integration/track_c_review/README.md). Earlier checkpoints below describe their original dates. The v0.3 EventHost remains the runtime entry point. File evidence and the four research-04.1 packages are available for offline review only.
+
 ## Model quality recovery — 25 Dec 2026
 
 - **No GUI model approved:** Qwen3-VL-4B 14/36 and UI-TARS-1.5-7B 5/36 on matched ScreenSpot-Pro; both 0/6 on Chrome artifact tasks. Corrected parsing alone does not solve this. [Recovery methodology and run commands](docs/track_c/GUI_AND_NEURAL_RECOVERY.md).
