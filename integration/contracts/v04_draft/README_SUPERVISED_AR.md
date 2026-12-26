@@ -2,14 +2,20 @@
 
 **ليس نشرًا إنتاجيًا ولا إثباتًا لقبول Windows المشترك.** يبقى العقد
 `SkyGlide_Contracts_v0.4_DRAFT.json` و`DraftValidator` مقفلين للمهارتين،
-ويبقى Chrome v0.3 دون تعديل. هذه إضافة منفصلة فوق D commit a6d79a3.
+ويبقى Chrome v0.3 دون تعديل. هذه نسخة محدثة من D commit 6146725؛ تم تثبيت مرجع A الجديد فقط دون فتح الإنتاج.
 
 ## المصادر والحدود
 
-- A: 423e6b9 (PR #3)، إعادة تطبيق diff المصدّر من Git والتحقق من 11 post-image blob IDs.
-  ثبتنا SHA256 لمصادر RuntimePort/Adapter/Windows/Capability Manifest/Contract.
-- C: 2df9cb5؛ مرجع v0.3 مثبت ببصمة العقد. C لم يدمج WireSession v0.4 بعد.
-- A أعلن نجاح قبوله المحلي على Windows. لم نعد تشغيل Windows الأصلي في بيئتنا.
+- A: `1b384228e8a37458f80b30102ee16197f641ca6b` (PR #3)، من Git archive المرفق.
+  تمت مقارنة الملفات الستة المثبتة بعد توحيد CRLF إلى LF؛ خمسة لم تتغير.
+  بصمة `skyglide/explorer.py` الجديدة تطابق تقرير A:
+  `327c40d49075092a30ec8c2c26fb86fe0906f4aa2b1e95958a7f33547cfee5d8`.
+  التغيير ينتظر تحقق نتيجة البحث المتأخرة بعد type_filename؛ لا يفرض Enter.
+  راجعنا أيضًا إصلاح A للبث (stream.py وrecording.py): إعادة الاشتراك في النافذة
+  نفسها للتحقق من حدث native جديد، مع المحافظة على التحقق من الهوية والتركيز والموافقة.
+  البصمات الستة ليست بصمة لكل ملفات A؛ على C تثبيت commit الكامل في حزمة القبول.
+- C: مرجع v0.3 الأصلي 2df9cb5 محفوظ دون تغيير؛ نسخة fixture عند e4023a6 تطابق بصمة v0.3 الأصلية byte-for-byte. ربط C البرمجي تحت e4023a6 موجود ويحتاج القبول المتسلسل على Windows.
+- A أعلن نجاح Windows المحلي ونجاح السيناريوهات المشتركة الخمسة متفرقة؛ القبول المتسلسل على Windows لم يكتمل. لم نشغل Windows أو Gemini في بيئة إعادة التثبيت.
 - B Candidates لا تصبح reviewed أو قابلة للتنفيذ نتيجة قبول JSON.
 
 ## واجهة الربط
@@ -52,10 +58,11 @@ $env:SKYGLIDE_A_ROOT = $aroot
 $env:SKYGLIDE_C_ROOT = $croot
 $py = ".\.venv\Scripts\python.exe"
 & $py -B .\integration\contracts\v04_draft\test_v04_draft.py
+& $py -B .\integration\contracts\v04_draft\test_repin_v04.py
 & $py -m pytest -q .\integration\contracts\v04_draft\test_supervised_v04.py
 ```
 
-النتيجة المحلية: 21 اختبارًا للمسودة و13 اختبارًا للـValidator الجديد.
+النتيجة المحلية الأصلية عند 423e6b9: 21 اختبارًا للمسودة و13 اختبارًا للـValidator.
 24 اختبارًا أصليًا من A (`test_explorer.py` و`test_explorer_runtime_port.py`) نجحت
 مع المسودة الأصلية. الاختبارات الجديدة تستعمل RuntimePort الحقيقي من A
 وExplorerBackend التجريبي المملوك لـA، مع مجلدات حقيقية مؤقتة؛ **ليست محاكاة بديلة
@@ -65,3 +72,14 @@ model inference أو Gemini Live. لم يتم إجراء merge/push.
 القبول المشترك المطلوب بعد C: التصحيح وإبطال الموافقة، STOP قبل الإنشاء،
 STOP بعد الإنشاء قبل تثبيت الاسم مع partial_creation، STOP بعد التثبيت،
 البحث بعد type_filename بلا Enter عند التحقق. ثم توثيق نتيجة واجهة D.
+
+## نتيجة إعادة التثبيت (1b38422)
+
+- 21/21 اختبارًا للمسودة و3/3 اختبارات repin جديدة، تشمل فحص تغير أي من الملفات الستة ورفض opt-in غير الصريح.
+- مساواة JSON للنسخة القديمة بعد تغيير A_commit فقط؛ لا تغير في أي قيد أو واجهة أو ترخيص.
+- 5/5 حالات عبر C shared_explorer.py عند e4023a6، مع A RuntimePort الفعلي وExplorerBackend البرمجي الأصلي من A: STOP قبل الإنشاء، STOP بعد الإنشاء، التصحيح، البحث، الالتباس. لا Native Windows ولا Gemini.
+- تحقق البحث المتأخر دون Enter باستخدام ExplorerAdapter الفعلي وfixture A الأصلية.
+- pytest غير متاح في بيئة إعادة التثبيت وتعذر تنزيله؛ لذلك لم نعد تشغيل 13 اختبارًا pytest للـSupervisedContract هنا. يجب تشغيلها على بيئة الفريق قبل اعتماد الرفع.
+- C source archive المرفق لم يتضمن مسار bc_handoff أو intent catalog؛ في إعادة اختبار C البرمجي استُخدمت النسخة السابقة من catalog (2df9cb5)، وعقد v0.3 المثبت الذي يطابق fixture C الحالية بالبايت. استُخرج class ExplorerBackend الأصلي من اختبار A بدون تعديل سلوكه لتشغيل Runner دون pytest. يلزم checkout كامل في قبول الفريق.
+- SHA256 لملف Schema المولد (LF): `e27cf937923c4d691c698c387bc7e513ab104616801d7a47e1a367b1b7629304`.
+- C مسؤول عن مراجعة proposed-C-runner.patch وتحديث pins وإعادة بناء Windows kit. لا تعديلات على A أو C ولا تفعيل إنتاجي.

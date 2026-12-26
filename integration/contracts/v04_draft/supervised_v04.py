@@ -16,11 +16,11 @@ from build_draft import build_review, load_base
 from explorer_contract_review import CREATE, FIND, CREATED, PARTIAL, condition, const, exact, then
 from validator_v04_draft import DraftValidator
 
-A_COMMIT = "423e6b9"
+A_COMMIT = "1b38422"
 C_COMMIT = "2df9cb5"
 A_SHA256 = {
     "skyglide/explorer_runtime_port.py": "c7029ce0ff8f68e64558a8b4191fe20a8deb8f01cc5c51c34279248e1a7098a4",
-    "skyglide/explorer.py": "a1b71f3adf8077066cb096bb0f5df309f5424c03c9dc0b5814b3168ad176f23f",
+    "skyglide/explorer.py": "327c40d49075092a30ec8c2c26fb86fe0906f4aa2b1e95958a7f33547cfee5d8",
     "skyglide/windows_explorer.py": "4329fdc3f1618954bbdd0f0589441412c8e7e021edab4e0158aa313b4eda5cae",
     "docs/explorer_capabilities.json": "8a3d77e88c60d7f7356b9275dfca18966ef0b88567d4563e38610c8f4eb4ca10",
     "skyglide/skyglide_contracts.py": "dc5b63f16c9e893a776e98f8f0a91e9026461a23012fbc9c8abc0e87fca7fd54",
