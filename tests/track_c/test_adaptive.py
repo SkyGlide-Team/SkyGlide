@@ -80,6 +80,77 @@ class AdaptiveTests(unittest.TestCase):
             after=state(self.n, self.values, **kwargs),
         )
 
+    def test_planner_cannot_assert_success_or_invent_an_action(self):
+        from intelligence.models import Plan
+        self.init()
+        for status, actions, oid in [
+            ("goal_satisfied", (), "obs_1"), ("planned", (), "obs_2"),
+            ("planned", (OPS[0],), "obs_1"),
+            ("planned", (operator("extra", "other", {}, {"report.ready": True}),), "obs_4"),
+            ("planned", (OPS[1],), "obs_5"),
+        ]:
+            self.engine._planner = lambda *args, **kw: Plan(
+                status=status, transitions=actions, explored_states=1, based_on_observation_id=oid)
+            self.assertIsNone(self.engine.next_action())
+            self.assertEqual(self.engine.snapshot().review_reason, "invalid_plan")
+            self.engine.acknowledge_review()
+            self.observe()
+
+    def test_return_to_same_state_stops_repeat_before_second_start(self):
+        self.init()
+        first = self.engine.next_action()
+        self.assertTrue(self.start(first))
+        self.assertEqual(self.finish(first), "verified")
+        self.values = INITIAL.copy()
+        self.observe()
+        self.assertIsNone(self.engine.next_action())
+        self.assertEqual(self.engine.snapshot().review_reason, "repeated_action")
+        self.assertEqual(self.started, ["refresh"])
+        self.engine.acknowledge_review()
+        self.assertIsNone(self.engine.next_action())
+        self.observe()
+        self.assertIsNotNone(self.engine.next_action())
+
+    def test_stop_can_overtake_a_blocked_registry_lookup(self):
+        self.init()
+        entered, release = threading.Event(), threading.Event()
+        out = []
+        def read():
+            entered.set()
+            release.wait(3)
+            return OPS
+        self.engine._operators = read
+        worker = threading.Thread(target=lambda: out.append(self.engine.next_action()))
+        worker.start()
+        self.assertTrue(entered.wait(2))
+        stopper = threading.Thread(target=self.engine.emergency_stop)
+        stopper.start()
+        try:
+            stopper.join(1)
+            self.assertFalse(stopper.is_alive())
+        finally:
+            release.set()
+            worker.join(3)
+        self.assertEqual(out, [None])
+
+    def test_observation_budget_reserves_the_last_settlement(self):
+        self.engine._max_observations = 2
+        self.init()
+        lease = self.engine.next_action()
+        self.assertTrue(self.start(lease))
+        self.assertEqual(self.finish(lease), "verified")
+        self.assertEqual(self.engine.snapshot().review_reason, "observation_budget")
+        self.assertIsNone(self.engine.next_action())
+        with self.assertRaises(RuntimeError):
+            self.observe()
+
+    def test_earlier_observation_id_rejected_even_with_new_timestamp(self):
+        self.init()
+        self.observe()
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.engine.observe(state(1, self.values).model_copy(update={"timestamp_ms": 900}),
+                                capture_token=self.engine.observation_token())
+
     def test_mid_execution_modify_keeps_completed_work(self):
         self.init()
         action = self.engine.next_action()

@@ -1,5 +1,9 @@
 # SkyGlide — Integration tracker
 
+## Continued engineering · 26 December 2026
+
+Same [pinned dependencies](../../integration/track_c_review/pins.json) checked again before controller work. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.
+
 ## 26 December 2026 · Track C integration review
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

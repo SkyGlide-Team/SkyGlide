@@ -43,7 +43,6 @@ class WireSession:
         self._approval_authority,self._reference_authority=approval_authority,reference_authority
         self._lock=RLock()
         self._last,self._world,self._targets=None,None,{}
-        self._seen_obs=set()
         self._clock_ms=-1
         self._pending=None       # (internal ActionLease, wire proposal)
         self._inflight=None      # exact dispatched pair, even after input/cancel
@@ -107,8 +106,6 @@ class WireSession:
 
     def _decode(self,raw,*,settlement=False):
         data=self.contract.validate(raw,"Observation")
-        if data["observation_id"] in self._seen_obs:
-            raise ValueError("replayed observation")
         if not self._fresh(data):
             raise ValueError("stale observation")
         physical=int(utc(data["timestamp"]).timestamp()*1000)
@@ -128,7 +125,6 @@ class WireSession:
         return data,world,targets
 
     def _remember(self,data,world,targets):
-        self._seen_obs.add(data["observation_id"])
         self._clock_ms=world.timestamp_ms
         self._last,self._world,self._targets=data,world,targets
 
@@ -215,6 +211,14 @@ class WireSession:
 
     def _unexpired(self,msg):
         return self._last is not None and self._fresh(self._last) and self._now()<utc(msg["expires_at"])
+
+    def current_approval(self, proposal):
+        """Read-only display check, including expiry while the worker sleeps."""
+        with self._lock:
+            return (self._pending is not None and self._approval is None
+                    and proposal == self._pending[1] and proposal["requires_approval"]
+                    and self._unexpired(proposal)
+                    and self._task.snapshot().pending_action_id == self._pending[0].action_id)
 
     def approve(self,decision):
         """D supplies independently authenticated consent for precisely one proposal."""

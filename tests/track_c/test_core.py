@@ -34,6 +34,18 @@ def state(number, facts, *, source="observed", sanitized=True, window="w1", scop
 
 
 class TrackCTests(unittest.TestCase):
+    def test_existing_postcondition_is_not_a_new_verified_effect(self):
+        op = compile_skill(SKILL, scope_id=SCOPE)[-1]
+        facts = {"report.exported": True}
+        self.assertEqual(verify_effects(op, state(1, facts), state(2, facts)), "unknown")
+
+    def test_duplicate_element_identity_is_ambiguous(self):
+        with self.assertRaises(ValueError):
+            build_world_state(dict(sanitized=True, observation_id="obs", window_id="win",
+                                  application="Reports", timestamp_ms=1,
+                                  elements=[{"element_id": "x"}] * 2),
+                              scope_id=SCOPE, grounded_facts=[])
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = Path(self.tmp.name) / "knowledge.sqlite"

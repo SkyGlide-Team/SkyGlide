@@ -141,7 +141,8 @@ class EventHost:
         if (proposal is None or not proposal.get("requires_approval") or
                 s.status != "action_pending" or s.in_flight_action_id or
                 proposal["intent_revision"] != s.intent_revision or
-                proposal["plan_revision"] != s.plan_revision):
+                proposal["plan_revision"] != s.plan_revision or
+                not self._driver.session.current_approval(proposal)):
             proposal = None
         return HostView(s.status, s.intent_revision, s.plan_revision, s.input_epoch,
                         s.in_flight_action_id is not None, deepcopy(proposal), faulted)
@@ -155,6 +156,8 @@ class EventHost:
             self._cv.notify_all()
         if tick.outcome is not None:
             kind = EventKind.EFFECT_VERIFIED if tick.outcome == "verified" else EventKind.EFFECT_UNVERIFIED
+        elif tick.status == "settlement_overdue":
+            kind = EventKind.SETTLEMENT_OVERDUE
         elif tick.status == "in_flight":
             kind = EventKind.ACTION_STARTED
         elif tick.status == "approval_or_refresh_required" and tick.proposal and tick.proposal.get("requires_approval"):
@@ -163,7 +166,11 @@ class EventHost:
             kind = EventKind.STATE_CHANGED
         else:
             return
-        self._record(kind, s)
+        if tick.origin is None:
+            self._record(kind, s)
+        else:
+            epoch, intent, plan = tick.origin
+            self._history.append(kind, input_epoch=epoch, intent_revision=intent, plan_revision=plan)
 
     def _run(self):
         seen = -1

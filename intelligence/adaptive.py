@@ -4,6 +4,8 @@ No model calls or desktop automation here. An authorized runtime must use
 the shared dispatch gate for every action; no independent executable queue.
 """
 from collections.abc import Callable, Iterable
+from hashlib import sha256
+import json
 from threading import Lock
 from typing import Literal
 from uuid import uuid4
@@ -50,6 +52,15 @@ class TaskSnapshot(InternalModel):
     verified_actions: int
     failed_actions: int
     last_outcome: Outcome | None = None
+    review_reason: str | None = None
+
+
+def _attempt_key(state, action):
+    # Ignore timestamps, observation/element IDs and unverified hypotheses.
+    # Keep a task-local digest only. Typed JSON separates True from 1.
+    data = json.dumps([state.known_values(), action.model_dump(mode="json")],
+                      sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return sha256(data.encode()).digest()
 
 
 class AdaptiveEngine:
@@ -64,11 +75,15 @@ class AdaptiveEngine:
 
     def __init__(self, *, task_id: str, application: str, scope_id: str,
                  window_id: str, operators: Callable[[], Iterable[Transition]],
-                 max_depth: int = 8, max_states: int = 500, max_actions: int = 30, planner=None):
+                 max_depth: int = 8, max_states: int = 500, max_actions: int = 30, planner=None,
+                 max_observations: int = 4096):
         if not all((task_id, application, scope_id, window_id)):
             raise ValueError("task and execution scope required")
         if min(max_depth, max_states, max_actions) < 1:
             raise ValueError("positive budgets required")
+        if type(max_observations) is not int or max_observations < 2:
+            raise ValueError("room for initial observation and settlement required")
+        self._max_observations = max_observations
         self._task_id = task_id
         self._scope = (application, scope_id, window_id)
         self._planner = planner
@@ -84,7 +99,9 @@ class AdaptiveEngine:
         self._state: WorldState | None = None
         self._last_ts = -1
         self._search_block: Literal["no_plan", "budget_exhausted"] | None = None
-        self._last_obs_id: str | None = None
+        self._observations: set[str] = set()
+        self._attempts: set[bytes] = set()  # bounded by the action budget
+        self._review_reason: str | None = None
         self._grounding = self._paused = self._cancelled = self._review = False
         self._verified = self._failed = self._started = 0
         self._outcome: Outcome | None = None
@@ -115,6 +132,9 @@ class AdaptiveEngine:
             self._status = "awaiting_observation"
         elif holds_all(self._goals, self._state.known_values()):
             self._status = "succeeded"
+        elif len(self._observations) >= self._max_observations:
+            self._review_reason = "observation_budget"
+            self._status = "needs_review"
         elif self._started >= self._max_actions:
             self._status = "needs_review"
         elif self._search_block:
@@ -131,7 +151,9 @@ class AdaptiveEngine:
                                 pending_action_id=self._pending.action_id if self._pending else None,
                                 in_flight_action_id=self._flight[0].action_id if self._flight else None,
                                 verified_actions=self._verified, failed_actions=self._failed,
-                                last_outcome=self._outcome)
+                                last_outcome=self._outcome,
+                                review_reason=self._review_reason or (
+                                    "action_budget" if self._status == "needs_review" else None))
 
     def begin_input(self) -> int:
         """UI calls immediately at input onset, BEFORE ASR/VLM inference."""
@@ -174,6 +196,8 @@ class AdaptiveEngine:
                 # dynamic binding with the accepted intent, not before it.
                 if on_accept is not None:
                     on_accept()
+                if new_goals != self._goals:
+                    self._attempts.clear()
                 self._goals = new_goals
                 self._blocked |= frozenset(resolution.block_targets)
                 # Changing intent does not clear an unresolved action outcome.
@@ -208,11 +232,13 @@ class AdaptiveEngine:
     def _check_observation(self, state: WorldState):
         if (state.application, state.scope_id, state.window_id) != self._scope:
             raise ValueError("observation belongs to another execution scope")
-        if state.timestamp_ms <= self._last_ts or state.observation_id == self._last_obs_id:
+        if (not state.observation_id or state.timestamp_ms <= self._last_ts
+                or state.observation_id in self._observations):
             raise ValueError("stale observation")
 
     def _remember(self, state: WorldState):
-        self._last_ts, self._last_obs_id = state.timestamp_ms, state.observation_id
+        self._last_ts = state.timestamp_ms
+        self._observations.add(state.observation_id)
         self._state = state.model_copy(deep=True)
 
     def observation_token(self) -> int:
@@ -234,6 +260,8 @@ class AdaptiveEngine:
                 raise RuntimeError("cannot accept planning observation in this state")
             if capture_token != self._plan_revision:
                 raise ValueError("capture token invalidated by newer state or intent")
+            if len(self._observations) >= self._max_observations:
+                raise RuntimeError("observation budget exhausted")
             self._check_observation(state)
             self._invalidate()
             self._remember(state)
@@ -255,30 +283,52 @@ class AdaptiveEngine:
             assert self._state is not None
             state, goals = self._state.model_copy(deep=True), self._goals
             generation = self._plan_revision
-            operators = self._eligible()
+        # Registry reads can wait for disk or policy checks. STOP must be
+        # able to close the gate while an operator snapshot is being loaded.
+        operators = self._eligible()
+        approved = {op.model_dump_json() for op in operators}
+        with self._lock:
+            if generation != self._plan_revision or self._status != "ready":
+                return None
         result = (self._planner or plan)(state, goals, operators, max_depth=self._max_depth,
                       max_states=self._max_states)
         with self._lock:
             # Input/observation/policy revision may have changed during search.
             if generation != self._plan_revision or self._status != "ready":
                 return None
+            # A planner is advisory. _refresh already checked the trusted
+            # observation and established the goal was not satisfied.
+            current = self._state
+            if result.based_on_observation_id != current.observation_id or result.status == "goal_satisfied":
+                return self._require_review("invalid_plan")
             if result.status != "planned":
-                if result.status == "goal_satisfied":
-                    self._status = "succeeded"
-                else:
-                    self._search_block = result.status
-                    self._status = result.status
+                self._search_block = result.status
+                self._status = result.status
                 return None
+            if not result.transitions:
+                return self._require_review("invalid_plan")
+            first = result.transitions[0]
+            if (first.model_dump_json() not in approved
+                    or (first.application, first.scope_id) != self._scope[:2]
+                    or not holds_all(first.preconditions, current.known_values())):
+                return self._require_review("invalid_plan")
+            if _attempt_key(current, first.action) in self._attempts:
+                return self._require_review("repeated_action")
             self._plan_revision += 1
             self._pending = ActionLease(
                 action_id=str(uuid4()), task_id=self._task_id,
                 intent_revision=self._intent_revision, plan_revision=self._plan_revision,
-                observation_id=state.observation_id, timestamp_ms=state.timestamp_ms,
-                application=state.application, scope_id=state.scope_id, window_id=state.window_id,
-                transition=result.transitions[0],
+                observation_id=current.observation_id, timestamp_ms=current.timestamp_ms,
+                application=current.application, scope_id=current.scope_id, window_id=current.window_id,
+                transition=first.model_copy(deep=True),
             )
             self._refresh()
             return self._pending.model_copy(deep=True)
+
+    def _require_review(self, reason):
+        self._review = True
+        self._review_reason = reason
+        self._refresh()
 
     def dispatch(self, lease: ActionLease, *, start_authorized: Callable[[ActionLease], bool]) -> bool:
         """Atomic action-start gate shared with A, not a permission grant.
@@ -315,7 +365,7 @@ class AdaptiveEngine:
                 if type(started) is not bool:
                     raise TypeError("start_authorized must return bool")
             except Exception:
-                self._review = True
+                self._require_review("uncertain_start")
                 self._outcome = "unknown"
                 self._refresh()
                 raise
@@ -358,9 +408,11 @@ class AdaptiveEngine:
             self._outcome = outcome
             if outcome == "verified":
                 self._verified += 1
+                if not self._grounding and lease.intent_revision == self._intent_revision:
+                    self._attempts.add(_attempt_key(before, lease.transition.action))
             else:
                 self._failed += 1
-                self._review = True  # no automatic repeated side effect
+                self._require_review("effect_" + outcome)
             # An old result is useful evidence, not a current-generation
             # planning snapshot. Require a new observation after input.
             if self._grounding or lease.intent_revision != self._intent_revision:
@@ -377,6 +429,10 @@ class AdaptiveEngine:
         with self._lock:
             if self._flight:
                 raise RuntimeError("reconcile the in-flight action first")
+            if not self._review:
+                raise RuntimeError("no review pending")
             self._review = False
+            self._review_reason = None
+            self._attempts.clear()
             self._invalidate()
             self._refresh()

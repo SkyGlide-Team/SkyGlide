@@ -21,6 +21,7 @@ class EventKind(str, Enum):
     STOP = "stop"
     OBSERVATION_REFRESH = "observation_refresh"
     ACTION_STARTED = "action_started"
+    SETTLEMENT_OVERDUE = "settlement_overdue"
     APPROVAL_REQUIRED = "approval_required"
     EFFECT_VERIFIED = "effect_verified"
     EFFECT_UNVERIFIED = "effect_unverified"
@@ -45,6 +46,7 @@ class RollingContext:
             raise ValueError("invalid history capacity")
         self._events = deque(maxlen=capacity)
         self._sequence = 0
+        self._revision = 0
         self._origin = monotonic_ns()
         self._lock = Lock()
 
@@ -57,6 +59,7 @@ class RollingContext:
             raise ValueError("revision counters must be nonnegative integers")
         with self._lock:
             self._sequence += 1
+            self._revision = max(self._revision, intent_revision)
             item = ContextEvent(self._sequence, monotonic_ns() - self._origin,
                                 kind, input_epoch, intent_revision, plan_revision)
             self._events.append(item)
@@ -80,8 +83,11 @@ class RollingContext:
 
     def decision_context(self, *, limit: int = 12) -> dict:
         """Bounded typed event recall; no raw values, facts or old approvals."""
-        recent = self.recall(limit=limit)
-        revision = recent[-1].intent_revision if recent else 0
+        if type(limit) is not int or not 1 <= limit <= 4096:
+            raise ValueError("invalid recall limit")
+        with self._lock:
+            recent = tuple(self._events)[-limit:]
+            revision = self._revision
         return {"current_revision": revision,
                 "recent_events": [e.kind.value for e in recent if e.intent_revision == revision],
                 "prior_revision_events": sum(e.intent_revision != revision for e in recent)}
@@ -90,3 +96,4 @@ class RollingContext:
         """Remove retained events without reusing event sequence numbers."""
         with self._lock:
             self._events.clear()
+            self._revision = 0

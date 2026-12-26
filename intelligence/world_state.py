@@ -15,7 +15,10 @@ def build_world_state(observation: Mapping[str, Any], *, scope_id: str,
     if observation.get("sanitized") is not True:
         raise ValueError("unsanitized observation rejected")
     obs_id = observation["observation_id"]
-    elements = {e["element_id"] for e in observation.get("elements", [])}
+    ids = [e["element_id"] for e in observation.get("elements", [])]
+    if any(type(e) is not str or not e for e in ids) or len(set(ids)) != len(ids):
+        raise ValueError("invalid or ambiguous element identity")
+    elements = set(ids)
     result = {}
     for f in grounded_facts:
         if f.observation_id != obs_id or not set(f.element_ids) <= elements:

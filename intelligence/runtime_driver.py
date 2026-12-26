@@ -5,6 +5,8 @@ worker drives tick; trusted UI callbacks may signal input onset or stop.
 The v0.3 JSON contract remains unchanged.
 """
 from dataclasses import dataclass
+from math import isfinite
+from time import monotonic
 from threading import Lock
 from typing import Protocol, Literal, Callable
 
@@ -38,6 +40,8 @@ class Tick:
     status: str
     proposal: dict | None = None
     outcome: str | None = None
+    # Preserve the dispatch generation even if input changed before settlement.
+    origin: tuple[int, int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -63,7 +67,14 @@ class RuntimeDriver:
     gate. Only a trusted app invokes input/stop, never a model or UI text.
     """
     def __init__(self, session, runtime: RuntimePort,
-                 *, request_cancel: Callable[[dict], bool] | None = None):
+                 *, request_cancel: Callable[[dict], bool] | None = None,
+                 settlement_timeout_s: float = 30.0, clock=monotonic):
+        if not isfinite(settlement_timeout_s) or settlement_timeout_s <= 0:
+            raise ValueError("finite positive settlement timeout required")
+        self._clock = clock
+        self._timeout = settlement_timeout_s
+        self._deadline = None
+        self._origin = None
         self.session=session
         self.runtime=runtime
         self._request_cancel=request_cancel
@@ -117,10 +128,17 @@ class RuntimeDriver:
         if s.in_flight_action_id:
             settled=self.runtime.poll_result()
             if settled is None:
+                if self._deadline is not None and self._clock() >= self._deadline:
+                    # Only close the gate. Keep the exact identity alive and
+                    # continue polling for the real post-state, even after STOP.
+                    self._deadline = None
+                    self.stop()
+                    return Tick("settlement_overdue", origin=self._origin)
                 return Tick("waiting_runtime")
             result,after=settled
             outcome=self.session.settle(result,after,learning_storage_authorized=authorize_learning_storage)
-            return Tick(self.session.snapshot().status,outcome=outcome.outcome)
+            origin, self._origin, self._deadline = self._origin, None, None
+            return Tick(self.session.snapshot().status, outcome=outcome.outcome, origin=origin)
         if s.status=="awaiting_observation":
             return self._capture()
         if s.status not in {"ready","action_pending"}:
@@ -138,7 +156,9 @@ class RuntimeDriver:
             attempted=True
             return self.runtime.authorize_and_start(action,approval)
         if self.session.dispatch(proposal,authorize_and_start=start):
-            return Tick("in_flight",proposal=proposal)
+            self._deadline = self._clock() + self._timeout
+            self._origin = (s.input_epoch, proposal["intent_revision"], proposal["plan_revision"])
+            return Tick("in_flight", proposal=proposal, origin=self._origin)
         if attempted:
             # False guarantees no start; never auto-retry after denial.
             self.session.stop()
