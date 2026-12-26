@@ -28,7 +28,7 @@ def render(root,split):
         page = browser.new_page(offline=True)
         for c in cases(split):
             setup(page,c)
-            if c.unsupported:
+            if c.intent!="export":
                 continue
             path=root/(c.key+".png")
             page.screenshot(path=path)

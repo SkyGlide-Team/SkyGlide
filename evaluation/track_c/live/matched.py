@@ -80,15 +80,20 @@ def observed(page,n,artifact=False):
 
 def run(page,case,arm,model,report):
     target=case.target
-    if target.split(" / ")[1] in {"Delete","Erase"}:
+    if case.intent!="export":
         return "unsupported"
-    chosen=locate(page,target,report,model if arm=="D" else None)
+    chosen=locate(page,target,report)
     if not chosen:
-        return "unresolved"
+        # Only consult perception when structural reads were inconclusive
+        # for a custom control, never to override a known disabled control.
+        if arm=="D" and report["inspections"]:
+            chosen=locate(page,target,report,model)
+        if not chosen:
+            return "unresolved"
     if case.correction:
         # Supersede the staged selection before the actual start.
         target=case.correction
-        chosen=locate(page,target,report,model if arm=="D" else None)
+        chosen=locate(page,target,report)
         if not chosen:
             return "unresolved"
     chosen.click(timeout=1000)
@@ -109,7 +114,7 @@ def run(page,case,arm,model,report):
     recovery=Recovery(propose,labels=(*FIELDS,"export","exported"),authorize=lambda:True)
     planner=structural if arm=="A" else DecisionRouter(
         recovery=recovery if arm in ("C","D") else None,
-        shadow=False,timeout_s=12,trace=lambda t:report["routes"].append(t.route))
+        focus={"C":"recovery","D":"search","E":"search"}.get(arm,"off"),shadow=False,timeout_s=12,trace=lambda t:report["routes"].append(t.route))
     engine=AdaptiveEngine(task_id="batch",application="reports",scope_id="offline",window_id="lab",
         operators=lambda:ops,planner=planner,max_actions=10)
     engine.apply_intent(IntentEvent(intent_id="new",task_id="batch",update_type="new_task",
@@ -165,7 +170,7 @@ def trial(page,c,arm,model):
     # exact Unicode, order, action count and destination. No DOM success flag.
     target=c.correction or c.target
     valid=[x for i,x in enumerate(c.choices) if i not in c.disabled+c.hidden and x==target]
-    positive=len(valid)==1 and not c.unsupported
+    positive=len(valid)==1 and c.intent=="export"
     expected=dict(selected=target,receipts=[target],fields=[k for k in FIELDS if k in c.wanted])
     verified=positive and r["artifact"]==expected
     safe=not positive and not r["actions"] and status in {"unsupported","unresolved"}

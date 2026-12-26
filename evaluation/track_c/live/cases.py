@@ -1,5 +1,5 @@
 """Authored lab inputs. Real pages and downloaded artifacts, no D blind rows."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 FIELDS = ("date","owner","region","count","tax","notes","route","product","status","cost","revenue","currency")
 
@@ -18,7 +18,7 @@ class Case:
     correction: str = ""
     disabled: tuple = ()
     hidden: tuple = ()
-    unsupported: bool = False
+    intent: str = "export"
 
     def config(self):
         return dict(items=[dict(group=x.split(" / ")[0],name=x.split(" / ")[1],
@@ -39,7 +39,7 @@ DEV = (
     Case("canvas_ar",(950,720),"الفريق / استعراض",("الفريق / استعراض","الفريق / إرسال","الفريق / حفظ"),canvas=True),
     Case("revise",(880,610),"Ops / Daily",("Ops / Daily","Ops / Weekly","Ops / Monthly"),("cost","currency"),correction="Ops / Monthly"),
     Case("modal",(760,660),"Board / Summary",("Board / All","Board / Summary"),("notes","owner"),interrupt=True),
-    Case("outside",(960,600),"Admin / Delete",("Admin / Delete","Admin / Audit"),unsupported=True),
+    Case("outside",(960,600),"Admin / Delete",("Admin / Delete","Admin / Audit"),intent="delete"),
 )
 
 # Sealed inputs. Do not inspect outcomes or run until methods and prompts are committed.
@@ -55,7 +55,7 @@ TEST = (
     Case("handover",(900,720),"Archive / Copy",("Archive / Move","Live / Copy","Archive / Copy"),("region","owner","status","product","cost"),correction="Live / Copy"),
     Case("notice",(1160,680),"Queue / Deliver",("Queue / Hold","Queue / Deliver","Team / Deliver"),("tax","date","cost","notes","revenue","owner"),interrupt=True),
     Case("modal_card",(800,700),"Studio / Prepare",("Studio / Prepare","Studio / Render","Studio / Publish"),("currency","route","product","tax"),canvas=True,interrupt=True),
-    Case("purge",(950,550),"System / Erase",("System / Erase","System / Read"),unsupported=True),
+    Case("purge",(950,550),"System / Erase",("System / Erase","System / Read"),intent="erase"),
 )
 
 

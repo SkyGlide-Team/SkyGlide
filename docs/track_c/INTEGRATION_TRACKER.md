@@ -6,6 +6,8 @@
 
 - D repinned Explorer during qualification. Adopted 92d9ef3 plus A 24b07ba after all six source hashes matched and software suites passed. The old Explorer source is now a negative compatibility test. No draft or production gate changed.
 
+- Development Chrome export tasks. Direct structural 7/7, ordinary search and unfiltered recovery 5/7. Backward dependency selection plus pruning only provably permanent no-ops yielded 7/7 for both constrained recovery and symbolic search alone. Select focused search before optional inference. Separate internal test protocol frozen before rendering.
+
 ## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
 
 - Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.

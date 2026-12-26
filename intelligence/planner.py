@@ -3,7 +3,7 @@ import heapq
 import itertools
 import json
 from collections.abc import Iterable
-from .logic import would_change, holds_all, predict
+from .logic import would_change, holds_all, predict, same_value
 from .models import Condition, Plan, Transition, WorldState
 
 
@@ -66,3 +66,43 @@ def plan(state: WorldState, goal: tuple[Condition, ...], operators: Iterable[Tra
             heapq.heappush(queue, (new_cost, d, next(serial), new, (*path, op)))
     return Plan(status="budget_exhausted" if limited else "no_plan",
                 explored_states=explored, based_on_observation_id=obs_id)
+
+
+def relevant_operations(state, goal, operators):
+    """Backward dependency closure, preserving the approved registration order.
+
+    Keep every possible producer and invalidator. Expected effects also affect
+    whether a step is a no-op, even when only its prediction is wanted. This
+    filter changes search breadth, never the truth of a fact or a capability.
+    """
+    from collections import defaultdict
+    scope = state.application, state.scope_id
+    ops = tuple(t for t in operators if t.status=="approved" and (t.application,t.scope_id)==scope)
+    writes = defaultdict(list)
+    for i, op in enumerate(ops):
+        for effect in op.expected_effects + op.predicted_effects:
+            writes[effect.fact].append(i)
+        for fact in op.invalidates:
+            writes[fact].append(i)
+    # A currently satisfied field is not necessarily permanent. Only
+    # remove producers whose effects cannot change under *any* scoped step.
+    known = state.known_values()
+    constant = {k for k in known if all(
+        k not in ops[i].invalidates and
+        all(same_value(e.value,known[k]) for e in ops[i].expected_effects+ops[i].predicted_effects
+            if e.fact == k) for i in writes.get(k,()))}
+    selected, visited = set(), set()
+    frontier = [c.fact for c in goal]
+    while frontier:
+        key = frontier.pop()
+        if key in visited:
+            continue
+        visited.add(key)
+        for i in writes.get(key, ()):
+            if i not in selected:
+                if all(e.fact in constant for e in ops[i].expected_effects):
+                    continue
+                selected.add(i)
+                frontier.extend(c.fact for c in ops[i].preconditions)
+                frontier.extend(e.fact for e in ops[i].expected_effects)
+    return tuple(op for i,op in enumerate(ops) if i in selected)

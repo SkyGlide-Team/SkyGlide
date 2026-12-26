@@ -5,7 +5,7 @@ from threading import Event, Lock, Thread
 from time import monotonic, perf_counter_ns
 from .logic import would_change, holds_all, predict
 from .models import Plan
-from .planner import plan
+from .planner import plan, relevant_operations
 
 @dataclass(frozen=True)
 class RouteTrace:
@@ -24,7 +24,10 @@ class DecisionRouter:
     interruptible = True
 
     def __init__(self, chooser=None, *, history=None, max_candidates=4, trace=None, shadow=True,
-                 timeout_s=.25, recovery=None, symbolic_limit=None):
+                 timeout_s=.25, recovery=None, symbolic_limit=None, focus="off"):
+        if focus not in ("off","search","recovery"):
+            raise ValueError("unknown goal filter")
+        self.focus = focus
         self.recovery = recovery
         self.symbolic_limit = symbolic_limit
         if symbolic_limit is not None and (type(symbolic_limit) is not int or symbolic_limit < 1):
@@ -75,6 +78,8 @@ class DecisionRouter:
                 self.trace(RouteTrace(route, n, perf_counter_ns()-start, fallback, selected_index))
             return result
         operators = tuple(operators)
+        if self.focus == "search":
+            operators = relevant_operations(state,goal,operators)
         known = state.known_values()
         eligible = tuple(t for t in operators if t.status == "approved"
                          and (t.application,t.scope_id)==(state.application,state.scope_id)
@@ -87,6 +92,8 @@ class DecisionRouter:
         budget = min(max_states, self.symbolic_limit or max_states)
         base = plan(state,goal,operators,max_depth=max_depth,max_states=budget)
         if self.recovery and base.status in {"no_plan","budget_exhausted"} and not cancelled():
+            if self.focus == "recovery":
+                operators = relevant_operations(state,goal,operators)
             request = self.recovery.request(state, goal, operators, max_depth)
             if request is not None:
                 data, ops = request

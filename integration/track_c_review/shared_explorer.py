@@ -185,7 +185,7 @@ def scenario(name, native, base, stack):
         require(input("Type TEST to authorize this disposable lab and window capture: ").strip()=="TEST", "declined")
     routes = deque(maxlen=32)
     brain = SkyGlideBrain(base/"brain.db",decision_router_factory=lambda history:
-        DecisionRouter(history=history.decision_context, trace=lambda t:routes.append(t.route)))
+        DecisionRouter(focus="search", history=history.decision_context, trace=lambda t:routes.append(t.route)))
     profile.register(brain, storage_authorized=True, reviewer="fixture", review_refs=("synthetic",),
                      review_authority=lambda digest,*_: digest == profile.digest)
     task = brain.create_task(task_id=TID, application="files", scope_id=cap.scope_id, window_id=WID)
