@@ -1,5 +1,7 @@
 # Supervised Mac demonstration
 
+The digest below identifies the original distribution. For a separately reviewed rebuild, use the digest from its trusted builder and keep its reports separate.
+
 Use the original private release at C `52cfd82`. It contains D's local voice handoff. Keep the package and results private. The release includes an Arabic guide. These English instructions use the same modes. Run from a directory containing the original ZIP and SHA256SUMS. Use Python 3.11, Node, installed English Chrome and macOS Calculator. Grant Accessibility and Screen Recording to the application launching the commands. The test needs no microphone, model weights or Gemini key. Installation requires access to the pinned Python packages.
 
 ## Verify and start

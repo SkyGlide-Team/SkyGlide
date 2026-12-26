@@ -1,4 +1,4 @@
-> **Historical archive — not the current integration contract.** Read [the live Track C README](../../README_Track_C.md) first. Older interfaces and relative paths below reflect their original checkpoint (from repository root) and may be superseded by v0.3.
+> **Historical archive — not the current integration contract.** Read [the live Track C README](../../../README_Track_C.md) first. Older interfaces and relative paths below reflect their original checkpoint (from repository root) and may be superseded by v0.3.
 
 # SkyGlide — Track C: Symbolic World Model & Adaptive Intelligence
 
@@ -277,7 +277,7 @@ conservative and should be evaluated with real tasks and context variations.
 
 ### Run the real-model intent regression independently
 
-No teammate's runtime code is needed for the following evaluation. Start an
+This evaluation needs no external runtime adapter. Start an
 approved local Qwen-compatible chat server on your Mac or remote GPU host and
 run the command on that host (or securely forward its port to loopback). Use the
 actual model identifier configured in the server; this repo does not download

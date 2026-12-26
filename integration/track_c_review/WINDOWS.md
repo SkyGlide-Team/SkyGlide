@@ -1,5 +1,7 @@
 # Windows supervised acceptance
 
+The digest below identifies the original distribution. For a separately reviewed rebuild, use the digest from its trusted builder and keep its reports separate.
+
 Use the supplied SkyGlide-Windows.zip in Downloads. Use an English Windows 11 test desktop with x64 Python 3.11, the Python launcher and English Chrome. Close personal windows. The new Chrome profile must contain no user data. The source kit includes the pinned A, C and D code, license and software fixtures. Pip needs network access. There is no model, microphone, recording or cloud service requirement.
 
 Run the blocks in one PowerShell session. Stop on errors. Check the supplied ZIP digest against the one provided by C first.

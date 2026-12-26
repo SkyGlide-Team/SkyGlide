@@ -1,5 +1,7 @@
 # Windows audio-only voice acceptance
 
+The digest below identifies the original distribution. For a separately reviewed rebuild, use the digest from its trusted builder and keep its reports separate.
+
 Use the original SkyGlide-Voice.zip in Downloads on Windows 11 with English Chrome, Node and Python 3.11. Its D source is 54361e6 plus the reviewed private overlay. A is 24b07ba and C is a7a6ce6. The Windows runner verifies the exported trees instead of Git worktrees. The coordinator, HTTP service and media code are unchanged. Use a dedicated directory and an authorized local key. Never print or upload the key or audio.
 
 ```powershell
