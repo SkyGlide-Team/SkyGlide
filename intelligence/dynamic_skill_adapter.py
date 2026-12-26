@@ -79,8 +79,9 @@ def _validate_b(payload, frame_count):
     if (type(x["expected_effects"]) is not list or not 1 <= len(x["expected_effects"]) <= 12
             or not all(_phrase(v) for v in x["expected_effects"])):
         raise ValueError("missing candidate effects")
-    if type(x["uncertainties"]) is not list or x["uncertainties"]:
-        raise ValueError("unresolved candidate uncertainty; return to review")
+    if (type(x["uncertainties"]) is not list or len(x["uncertainties"]) > 16
+            or not all(_phrase(item) for item in x["uncertainties"])):
+        raise ValueError("invalid uncertainty list")
     if type(x["steps"]) is not list or not 1 <= len(x["steps"]) <= 20:
         raise ValueError("missing candidate steps")
     previous = -1
@@ -99,6 +100,14 @@ def _validate_b(payload, frame_count):
                 or (op != "press" and step["key"] is not None)):
             raise ValueError("invalid parameter or key")
     return x
+
+
+def inspect_research_source(payload, *, frame_hashes):
+    """Shared compiler intake. Return a detached, untrusted description only."""
+    if not all(type(h) is str and _SHA.fullmatch(h) for h in frame_hashes):
+        raise ValueError("invalid frame evidence digest")
+    payload = json.loads(json.dumps(payload, ensure_ascii=False, allow_nan=False))
+    return canonical_digest(payload), _validate_b(payload, len(frame_hashes))
 
 
 class FactCapability(InternalModel):
@@ -276,16 +285,15 @@ def compile_research_candidate(payload: dict, *, frame_hashes: tuple[str, ...],
     step semantics, unsupported operation or unreachable reviewed goal blocks
     compilation, not automatic repair. Result remains a candidate.
     """
-    # Copy input to prevent concurrent mutation, then bind the exact canonical digest.
-    payload = json.loads(json.dumps(payload, ensure_ascii=False, allow_nan=False))
+    digest, data = inspect_research_source(payload, frame_hashes=frame_hashes)
+    if data["uncertainties"]:
+        raise ValueError("unresolved candidate uncertainty; return to review")
+    if not isinstance(meaning, ReviewedMeaning) or not isinstance(capabilities, CapabilityProfile):
+        raise ValueError("reviewed meaning and supported capability profile required")
     meaning = ReviewedMeaning.model_validate_json(meaning.model_dump_json())
     capabilities = CapabilityProfile.model_validate_json(capabilities.model_dump_json())
-    digest = canonical_digest(payload)
     if meaning.candidate_digest != digest:
         raise ValueError("review is for a different candidate")
-    if not all(type(h) is str and _SHA.fullmatch(h) for h in frame_hashes):
-        raise ValueError("invalid frame evidence digest")
-    data = _validate_b(payload, len(frame_hashes))
     if tuple(a.step_index for a in meaning.steps) != tuple(range(len(data["steps"]))):
         raise ValueError("missing or reordered reviewed step semantics")
     if not all(_valid_name(r) for r in meaning.review_evidence_refs):

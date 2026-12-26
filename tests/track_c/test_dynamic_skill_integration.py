@@ -11,7 +11,7 @@ import unittest
 from intelligence import SkyGlideBrain, Condition, Effect, EvidenceFact
 from intelligence.dynamic_skill_adapter import (
     ActionCapability, FactCapability, CapabilityProfile, ReviewedMeaning, StepMeaning,
-    canonical_digest, compile_research_candidate, matching_skills,
+    canonical_digest, compile_research_candidate, inspect_research_source, matching_skills,
 )
 
 
@@ -86,6 +86,25 @@ def compile_skill(payload=None, review=None, cap=None, version=1, skill_id="repo
 
 
 class AdapterTests(unittest.TestCase):
+    def test_review_is_detached_and_never_resolves_uncertainty(self):
+        payload = source()
+        payload["candidate"]["uncertainties"] = ["No independent confirmation"]
+        digest, data = inspect_research_source(payload, frame_hashes=FRAMES)
+        self.assertEqual(digest, canonical_digest(payload))
+        data["uncertainties"].clear()
+        with self.assertRaisesRegex(ValueError, "uncertainty"):
+            compile_skill(payload)
+        self.assertEqual(digest, canonical_digest(payload))
+
+    def test_review_rejects_malformed_evidence_and_uncertainties(self):
+        with self.assertRaisesRegex(ValueError, "frame evidence"):
+            inspect_research_source(source(), frame_hashes=("invalid",))
+        for invalid in (None, [True], [""], ["a"] * 17):
+            payload = source()
+            payload["candidate"]["uncertainties"] = invalid
+            with self.assertRaises(ValueError):
+                inspect_research_source(payload, frame_hashes=FRAMES)
+
     def test_exact_candidate_to_inert_symbolic_skill(self):
         t = compile_skill()
         self.assertEqual(t.skill_id, "reports.new_export")
