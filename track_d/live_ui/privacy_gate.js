@@ -1,12 +1,14 @@
 // Demo-only window gate. The raw window track never enters Gemini's MediaStream.
+// This is consent gating, not automatic redaction of the selected window.
 
 export class PrivacyGate {
-  constructor({rawPreview, safeCanvas, safePreview, consent, status}) {
-    Object.assign(this, {rawPreview, safeCanvas, safePreview, consent, status});
+  constructor({rawPreview, safeCanvas, safePreview, consent, status, onCaptureEnded}) {
+    Object.assign(this, {rawPreview, safeCanvas, safePreview, consent, status, onCaptureEnded});
     this.raw = null;
     this.filtered = null;
     this.ready = false;
     this.timer = null;
+    this.selection = null;
     consent.addEventListener("change", () => {
       if (!consent.checked) this.revoke();
     });
@@ -14,25 +16,48 @@ export class PrivacyGate {
 
   async chooseWindow() {
     this.stop();
-    const stream = await navigator.mediaDevices.getDisplayMedia({
-      video: {displaySurface: "window", frameRate: {ideal: 1, max: 1}},
-      monitorTypeSurfaces: "exclude", selfBrowserSurface: "exclude", audio: false
-    });
-    const track = stream.getVideoTracks()[0];
-    if (track?.getSettings().displaySurface !== "window") {
-      stream.getTracks().forEach(item => item.stop());
-      throw new Error("اختاري نافذة واحدة من قائمة المشاركة، وليس الشاشة كاملة");
-    }
-    this.raw = stream;
+    const selection = new AbortController();
+    this.selection = selection;
+    const current = () => this.selection === selection && !selection.signal.aborted;
+    let stream;
     try {
-      track.addEventListener("ended", () => this.revoke());
-      this.rawPreview.srcObject = stream;
-      await new Promise(resolve => {
-        if (this.rawPreview.readyState >= HTMLMediaElement.HAVE_METADATA) resolve();
-        else this.rawPreview.addEventListener("loadedmetadata", resolve, {once: true});
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: {displaySurface: "window", frameRate: {ideal: 1, max: 1}},
+        monitorTypeSurfaces: "exclude", selfBrowserSurface: "exclude", audio: false
       });
+      if (!current()) {
+        stream.getTracks().forEach(track => track.stop());
+        return false;
+      }
+      const track = stream.getVideoTracks()[0];
+      if (track?.getSettings().displaySurface !== "window" || track.readyState !== "live") {
+        stream.getTracks().forEach(item => item.stop());
+        throw new Error("اختاري نافذة واحدة من قائمة المشاركة، وليس الشاشة كاملة");
+      }
+      this.raw = stream;
+      track.addEventListener("ended", () => {
+        if (!current()) return;
+        this.revoke();
+        this.onCaptureEnded?.();
+      }, {once: true});
+      this.rawPreview.srcObject = stream;
+      if (this.rawPreview.readyState < HTMLMediaElement.HAVE_METADATA) {
+        await new Promise(resolve => {
+          const done = () => {
+            this.rawPreview.removeEventListener("loadedmetadata", done);
+            selection.signal.removeEventListener("abort", done);
+            resolve();
+          };
+          this.rawPreview.addEventListener("loadedmetadata", done, {once: true});
+          selection.signal.addEventListener("abort", done, {once: true});
+        });
+      }
+      if (!current()) return false;
       await this.rawPreview.play();
-      if (!this.rawPreview.videoWidth || !this.rawPreview.videoHeight) throw new Error("لا توجد إطارات من النافذة");
+      if (!current()) return false;
+      if (track.readyState !== "live" || !this.rawPreview.videoWidth || !this.rawPreview.videoHeight) {
+        throw new Error("لا توجد إطارات من النافذة");
+      }
       this.safeCanvas.width = 640;
       this.safeCanvas.height = Math.max(1, Math.round(640 * this.rawPreview.videoHeight / this.rawPreview.videoWidth));
       this.draw();
@@ -40,14 +65,19 @@ export class PrivacyGate {
       this.safePreview.srcObject = this.filtered;
       this.timer = setInterval(() => this.draw(), 1000);
       this.status.textContent = "المعاينة محلية. راجعي أن النافذة تحتوي بيانات تجريبية فقط، ثم وافقي واعتمديها.";
+      return true;
     } catch (error) {
+      // An abandoned picker/play request must not reset a newer selection.
+      if (!current()) return false;
       this.stop();
       throw error;
     }
   }
 
   confirm() {
-    if (!this.raw || !this.consent.checked) {
+    if (!this.raw || !this.consent.checked ||
+        this.raw.getVideoTracks()[0]?.readyState !== "live" ||
+        this.filtered?.getVideoTracks()[0]?.readyState !== "live") {
       throw new Error("اختاري نافذة تجريبية ثم وافقي على إرسالها");
     }
     this.ready = true;
@@ -66,26 +96,38 @@ export class PrivacyGate {
   }
 
   filteredTrack() {
-    if (!this.ready || !this.consent.checked || !this.filtered) throw new Error("اعتمدي النافذة أولًا");
-    return this.filtered.getVideoTracks()[0];
+    const track = this.filtered?.getVideoTracks()[0];
+    if (!this.ready || !this.consent.checked ||
+        this.raw?.getVideoTracks()[0]?.readyState !== "live" || track?.readyState !== "live") {
+      throw new Error("اعتمدي النافذة أولًا");
+    }
+    return track;
   }
 
   revoke() {
+    const selection = this.selection;
+    this.selection = null;
+    selection?.abort();
     this.ready = false;
     this.consent.checked = false;
-    this.draw();
-    if (this.raw) this.raw.getTracks().forEach(track => track.stop());
+    if (this.timer !== null) clearInterval(this.timer);
+    this.timer = null;
+    const raw = this.raw, filtered = this.filtered;
     this.raw = null;
-    this.rawPreview.srcObject = null;
-    this.status.textContent = "توقفت مشاركة النافذة. البث المرسل أصبح أسود.";
+    this.filtered = null;
+    // Release tracks even if drawing or the preview element fails.
+    try {
+      this.draw();
+    } finally {
+      raw?.getTracks().forEach(track => track.stop());
+      filtered?.getTracks().forEach(track => track.stop());
+      this.rawPreview.srcObject = null;
+      this.safePreview.srcObject = null;
+      this.status.textContent = "توقفت مشاركة النافذة محليًا.";
+    }
   }
 
   stop() {
     this.revoke();
-    if (this.timer) clearInterval(this.timer);
-    this.timer = null;
-    if (this.filtered) this.filtered.getTracks().forEach(track => track.stop());
-    this.filtered = null;
-    this.safePreview.srcObject = null;
   }
 }
