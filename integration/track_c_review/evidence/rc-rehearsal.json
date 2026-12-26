@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-26",
+  "release": {
+    "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+    "b": "c011977c0a1604cb45153f6a7026d115cd8f59a6",
+    "c": "52cfd82a6a4b6f513fb210cee7a01f6b66c3bbe5",
+    "d": "bbd79b249d605ddbc20b35dec63ed883c13e24ba",
+    "draft": "a343d7987046274d58342bf34dd1a25b031b95d9",
+    "rename": "d9fc96a57479ad6f40956d382f34371f0ab16ede"
+  },
+  "source_review": "a1bd2991bd66d51e8cca8b27a598215a626e859b",
+  "macOS": "26.7.1",
+  "chrome": "159.0.8154.113",
+  "python": "3.11.9",
+  "node": "26.13.0",
+  "environments": 2,
+  "packages_sha256": {
+    "SkyGlide-Mac-Evidence.zip": "55f504e7044f271d5668679b58e3fad3d09dd4b0a458658b83fdadae92e8942f",
+    "SkyGlide-RC.zip": "437e0b78129e93f674001208223bb165c7eda56213db4a5f6827a5e7f79c031a",
+    "SkyGlide-Voice.zip": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+    "SkyGlide-Windows.zip": "1d50350eff37fbcb34625a52c32bfc3a20f307b41e7d0ad3f6eeff45a04917aa"
+  },
+  "reproduction": {
+    "rc_byte_identical": true,
+    "hand_offs": "All members byte identical. Archive headers differ by timestamps only.",
+    "dependencies_sha256": "90bd05ad8224499233fc017d120d5296527fa15adcb71614e8f3083724faaa4b"
+  },
+  "first_attempt": "recording_consent_revoked at window guard. No video retained. Isolated retry passed. Trigger undetermined.",
+  "independent_avfoundation": {
+    "retry": {
+      "decoded": 90,
+      "duration_s": 11.25,
+      "audio": false,
+      "video_sha256": "618ba57fa420c38d6fc437e996c52584b13b7ce49d215b0777ba67eced2ee1ea"
+    },
+    "sequential": {
+      "decoded": 84,
+      "duration_s": 10.5,
+      "audio": false,
+      "video_sha256": "40b180d9bf801c6ba3a4db07182b19b80d64cca75ea4f1440dfde63a1bf95e8b"
+    }
+  },
+  "second_run": "All six modes in sequence from a fresh extraction and venv",
+  "mac_preflight_node_passed": 12,
+  "nb20": "Interactive SAVE entered by agent on synthetic preview. Offline Chrome Playwright.",
+  "learned_receipt_sha256": "980682c327bce87cac5ea39cf8baabbfd8a66a39a6f8a0d93b560caf7f6c4273",
+  "save_starts": {
+    "deny": 0,
+    "approve": 1,
+    "cancel": 0,
+    "stop-before": 0,
+    "correction": 1
+  },
+  "calculator": [
+    11,
+    21
+  ],
+  "windows": "Software only, five Explorer and three Chrome scenarios",
+  "voice": "Four Node scripts and four text replays plus loopback. No Gemini.",
+  "external_acceptance": false
+}
