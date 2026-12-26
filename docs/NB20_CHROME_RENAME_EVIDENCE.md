@@ -35,6 +35,37 @@ read must verify identity, parent, contents and counts. Do not rely on the
 positional row ID or the new label alone. Report uncertain commits for
 reconciliation.
 
-Adapter implementation, application-level approval enforcement, hard
-collision rejection, and autonomous execution are pending. The Cancel
-observation covers the native pre-save boundary.
+## Windows Adapter
+
+The local host uses `open_bookmarks(hwnd).rename_folder(bookmarks_file,
+old_name, new_name, approve=callback, cancelled=is_cancelled)`. The host
+binds the approved HWND to its actual Chrome profile's absolute Bookmarks
+path and keeps the window exclusively reserved and in the foreground.
+The profile path and approval channel come from the trusted local host.
+
+The callback receives an immutable request with a fresh action ID, the
+window and local parent and folder GUIDs, and both exact names. Return
+`True` only for an approved request whose intent is still current.
+`cancelled` closes the gate on STOP or intent replacement. Immediately
+before invoking Save, the adapter rechecks the source, destination,
+window and the live rename field value. After Save it verifies the same
+GUID, numeric ID and ordered child records in the same parent,
+zero old-name matches and one new-name match.
+
+If approval is denied the dialog remains available to dismiss with
+Cancel. If the adapter cannot verify the outcome after invoking Save,
+inspect the store before issuing a new request. The local API is an
+opt-in Windows capability. The shared C/D wire route and frozen NB18
+library require separate integration and review before registering it.
+
+### Native adapter run
+
+| Case | Result on the same Windows lab |
+|---|---|
+| Rename `NB20 Research Archive` to `New Human Demo` | Refused with `duplicate_name` before the approval callback or any UI action |
+| Rename `NB20 Research Archive` to `أرشيف NB20 الآلي` | The adapter drove every UI step and saved with an automated, exact-action test approval |
+| Rename `أرشيف NB20 الآلي` to `NB20 Denied Rename` | The callback refused. The complete persisted Bookmarks bar was unchanged, then the test operator closed the dialog |
+
+A separate filesystem read matched the original parent GUID, folder GUID
+and numeric ID, sibling identity order and both ordered child records.
+The old and denied names were absent and the Arabic name appeared once.

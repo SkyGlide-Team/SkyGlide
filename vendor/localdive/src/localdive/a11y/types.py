@@ -52,6 +52,8 @@ class Element:
     automation_id: str = ""
     class_name: str = ""
     document_id: tuple[int, ...] = ()
+    dialog_id: tuple[int, ...] = ()
+    dialog_name: str = ""
 
     @property
     def center(self) -> tuple[int, int]:

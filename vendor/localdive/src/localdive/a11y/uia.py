@@ -179,19 +179,19 @@ class UiaSource:
 
     def act_on_control(
         self, window: Window, element: Element, text: str | None, before_effect: Callable[[], None],
-        *, expand: bool = False,
+        *, expand: bool = False, expected_field: Element | None = None,
     ) -> bool:
         """Invoke, expand, or set a control by its identity within the window."""
         worker = self._worker
         if worker is None or not element.runtime_id:
             return False
         return worker.submit(
-            self._act_on_control, window, element, text, before_effect, expand
+            self._act_on_control, window, element, text, before_effect, expand, expected_field
         ).result()
 
     def _act_on_control(
         self, window: Window, element: Element, text: str | None, before_effect: Callable[[], None],
-        expand: bool,
+        expand: bool, expected_field: Element | None = None,
     ) -> bool:
         definitions = self._definitions
         root = self._automation.ElementFromHandle(window.id)
@@ -229,6 +229,8 @@ class UiaSource:
                     return False
                 invoke = pattern.QueryInterface(definitions.IUIAutomationInvokePattern)
                 before_effect()
+                if expected_field is not None and not self._field_matches(root, expected_field):
+                    return False
                 invoke.Invoke()
             else:
                 pattern = node.GetCurrentPattern(definitions.UIA_ValuePatternId)
@@ -240,6 +242,21 @@ class UiaSource:
                 before_effect()
                 field.SetValue(text)
             return True
+        return False
+
+    def _field_matches(self, root: Any, field: Element) -> bool:
+        definitions = self._definitions
+        condition = self._automation.CreatePropertyCondition(definitions.UIA_NamePropertyId, field.raw_name)
+        nodes = root.FindAll(definitions.TreeScope_Descendants, condition)
+        if not nodes or nodes.Length > 32:
+            return False
+        for index in range(nodes.Length):
+            node = nodes.GetElement(index)
+            if tuple(node.GetRuntimeId() or ()) != field.runtime_id:
+                continue
+            pattern = node.GetCurrentPattern(definitions.UIA_ValuePatternId)
+            if pattern and node.CurrentIsEnabled and not node.CurrentIsOffscreen:
+                return pattern.QueryInterface(definitions.IUIAutomationValuePattern).CurrentValue == field.value
         return False
 
     def _read_safely(self, window: Window, budget: TraversalBudget) -> tuple[list[Element], str]:
@@ -287,10 +304,10 @@ class UiaSource:
         cached_children: bool = False,
     ) -> tuple[list[Element], str]:
         elements: list[Element] = []
-        stack = [(root, area, False, ())]
+        stack = [(root, area, False, (), (), "")]
         partial = False
         while stack:
-            node, area, in_title_bar, document_id = stack.pop()
+            node, area, in_title_bar, document_id, dialog_id, dialog_name = stack.pop()
             if not budget.visit():
                 break
             try:
@@ -317,11 +334,17 @@ class UiaSource:
                     and node.CachedControlType == self._definitions.UIA_DocumentControlTypeId
                 ):
                     document_id = tuple(self._property(node, "UIA_RuntimeIdPropertyId") or ())
+                if (self._bind_controls
+                        and self._property(node, "UIA_AriaRolePropertyId") in {"dialog", "alertdialog"}):
+                    dialog_id = tuple(self._property(node, "UIA_RuntimeIdPropertyId") or ())
+                    dialog_name = str(node.CachedName or "")
                 stack.extend(
-                    (child, inside, child_in_title_bar, document_id) for child in reversed(children)
+                    (child, inside, child_in_title_bar, document_id, dialog_id, dialog_name)
+                    for child in reversed(children)
                 )
                 element = self._element(
                     node, len(elements), box, area, in_title_bar=in_title_bar, document_id=document_id,
+                    dialog_id=dialog_id, dialog_name=dialog_name,
                 )
             except Exception:
                 partial = True
@@ -372,6 +395,8 @@ class UiaSource:
         *,
         in_title_bar: bool = False,
         document_id: tuple[int, ...] = (),
+        dialog_id: tuple[int, ...] = (),
+        dialog_name: str = "",
     ) -> Element | None:
         role = normalize_role(
             node.CachedControlType,
@@ -421,6 +446,8 @@ class UiaSource:
             automation_id=str(node.CachedAutomationId or "") if self._bind_controls else "",
             class_name=str(node.CachedClassName or "") if self._bind_controls else "",
             document_id=document_id,
+            dialog_id=dialog_id,
+            dialog_name=dialog_name,
         )
 
     def _property(self, node: Any, name: str) -> Any | None:

@@ -5,6 +5,7 @@ from sys import platform
 from localdive.a11y.uia import UiaSource
 
 from .bookmarks import BookmarkProfile, ScopedBookmarks
+from .bookmarks_rename import rename_folder
 
 
 CHROME_BOOKMARKS = BookmarkProfile(
@@ -43,3 +44,8 @@ class WindowsBookmarks(ScopedBookmarks):
 
         super().__init__(Win32Windows(), hwnd, profile)
         self._source = UiaSource(self._windows, bind_controls=True)
+
+    def rename_folder(self, bookmarks_file, old_name, new_name, *, approve, cancelled=lambda: False):
+        """Run an NB20 rename in this host-approved Chrome window and profile."""
+        return rename_folder(self, bookmarks_file, old_name, new_name,
+                             approve=approve, cancelled=cancelled)
