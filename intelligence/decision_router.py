@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 from threading import Event, Lock, Thread
 from time import monotonic, perf_counter_ns
-from .logic import holds_all, predict
+from .logic import would_change, holds_all, predict
 from .models import Plan
 from .planner import plan
 
@@ -74,7 +74,7 @@ class DecisionRouter:
         known = state.known_values()
         eligible = tuple(t for t in operators if t.status == "approved"
                          and (t.application,t.scope_id)==(state.application,state.scope_id)
-                         and holds_all(t.preconditions,known))
+                         and holds_all(t.preconditions,known) and would_change(t.expected_effects, known))
         if goal and max_depth >= 1 and max_states >= 2 and not holds_all(goal,known) and len(eligible)==1:
             op = eligible[0]
             if holds_all(goal,predict(known,op.expected_effects,invalidates=op.invalidates)):

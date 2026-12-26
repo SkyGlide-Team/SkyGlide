@@ -261,7 +261,7 @@ class SkillProfile:
 
 def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, session_id: str,
                        window_id: str, trusted_observation, slot_authority, logical_timestamp_ms: int,
-                       minimum_confidence: float=.8):
+                       minimum_confidence: float=.8, control_context=None):
     """Ground fresh evidence from A, never from an ActionResult or prediction.
 
     trusted_observation must authenticate origin and privacy sanitation in
@@ -292,8 +292,24 @@ def decode_observation(contract: WireContract, raw, *, profile: SkillProfile, se
         seen.add(eid)
         groups.setdefault(element["control_id"],[]).append(element)
     targets={}
+    relations = control_context.index(deepcopy(msg)) if control_context else {}
     for cid, group in groups.items():
         candidates=[e for e in group if e["enabled"]]
+        if control_context and cid in control_context.containers:
+            chosen = control_context.resolve(cid, candidates, relations, minimum_confidence)
+            key = control_key(cid)
+            if chosen is not None:
+                link = relations[chosen["element_id"]]
+                targets[cid] = link.element_id
+                facts[key] = EvidenceFact(key=key, value=True, observation_id=oid,
+                    element_ids=(link.element_id,), modality=link.source, container=link.container,
+                    confidence=min(link.confidence, chosen["confidence"]))
+            elif candidates:
+                ids = tuple(e["element_id"] for e in candidates)
+                hints = [relations[i] for i in ids if i in relations and relations[i].source == "vision"]
+                facts[key] = EvidenceFact(key=key, value=None, observation_id=oid, element_ids=ids,
+                    source="inferred", modality="vision" if hints else "runtime", confidence=0)
+            continue
         # Even a low confidence second target is ambiguous.
         if len(candidates)==1 and candidates[0]["confidence"]>=minimum_confidence:
             targets[cid]=candidates[0]["element_id"]

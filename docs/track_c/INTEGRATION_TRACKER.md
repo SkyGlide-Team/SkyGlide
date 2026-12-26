@@ -12,6 +12,8 @@ Streaming milestone, same upstream heads. EventHost consumes A's latest frame, s
 
 Typed skill milestone, no upstream change. C-only `string[]` and explicit `set_options` require an ordered host binding and independent read-back. A synthetic board skill was retrieved and reused with new Arabic options. Malformed lists, mutation, wrong order and missing evidence were rejected. 173 C tests passed. No generic NB13 array coercion, A array executor or shared contract change.
 
+Grounding and learning milestone, no upstream change. Optional trusted container relations disambiguate repeated controls. A visual point alone stays unknown. A regression revealed redundant typing to predict Save availability. Both symbolic and ranked plans now require a potential change in an expected effect. Partial evidence replay and persistence of task slots in experience are refused. 179 C, 11 Explorer and five stream/point tests passed.
+
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

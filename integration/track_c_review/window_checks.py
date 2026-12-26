@@ -82,6 +82,17 @@ class StreamTests(unittest.TestCase):
         wait_until(lambda: self.host.view().status == "cancelled")
         self.assertFalse(self.host.approve(self.h.decision(old)))
 
+    def test_a_point_decoder_can_only_supply_a_hypothesis(self):
+        from skyglide.visual_probe import decode_point
+        from intelligence.control_context import ControlContext, visual_hint
+        point = decode_point('{"x":22,"y":33}', 960, 640)
+        self.h.session._control_context = ControlContext({"save":"editor"}, lambda m: [
+            visual_hint(m, point=point, control_id="save", container="editor", confidence=.99)])
+        self.host.start()
+        wait_until(lambda: self.host.view().status == "no_plan")
+        self.assertIsNone(self.host.view().approval_proposal)
+        self.assertEqual(self.h.env.history, [])
+
     def test_foreign_window_stops_before_any_dispatch(self):
         self.watch._window = 19
         self.watch._grant = lambda *_: True

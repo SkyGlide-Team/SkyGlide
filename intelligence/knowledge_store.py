@@ -193,6 +193,13 @@ class KnowledgeStore:
                 if Experience.model_validate_json(existing[0]).model_dump_json() != experience.model_dump_json():
                     raise ValueError("action ID reused with different evidence")
             else:
+                repeated = self._db.execute("""
+                    SELECT 1 FROM experiences WHERE application=? AND scope_id=? AND window_id=?
+                    AND (before_id=? OR after_id=?) LIMIT 1
+                """, (experience.application, experience.scope_id, experience.window_id,
+                      experience.before_id, experience.after_id)).fetchone()
+                if repeated:
+                    raise ValueError("replayed before or after evidence")
                 try:
                     self._db.execute("INSERT INTO experiences VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                                      (experience.application, experience.scope_id, experience.window_id,

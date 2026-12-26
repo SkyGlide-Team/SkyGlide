@@ -27,6 +27,9 @@ class EvidenceFact(InternalModel):
     observation_id: str
     element_ids: tuple[str, ...] = ()
     source: Literal["observed", "inferred"] = "observed"
+    modality: Literal["accessibility", "independent_read", "vision", "runtime"] = "runtime"
+    container: str | None = None
+    confidence: float = Field(default=1.0, ge=0, le=1)
 
 
 class WorldState(InternalModel):
@@ -47,7 +50,7 @@ class WorldState(InternalModel):
     def known_values(self) -> dict[str, Scalar]:
         # Inference is not a verified fact. None means unknown.
         return {k: f.value for k, f in self.facts.items()
-                if f.source == "observed" and f.value is not None}
+                if f.source == "observed" and f.modality != "vision" and f.value is not None}
 
 
 class ActionTemplate(InternalModel):

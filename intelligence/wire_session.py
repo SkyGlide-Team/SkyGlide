@@ -31,7 +31,7 @@ class WireSession:
     def __init__(self, task, *, contract: WireContract, catalog, profile: SkillProfile,
                  session_id: str, window_id: str, trusted_observation, slot_authority,
                  evidence_slot_authority, approval_authority, reference_authority=None,
-                 clock=lambda:datetime.now(timezone.utc), max_age_s=20):
+                 clock=lambda:datetime.now(timezone.utc), max_age_s=20, control_context=None):
         if not 0 < max_age_s <= 30:
             raise ValueError("invalid observation freshness limit")
         if not isinstance(profile, SkillProfile) or profile.wire_version != self.wire_version:
@@ -41,6 +41,7 @@ class WireSession:
         self._task, self.contract, self.profile=task,contract,profile
         self.session_id,self.window_id=session_id,window_id
         self._clock,self._max_age=clock,max_age_s
+        self._control_context = control_context
         self._trusted_observation,self._slot_authority=trusted_observation,slot_authority
         self._evidence_slot_authority=evidence_slot_authority
         self._approval_authority,self._reference_authority=approval_authority,reference_authority
@@ -100,8 +101,10 @@ class WireSession:
             return True
         # Presence alone does not resolve a user's deictic meaning. D must
         # attest the referenced element and semantic intent before accepting.
-        return (ref.element_id in self._targets.values() and self._reference_authority is not None
-                and bool(self._reference_authority(event,self._last)))
+        controls = {step["control_id"] for step in self.profile.steps}
+        return (any(cid in controls and eid == ref.element_id for cid, eid in self._targets.items())
+                and self._reference_authority is not None
+                and self._reference_authority(event, deepcopy(self._last)) is True)
 
     def _fresh(self,msg):
         # The wire format is second precision; future-stamped frames are refused.
@@ -125,7 +128,7 @@ class WireSession:
              session_id=self.session_id,window_id=self.window_id,
              trusted_observation=self._trusted_observation,
              slot_authority=lambda ref:self._evidence_slot_authority(self.session_id,self.task_id,ref),
-             logical_timestamp_ms=logical)
+             logical_timestamp_ms=logical, control_context=self._control_context)
         return data,world,targets
 
     def _remember(self,data,world,targets):
@@ -168,11 +171,11 @@ class WireSession:
 
     def invalidate_observation(self):
         with self._lock:
+            self._reference_stale = True
             if not self._task.controller.invalidate_observation():
                 return False
             self._pending = self._approval = None
             self._targets = {}
-            self._reference_stale = True
             return True
 
     def capture_token(self):

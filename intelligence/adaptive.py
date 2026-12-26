@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from pydantic import Field
 from .intent_adapter import GoalDelta, IntentEvent, apply_goal_delta
-from .logic import holds_all
+from .logic import would_change, holds_all
 from .models import Condition, InternalModel, Transition, WorldState
 from .planner import plan
 from .verification import verify_effects
@@ -327,7 +327,8 @@ class AdaptiveEngine:
             first = result.transitions[0]
             if (first.model_dump_json() not in approved
                     or (first.application, first.scope_id) != self._scope[:2]
-                    or not holds_all(first.preconditions, current.known_values())):
+                    or not holds_all(first.preconditions, current.known_values())
+                    or not would_change(first.expected_effects, current.known_values())):
                 return self._require_review("invalid_plan")
             if _attempt_key(current, first.action) in self._attempts:
                 return self._require_review("repeated_action")

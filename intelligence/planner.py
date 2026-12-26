@@ -3,7 +3,7 @@ import heapq
 import itertools
 import json
 from collections.abc import Iterable
-from .logic import holds_all, predict
+from .logic import would_change, holds_all, predict
 from .models import Condition, Plan, Transition, WorldState
 
 
@@ -46,7 +46,7 @@ def plan(state: WorldState, goal: tuple[Condition, ...], operators: Iterable[Tra
             return Plan(status="planned", transitions=path, explored_states=explored,
                         based_on_observation_id=obs_id)
         for op in eligible:
-            if not holds_all(op.preconditions, values):
+            if not holds_all(op.preconditions, values) or not would_change(op.expected_effects, values):
                 continue
             new = predict(values, op.expected_effects + op.predicted_effects,
                           invalidates=op.invalidates)
