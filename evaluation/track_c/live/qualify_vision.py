@@ -7,7 +7,6 @@ from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 
-from PIL import Image
 from cases import cases
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +45,7 @@ def render(root,split):
 
 
 def predict(root,lane,path):
+    from PIL import Image
     if os.environ.get("HF_HUB_OFFLINE")!="1":
         raise RuntimeError("offline mode required")
     start = perf_counter()
@@ -95,6 +95,7 @@ def predict(root,lane,path):
 
 
 def score(root):
+    scores={}
     truth=json.loads((root/"truth.json").read_text())
     for f in sorted(root.glob("*.jsonl")):
         rows=[json.loads(line) for line in f.read_text().splitlines()]
@@ -112,7 +113,8 @@ def score(root):
             else:
                 status="miss"
             result[row["key"]]=status
-        print(f.stem,result)
+        scores[f.stem]=result
+    return scores
 
 
 if __name__=="__main__":
@@ -126,6 +128,6 @@ if __name__=="__main__":
     if args.lane=="render":
         render(root,args.split)
     elif args.lane=="score":
-        score(root)
+        print(score(root))
     else:
         predict(root,args.lane,args.weights)

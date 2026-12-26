@@ -2,7 +2,7 @@
 
 26 December 2026 · Track C · [Integration guide](../../integration/track_c_review/README.md)
 
-Latest [Chrome/MLX trials and limitations](../../evaluation/track_c/live/README.md) supersede the provisional local model order below. Deixis for point hints, Qwen for optional recovery. Windows shared desktop acceptance and GUI-Actor T4 are pending.
+The [paired M5 qualification](../../evaluation/track_c/live/QUALIFICATION.md) supersedes the model order below. Prefer focused structural planning. Qwen 4B remains an optional hypothesis source. GUI-Actor ran locally. Joint Windows desktop acceptance is pending.
 
 ## Decision 1 · Keep a single revisioned controller
 

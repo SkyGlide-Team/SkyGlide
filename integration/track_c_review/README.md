@@ -2,6 +2,8 @@
 
 [Current status](../../docs/track_c/INTEGRATION_TRACKER.md) · [Pinned inputs](pins.json) · [Reproduction runner](run_checks.py)
 
+[تأهيل النماذج والبث على Mac](../../evaluation/track_c/live/QUALIFICATION.md) · [خطوات Windows](WINDOWS.md)
+
 ## Run from the isolated C worktree
 
 The runner reads Git objects by SHA and extracts temporary dependency trees. It never checks out a teammate branch. The default uses B’s pinned archives from Git. Add `--packages "$HOME/Downloads"` to compare separate copies with the same digests. Python 3.11.9 on macOS was used for verification. The environment below is for software tests only.
@@ -107,9 +109,9 @@ For non-wire tasks, C supports `string[]` only with explicit `set_options` capab
 
 ## رسالة جاهزة إلى D
 
-راجعت 6146725 مع A عند 423e6b9. ربطنا validate وverify_settlement وverify_state وLocalControl بالمضيف نفسه مع إبقاء v0.3 كما هو. أرجو مراجعة نتيجة الإيقاف بعد إنشاء جزئي وقبل إعادة التسمية في حزمة Windows، والتأكد من أن verified_before_stop الخاص بالمفضلة لا يُستخدم كدليل ملفات.
+راجعت 92d9ef3 مع A عند 24b07ba وتفاعل D عند 754811a. ربطنا validate وverify_settlement وverify_state وLocalControl بالمضيف نفسه مع إبقاء v0.3 كما هو. أرجو مراجعة نتيجة الإيقاف بعد إنشاء جزئي وقبل إعادة التسمية في حزمة Windows، والتأكد من أن verified_before_stop الخاص بالمفضلة لا يُستخدم كدليل ملفات.
 
-ثبّتنا من جانب C السياسة أعلاه وإعداد V4 الأساسي في PR #6. أرجو تأكيد معاني ready وclarify وunknown والقيم الجزئية وفصل التعديل والإلغاء، وإرفاق إيصال مطابقة 179 بصمة وفحص التداخل الدلالي لديكم دون مشاركة الأسئلة أو الإجابات. نحتاج بصمات الملفات وإصدارات بيئة الاستدلال الفعلية وموافقة B وD ومرجع التجميد قبل تسليم أي ملف. بعد ذلك تستلم B فقط case_id,text,language وتعيد case_id,predicted_skill,predicted_parameters_json,predicted_decision وبيان التشغيل. تبقى الإجابات والتصحيح لدى D. لا نعدل النموذج أو التعليمات أو الحدود بعد الاطلاع على الاختبار.
+ثبّتنا من جانب C السياسة أعلاه وإعداد V4 الأساسي في PR #6. أرجو تأكيد معاني ready وclarify وunknown والقيم الجزئية وفصل التعديل والإلغاء، وتأكيد فحص التداخل الدلالي بعد إيصال عدم التداخل على 179 بصمة دون مشاركة الأسئلة أو الإجابات. نحتاج بصمات الملفات وإصدارات بيئة الاستدلال الفعلية وموافقة B وD ومرجع التجميد قبل تسليم أي ملف. بعد ذلك تستلم B فقط case_id,text,language وتعيد case_id,predicted_skill,predicted_parameters_json,predicted_decision وبيان التشغيل. تبقى الإجابات والتصحيح لدى D. لا نعدل النموذج أو التعليمات أو الحدود بعد الاطلاع على الاختبار.
 
 ## رسالة جاهزة إلى A
 

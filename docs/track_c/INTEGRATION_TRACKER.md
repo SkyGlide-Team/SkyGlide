@@ -16,6 +16,8 @@
 
 - Additional development transfer under cascading resets. Direct 3/4, ordinary and rescue 1/4, focused and topological 4/4. Rejected three invalid model orders. Filter and full search matched feasible costs on 512 seeded small graphs.
 
+- Final review at the same A/B/D pins. [M5 report and reproduction](../../evaluation/track_c/live/QUALIFICATION.md). 353 counted tests passed, one Windows UIA skip. Internal holdout D and E both 7/7 and 5/5 abstentions, no neural advantage. Qwen 4B 9/11 visual, one disabled-target point. Await joint native Windows, macOS capture permission and a bound audio session. No new B reply or automatic promotion.
+
 ## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
 
 - Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.
