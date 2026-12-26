@@ -6,7 +6,7 @@ the shared dispatch gate for every action; no independent executable queue.
 from collections.abc import Callable, Iterable
 from hashlib import sha256
 import json
-from threading import Lock
+from threading import Event, Lock
 from typing import Literal
 from uuid import uuid4
 
@@ -90,6 +90,7 @@ class AdaptiveEngine:
         self._operators = operators  # trusted source, e.g. approved KnowledgeStore
         self._max_depth, self._max_states, self._max_actions = max_depth, max_states, max_actions
         self._lock = Lock()
+        self._superseded = Event()
         self._intent_revision = self._plan_revision = self._epoch = 0
         self._goals: tuple[Condition, ...] = ()
         self._blocked: frozenset[str] = frozenset()
@@ -107,7 +108,19 @@ class AdaptiveEngine:
         self._outcome: Outcome | None = None
         self._status: TaskStatus = "awaiting_intent"
 
+    def invalidate_observation(self):
+        """Close a proposal or interrupt planning before requesting a capture."""
+        with self._lock:
+            if self._status not in {"ready", "action_pending", "awaiting_observation",
+                                    "no_plan", "budget_exhausted"}:
+                return False
+            self._invalidate()
+            self._refresh()
+            return True
+
     def _invalidate(self):
+        self._superseded.set()
+        self._superseded = Event()
         self._pending = None
         self._state = None
         self._search_block = None
@@ -290,8 +303,12 @@ class AdaptiveEngine:
         with self._lock:
             if generation != self._plan_revision or self._status != "ready":
                 return None
-        result = (self._planner or plan)(state, goals, operators, max_depth=self._max_depth,
-                      max_states=self._max_states)
+            superseded = self._superseded
+        planner = self._planner or plan
+        options = dict(max_depth=self._max_depth, max_states=self._max_states)
+        if getattr(type(planner), "interruptible", False) is True:
+            options["cancelled"] = superseded.is_set
+        result = planner(state, goals, operators, **options)
         with self._lock:
             # Input/observation/policy revision may have changed during search.
             if generation != self._plan_revision or self._status != "ready":

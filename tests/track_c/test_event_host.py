@@ -129,6 +129,27 @@ class EventHostTests(unittest.TestCase):
         self.assertTrue(host.close())
         self.assertEqual(h.env.history,[])
 
+    def test_refresh_invalidates_proposal_before_planner_returns(self):
+        h,p,host=self.setup_host()
+        entered,release=Event(),Event()
+        original=h.session.propose
+        def slow():
+            proposal=original()
+            entered.set()
+            release.wait(2)
+            return proposal
+        h.session.propose=slow
+        host.start()
+        try:
+            self.assertTrue(entered.wait(2))
+            h.env.hide.update(("save","name_input"))
+            host.request_refresh()
+            self.assertIsNone(h.session.snapshot().pending_action_id)
+        finally:
+            release.set()
+        wait_until(lambda: host.view().status=="no_plan")
+        self.assertEqual(h.env.history,[])
+
     def test_close_waits_for_actual_result_not_cancellation_ack(self):
         h,p,host=self.setup_host()
         h.env.name="slot_001"

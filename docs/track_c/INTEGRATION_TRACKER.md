@@ -8,6 +8,8 @@ The [updated pins](../../integration/track_c_review/pins.json) include A `423e6b
 
 Rechecked PRs before binding the new A port. No further changes. C now reuses EventHost / WireSession with D-validated Explorer profiles. 11 software scenarios use A's actual port, temporary directories, simulated UI and D's offline shape checker. Includes in-flight correction, approval boundaries, STOP, identity drift, Arabic, duplicates and optional Enter. A repeated query discovered in testing is now blocked. Both D validation and C catalog gates stay closed outside tests. No B registration.
 
+Streaming milestone, same upstream heads. EventHost consumes A's latest frame, skips duplicates, checks grant and heartbeat, bounds no-plan retries and invalidates pending work synchronously. A single optional ranking call per router has a deadline and loses authority on revision. 168 C tests and four A stream integration cases passed with synthetic frames. No model or native latency claim.
+
 ## Prior checkpoint · 26 December 2026 · superseded by updates above
 
 **v0.3 remains active. Explorer is offline only. All four B candidates remain pending.**

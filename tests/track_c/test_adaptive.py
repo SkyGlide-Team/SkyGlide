@@ -62,6 +62,30 @@ class AdaptiveTests(unittest.TestCase):
         self.engine.observe(state(self.n, self.values, **kwargs),
                             capture_token=self.engine.observation_token())
 
+    def test_revision_interrupts_slow_ranking_without_waiting_for_transport(self):
+        from intelligence.decision_router import DecisionRouter
+        entered, release = threading.Event(), threading.Event()
+        def rank(data):
+            entered.set()
+            release.wait(3)
+            return "c1"
+        self.engine._planner = DecisionRouter(rank, shadow=False, timeout_s=2)
+        self.ops.append(operator("alt", "alternate", {"report.ready": False}, {"report.ready": True}))
+        self.init()
+        result = []
+        worker = threading.Thread(target=lambda: result.append(self.engine.next_action()))
+        worker.start()
+        try:
+            self.assertTrue(entered.wait(1))
+            self.assertTrue(self.update("modify", GoalDelta(upserts=goal(**{"report.format": "PDF"}))))
+            worker.join(.5)
+            self.assertEqual(result, [None])
+            self.observe()
+            self.assertIsNotNone(self.engine.next_action())
+        finally:
+            release.set()
+            worker.join(2)
+
     def init(self):
         self.assertTrue(self.update("new_task", GoalDelta(upserts=goal(**{"report.format": "CSV"}))))
         self.observe()

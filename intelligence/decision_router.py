@@ -1,7 +1,8 @@
 """Optional, local bounded decision routing. No model can create an action."""
 from dataclasses import dataclass
 import json
-from time import perf_counter_ns
+from threading import Event, Lock, Thread
+from time import monotonic, perf_counter_ns
 from .logic import holds_all, predict
 from .models import Plan
 from .planner import plan
@@ -20,13 +21,50 @@ class DecisionRouter:
     Model sees ordinal choices and structural metrics, not user values/UI text.
     Model selection cannot override the existing revision/approval/evidence gate.
     """
-    def __init__(self, chooser=None, *, history=None, max_candidates=4, trace=None, shadow=True):
+    interruptible = True
+
+    def __init__(self, chooser=None, *, history=None, max_candidates=4, trace=None, shadow=True,
+                 timeout_s=.25):
+        if not .001 <= timeout_s <= 30:
+            raise ValueError("invalid ranking deadline")
+        self._timeout = timeout_s
+        self._busy = Lock()
         if not 2 <= max_candidates <= 8:
             raise ValueError("invalid candidate budget")
         self.chooser, self.history, self.max_candidates, self.trace = chooser, history, max_candidates, trace
         self.shadow=shadow
 
-    def __call__(self, state, goal, operators, *, max_depth=8, max_states=500):
+    def _choose(self, data, cancelled):
+        # One outstanding call per router. A blocked transport cannot create a
+        # queue. Its late answer has no path back into the task or next call.
+        if cancelled() or not self._busy.acquire(blocking=False):
+            return None
+        ready, answer = Event(), []
+        deadline = monotonic() + self._timeout
+
+        def rank():
+            try:
+                if self.history:
+                    data["history"] = self.history()
+                if not cancelled() and monotonic() < deadline:
+                    answer.append(self.chooser(data))
+            except Exception:
+                pass
+            finally:
+                self._busy.release()
+                ready.set()
+
+        try:
+            Thread(target=rank, name="skyglide-c-ranking", daemon=True).start()
+        except Exception:
+            self._busy.release()
+            raise
+        while not cancelled() and monotonic() < deadline:
+            if ready.wait(min(.005, max(0, deadline - monotonic()))):
+                return answer[0] if answer and not cancelled() and monotonic() < deadline else None
+        return None
+
+    def __call__(self, state, goal, operators, *, max_depth=8, max_states=500, cancelled=lambda: False):
         start = perf_counter_ns()
         def finish(result, route, n=0, fallback=False, selected_index=None):
             if self.trace:
@@ -70,10 +108,10 @@ class DecisionRouter:
         data={"choices":[{"id":f"c{i}","steps":len(p.transitions),
                            "cost":sum(x.planning_cost for x in p.transitions)}
                           for i,p in enumerate(candidates)]}
-        if self.history: data["history"]=self.history()
+        allowed = {c["id"] for c in data["choices"]}
         try:
-            selected=self.chooser(data)
-            if type(selected)!=str or selected not in {c["id"] for c in data["choices"]}:
+            selected=self._choose(data, cancelled)
+            if type(selected)!=str or selected not in allowed:
                 raise ValueError("invalid decision")
             return finish(base if self.shadow else candidates[int(selected[1:])],
                           "neural_shadow" if self.shadow else "neural",len(candidates),selected_index=int(selected[1:]))

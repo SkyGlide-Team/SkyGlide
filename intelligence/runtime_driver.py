@@ -123,7 +123,7 @@ class RuntimeDriver:
             raise
         return Tick(self.session.snapshot().status)
 
-    def tick(self, *, authorize_learning_storage=False) -> Tick:
+    def tick(self, *, authorize_learning_storage=False, start_guard=None) -> Tick:
         s=self.session.snapshot()
         # Even if UI says cancelled/grounding, a started effect must settle
         # independently. A missing result never means safe to retry.
@@ -152,6 +152,9 @@ class RuntimeDriver:
             # blindly dispatch the old proposal or loop the click.
             current=self.session.snapshot().status
             return Tick("observation_refresh_required" if current in {"ready","action_pending"} else current)
+        if start_guard is not None and start_guard() is not True:
+            self.stop()
+            return Tick("cancelled")
         attempted=False
         def start(action, approval):
             nonlocal attempted

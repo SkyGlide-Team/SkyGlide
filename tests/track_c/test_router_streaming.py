@@ -42,6 +42,24 @@ class RouterTests(unittest.TestCase):
         result=DecisionRouter(lambda _:"arbitrary_click",trace=t.append)(state(),(Condition(fact="goal",value=True),),ops)
         self.assertEqual(result.transitions[0].transition_id,"a")
         self.assertTrue(t[-1].fallback)
+    def test_timeout_falls_back_with_a_single_outstanding_call(self):
+        from threading import Event
+        release = Event()
+        calls = []
+        def blocked(data):
+            calls.append(1)
+            release.wait(2)
+            return "c1"
+        router = DecisionRouter(blocked, timeout_s=.05, shadow=False)
+        try:
+            for _ in range(4):
+                answer = router(state(), (Condition(fact="goal", value=True),),
+                                (transition("a", "goal"), transition("b", "goal")))
+                self.assertEqual(answer.transitions[0].transition_id, "a")
+            self.assertEqual(calls, [1])
+        finally:
+            release.set()
+
     def test_unreachable_and_history(self):
         h=RollingContext(2)
         h.append(EventKind.APPROVAL_ACCEPTED,input_epoch=1,intent_revision=1,plan_revision=1)

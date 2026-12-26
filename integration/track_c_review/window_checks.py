@@ -1,0 +1,95 @@
+"""A WindowStream and C control lifecycle with synthetic RGB and software UI."""
+from contextlib import contextmanager
+from threading import Event
+from time import monotonic_ns
+import unittest
+from unittest.mock import patch
+
+from PIL import Image
+from skyglide import stream
+from intelligence import RuntimeDriver
+from intelligence.event_host import EventHost
+from intelligence.window_changes import WindowChanges
+from test_event_host import wait_until
+from test_runtime_interruptions import LocalPort
+from test_wire_integration import Harness
+
+
+class StreamTests(unittest.TestCase):
+    def setUp(self):
+        self.grant = Event()
+        self.grant.set()
+        self.color = 1
+
+        @contextmanager
+        def source(*args, **kwargs):
+            yield lambda: (Image.new("RGB", (64, 40), self.color), monotonic_ns())
+
+        self.enterContext(patch.object(stream, "_open_source", source))
+        self.live = self.enterContext(stream.WindowStream(17, consent=self.grant.is_set, fps=30))
+        self.h = Harness(start="dialog")
+        self.addCleanup(self.h.close)
+        self.h.env.name = "slot_001"
+        self.assertEqual(self.h.intent().status, "accepted_fixture")
+        self.watch = WindowChanges(self.live, native_window=17, grant=lambda *ids:
+            self.grant.is_set() and ids == ("session_001", "task_001", "win_001", 17))
+        self.host = EventHost(RuntimeDriver(self.h.session, LocalPort(self.h)), poll_interval=.01,
+                              window_changes=self.watch)
+        self.addCleanup(self.host.close)
+
+    def test_change_revokes_proposal_recovery_requires_new_structure(self):
+        self.host.start()
+        old = wait_until(lambda: self.host.view().approval_proposal)
+        wait_until(lambda: self.watch.duplicates >= 2)
+        self.assertEqual(self.h.env.serial, 1)
+        self.h.env.hide.update(("name_input", "save"))
+        start = monotonic_ns()
+        self.color += 1
+        wait_until(lambda: self.host.view().status == "no_plan")
+        latency = monotonic_ns() - start
+        self.assertFalse(self.host.approve(self.h.decision(old)))
+        self.h.env.hide.clear()
+        self.color += 1
+        new = wait_until(lambda: self.host.view().approval_proposal)
+        self.assertNotEqual(old["observation_id"], new["observation_id"])
+        self.grant.clear()
+        wait_until(lambda: self.host.view().status == "cancelled")
+        self.assertTrue(self.host.close())
+        self.assertIsNone(self.live.latest())
+        self.assertIsNone(self.watch._digest)
+        self.assertEqual(self.h.env.history, [])
+        print(f"Software RGB change to structural block {latency/1e6:.1f} ms, "
+              f"{self.watch.refreshes} refreshes, {self.watch.duplicates} identical frames skipped")
+
+    def test_sustained_loss_bounded_until_trusted_refresh(self):
+        self.h.env.hide.update(("name_input", "save"))
+        self.host.start()
+        wait_until(lambda: self.host.view().status == "no_plan")
+        for n in range(1, 6):
+            self.color += 1
+            wait_until(lambda: self.watch.refreshes + self.watch.suppressed >= n)
+            wait_until(lambda: self.host.view().status == "no_plan")
+        self.assertEqual(self.h.env.serial, 4)
+        self.assertEqual(self.h.env.history, [])
+        self.h.env.hide.clear()
+        self.host.request_refresh()
+        wait_until(lambda: self.host.view().approval_proposal)
+
+    def test_capture_stall_closes_pending_approval(self):
+        self.host.start()
+        old = wait_until(lambda: self.host.view().approval_proposal)
+        self.live.revoke()
+        wait_until(lambda: self.host.view().status == "cancelled")
+        self.assertFalse(self.host.approve(self.h.decision(old)))
+
+    def test_foreign_window_stops_before_any_dispatch(self):
+        self.watch._window = 19
+        self.watch._grant = lambda *_: True
+        with self.assertRaises(ValueError):
+            self.host.start()
+        self.assertEqual(self.host.view().status, "cancelled")
+        self.assertEqual(self.h.env.history, [])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

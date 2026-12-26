@@ -60,6 +60,7 @@ def main():
         run("Track D draft", "-m", "unittest", "-q", cwd=draft)
         run("Cross-track review", HERE / "review_checks.py", paths=(C, a, a / "tests", draft))
         run("Explorer integration", HERE / "explorer_checks.py", paths=(C, a, a / "tests", draft))
+        run("Window stream", HERE / "window_checks.py", paths=(C, a, C / "tests/track_c"))
         run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
         if args.loopback:
             run("D HTTP control", "tests/track_d/check_event_host_control.py", "--c-root", C, cwd=interaction)

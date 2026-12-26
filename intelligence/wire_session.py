@@ -46,6 +46,7 @@ class WireSession:
         self._approval_authority,self._reference_authority=approval_authority,reference_authority
         self._lock=RLock()
         self._last,self._world,self._targets=None,None,{}
+        self._reference_stale = False
         self._clock_ms=-1
         self._pending=None       # (internal ActionLease, wire proposal)
         self._inflight=None      # exact dispatched pair, even after input/cancel
@@ -91,7 +92,7 @@ class WireSession:
         ref=event.references
         if ref is None:
             return True
-        if self._last is None or ref.observation_id!=self._last["observation_id"]:
+        if self._reference_stale or self._last is None or ref.observation_id!=self._last["observation_id"]:
             return False
         if not self._fresh(self._last):
             return False
@@ -128,6 +129,7 @@ class WireSession:
         return data,world,targets
 
     def _remember(self,data,world,targets):
+        self._reference_stale = False
         self._clock_ms=world.timestamp_ms
         self._last,self._world,self._targets=data,world,targets
 
@@ -163,6 +165,15 @@ class WireSession:
                 self._pending=self._approval=None
                 self._last_verified_indices.clear()
             return verdict
+
+    def invalidate_observation(self):
+        with self._lock:
+            if not self._task.controller.invalidate_observation():
+                return False
+            self._pending = self._approval = None
+            self._targets = {}
+            self._reference_stale = True
+            return True
 
     def capture_token(self):
         return self._session.observation_token()
