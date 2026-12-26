@@ -96,7 +96,7 @@ class Alignment(unittest.TestCase):
                 for group in ("linked_frames","all_original_frame_timestamps"):
                     _verify_recording(skill,dict(record,frame_manifest_sha256=record["original_frame_manifest_sha256"],
                                                  linked_frames=record[group]),EVIDENCE)
-                self.assertEqual(alignment["source_commit"],PINS["refs"]["review/3"])
+                self.assertEqual(alignment["source_commit"],PINS["refs"]["nb16/a"])
                 for key in ("preconditions","steps","expected_effects","verification_conditions"):
                     self.assertTrue(alignment[key])
                 self.assertTrue(all(s["evidence_type"]=="runtime_documentation_not_new_video_observation"

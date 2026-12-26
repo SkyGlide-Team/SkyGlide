@@ -19,10 +19,10 @@ def archive(tag):
         return {n:z.read(n) for n in z.namelist()}
 
 
-def main(latest, alignment, rename):
+def main(previous, alignment, rename):
     assert __debug__, "run without optimization"
     try:
-        verify_a(latest)
+        verify_a(previous)
     except ValueError as error:
         assert "unexpected_A_source:skyglide/explorer.py" in str(error)
     else:
