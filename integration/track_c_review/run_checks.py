@@ -1,0 +1,74 @@
+"""Reproduce the offline review from local Git objects and pinned B ZIPs."""
+from argparse import ArgumentParser
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+C = HERE.parents[1]
+PINS = json.loads((HERE / "pins.json").read_bytes())
+
+
+def snapshot(ref, root, *paths):
+    commit = PINS["refs"][ref]
+    print(ref, commit, flush=True)
+    with tempfile.TemporaryFile() as stream:
+        subprocess.run(["git", "archive", "--format=tar", commit, *paths],
+                       cwd=C, stdout=stream, check=True)
+        stream.seek(0)
+        with tarfile.open(fileobj=stream) as archive:
+            archive.extractall(root, filter="data")
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--packages", required=True, type=Path)
+    parser.add_argument("--loopback", action="store_true",
+                        help="Also run D's HTTP control check on 127.0.0.1")
+    args = parser.parse_args()
+    for name in PINS["packages"]:
+        if not (args.packages / name).is_file():
+            parser.error(f"Missing pinned input {name}")
+    with tempfile.TemporaryDirectory() as workspace:
+        root = Path(workspace).resolve()
+        a, d, interaction = root / "a", root / "d", root / "interaction"
+        snapshot("review/3", a, "skyglide", "docs", "tests", "vendor/localdive")
+        snapshot("review/5", d, "integration/contracts/v04_draft")
+        snapshot("review/2", interaction, "track_d", "tests/track_d")
+        draft = d / "integration/contracts/v04_draft"
+        env = dict(os.environ, SKYGLIDE_A_ROOT=str(a), SKYGLIDE_C_ROOT=str(C),
+                   SKYGLIDE_PACKAGES=str(args.packages.resolve()), PYTHONDONTWRITEBYTECODE="1",
+                   PYTHONUTF8="1", PYTHONOPTIMIZE="0")
+
+        def run(label, *command, cwd=C, paths=()):
+            print(f"\n[{label}]", flush=True)
+            subprocess.run([sys.executable, *command], cwd=cwd, check=True,
+                           env=dict(env, PYTHONPATH=os.pathsep.join(map(str, paths))))
+
+        run("C regression", "-m", "unittest", "discover", "-s", "tests/track_c", "-q")
+        run("Track A software", "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider",
+            "tests", "vendor/localdive/tests/test_a11y_uia.py", cwd=a, paths=(a / "vendor/localdive/src",))
+        run("Track D draft", "-m", "unittest", "-q", cwd=draft)
+        run("Cross-track review", HERE / "review_checks.py", paths=(C, a, a / "tests", draft))
+        run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
+        if args.loopback:
+            run("D HTTP control", "tests/track_d/check_event_host_control.py", "--c-root", C, cwd=interaction)
+        else:
+            print("D HTTP control omitted (use --loopback to include it)", flush=True)
+        for scenario in ("correction", "stop-before-save", "stop-after-save"):
+            report = root / f"{scenario}.json"
+            run(f"A/C Chrome mock {scenario}", "integration/ac_event_host/run_event_host_acceptance.py",
+                "--a-root", a, "--c-root", C, "--mock", "--scenario", scenario, "--report", report)
+            result = json.loads(report.read_bytes())
+            if (result["passed"] is not True or result["unreconciled"] is not False
+                    or result["host_closed_cleanly"] is not True):
+                raise RuntimeError("EventHost did not settle cleanly")
+    print("Selected software checks passed. No desktop execution or candidate authorization.")
+
+
+if __name__ == "__main__":
+    main()
