@@ -36,3 +36,23 @@ class RelevantOperationsTests(unittest.TestCase):
         finish=operator("done","done",{"selected":True},{"saved":True})
         self.assertEqual(relevant_operations(s,goal(saved=True),(enable,finish)),(finish,))
         self.assertEqual(relevant_operations(s,goal(saved=True),(enable,reset,finish)),(enable,reset,finish))
+
+    def test_focused_cost_matches_unbounded_small_graphs(self):
+        """Exercise shared effects, destructive steps and alternative costs."""
+        from random import Random
+        rng = Random(6725)
+        keys = "abcd"
+        for i in range(512):
+            fields = lambda n: {k:rng.choice((False, True)) for k in rng.sample(keys,n)}
+            initial = state(i+1, fields(rng.randrange(5)))
+            wanted = goal(**fields(rng.randint(1,2)))
+            ops = tuple(operator("op"+str(j), "target", fields(rng.randrange(3)),
+                                 fields(rng.randint(1,2))).model_copy(
+                                     update={"planning_cost":rng.randint(1,4)}) for j in range(6))
+            whole = plan(initial, wanted, ops, max_states=1000)
+            subset = plan(initial, wanted, relevant_operations(initial,wanted,ops), max_states=1000)
+            def cost(result):
+                if result.status not in {"planned","goal_satisfied"}:
+                    return None
+                return sum(x.planning_cost for x in result.transitions)
+            self.assertEqual(cost(whole), cost(subset), i)

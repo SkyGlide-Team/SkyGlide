@@ -14,6 +14,8 @@
 
 - Rehearsed Arabic final transcript, ambiguous correction, stale approval refusal and local HTTP STOP on one D-bound EventHost. 352 counted software tests passed and one UIA test skipped, plus integration scenarios. Real Gemini audio adapter remains external to the bound host.
 
+- Additional development transfer under cascading resets. Direct 3/4, ordinary and rescue 1/4, focused and topological 4/4. Rejected three invalid model orders. Filter and full search matched feasible costs on 512 seeded small graphs.
+
 ## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
 
 - Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.

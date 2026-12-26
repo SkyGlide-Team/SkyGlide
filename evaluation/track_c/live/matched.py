@@ -30,6 +30,30 @@ def structural(state, goal, ops, **kwargs):
     return Plan(status="planned", transitions=(op,),explored_states=1,based_on_observation_id=state.observation_id)
 
 
+def dependencies(state, goal, ops, **kwargs):
+    """Strong structural control for acyclic reset forms. Resolve parents first."""
+    known = state.known_values()
+    root = next(o for o in ops if o.action.target=="export")
+    pending = {p.fact for p in root.preconditions if not holds_all((p,),known)}
+    for op in ops:
+        if op.action.target not in pending:
+            continue
+        pending.update(e.fact for e in op.expected_effects if e.value is False)
+    while pending:
+        blocked = {e.fact for o in ops if o.action.target in pending
+                   for e in o.expected_effects if e.value is False}
+        ready = pending-blocked
+        if not ready:
+            return Plan(status="no_plan",explored_states=1,based_on_observation_id=state.observation_id)
+        for key in sorted(ready):
+            if known.get(key) is False:
+                op = next(o for o in ops if o.action.target==key)
+                return Plan(status="planned",transitions=(op,),explored_states=1,
+                            based_on_observation_id=state.observation_id)
+        pending -= ready
+    return structural(state,goal,ops)
+
+
 def locate(page, target, report, model=None):
     group,name=target.split(" / ")
     cards=page.locator("article")
@@ -105,14 +129,15 @@ def run(page,case,arm,model,report):
         return "wrong_selection"
     # Each field is a reviewed independent transition. The report operation
     # binds its prerequisites from the request, never from expected outcomes.
-    ops=tuple(operation(k,(condition(k,False),),{k:True}) for k in FIELDS)+(
+    ops=tuple(operation(k,(condition(k,False),),{k:True,
+        **{child:False for parent,child in case.resets if parent==k}}) for k in FIELDS)+(
         operation("export",tuple(condition(k) for k in case.wanted),{"exported":True}),)
     def propose(system,payload,schema):
         raw=model.call(system+"\nResponse schema "+json.dumps(schema)+"\n"+payload)
         report["calls"].append(dict(stage="plan",raw=raw,**model.metrics[-1]))
         return raw
     recovery=Recovery(propose,labels=(*FIELDS,"export","exported"),authorize=lambda:True)
-    planner=structural if arm=="A" else DecisionRouter(
+    planner={"A":structural,"F":dependencies}[arm] if arm in ("A","F") else DecisionRouter(
         recovery=recovery if arm in ("C","D") else None,
         focus={"C":"recovery","D":"search","E":"search"}.get(arm,"off"),shadow=False,timeout_s=12,trace=lambda t:report["routes"].append(t.route))
     engine=AdaptiveEngine(task_id="batch",application="reports",scope_id="offline",window_id="lab",
@@ -162,6 +187,15 @@ def run(page,case,arm,model,report):
 
 def trial(page,c,arm,model):
     setup(page,c)
+    if c.resets:
+        page.evaluate("""edges=>{
+            const fields = Array.from(document.querySelectorAll("form input"))
+            for (const [parent, child] of edges) {
+                const control=fields.find(x=>x.value===parent)
+                control.addEventListener("change",()=>fields.find(x=>x.value===child).checked=false)
+                control.parentNode.title += " Changing this resets "+child
+            }
+        }""", c.resets)
     r=dict(key=c.key,arm=arm,actions=[],inspections=0,routes=[],calls=[],artifact=None,planning_ms=0)
     start=monotonic()
     status=run(page,c,arm,model,r)
@@ -184,7 +218,7 @@ def trial(page,c,arm,model):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("split",choices=("dev","test"))
+    p.add_argument("split",choices=("dev","test","transfer"))
     p.add_argument("output",type=Path)
     p.add_argument("arms")
     p.add_argument("weights",type=Path,nargs="?")

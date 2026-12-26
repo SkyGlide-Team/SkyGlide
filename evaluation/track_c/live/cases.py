@@ -19,6 +19,7 @@ class Case:
     disabled: tuple = ()
     hidden: tuple = ()
     intent: str = "export"
+    resets: tuple = ()
 
     def config(self):
         return dict(items=[dict(group=x.split(" / ")[0],name=x.split(" / ")[1],
@@ -59,5 +60,17 @@ TEST = (
 )
 
 
+# Additional development transfer only. The settings behave like cascading
+# selectors. Changing a parent clears a previously selected dependent field.
+TRANSFER = tuple(Case(key,(940,680),"Finance / إعداد",("Finance / إعداد","Finance / عرض"),
+                      keys,resets=links) for key,keys,links in (
+    ("simple",("currency","region"),(("region","currency"),)),
+    ("cascade",("tax","currency","region"),(("region","currency"),("currency","tax"))),
+    ("parallel",("tax","route","cost","currency","region","product"),
+     (("currency","tax"),("region","currency"),("region","route"),("product","cost"))),
+    ("forward",("region","route","currency","tax","notes"),(("region","route"),("currency","tax"))),
+))
+
+
 def cases(split):
-    return DEV if split=="dev" else TEST
+    return {"dev":DEV,"test":TEST,"transfer":TRANSFER}[split]
