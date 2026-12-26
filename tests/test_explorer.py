@@ -24,7 +24,8 @@ class ExplorerBackend:
         if self.editor is not None:
             controls["files_folder_name"] = (3,)
         return ExplorerView(self.in_directory, controls, self.editor, self.query,
-                            self.focused, self.results)
+                            self.focused, self.results, (800, 600),
+                            {key: (0, 0, 50, 30) for key in controls})
 
     def perform(self, operation, identity, text, query, commit):
         self.before_commit()

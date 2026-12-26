@@ -3,7 +3,9 @@
   "application": "files",
   "backend": "Windows File Explorer UIA and Shell",
   "host_entry_point": "skyglide.windows_explorer.open_explorer",
-  "integration": "local_host_pending_v0.4_wire_mapping",
+  "runtime_port": "skyglide.explorer_runtime_port.ExplorerRuntimePort",
+  "integration": "v0.4_runtime_port_ready_pending_executable_contract_and_track_c",
+  "wire_review_commit": "a6d79a32b7393329d0a095c252896c8fbf0c37cd",
   "native_evidence": "track_a_evidence/explorer_windows.json",
   "skills": {
     "files.create_folder": {
@@ -17,7 +19,8 @@
           "requires_approval": false,
           "before": ["approved_window", "approved_directory", "no_name_conflict"],
           "after": ["files_new_folder_visible"],
-          "expected_effect": "new_folder_option_visible"
+          "expected_effect": "new_folder_option_visible",
+          "wire_expected_effect": "menu_visible"
         },
         {
           "op": "choose_new_folder",
@@ -27,16 +30,19 @@
           "first_filesystem_mutation": true,
           "before": ["approved_window", "approved_directory", "no_name_conflict", "current_action_approval"],
           "after": ["new_directory_count", "artifact_present", "folder_state"],
-          "expected_effect": "folder_partially_created"
+          "expected_effect": "folder_partially_created",
+          "wire_expected_effect": "explorer_folder_created"
         },
         {
           "op": "fill_folder_name",
           "target": "files_folder_name",
           "role": "textbox",
           "requires_approval": false,
+          "wire_requires_approval": true,
           "before": ["approved_directory", "tracked_folder_identity", "focused_rename_editor", "current_intent"],
           "after": ["name_entered", "folder_state"],
-          "expected_effect": "folder_name_entered"
+          "expected_effect": "folder_name_entered",
+          "wire_expected_effect": "name_entered"
         },
         {
           "op": "confirm_folder_name",
@@ -61,7 +67,8 @@
           "requires_approval": false,
           "before": ["approved_window", "approved_directory", "FileExplorerSearchBox_ancestry"],
           "after": ["search_focused"],
-          "expected_effect": "search_focused"
+          "expected_effect": "search_focused",
+          "wire_expected_effect": "element_is_focused"
         },
         {
           "op": "type_filename",
@@ -71,6 +78,7 @@
           "before": ["search_focused", "FileExplorerSearchBox_ancestry", "current_filename_slot"],
           "after": ["search_query_entered", "search_result_count", "search_exact_count", "disk_exact_count", "file_exact_match"],
           "expected_effect": "search_query_entered",
+          "wire_expected_effect": "query_entered",
           "may_satisfy_goal": true
         },
         {
@@ -78,11 +86,13 @@
           "target": "search_input",
           "role": "textbox",
           "requires_approval": false,
+          "wire_requires_approval": true,
           "optional": true,
           "native_enter_verified": true,
           "before": ["search_focused", "FileExplorerSearchBox_ancestry", "search_query_entered"],
           "after": ["search_result_count", "search_exact_count", "disk_exact_count", "file_exact_match"],
           "expected_effect": "search_submitted",
+          "wire_expected_effect": "document_found",
           "skip_if": "file_exact_match",
           "reject_if": "ambiguous_results"
         }

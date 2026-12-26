@@ -60,6 +60,8 @@ def corrected_folder(root):
     root.mkdir()
     final = "مجلد المراجعة"
     with fixture(root, "folder_lab", "files.create_folder", "Original draft") as adapter:
+        initial = adapter.capture()
+        assert initial.size and "files_new_menu" in initial.targets
         run(adapter, "open_new_menu")
         old = adapter.propose("choose_new_folder")
         adapter.set_intent(2, "test.slot.2", "Corrected draft")
@@ -67,6 +69,8 @@ def corrected_folder(root):
         assert not list(root.iterdir())
         partial = run(adapter, "choose_new_folder")
         assert partial.folder_state == "partial" and partial.new_directory_count == 1
+        partial_proof = adapter.capture().proof
+        assert partial_proof is not None and partial_proof.stage == "created_pending_name"
         assert run(adapter, "fill_folder_name").name_entered
         old = adapter.propose("confirm_folder_name")
         adapter.set_intent(3, "test.slot.3", final)
@@ -75,10 +79,13 @@ def corrected_folder(root):
         complete = run(adapter, "confirm_folder_name")
         adapter.stop()
         stopped = adapter.observe()
+        proof = adapter.capture().proof
         assert complete.folder_exact_count == 1 and stopped.folder_state == "exact"
+        assert proof is not None and proof.stage == "folder_final" and proof.identity == partial_proof.identity
         assert stopped.artifact_slot_ref == "test.slot.3" and stopped.stopped
         assert [path.name for path in root.iterdir() if path.is_dir()] == [final]
         return {"stale_create_approval_rejected": True, "stale_rename_approval_rejected": True,
+                "native_target_geometry_captured": True, "artifact_identity_survived_rename": True,
                 "read_after_create": asdict(partial), "read_after_stop": asdict(stopped)}
 
 
@@ -121,6 +128,8 @@ def searched_file(root, *, duplicate):
     if duplicate:
         (root / name).touch()
     with fixture(root, "search_lab", "files.find_file", name) as adapter:
+        initial = adapter.capture()
+        assert initial.size and "search_input" in initial.targets
         run(adapter, "focus_search")
         run(adapter, "type_filename")
         target_count = 2 if duplicate else 1
@@ -134,7 +143,13 @@ def searched_file(root, *, duplicate):
         assert observed.disk_exact_count == target_count, observed
         assert observed.file_exact_match != duplicate, observed
         assert len(list(root.rglob(name))) == target_count
-        return {"submit_search_dispatched": False, "observation": asdict(observed)}
+        proof = adapter.capture().proof
+        if duplicate:
+            assert proof is None
+        else:
+            assert proof is not None and proof.stage == "search_verified" and proof.path == root / "Notes" / name
+        return {"submit_search_dispatched": False, "native_target_geometry_captured": True,
+                "unique_artifact_proof": proof is not None, "observation": asdict(observed)}
 
 
 def optional_submit(root):

@@ -12,6 +12,9 @@ import os
 from .runtime import Refused
 
 
+Box = tuple[int, int, int, int]
+
+
 @dataclass(frozen=True)
 class Operation:
     target: str
@@ -40,6 +43,8 @@ class ExplorerView:
     query: str | None = None
     search_focused: bool = False
     results: tuple[Path, ...] | None = None
+    size: tuple[int, int] | None = None
+    boxes: dict[str, Box] = field(default_factory=dict)
 
 
 class ExplorerBackend(Protocol):
@@ -96,6 +101,25 @@ class ExplorerResult:
     dispatched: bool
     observed: ExplorerObservation
     effect_verified: bool = False
+    snapshot: "ExplorerSnapshot | None" = field(default=None, repr=False)
+
+
+@dataclass(frozen=True)
+class ExplorerProof:
+    stage: str
+    path: Path = field(repr=False)
+    identity: tuple[int, int]
+    name_slot: str | None = None
+
+
+@dataclass(frozen=True)
+class ExplorerSnapshot:
+    observed: ExplorerObservation
+    size: tuple[int, int] | None
+    targets: dict[str, tuple[tuple[int, ...], Box]] = field(repr=False)
+    scoped_view: bool = False
+    proof: ExplorerProof | None = field(default=None, repr=False)
+    slot_ref: str | None = None
 
 
 def _name(value: str) -> str:
@@ -237,12 +261,14 @@ class ExplorerAdapter:
         self._assert_root()
         return self._backend.read(self._query)
 
-    def _observation(self, view: ExplorerView) -> ExplorerObservation:
+    def _snapshot(self, view: ExplorerView) -> ExplorerSnapshot:
         with self._state:
             revision, name, stopped = self._revision, self._value, self._stopped
+            slot_ref = self._slot_ref
         duplicate = name_entered = exact = query_entered = False
         visible_count = exact_count = disk_count = present = folder_count = new_count = artifact_slot = None
         folder_state = "none"
+        proof = None
         try:
             if name is not None and self.skill == "files.create_folder":
                 entries = self._entries()
@@ -266,6 +292,8 @@ class ExplorerAdapter:
                     confirmed = self._confirmed is not None and self._confirmed[0] == owned[0]
                     artifact_slot = self._confirmed[1] if confirmed else None
                     folder_state = "exact" if owned[0] == name else "renamed" if confirmed else "partial"
+                    stage = "folder_final" if confirmed else "created_pending_name"
+                    proof = ExplorerProof(stage, self.root / owned[0], self._artifact, artifact_slot)
                 elif self._create_before is not None:
                     folder_state = "unknown"
                 name_entered = (view.editor_text == name and self._rename_editor is not None
@@ -280,17 +308,34 @@ class ExplorerAdapter:
                         files = self._files(name)
                         disk_count = len(files)
                         exact = exact_count == 1 and disk_count == 1 and hits[0] in files
+                        if exact:
+                            info = hits[0].lstat()
+                            if S_ISREG(info.st_mode) and not _reparse(info) and info.st_ino:
+                                proof = ExplorerProof("search_verified", hits[0],
+                                                      (info.st_dev, info.st_ino), slot_ref)
+                            else:
+                                exact = False
         except (OSError, Refused):
             folder_state = "unknown" if self._create_before is not None else folder_state
-        return ExplorerObservation(
+            exact = False
+            proof = None
+        observed = ExplorerObservation(
             self.scope_id, revision, tuple(sorted(view.controls)), view.in_directory, duplicate,
             name_entered, view.search_focused, query_entered, visible_count, exact_count,
             disk_count, exact, folder_state, present, folder_count, artifact_slot, new_count, stopped,
         )
+        scoped = view.in_directory or view.results is not None
+        return ExplorerSnapshot(observed, view.size, {
+            key: (view.controls[key], box) for key, box in view.boxes.items()
+            if scoped and key in view.controls
+        }, scoped, proof, slot_ref)
 
     def observe(self) -> ExplorerObservation:
+        return self.capture().observed
+
+    def capture(self) -> ExplorerSnapshot:
         with self._io:
-            return self._observation(self._read_or_empty())
+            return self._snapshot(self._read_or_empty())
 
     def _read_or_empty(self) -> ExplorerView:
         try:
@@ -309,15 +354,19 @@ class ExplorerAdapter:
                                           operation, OPERATIONS[operation].target, self._slot_ref)
             return self._issued
 
-    def execute(self, action: ExplorerAction, approval: ExplorerApproval | None = None) -> ExplorerResult:
+    def execute(self, action: ExplorerAction, approval: ExplorerApproval | None = None, *,
+                grounded_target: tuple[tuple[int, ...], Box] | None = None,
+                before_commit: Callable[[], None] | None = None,
+                on_commit: Callable[[], None] | None = None) -> ExplorerResult:
         with self._io:
             dispatched = False
             operation = OPERATIONS.get(action.operation)
             before = self._read_or_empty()
-            observed = self._observation(before)
+            snapshot = self._snapshot(before)
+            observed = snapshot.observed
 
             def result(status: str, verified: bool = False) -> ExplorerResult:
-                return ExplorerResult(action, status, dispatched, observed, verified)
+                return ExplorerResult(action, status, dispatched, observed, verified, snapshot)
 
             with self._state:
                 if self._stopped:
@@ -331,6 +380,8 @@ class ExplorerAdapter:
             assert value is not None
             op = action.operation
             target = before.controls.get(operation.target)
+            if grounded_target is not None and (target, before.boxes.get(operation.target)) != grounded_target:
+                return result("target_unavailable")
             if op == "submit_search" and observed.file_exact_match:
                 return result("verified", True)
             if op == "submit_search" and max(observed.search_exact_count or 0,
@@ -349,17 +400,23 @@ class ExplorerAdapter:
                         entries = self._entries()
                         if self._collision(entries, value):
                             raise Refused("duplicate_name")
-                        if op == "choose_new_folder":
-                            self._create_before = entries
-                        elif self._artifact is None or self._artifact not in entries.values():
+                        if op == "confirm_folder_name" and (
+                            self._artifact is None or self._artifact not in entries.values()
+                        ):
                             raise Refused("artifact_missing")
-                        else:
-                            self._rename_dispatched = True
+                    if before_commit is not None:
+                        before_commit()
+                    if op == "choose_new_folder":
+                        self._create_before = entries
+                    if op == "confirm_folder_name":
+                        self._rename_dispatched = True
                     if op == "type_filename":
                         self._query = value
                     if op == "fill_folder_name":
                         self._last_editor_write = value, action.slot_ref
                     dispatched = True
+                    if on_commit is not None:
+                        on_commit()
 
             error = None
             try:
@@ -370,7 +427,8 @@ class ExplorerAdapter:
             except OSError:
                 error = "native_explorer_state_unavailable"
             if not dispatched:
-                observed = self._observation(self._read_or_empty())
+                snapshot = self._snapshot(self._read_or_empty())
+                observed = snapshot.observed
                 return result("stopped" if observed.stopped else error or "not_dispatched")
             deadline = monotonic() + self._timeout
             while True:
@@ -386,7 +444,8 @@ class ExplorerAdapter:
                             self._confirmed = value, action.slot_ref
                     except (OSError, Refused):
                         pass
-                observed = self._observation(after)
+                snapshot = self._snapshot(after)
+                observed = snapshot.observed
                 if observed.revision != action.revision:
                     pending = ((op == "choose_new_folder" and observed.folder_state == "unknown")
                                or (op == "confirm_folder_name" and observed.artifact_slot_ref is None))

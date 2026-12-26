@@ -131,6 +131,14 @@ class _WindowsExplorer(UiaSource):
         root = self._automation.ElementFromHandle(window.id)
         nodes = self._nodes(root)
         controls = {key: tuple(node.GetRuntimeId()) for key, node in nodes.items()}
+        x, y, width, height = window.box
+        boxes = {}
+        for key, node in nodes.items():
+            rect = node.CurrentBoundingRectangle
+            box = (max(0, rect.left - x), max(0, rect.top - y),
+                   min(width, rect.right - x), min(height, rect.bottom - y))
+            if box[0] < box[2] and box[1] < box[3]:
+                boxes[key] = box
         shell = self._shell()
         folder = shell.Document.Folder
         in_directory = Path(folder.Self.Path) == self._root
@@ -143,10 +151,11 @@ class _WindowsExplorer(UiaSource):
             items = folder.Items()
             if items.Count <= 512:
                 results = tuple(Path(items.Item(i).Path) for i in range(items.Count))
-        self._window()
+        if self._window().box != window.box:
+            raise Refused("native_window_moved")
         return ExplorerView(
             in_directory, controls, self._read_value(nodes.get("files_folder_name")), entered,
-            bool(search is not None and search.CurrentHasKeyboardFocus), results,
+            bool(search is not None and search.CurrentHasKeyboardFocus), results, (width, height), boxes,
         )
 
     def read(self, query: str | None) -> ExplorerView:

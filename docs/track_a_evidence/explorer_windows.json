@@ -8,6 +8,8 @@
       "evidence": {
         "stale_create_approval_rejected": true,
         "stale_rename_approval_rejected": true,
+        "native_target_geometry_captured": true,
+        "artifact_identity_survived_rename": true,
         "read_after_create": {
           "scope_id": "folder_lab",
           "revision": 2,
@@ -141,10 +143,13 @@
       "passed": true,
       "evidence": {
         "submit_search_dispatched": false,
+        "native_target_geometry_captured": true,
+        "unique_artifact_proof": true,
         "observation": {
           "scope_id": "search_lab",
           "revision": 1,
           "controls": [
+            "files_new_menu",
             "search_input"
           ],
           "in_directory": false,
@@ -169,6 +174,8 @@
       "passed": true,
       "evidence": {
         "submit_search_dispatched": false,
+        "native_target_geometry_captured": true,
+        "unique_artifact_proof": false,
         "observation": {
           "scope_id": "search_lab",
           "revision": 1,

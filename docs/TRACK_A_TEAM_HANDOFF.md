@@ -14,8 +14,8 @@ and scope. Its two routes are evaluation fixtures.
 | `bookmarks.create_folder` | A/C on Chrome. Fresh observations, stale approval rejection, exact folder and save count checked. | Current fixed profile |
 | `bookmarks.add_bookmark` | Recorded UI demonstration on Chrome. | Implement and run through A before registering a new capability |
 | `bookmarks.search` | Recorded search on Chrome, with the expected result visible. | Implement and verify result through A before registering a new capability |
-| `files.create_folder` | Real Windows Explorer, including correction and STOP under a disposable test scope. | Local Explorer adapter. Wire integration with C/D is pending. |
-| `files.find_file` | Real Windows Explorer verified exact and ambiguous results. | Local Explorer adapter with early completion after typing. Wire integration with C/D is pending. |
+| `files.create_folder` | Real Windows Explorer, including correction and STOP under a disposable test scope. | Native adapter and v0.4 RuntimePort. Executable contract and C session integration pending. |
+| `files.find_file` | Real Windows Explorer verified exact and ambiguous results. | Native adapter and v0.4 RuntimePort with early completion after typing. Executable contract and C session integration pending. |
 
 For Chrome use the existing v0.3 documented operation and control IDs when
 adding the executor. Record fresh pre/post Observations. For add bookmark,
@@ -52,17 +52,36 @@ arrives after creation, report the observed directory and its state to C.
 Keep automation from issuing a second create or silently deleting anything.
 An existing same-name item is a conflict, not evidence of task success.
 
-Open an adapter with `open_explorer(hwnd, approved_root, scope_id, skill)` from
-`skyglide.windows_explorer`. The trusted host resolves the approved directory
-and binds each literal using `set_intent(revision, slot_ref, value)`.
-`observe()` returns the current scoped controls and evidence. For each planned
-operation, call `propose(operation)` and retain the issued action identity.
-Call `execute(action, approval)` for that identity. For filesystem mutations,
-construct `ExplorerApproval(action, True)` only after the exact action and
-revision receive authorization. Bind a higher revision immediately on
-correction to invalidate pending approvals. Call `stop()` on local STOP and
-settle any in-flight result before reporting the current state. Always close
-the adapter when its host task ends.
+The trusted host opens `open_explorer(hwnd, approved_root, scope_id, skill,
+session_id=session_id)` and wraps it with
+`ExplorerRuntimePort(adapter, task_id, window_id, scope_ref,
+contract=executable_contract, check_approval=local_approval_check)`.
+Use the same wire session, task and window IDs as C. The host resolves the
+approved directory and records an opaque scope reference. A scope alias alone
+provides no access. `check_approval(action, approval)` checks that the exact
+approval message came from the trusted local approval channel.
+
+Bind the local literal through
+`set_intent(intent_revision, plan_revision, slot_ref, value)`.
+Allocate a new slot for a changed value and bind the new revision immediately
+on correction. C uses `capture()`, `authorize_and_start()` and `poll_result()`
+with the existing RuntimeDriver interface. For local STOP, call `stop()` on
+this port alongside C's STOP handling. The driver can request cancellation
+for an exact in-flight action through `request_cancel(identity)`. Consume
+its settlement before reporting the final state, then close the port when
+the task ends.
+
+For the proposed v0.4 shape, the port honors D's provisional approval for
+`fill_folder_name` and also requires approval if C proposes `submit_search`.
+`partial_creation` carries the same `explorer_evidence` reference in the
+result and fresh observation. An independently verified search can settle
+an optional Enter proposal without dispatching a key.
+
+Track D's draft at `a6d79a3` blocks executable Explorer messages. The port
+uses the configured contract's `validate` method and respects that gate.
+The shape checks used in simulation grant no native authority. C still
+needs the v0.4 file skills and session mapping, including settlement of
+`partial_creation`, before the live A/C/D run.
 
 For search, `search_exact_count` and `disk_exact_count` both must be one to
 report `file_exact_match`. Shell reports the full filename even with hidden
@@ -71,11 +90,16 @@ before considering Enter. Treat a null count as unknown, and a count above one
 as ambiguous. For folder creation, inspect `folder_state`, `artifact_present`,
 `new_directory_count`, `folder_exact_count`, and `artifact_slot_ref`. After
 STOP or correction, reconcile any directory whose creation or rename reached
-the dispatch boundary. The v0.4 mapper can publish these facts without raw
-paths, filenames or folder names.
+the dispatch boundary. The port emits the proposed v0.4 evidence with opaque
+references. A missing or ambiguous result produces no `document_found` fact.
 
 Run the native check on an interactive Windows desktop with
 `python -m examples.track_a_explorer_windows --report .venv/explorer_acceptance.json`.
+For the cross-track simulation, point `SKYGLIDE_D_DRAFT_DIR` at the v0.4
+draft directory from D and `SKYGLIDE_C_BASE` at its pinned v0.3 schema from C.
+Run `python -m pytest -q tests/test_explorer_runtime_port.py`. The tests use
+a simulated Explorer backend for draft shape verification and confirm that
+the official draft validator keeps physical execution gated.
 
 ## Recording references for B
 
