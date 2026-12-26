@@ -70,7 +70,7 @@ class WireContract:
 # every currently true value needed at commit, even when an earlier step
 # entered it. A final fact is authoritative only via a trusted evidence port.
 _EFFECT_ARGS = {
-    "menu_visible": (), "folder_dialog_visible": (), "bookmark_dialog_visible": (),
+    "explorer_folder_created": (), "menu_visible": (), "folder_dialog_visible": (), "bookmark_dialog_visible": (),
     "name_entered": None, "url_entered": ("url",),
     "folder_exact_name": ("folder_name",),
     "bookmark_exact_title_and_url": ("bookmark_name", "url"),
@@ -92,7 +92,7 @@ def control_key(control_id: str) -> str:
 def _args(predicate: str, skill_id: str) -> tuple[str, ...]:
     args = _EFFECT_ARGS[predicate]
     if args is None:
-        return ("folder_name",) if skill_id == "bookmarks.create_folder" else ("bookmark_name",)
+        return ("folder_name",) if skill_id in {"bookmarks.create_folder", "files.create_folder"} else ("bookmark_name",)
     return args
 
 
@@ -107,11 +107,14 @@ class SkillProfile:
     Approval is separate, via KnowledgeStore.review; a field in incoming JSON
     cannot confer permission. Review scope is supplied by the trusted host.
     """
+    wire_version = "0.3"
+    supported = {"browser": _DIALOG.keys() | {"bookmarks.search"}}
+
     def __init__(self, contract: WireContract, skill: Mapping[str, Any], *, scope_id: str):
         msg = contract.validate(skill, "Skill")
         if msg["review_status"] != "reviewed":
             raise ValueError("candidate skill requires independent review")
-        if msg["application"] != "browser" or msg["skill_id"] not in _DIALOG.keys() | {"bookmarks.search"}:
+        if msg["skill_id"] not in self.supported.get(msg["application"], ()):
             raise ValueError("no runtime profile for skill")
         if not scope_id:
             raise ValueError("trusted scope required")

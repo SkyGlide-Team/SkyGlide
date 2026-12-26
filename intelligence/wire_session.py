@@ -25,14 +25,17 @@ class WireSession:
     A can report a completed action even after cancellation/input revision: the
     old side effect must be reconciled, not replayed or hidden.
     """
+    wire_version = "0.3"
+    catalog_session = CatalogSession
+
     def __init__(self, task, *, contract: WireContract, catalog, profile: SkillProfile,
                  session_id: str, window_id: str, trusted_observation, slot_authority,
                  evidence_slot_authority, approval_authority, reference_authority=None,
                  clock=lambda:datetime.now(timezone.utc), max_age_s=20):
         if not 0 < max_age_s <= 30:
             raise ValueError("invalid observation freshness limit")
-        if not isinstance(profile, SkillProfile):
-            raise ValueError("live wire requires a v0.3 SkillProfile")
+        if not isinstance(profile, SkillProfile) or profile.wire_version != self.wire_version:
+            raise ValueError("wire session and skill version mismatch")
         if (task._application,task._scope_id)!=(profile.application,profile.scope_id):
             raise ValueError("profile and task scope mismatch")
         self._task, self.contract, self.profile=task,contract,profile
@@ -53,7 +56,7 @@ class WireSession:
         self._used_slots=set()
         self._template_inflight=None
         self.learning_error=False
-        self._session=CatalogSession(task,catalog=catalog,session_id=session_id,
+        self._session=self.catalog_session(task,catalog=catalog,session_id=session_id,
             fixture_runtime=True,slot_authority=slot_authority,
             resolve_binding=self._resolve_profile,
             reference_authority=self._check_reference,skill_version=profile.version)
@@ -154,7 +157,8 @@ class WireSession:
                 return CatalogDecision(status="invalid",skill_id=event["skill_id"])
             verdict=self._session.submit(event,input_epoch=input_epoch)
             if verdict.status in {"accepted_fixture","cancelled"}:
-                self._intent=event
+                if verdict.status != "cancelled":
+                    self._intent=event
                 self._used_slots.update(event["parameters"].values())
                 self._pending=self._approval=None
                 self._last_verified_indices.clear()
@@ -197,7 +201,7 @@ class WireSession:
             expiry=min(now+timedelta(seconds=20),utc(self._last["timestamp"])+timedelta(seconds=self._max_age))
             if expiry<=now or stamp(expiry)<=stamp(now):
                 return None
-            msg=dict(schema_version="0.3",message_type="Action",session_id=self.session_id,
+            msg=dict(schema_version=self.wire_version,message_type="Action",session_id=self.session_id,
                 timestamp=stamp(now),task_id=self.task_id,intent_revision=lease.intent_revision,
                 plan_revision=lease.plan_revision,action_id="act_"+lease.action_id.replace("-",""),
                 observation_id=lease.observation_id,skill_id=self.profile.skill_id,skill_version=self.profile.version,
@@ -281,6 +285,10 @@ class WireSession:
                 self._inflight=self._template_inflight=None
             return started
 
+    def _result_status(self, result, after, action):
+        return {"success":"completed","failed":"failed","blocked":"failed",
+                "cancelled":"cancelled"}[result["status"]]
+
     def settle(self,result,after,*,learning_storage_authorized=False):
         """Link exact action and independently attested post-state. A failed
         run also needs a fresh observation for reconciliation; v0.3 permits
@@ -303,7 +311,7 @@ class WireSession:
                 raise ValueError("result observation or ordering mismatch")
             outcome=self._session.finish_action(action_id=lease.action_id,
                  intent_revision=lease.intent_revision,plan_revision=lease.plan_revision,
-                 status={"success":"completed","failed":"failed","blocked":"failed","cancelled":"cancelled"}[r["status"]],
+                 status=self._result_status(r, data, msg),
                  after=world)
             self._inflight=None
             self._remember(data,world,targets)
@@ -326,6 +334,9 @@ class WireSession:
                 db.record_rule_feedback(original.transition_id,original.revision,
                                         lease.action_id,outcome,approved_for_storage=True)
 
+    def _task_state(self, message):
+        return self.contract.validate(message, "TaskState")
+
     def state(self):
         """Wire status for D. Detailed internal status is available via snapshot.
         completed_steps counts currently satisfied/verified logical stages, not
@@ -343,7 +354,7 @@ class WireSession:
             elif pending and pending["requires_approval"] and self._approval is None and self._unexpired(pending):
                 status="awaiting_approval"
             total=len(self.profile.steps)
-            return self.contract.validate(dict(schema_version="0.3",message_type="TaskState",
+            return self._task_state(dict(schema_version=self.wire_version,message_type="TaskState",
                 session_id=self.session_id,timestamp=stamp(self._now()),task_id=self.task_id,
                 intent_revision=snap.intent_revision,plan_revision=snap.plan_revision,status=status,
                 skill_id=self.profile.skill_id,skill_version=self.profile.version,
@@ -351,7 +362,7 @@ class WireSession:
                 completed_steps=total if status=="completed" else len(self._last_verified_indices),
                 total_steps=total,success_conditions=self.profile._message["expected_effects"],
                 pending_approval=pending["approval_id"] if status=="awaiting_approval" else None,
-                last_observation_id=self._last["observation_id"]),"TaskState")
+                last_observation_id=self._last["observation_id"]))
 
     def snapshot(self):
         return self._task.snapshot()

@@ -59,6 +59,7 @@ def main():
             "tests", "vendor/localdive/tests/test_a11y_uia.py", cwd=a, paths=(a / "vendor/localdive/src",))
         run("Track D draft", "-m", "unittest", "-q", cwd=draft)
         run("Cross-track review", HERE / "review_checks.py", paths=(C, a, a / "tests", draft))
+        run("Explorer integration", HERE / "explorer_checks.py", paths=(C, a, a / "tests", draft))
         run("D interaction", "tests/track_d/check_c_handoff.py", "--c-root", C, cwd=interaction)
         if args.loopback:
             run("D HTTP control", "tests/track_d/check_event_host_control.py", "--c-root", C, cwd=interaction)

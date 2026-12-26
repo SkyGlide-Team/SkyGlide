@@ -111,6 +111,11 @@ class CatalogVerdict(InternalModel):
 
 def validate_update(catalog: Catalog, payload: Mapping[str,Any]) -> tuple[IntentUpdateV03,CatalogVerdict]:
     event = IntentUpdateV03.model_validate(dict(payload))
+    return classify_update(catalog, event)
+
+
+def classify_update(catalog, event):
+    """Policy lookup shared by validated, version-specific intent readers."""
     if event.language not in catalog.languages:
         raise ValueError("unknown catalog language")
     try:

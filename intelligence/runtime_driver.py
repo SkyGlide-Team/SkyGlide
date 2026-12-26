@@ -68,7 +68,9 @@ class RuntimeDriver:
     """
     def __init__(self, session, runtime: RuntimePort,
                  *, request_cancel: Callable[[dict], bool] | None = None,
-                 settlement_timeout_s: float = 30.0, clock=monotonic):
+                 settlement_timeout_s: float = 30.0, clock=monotonic,
+                 stop_runtime: Callable[[], None] | None = None):
+        self._stop_runtime = stop_runtime
         if not isfinite(settlement_timeout_s) or settlement_timeout_s <= 0:
             raise ValueError("finite positive settlement timeout required")
         self._clock = clock
@@ -183,10 +185,18 @@ class RuntimeDriver:
         true, even though the v0.3 TaskState may already read cancelled.
         No callback success is evidence that a side effect was prevented.
         """
+        # A's Explorer port can abort a pre-commit wait while the session
+        # start gate is held. Only bind a trusted, idempotent task-scoped hook.
+        stop_error = False
+        if self._stop_runtime is not None:
+            try:
+                self._stop_runtime()
+            except Exception:
+                stop_error = True
         self.session.stop()
         identity=self.session.in_flight_identity()
         if identity is None:
-            return StopReceipt(True,None,"not_needed",False)
+            return StopReceipt(True,None,"uncertain" if stop_error else "not_needed",False)
         action_id=identity["action_id"]
         # Optional for backward compatibility: the production host MUST
         # supply an A adapter. Missing support never reports physical stop.
