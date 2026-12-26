@@ -1,0 +1,20 @@
+{
+  "status": "development_replay_only_not_final_freeze",
+  "baseline_saved_pass": 9,
+  "total": 10,
+  "guard_replay_pass": 10,
+  "fully_recomputed_rows": 9,
+  "carried_forward_truncated_pass_flags": 1,
+  "guard_applied_rows": 3,
+  "fresh_model_inference": false,
+  "heldout_inputs_seen": false,
+  "decision_policy": "provisional scope clarification; confirm with C/D before adoption",
+  "source_hashes": {
+    "SkyGlide_NB04_NB15_checkpoint.ipynb": "ba4455f3d86861851ae3535498fc98093fc16c7125800d5de02a7a8f2265b13a",
+    "nb15_recovered_development_display.csv": "f1a0161ce9e09660e0fcb4dbecb0c86e611cd635babd3f4e1dba7701cc58e67d",
+    "candidate_guard.py": "9ebece925cb4aed04572a2b4321cc0f61ed8a448c8b88609d1a15bee396857c9",
+    "recognition_v4.py": "3119956d42710c9836cbd5073fb5e8742ce14f27af4f7d8018e5957849bc01f5",
+    "freeze_candidate.json": "e56781b791d2f0bbc3a4d63c85563129512b62e06ca709c12c3ac3d7fb6ac487",
+    "known_development_hashes.json": "c89724bdbd512ab9ccbc089909c1057cd417cc1f817552219e01a67ea52871d9"
+  }
+}
