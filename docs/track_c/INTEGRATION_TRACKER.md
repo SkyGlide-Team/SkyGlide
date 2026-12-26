@@ -1,5 +1,9 @@
 # SkyGlide — Integration tracker
 
+## Supervised acceptance · PR [#6](https://github.com/SkyGlide-Team/SkyGlide/pull/6)
+
+- Initial fetch identified D PR #5 at 6146725 and B research fdb3500. A #3 remains 423e6b9 and D interaction #2 remains 8936957. SupervisedContract now handles file messages, settlement with the dispatched slot and terminal evidence. 13 D supervised tests and 12 A/C/D software cases passed, including correction after rename. Ordinary v0.4 remains closed.
+
 ## Continued engineering · 26 December 2026
 
 Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.

@@ -1,7 +1,7 @@
 """Track C binding for A's ExplorerRuntimePort. D's validator remains authoritative.
 
-The pinned draft rejects file skills at construction. Offline shape validation
-is confined to integration tests with the upstream software backend.
+D supplies the executable validator for supervised tests only.
+The ordinary draft and production catalog remain closed.
 """
 from copy import deepcopy
 from typing import Literal
@@ -17,8 +17,9 @@ from .wire_v03 import SkillProfile, control_key, fact_key, fingerprint, _args, _
 class ExplorerContract:
     def __init__(self, validator):
         self.validator = validator
-        self.roles = validator.draft["x-control-roles"]
-        self.plans = validator.draft["x-operation-plans"]
+        schema = getattr(validator, "schema", validator.draft)
+        self.roles = schema["x-control-roles"]
+        self.plans = schema["x-operation-plans"]
 
     def validate(self, message, kind):
         data = deepcopy(message)
@@ -36,6 +37,15 @@ class _Intent(IntentUpdateV03):
 class ExplorerCatalogSession(CatalogSession):
     def _validate_update(self, payload):
         return classify_update(self._catalog, _Intent.model_validate(payload))
+
+
+class _SupervisedCatalog(ExplorerCatalogSession):
+    """D's isolated test scope supplies a port for these two pending entries."""
+    def _validate_update(self, payload):
+        event, verdict = super()._validate_update(payload)
+        if event.skill_id in {CREATE, FIND} and verdict.code == "adapter_pending":
+            verdict = verdict.model_copy(update={"code": "fixture_only"})
+        return event, verdict
 
 
 class ExplorerSkillProfile(SkillProfile):
@@ -105,8 +115,21 @@ class ExplorerWireSession(WireSession):
     wire_version = "0.4"
     catalog_session = ExplorerCatalogSession
 
-    def __init__(self, *args, scope_ref, local_read, bind_intent, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, task, *, scope_ref, local_read, bind_intent, supervised_test=False, **kwargs):
+        self._supervised = None
+        self._flight_slot = None
+        if supervised_test is True:
+            from supervised_v04 import SupervisedContract
+            validator = kwargs["contract"].validator
+            if (not isinstance(validator, SupervisedContract) or
+                    (validator.session_id, validator.task_id, validator.window_id,
+                     validator.scope_ref, validator.skill_id) !=
+                    (kwargs["session_id"], task.snapshot().task_id, kwargs["window_id"],
+                     scope_ref, kwargs["profile"].skill_id)):
+                raise ValueError("wrong supervised contract or scope")
+            self.catalog_session = _SupervisedCatalog
+            self._supervised = validator
+        super().__init__(task, **kwargs)
         self._scope_ref = scope_ref
         self._read = local_read
         self._bind = bind_intent
@@ -149,6 +172,17 @@ class ExplorerWireSession(WireSession):
             if cap.skill_id == CREATE and self._artifact and identity != self._artifact:
                 raise ValueError("Explorer artifact or parent changed")
             stage = "created_pending_name" if outcome == "partial_creation" else outcome
+            # A rename can commit after an input change. Accept proof of
+            # the old effect for reconciliation only. The old slot in the
+            # world cannot satisfy the new goal or justify another create.
+            prior = (ev["stage"] == "folder_final" and self._artifact == identity
+                     and local.folder_state == "renamed" and local.artifact_present is True
+                     and local.new_directory_count == 1 and local.folder_exact_count == 0
+                     and not local.duplicate_name and local.artifact_slot_ref in self._used_slots
+                     and local.artifact_slot_ref == ev["observed_name_ref"] != self._slot()
+                     and facts[0]["arguments"] == {"folder_name": local.artifact_slot_ref})
+            if prior:
+                return data, world, targets
             if stage != ev["stage"]:
                 raise ValueError("unconfirmed Explorer stage")
             if stage != "created_pending_name" and (
@@ -175,6 +209,10 @@ class ExplorerWireSession(WireSession):
             self._created = True
 
     def _result_status(self, result, after, action):
+        if self._supervised is not None:
+            if not self._flight_slot or self._supervised.verify_settlement(
+                    action, result, after, current_slot_ref=self._flight_slot) is not True:
+                raise ValueError("D rejected Explorer settlement")
         if result["status"] == "partial_creation":
             ev = after.get("explorer_evidence")
             if (action["op"] not in {"choose_new_folder", "fill_folder_name", "confirm_folder_name"}
@@ -194,11 +232,24 @@ class ExplorerWireSession(WireSession):
 
     def dispatch(self, proposal, *, authorize_and_start):
         with self._lock:
-            started = super().dispatch(proposal, authorize_and_start=authorize_and_start)
+            def start(action, decision):
+                # Keep the original slot even if start throws or D later corrects it.
+                self._flight_slot = self._slot()
+                return authorize_and_start(action, decision)
+            started = super().dispatch(proposal, authorize_and_start=start)
             if started:
                 self._submitted |= proposal["op"] == "submit_search"
                 self._created |= proposal["op"] == "choose_new_folder"
             return started
+
+    def snapshot(self):
+        snap = super().snapshot()
+        if snap.status == "succeeded" and self._supervised:
+            with self._lock:
+                snap = super().snapshot()
+                if snap.status == "succeeded" and self.state()["status"] != "completed":
+                    raise ValueError("missing verified Explorer terminal state")
+        return snap
 
     def _task_state(self, message):
         ev = self._last.get("explorer_evidence")
@@ -214,4 +265,8 @@ class ExplorerWireSession(WireSession):
                            pending_approval=None, explorer_evidence=ev)
         elif self._created and message["status"] == "cancelled":
             message["status"] = "blocked"
-        return super()._task_state(message)
+        state = super()._task_state(message)
+        if self._supervised and state["status"] in {"completed", "partial_creation"}:
+            if self._inflight or self._supervised.verify_state(state, self._last) is not True:
+                raise ValueError("unsettled Explorer state")
+        return state
