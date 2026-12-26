@@ -96,7 +96,14 @@ class Session:
                     self.stop()
         else:
             require(task and not self.revoked.is_set(), "no permission")
-            if op=="approval":
+            if op=="editing":
+                # Retire the old approval before the replacement has been parsed.
+                if isinstance(task,Folder):
+                    task.voice.arm()
+                    task.voice.claim(secrets.token_hex(16))
+                else:
+                    task.workflow.bridge.input_started()
+            elif op=="approval":
                 require(type(b["approved"]) is bool, "bad decision")
                 task.approve(b["identity"],b["approved"])
             elif op=="rename" and isinstance(task,Rename):

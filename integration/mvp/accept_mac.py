@@ -16,15 +16,19 @@ tmp.mkdir(mode=0o700)
 env = dict(os.environ,TMPDIR=str(tmp))
 for k in ("GEMINI_API_KEY","GOOGLE_API_KEY"):
     env.pop(k,None)
-report = dict(synthetic_approvals=True, real_mac_ax=True, audio=False, cases={})
+report = dict(synthetic_approvals=True, real_mac_ax=True, visible_console=True, audio=False, cases={})
 alias = "تبديل اسم الدفتر"
 initial, final = "مسودة أولى", "مصادر العرض ٢"
 new_name = "ملفات مشروع الربيع ٧"
 
 
 def expect_state(page, predicate, timeout=22):
+    global last
     end = monotonic()+timeout
     while monotonic()<end:
+        last = page.evaluate("""async () => (await fetch('/control/status',{method:'POST',
+            headers:{'Content-Type':'application/json','X-Local-Control':document.querySelector('[name=local-control-token]').content},
+            body:'{}'})).json()""")
         if last and predicate(last):
             return last
         page.wait_for_timeout(100)
@@ -33,6 +37,7 @@ def expect_state(page, predicate, timeout=22):
 
 def click(page, button, op=None, status=200):
     global last
+    page.bring_to_front()
     with page.expect_response(lambda r:r.url==URL+"/"+(op or button),timeout=35000) as receipt:
         page.locator("#"+button).click(timeout=7000)
     r = receipt.value
@@ -42,7 +47,7 @@ def click(page, button, op=None, status=200):
         expect_state(page,lambda v:True)
         page.wait_for_timeout(120)
     print(button,r.status,flush=True)
-    return r.json()
+    return last["task"]["stop"] if button=="stop" else None
 
 
 def stage(page,text):
@@ -89,7 +94,7 @@ def native(page, scenario):
         result = click(page,"stop")
         assert result["gate_closed"] and result["verified_before_stop"]==(scenario=="stop-after")
     page.wait_for_timeout(1200)
-    state = last["task"]
+    state = expect_state(page,lambda v:True)["task"]
     after = disk(path)
     names = [c["name"] for c in after["children"]]
     expected = {"correction":[final],"stop-after":[initial]}.get(scenario,[])
@@ -160,17 +165,11 @@ def run(page, first):
         raise
 
 
-def receive(response):
-    global last
-    if response.url==URL+"/status" and response.ok:
-        last=response.json()
-
-
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="chrome",headless=True,args=["--disable-background-networking"])
+    browser=pw.chromium.launch(channel="chrome",headless=False,args=["--disable-background-networking"])
     for first in (True,False):
-        page=browser.new_page()
-        page.on("response",receive)
+        page=browser.new_page(viewport={"width":1080,"height":780})
+        page.set_default_timeout(8000)
         page.on("pageerror",lambda e: print("UI error",e))
         run(page,first)
         page.close()

@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const token = document.querySelector('meta[name="local-control-token"]').content;
 const fields = ["session_id","task_id","intent_revision","plan_revision","action_id","observation_id","approval_id"];
-let view, busy=false, polling=false, sequence=0, key="";
+let view, editing=false, busy=false, polling=false, sequence=0, key="";
 const show=(id,on)=>$(id).hidden=!on;
 const put=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s;};
 const message=(s,bad=false)=>{put("result",s);$("result").classList.toggle("error",bad);};
@@ -20,12 +20,13 @@ function silence(){voice("stop");$("media").replaceChildren();}
 function render(v){
   view=v;
   const t=v.task,s=v.skills,folder=v.kind==="folder",active=!!t&&!v.revoked&&!t.stop&&!t.faulted;
+  const open=active&&!["succeeded","cancelled","blocked"].includes(t.status);
   const learned=s.status==="reviewed", selectable=!v.kind&&!v.revoked;
-  if(key!==v.id){key=v.id;$("text").value=$("name").value="";$("consent").checked=false;}
+  if(key!==v.id){key=v.id;editing=false;$("text").value=$("name").value="";$("consent").checked=false;}
   put("scope",(v.window?(folder?"Chrome · نافذة ":"Chrome · مختبر محلي ")+v.window:"لا توجد نافذة محددة")
     +" · التحكم "+(v.revoked?"مسحوب":active?"مصرّح":"غير مفعّل")+" · تسهيلات الاستخدام "+(v.permission.ax?"✓":"×")+" · تسجيل الشاشة "+(v.permission.screen?"✓":"×"));
-  show("empty",selectable);show("folder",folder&&active);show("renaming",active&&!folder);
-  show("candidateBox",active&&t.candidate);show("approval",active&&t.approval);
+  show("empty",selectable);show("folder",folder&&open);show("renaming",open&&!folder);
+  show("candidateBox",active&&!editing&&t.candidate);show("approval",active&&!editing&&t.approval);
   put("candidate",t?.candidate?.text||"");
   const a=t?.approval;
   put("details",a?"حفظ المجلد · "+a.folder_name+(a.new_folder_name?" ← "+a.new_folder_name:""):"");
@@ -41,11 +42,12 @@ function render(v){
   $("alias").disabled=!(learned||s.status==="candidate");
   show("import",s.status==="available");show("review",s.status==="candidate");show("learned",learned);show("revoke",learned);
   show("talk",active&&folder);show("arm",active&&v.audio);show("audio",!v.audio);
-  if(!active||!v.audio)silence();
+  if(!active||!v.audio||t.status==="cancelled")silence();
   for(const button of document.querySelectorAll("main button"))button.disabled=busy;
   $("audio").disabled=busy||!v.provider;
   put("audio",v.provider?"فتح لوحة الصوت":"الصوت يحتاج إلى مفتاح Gemini محلي");
   $("approve").disabled=busy||!a?.can_approve;
+  $("cancel").disabled=busy||!t?.history.length;
   $("select").disabled=busy||!v.permission.ax;
   $("learned").disabled=busy||!selectable;
   $("record").disabled=busy||!active||!folder||v.audio||!v.permission.screen||!$("consent").checked||t.history.length>0;
@@ -60,10 +62,13 @@ async function refresh(){
 }
 async function act(op,data={},note=""){
   if(!view||busy)return;
-  busy=true;const ticket=++sequence;message(note);
+  busy=true;
+  for(const button of document.querySelectorAll("main button"))button.disabled=true;
+  const ticket=++sequence;message(note);
   try{
     await request(op,{id:view.id,...data});
     if(ticket!==sequence)return;
+    if(["text","rename","arm","cancel"].includes(op))editing=false;
     if(op==="audio"){
       const frame=document.createElement("iframe");frame.id="voice";frame.title="Gemini Live";
       frame.sandbox="allow-scripts allow-same-origin";frame.allow="microphone http://127.0.0.1:8765; display-capture 'none'";
@@ -75,6 +80,11 @@ async function act(op,data={},note=""){
   }catch{if(ticket===sequence)message("لم يُقبل الطلب. تحققي من الصيغة والاسم والنافذة وصلاحية الموافقة.",true);}
   finally{busy=false;void refresh();}
 }
+for(const id of ["text","name"])$(id).oninput=()=>{
+  if(editing||busy)return;
+  editing=true;show("approval",false);show("candidateBox",false);
+  void act("editing");
+};
 $("select").onclick=()=>act("select",{consent:true},"جارٍ فتح مفضلة تجريبية…");
 $("reset").onclick=()=>{silence();void act("reset");};
 $("send").onclick=()=>act("text",{text:$("text").value});

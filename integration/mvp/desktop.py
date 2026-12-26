@@ -43,10 +43,13 @@ class Folder:
         self.initial = bar(self.path)
         require(not self.initial["children"] and self.allowed(), "wrong window or nonempty bar")
         backend = native(self.w)
-        stack.callback(backend.close)
-        require(backend.read().bar_selected, "bar not selected")
-        self.voice, self.starts, brain = compose(root/"a", root/"c", backend,
-                                               profile.parent/"task.db", self.allowed)
+        try:
+            require(backend.read().bar_selected, "bar not selected")
+            self.voice, self.starts, brain = compose(root/"a", root/"c", backend,
+                                                   profile.parent/"task.db", self.allowed)
+        except BaseException:
+            backend.close()
+            raise
         if hasattr(brain,"close"):
             stack.callback(brain.close)
         stack.callback(self.close)
