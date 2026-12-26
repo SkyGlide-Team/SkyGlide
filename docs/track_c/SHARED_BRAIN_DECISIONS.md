@@ -2,6 +2,8 @@
 
 26 December 2026 · Track C · [Integration guide](../../integration/track_c_review/README.md)
 
+Latest [Chrome/MLX trials and limitations](../../evaluation/track_c/live/README.md) supersede the provisional local model order below. Deixis for point hints, Qwen for optional recovery. Windows shared desktop acceptance and GUI-Actor T4 are pending.
+
 ## Decision 1 · Keep a single revisioned controller
 
 A owns sensor capture, scoped controls and the physical start boundary. D owns authenticated input onset, slot custody, privacy, approval and STOP. B retains extraction, source evidence and corrections. C's EventHost runs one task worker. An optional read-only monitor consumes A's latest frame. Only RuntimeDriver can progress that worker through capture, proposal, dispatch and settlement. A model cannot publish facts, choose a new target or commit a mutation.

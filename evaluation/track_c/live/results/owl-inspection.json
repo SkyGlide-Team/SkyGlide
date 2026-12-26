@@ -1,0 +1,19 @@
+{
+  "source": [
+    "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "3f061c2c562cc860c42bf32542a70e07a7ff4840"
+  ],
+  "default_search": "no_plan",
+  "verified": false,
+  "samples": 0,
+  "coalesced": 0,
+  "stale": 0,
+  "perception_errors": 1,
+  "calls": [
+    {
+      "ms": 4391.0,
+      "peak_mlx_mib": 9026,
+      "tokens": 19
+    }
+  ]
+}

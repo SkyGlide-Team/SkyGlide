@@ -12,6 +12,8 @@
 
 - Same upstream. Added non-executable inspection after exhaustive no-plan. With a lost Chrome binding Qwen selected the moved control for fresh structural verification, then the ordinary gate produced a checked CSV. Mixed prompt failed closed. Nine frames, two accepted, six coalesced, one stale. Prepared separate GUI-Actor T4 evaluation.
 
+- Final fetch unchanged for A, B and D. 326 software tests passed, one Windows UIA skip, plus shared Explorer and Chrome scripts and D loopback checks. Static view expiry now needs a fresh sample. [Measured development results](../../evaluation/track_c/live/README.md) favor Qwen for optional recovery and Deixis for point hints. GUI-Owl 3/4, CSV verified, lost-binding trial blocked. T4 scorer preflight only. Windows, actual human demonstration and joint freeze remain pending.
+
 ## Continued engineering · 26 December 2026
 
 Controller work started on the previous pins. Rejected planner-only success, repeated starts from identical evidence, stale approvals and replayed IDs. Late results retain the dispatch revision. An overdue operation closes the gate and remains outstanding until reconciliation.

@@ -3,7 +3,7 @@
     "mlx-community/Qwen3-VL-4B-Instruct-4bit",
     "2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b"
   ],
-  "load_ms": 1915.3,
+  "load_ms": 1570.6,
   "symbolic_default": "planned",
   "symbolic_two_states": "budget_exhausted",
   "vision": [
@@ -11,7 +11,7 @@
       "view": "missing",
       "status": "absent",
       "correct": true,
-      "ms": 1076.0,
+      "ms": 638.5,
       "peak_mlx_mib": 3565,
       "tokens": 7
     },
@@ -19,7 +19,7 @@
       "view": "dialog",
       "status": "candidate",
       "correct": true,
-      "ms": 850.0,
+      "ms": 797.7,
       "peak_mlx_mib": 3565,
       "tokens": 17
     },
@@ -27,7 +27,7 @@
       "view": "moved",
       "status": "candidate",
       "correct": true,
-      "ms": 851.4,
+      "ms": 784.5,
       "peak_mlx_mib": 3565,
       "tokens": 17
     },
@@ -35,7 +35,7 @@
       "view": "closed",
       "status": "absent",
       "correct": true,
-      "ms": 643.5,
+      "ms": 589.0,
       "peak_mlx_mib": 3565,
       "tokens": 7
     }
@@ -48,13 +48,12 @@
   "verified": true,
   "routes": [
     "recovery",
-    "symbolic",
-    "recovery_rejected"
+    "symbolic"
   ],
   "reasoning_calls": 1,
   "generation": [
     {
-      "ms": 944.5,
+      "ms": 822.2,
       "peak_mlx_mib": 3531,
       "tokens": 27
     }
@@ -66,7 +65,7 @@
     ],
     "verified": true
   },
-  "correction_ms": 0.099,
+  "correction_ms": 0.078,
   "corrected_before_return": true,
   "stale_lease_rejected": true
 }

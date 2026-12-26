@@ -20,22 +20,22 @@
   "verified": true,
   "calls": [
     {
-      "ms": 1103.0,
+      "ms": 1175.0,
       "peak_mlx_mib": 3565,
       "tokens": 17
     },
     {
-      "ms": 799.5,
+      "ms": 808.4,
       "peak_mlx_mib": 3565,
       "tokens": 17
     },
     {
-      "ms": 800.8,
+      "ms": 796.9,
       "peak_mlx_mib": 3565,
       "tokens": 17
     },
     {
-      "ms": 534.2,
+      "ms": 534.8,
       "peak_mlx_mib": 3460,
       "tokens": 14
     }

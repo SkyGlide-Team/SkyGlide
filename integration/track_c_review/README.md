@@ -29,17 +29,19 @@ git fetch --no-tags https://github.com/SkyGlide-Team/SkyGlide.git 'refs/heads/*:
 git for-each-ref --format='%(refname:short) %(objectname) %(subject)' refs/remotes
 gh pr list --repo SkyGlide-Team/SkyGlide --state all --json number,title,state,headRefOid,updatedAt
 git diff --stat 423e6b9..review/3
-git diff --stat 956f567..skyglide/track-b-research-v06
-git diff --stat a6d79a3..review/5
+git diff --stat fdb3500..skyglide/track-b-research-v06
+git diff --stat 6146725..review/5
 ```
 
 Compare each changed input with its recorded SHA, inspect source and tests, then run the original pins and proposed pins separately. Adopt only changes with a reviewed compatibility result. Changing a ZIP requires reviewing both the exact payload and its evidence before updating any digest.
 
 ## What was actually verified
 
+326 software tests passed, with one Windows-only UIA skip. Separate scripts and [Chrome model trials](../../evaluation/track_c/live/README.md) are excluded from this count.
+
 | Scope | Result at the pinned inputs |
 |---|---|
-| Controller, streaming, learning and compiler | 184 C tests. Exercises interrupts during ranking and capture, evidence freshness, repeated-state recovery, lookalike controls, typed reuse and learning suspension. |
+| Controller, streaming, learning and compiler | 186 C tests. Exercises interrupts during ranking and capture, evidence freshness, repeated-state recovery, lookalike controls, typed reuse and learning suspension. |
 | A and D | 74 A tests, one Windows UIA skip, 21 D draft and 13 supervised tests. D interaction handoff, both authenticated HTTP cases and C's STOP-only page passed separately. |
 | Cross-track | 12 package and compatibility tests, 12 Explorer integration tests, three NB16 and scoring checks, five stream and visual point tests. The shared Explorer runner separately exercises five cases using synthetic RGB and real temporary filesystem effects. |
 | Chrome | Nine software runs covering correction, STOP before Save and STOP after verified Save in three configurations. A/C fixture, A/C/D with actual D TaskSlots, and compiled synthetic fixture with A/C/D. All closed cleanly. |
