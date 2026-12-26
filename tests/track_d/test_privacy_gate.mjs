@@ -21,7 +21,27 @@ assert.deepEqual(painted, [["black", 0, 0, 100, 100]]);
 gate.confirm();
 assert.deepEqual(painted.at(-1), ["window", 0, 0, 100, 100, 0, 0, 100, 100]);
 painted.length = 0;
+
+let filteredStopped = false;
+
+gate.filtered = {
+  getTracks() {
+    return [{
+      stop() { filteredStopped = true; }
+    }];
+  }
+};
+
+gate.safePreview.srcObject = gate.filtered;
+gate.timer = setInterval(() => {}, 1000);
+gate.timer.unref();
+
 gate.revoke();
+
+assert.equal(filteredStopped, true);
+assert.equal(gate.timer, null);
+assert.equal(gate.filtered, null);
+assert.equal(gate.safePreview.srcObject, null);
 assert.equal(stopped, true);
 assert.equal(consent.checked, false);
 assert.deepEqual(painted, [["black", 0, 0, 100, 100]]);

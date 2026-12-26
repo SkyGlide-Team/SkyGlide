@@ -70,22 +70,32 @@ export class PrivacyGate {
     return this.filtered.getVideoTracks()[0];
   }
 
-  revoke() {
+    revoke() {
     this.ready = false;
     this.consent.checked = false;
-    this.draw();
-    if (this.raw) this.raw.getTracks().forEach(track => track.stop());
+
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+
+    if (this.raw)
+      this.raw.getTracks().forEach(track => track.stop());
+
+    if (this.filtered)
+      this.filtered.getTracks().forEach(track => track.stop());
+
     this.raw = null;
+    this.filtered = null;
+
     this.rawPreview.srcObject = null;
-    this.status.textContent = "توقفت مشاركة النافذة. البث المرسل أصبح أسود.";
+    this.safePreview.srcObject = null;
+
+    this.draw();
+
+    this.status.textContent =
+      "توقفت مشاركة النافذة محليًا.";
   }
 
   stop() {
     this.revoke();
-    if (this.timer) clearInterval(this.timer);
-    this.timer = null;
-    if (this.filtered) this.filtered.getTracks().forEach(track => track.stop());
-    this.filtered = null;
-    this.safePreview.srcObject = null;
   }
 }
