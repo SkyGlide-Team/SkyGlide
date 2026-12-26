@@ -11,9 +11,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from intelligence.decision_router import DecisionRouter
 from intelligence.recovery import Recovery
-from intelligence.semantic_stream import SemanticStream, VisualHint
+from intelligence.semantic_stream import SemanticStream, PointHints
 from skyglide.stream import WindowFrame
-from skyglide.visual_probe import decode_point
 from local_eval import Local, TARGET, HERE, SOURCES, task, world, plan, OPS, GOAL
 
 
@@ -30,16 +29,7 @@ def run(page, model, report):
     if not page.locator("#csv").count():
         initial = initial.model_copy(update={"facts":{"expanded":initial.facts["expanded"]}})
     report["default_search"] = plan(initial,GOAL,OPS).status
-    def infer(frame, previous, cancelled):
-        image = Image.frombytes("RGB",(frame.width,frame.height),frame.rgb)
-        raw = model.call('Locate the enabled button labeled "' + TARGET + '" in the active view. '
-            'If absent return {"not_found":true}. Otherwise return only {"x":integer,"y":integer} '
-            'with center coordinates normalized to 0..1000, top left origin.', image)
-        point = decode_point(raw,frame.width,frame.height)
-        if not point:
-            return ()
-        x,y = point
-        return (VisualHint("csv", 3*(3*y//frame.height)+3*x//frame.width),)
+    infer = PointHints(model.call, target=TARGET, label="csv")
     pipe = SemanticStream(infer, labels={"csv"}, authorize=lambda s,w:w==1,interval_s=.08,max_age_s=10)
     def generate(system,payload,schema):
         report["context_frames"] = len(json.loads(payload)["unverified_visual_history"])
@@ -70,6 +60,7 @@ def run(page, model, report):
                    e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}"""):
             return None
         return control
+    report.update(verified=False)
     try:
         offer(1)
         wait_for(1)
@@ -118,6 +109,11 @@ def run(page, model, report):
             engine.finish_action(action_id=lease.action_id,intent_revision=lease.intent_revision,
                 plan_revision=lease.plan_revision,status="completed",after=world(page,3,path))
             report["verified"] = engine.snapshot().status=="succeeded"
+    except RuntimeError:
+        if not pipe.errors:
+            raise
+        report.update(samples=pipe.accepted,coalesced=pipe.coalesced,stale=pipe.stale,
+                      perception_errors=pipe.errors)
     finally:
         pipe.close()
         report["calls"] = model.metrics

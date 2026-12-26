@@ -33,7 +33,8 @@ class SemanticStream:
         self._tail = deque(maxlen=8)
         self._work = self._worker = self._session = self._latest = None
         self._closed = False
-        self._next = 0
+        self._next = self._last_offer = self._sequence = 0
+        self._window = None
         self.calls = self.accepted = self.coalesced = self.stale = self.errors = 0
         self.last_latency_ms = 0.
 
@@ -57,10 +58,20 @@ class SemanticStream:
                 self._work = self._latest = None
                 self._tail.clear()
                 return
+            if self._window is None:
+                self._window = frame.window_id
+            if self._window != frame.window_id or frame.sequence <= self._sequence:
+                self.stale += 1
+                return
+            self._sequence = frame.sequence
             if self._latest and self._latest[0][:2] != generation[:2]:
                 self._tail.clear()
-            if self._latest and generation == self._latest[0] and not changed:
+            # On a static view reacquire evidence after expiry or a failed
+            # sample. Never refresh age by merely seeing the same pixels.
+            if (self._latest and generation == self._latest[0] and not changed
+                    and frame.captured_at_ns - self._last_offer < self._age):
                 return
+            self._last_offer = frame.captured_at_ns
             self._latest = (generation, frame.sequence)
             if self.calls >= self._limit:
                 return
@@ -172,3 +183,38 @@ class ControlRegions:
                 row = 3*(bottom+y)//(2*frame.height)
                 result.append(VisualHint(element["control_id"], row*3+col))
         return tuple(result)
+
+
+class PointHints:
+    """Local frame processor using A's strict decoder and optional Deixis prompt.
+
+    A host-reviewed target description is fixed at construction. A model can
+    only return a coarse region or abstain. No click, no UI text interpolation.
+    """
+    def __init__(self, infer_local, *, target, label, absent_label=None, deixis=False):
+        if not all(type(v) is str and v.strip() and len(v)<=128 for v in (target,label)):
+            raise ValueError("invalid target description")
+        self.infer = infer_local
+        self.label, self.absent_label = label, absent_label
+        if deixis:
+            from localdive.grounding.deixis import build_deixis_prompt
+            self.prompt = build_deixis_prompt(target)
+        else:
+            self.prompt = ('Locate the enabled button labeled "' + target + '" in the active view. '
+                'If absent return {"not_found":true}. Otherwise return only {"x":integer,"y":integer} '
+                'with center coordinates normalized to 0..1000, top left origin.')
+
+    def __call__(self, frame, previous, cancelled):
+        from PIL import Image
+        from skyglide.visual_probe import decode_point
+        if cancelled():
+            return ()
+        image = Image.frombytes("RGB",(frame.width,frame.height),frame.rgb)
+        reply = self.infer(self.prompt,image)
+        if cancelled():
+            return ()
+        point = decode_point(reply,frame.width,frame.height)
+        if point is None:
+            return (VisualHint(self.absent_label),) if self.absent_label else ()
+        x,y = point
+        return (VisualHint(self.label,3*(3*y//frame.height)+3*x//frame.width),)

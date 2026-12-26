@@ -173,24 +173,25 @@ def run(page, model, args, report):
                 element = page.locator("#"+key)
                 if not element.is_visible() or not element.is_enabled():
                     break
-                saved = []
+                saved = None
                 def start(_):
-                    if key in {"csv","text"}:
-                        with page.expect_download(timeout=3000) as download:
-                            element.click()
-                        path = Path(tmp)/Path(download.value.suggested_filename).name
-                        download.value.save_as(path)
-                        saved.append(path)
-                    else:
-                        element.click()
+                    if not element.is_visible() or not element.is_enabled():
+                        return False
+                    element.click(timeout=1000)
                     return True
-                if not engine.dispatch(lease,start_authorized=start):
+                if key in {"csv","text"}:
+                    with page.expect_download(timeout=3000) as download:
+                        if not engine.dispatch(lease,start_authorized=start):
+                            raise RuntimeError("target changed")
+                    saved = Path(tmp)/Path(download.value.suggested_filename).name
+                    download.value.save_as(saved)
+                elif not engine.dispatch(lease,start_authorized=start):
                     break
                 actions.append(key)
                 engine.finish_action(action_id=lease.action_id, intent_revision=lease.intent_revision,
-                    plan_revision=lease.plan_revision,status="completed",after=world(page,i,saved[0] if saved else None))
+                    plan_revision=lease.plan_revision,status="completed",after=world(page,i,saved))
             return dict(actions=actions, verified=engine.snapshot().status=="succeeded")
-    report.update(**execute(engine), routes=traces, reasoning_calls=recovery.calls,
+    report.update(**execute(engine), routes=list(traces), reasoning_calls=recovery.calls,
                   generation=model.metrics[len(results):])
     page.reload()
     baseline = task(DecisionRouter())

@@ -21,6 +21,7 @@ from track_d.approval import approval_decision
 from track_d.intent_bridge import TaskSlots
 from intelligence import Catalog, RuntimeDriver, SkyGlideBrain
 from intelligence.event_host import EventHost
+from intelligence.decision_router import DecisionRouter
 from intelligence.explorer_review import ExplorerProfile, CREATE, FIND
 from intelligence.explorer_session import ExplorerContract, ExplorerSkillProfile, ExplorerWireSession
 from intelligence.semantic_stream import ControlRegions, SemanticStream
@@ -182,7 +183,9 @@ def scenario(name, native, base, stack):
     print("Supervised synthetic fixture", name, profile.digest, flush=True)
     if native:
         require(input("Type TEST to authorize this disposable lab and window capture: ").strip()=="TEST", "declined")
-    brain = SkyGlideBrain(base/"brain.db")
+    routes = deque(maxlen=32)
+    brain = SkyGlideBrain(base/"brain.db",decision_router_factory=lambda history:
+        DecisionRouter(history=history.decision_context, trace=lambda t:routes.append(t.route)))
     profile.register(brain, storage_authorized=True, reviewer="fixture", review_refs=("synthetic",),
                      review_authority=lambda digest,*_: digest == profile.digest)
     task = brain.create_task(task_id=TID, application="files", scope_id=cap.scope_id, window_id=WID)
@@ -218,7 +221,14 @@ def scenario(name, native, base, stack):
     grant.set()
     def allowed(*ids):
         return grant.is_set() and ids==(SID,TID,WID,hwnd)
-    pipe = SemanticStream(ControlRegions(lambda:observations[-1] if observations else None),
+    controls = ControlRegions(lambda:observations[-1] if observations else None)
+    visible = set()
+    def regions(frame,previous,cancelled):
+        hints = controls(frame,previous,cancelled)
+        if not cancelled():
+            visible.update(h.label for h in hints)
+        return hints
+    pipe = SemanticStream(regions,
         labels={op["target"] for spec in manifest["skills"].values() for op in spec["operations"]},
         authorize=lambda s,w:s is session and allowed(s.session_id,s.task_id,s.window_id,w))
     live = stack.enter_context(stream.WindowStream(hwnd,consent=grant.is_set,fps=8))
@@ -238,6 +248,11 @@ def scenario(name, native, base, stack):
         require(verdict.decision.status=="accepted_fixture","intent rejected")
     update(TARGET if skill==FIND else ORIGINAL)
     host.start()
+    # Ensure capture and semantic processing have actually started.
+    ready_until = monotonic()+3
+    while (not pipe.accepted or not visible) and not pipe.errors and monotonic()<ready_until and not keys.stopped.is_set():
+        sleep(.01)
+    require(pipe.accepted and not pipe.errors and (native or visible),"initial semantic capture failed")
     end = monotonic()+120
     approvals, corrected = [], False
     while monotonic()<end:
@@ -295,7 +310,7 @@ def scenario(name, native, base, stack):
     require(host.close() and changes.frames and pipe.accepted and not pipe.errors,"stream or close failed")
     return dict(state=state["status"],stop_ms=keys.ms,gate_closed=True,approvals=approvals,
         stale_rejected=corrected,frames=changes.frames,semantic_samples=pipe.accepted,
-        visual_refreshes=changes.refreshes,coalesced=pipe.coalesced,exact_files=len(matches),
+        routes=list(routes), distinct_region_labels=len(visible), visual_refreshes=changes.refreshes,coalesced=pipe.coalesced,exact_files=len(matches),
         folders=len(folders),passed=True)
 
 

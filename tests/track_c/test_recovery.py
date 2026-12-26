@@ -2,7 +2,7 @@
 import json
 import unittest
 from threading import Event, Thread
-from time import monotonic_ns
+from time import monotonic_ns, sleep
 from types import SimpleNamespace
 
 from intelligence import AdaptiveEngine, Condition, GoalDelta
@@ -102,6 +102,27 @@ class RecoveryTests(unittest.TestCase):
         finally:
             resume.set()
             w.join(2)
+
+    def test_static_expiry_reacquires_without_replaying_a_frame(self):
+        e = self.engine(self.router(lambda *_:None))
+        pipe = SemanticStream(lambda *_:(VisualHint("panel"),), labels={"panel"},
+                              authorize=lambda *_:self.allowed,interval_s=.01,max_age_s=.06,max_calls=2)
+        self.addCleanup(pipe.close)
+        def offer(n):
+            pipe.offer(e,SimpleNamespace(window_id=1,sequence=n,captured_at_ns=monotonic_ns()),changed=False)
+        offer(1)
+        wait_until(lambda:pipe.accepted==1)
+        sleep(.08)
+        self.assertFalse(pipe.context())
+        offer(1)
+        self.assertEqual(pipe.stale,1)
+        offer(2)
+        wait_until(lambda:pipe.accepted==2)
+        self.assertTrue(pipe.context())
+        self.allowed = False
+        offer(3)
+        self.assertFalse(pipe.context())
+        self.assertEqual(pipe.calls,2)
 
     def test_coalesced_visual_context_cannot_grant_preconditions(self):
         entered, resume = Event(), Event()
