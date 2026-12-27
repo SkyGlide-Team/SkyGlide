@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "timezone": "Asia/Riyadh",
   "status": "conditional_supervised_release_candidate_not_final",
-  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs; owner push/worktree verification at bcf4c0a and owner Git outputs of native NB20 acceptance report, README and clock-fix stat",
+  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs; owner push/worktree verification at bcf4c0a and owner Git outputs of native NB20 acceptance report, README and clock-fix stat; approved original receipt supplied separately, exact hash and frozen archive verified; owner clean-worktree test outputs",
   "handbook": {
     "pages": 69,
     "sha256": "803d389e14ecc369240876352094977e173453953288d48be5eeb54ab9ef9329"
@@ -13,7 +13,7 @@
     "A": "24b07ba",
     "B": "99c9ecc",
     "C": "ee05e28",
-    "D_interaction": "bcf4c0a",
+    "D_interaction": "7985e47",
     "D_contracts": "a343d79",
     "D_interaction_privacy": "bbd79b2",
     "D_prior_closeout": "80f55c1",
@@ -21,7 +21,8 @@
     "C_unified_mvp": "4b350b6",
     "D_nb22_report": "25d93a9",
     "A_nb20_integration": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
-    "windows_preflight_fix": "2b82eb18f8091e9e8fe9a700864032d77473fbdb"
+    "windows_preflight_fix": "2b82eb18f8091e9e8fe9a700864032d77473fbdb",
+    "B_report_update_reported": "86df246"
   },
   "software_retests": {
     "interaction": {
@@ -117,7 +118,7 @@
     "B_evidence_reported": "304dc81",
     "receipt_status_reported": "approved_final_freeze",
     "team_confirmation_reference_reported_present": true,
-    "receipt_independently_read": false,
+    "receipt_independently_read": true,
     "C_policy_approval_reported": true,
     "B_frozen_files_reported_verified": 11,
     "prior_technical_verification_common_C_locks": 9,
@@ -291,7 +292,6 @@
     "blind_input_sha256": "b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e",
     "freeze_receipt_sha256_reported": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
     "unverified_manifest_hashes": [
-      "freeze_receipt_sha256",
       "raw_predictions_sha256",
       "diagnostics_sha256"
     ],
@@ -299,7 +299,50 @@
     "predictions_modified": false,
     "ready_is_execution_authorization": false,
     "C_reported_receipt_matching_B_entries": 11,
-    "C_reported_receipt_matching_C_locks": 9
+    "C_reported_receipt_matching_C_locks": 9,
+    "final_text_evaluation_approved": true,
+    "freeze_receipt_verification": {
+      "status": "approved_independent_text_evaluation",
+      "receipt_source_commit_reported": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+      "B_report_update_commit_reported": "86df246",
+      "receipt_sha256": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+      "run_manifest_receipt_sha256_match": true,
+      "receipt_status": "approved_final_freeze",
+      "approval_date": "2026-12-27",
+      "original_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+      "original_manifest_sha256_match": true,
+      "original_manifest_fields_unchanged_excluding_approval_metadata": [
+        "artifact_commit",
+        "decision_policy_reference",
+        "development_validation",
+        "development_validation_reference",
+        "files",
+        "generation",
+        "gpu",
+        "independent_data_seen",
+        "model_id",
+        "model_revision",
+        "output_columns",
+        "prediction_policy",
+        "predictor",
+        "python_version",
+        "retrieval",
+        "runtime_versions"
+      ],
+      "frozen_files_verified": 11,
+      "frozen_files_expected": 11,
+      "development_validation_reference_hash_matches": true,
+      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "predictor": "v4",
+      "decision_policy_reference": "Track C e4023a6",
+      "team_confirmation_reference_recorded": true,
+      "team_confirmation_reference_content_independently_verified": false,
+      "remote_git_bytes_reverified": false,
+      "no_new_inference_or_training_performed_by_D": true,
+      "raw_predictions_and_diagnostics_hashes_not_independently_rechecked": true,
+      "execution_acceptance_included": false
+    }
   },
   "explorer": {
     "contract_pin_A": "1b38422",
@@ -314,7 +357,6 @@
     "native Windows voice correction/cancel/stop-before/stop-after",
     "native provider-disconnect and revocation evidence",
     "sequential shared Explorer acceptance",
-    "obtain original approved freeze receipt and verify run-manifest receipt hash; NB22 scoring/publish complete",
     "coordinate source integration with C",
     "final sanitized report and PR",
     "team review/PR and final sanitized native return evidence"
@@ -351,10 +393,18 @@
     "package_pin_boundary": "C reports Windows/Voice packages retain D privacy commits bbd79b2 and a343d79; older uploaded voice ZIP not reverified as rebuilt"
   },
   "D_submission_checkpoint": {
-    "commit": "bcf4c0a",
+    "commit": "7985e47",
     "owner_push_confirmed": true,
     "owner_detached_worktree_clean": true,
-    "owner_documentation_checksums_passed": 8
+    "owner_documentation_checksums_passed": 8,
+    "owner_clean_worktree_software_tests": {
+      "python_unit": 23,
+      "holdout": 6,
+      "v3_scorer": 8,
+      "node": 10,
+      "total": 47,
+      "failed": 0
+    }
   },
   "NB20_Windows_A_reported": {
     "source_commit": "d9fc96a57479ad6f40956d382f34371f0ab16ede",

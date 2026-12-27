@@ -31,13 +31,13 @@ These short commits were observed in the owner's successful Git fetch terminal o
 |---|---|---|
 | Handbook: docs/team-architecture-guide | [6605bfa](https://github.com/SkyGlide-Team/SkyGlide/commit/6605bfa) | Reference PDF |
 | A: track-a/localdive-integration | [24b07ba](https://github.com/SkyGlide-Team/SkyGlide/commit/24b07ba) | Supervised Chrome rename |
-| B: track-b-research-v06 | [99c9ecc](https://github.com/SkyGlide-Team/SkyGlide/commit/99c9ecc) | Last observed branch tip; NB22 has subsequently been scored by D |
+| B: track-b-research-v06 | [86df246](https://github.com/SkyGlide-Team/SkyGlide/commit/86df246) | B reported final report updated with NB22; original receipt verified from supplied bytes |
 | C: track-c/shared-brain-next | [ee05e28](https://github.com/SkyGlide-Team/SkyGlide/commit/ee05e28) | Packaged Mac qualification and documentation |
 | C: track-c/product-readiness | [12a147c](https://github.com/SkyGlide-Team/SkyGlide/commit/12a147c) | Inventory and verification documentation |
 | C: track-c/unified-mvp | [4b350b6](https://github.com/SkyGlide-Team/SkyGlide/commit/4b350b6) | Native Mac UI, restart and Calculator evidence |
 | A integration: integration/nb20-rename-approval | [d9fc96a](https://github.com/SkyGlide-Team/SkyGlide/commit/d9fc96a) | Reported native scoped rename and local approval |
 | Windows preflight: fix/windows-stream-preflight-clock | [2b82eb1](https://github.com/SkyGlide-Team/SkyGlide/commit/2b82eb1) | Synthetic timestamps fix; full run pending |
-| D: track-d/interaction | [bcf4c0a](https://github.com/SkyGlide-Team/SkyGlide/commit/bcf4c0a) | Owner confirmed push and clean detached worktree; 8/8 documentation checks |
+| D: track-d/interaction | [7985e47](https://github.com/SkyGlide-Team/SkyGlide/commit/7985e47) | Owner confirmed push, clean detached worktree, 47/47 software tests and 8/8 documentation checks |
 | D: NB22 report | [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/commit/25d93a9) | Published aggregate reports |
 | D: track-d/interaction privacy fix | [bbd79b2](https://github.com/SkyGlide-Team/SkyGlide/commit/bbd79b2) | Consent/capture race fix |
 | D: track-d/contracts-v04-draft | [a343d79](https://github.com/SkyGlide-Team/SkyGlide/commit/a343d79) | Backported consent and startup safeguards |
@@ -96,7 +96,7 @@ Source: owner-provided Git output of [ACCEPTANCE.md](https://github.com/SkyGlide
 | Voice | Transcript replay/software backend only; no configured provider key, actual audio or full duplex not tested |
 | Recording and learning | New recording not tested in MVP; arbitrary extraction unavailable; reviewed existing export only |
 
-C reports the approved freeze receipt matches 11 B manifest entries and nine C locks. D has not independently obtained the actual receipt bytes for the NB22 run-manifest hash. C's old statement that B inference/D scoring were pending is superseded by the published D NB22 report, not by a new execution run. The sequential Windows 3+5+7 and four native voice returns remain requested.
+C reports the approved freeze receipt matches 11 B manifest entries and nine C locks. D subsequently received the actual receipt bytes, matched its exact hash to the NB22 run manifest, and verified the frozen archive below. C's old statement that B inference/D scoring were pending is superseded by the published D NB22 report, not by a new execution run. The sequential Windows 3+5+7 and four native voice returns remain requested.
 
 ## Windows NB20 shared local approval — A acceptance update
 
@@ -116,7 +116,7 @@ The other branch [2b82eb1](https://github.com/SkyGlide-Team/SkyGlide/commit/2b82
 
 ## Independent evaluation — NB22
 
-B reports joint approval recorded at ab0826b as `approved_final_freeze` with confirmation reference; rechecked 11/11 frozen files without modifying V4, model, prompts, retrieval or skill library. C approved policy ready/clarify/unknown; B confirms NB19–21 remain separate. Original technical freeze verification (11/11, 9/9 common C locks, 17 B tests) remains dated evidence; the current receipt contents were not independently downloaded. D owner reports she already sent the blind CSV; B acknowledges receipt/run separately. D received the original predictions.csv and run_manifest.json, independently scored all 100 responses with the frozen C-aligned v3 policy (e4023a6), and the owner successfully pushed the six sanitized report files at [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/tree/25d93a9/evaluation/track_d/reports/nb22). The input, predictions and gold digests and all 100 case IDs match. Eight scorer tests passed. The exact approved receipt, raw predictions and diagnostics files corresponding to three declared hashes were not included in the returned ZIP; those three hashes remain unverified by D. C's document corroborates the freeze checks but is not the receipt itself.
+B reports joint approval recorded at ab0826b as `approved_final_freeze` with confirmation reference; rechecked 11/11 frozen files without modifying V4, model, prompts, retrieval or skill library. C approved policy ready/clarify/unknown; B confirms NB19–21 remain separate. Original technical freeze verification (11/11, 9/9 common C locks, 17 B tests) remains dated evidence; the original approved receipt was subsequently supplied and its exact bytes independently verified against the run manifest (not downloaded from remote Git). D owner reports she already sent the blind CSV; B acknowledges receipt/run separately. D received the original predictions.csv and run_manifest.json, independently scored all 100 responses with the frozen C-aligned v3 policy (e4023a6), and the owner successfully pushed the six sanitized report files at [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/tree/25d93a9/evaluation/track_d/reports/nb22). The input, predictions and gold digests and all 100 case IDs match. Eight scorer tests passed. The original approved receipt arrived separately and matches the run-manifest SHA-256 exactly: `5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980`. D independently verified the original manifest digest, all 11/11 frozen files, unchanged original manifest fields (excluding approval metadata), and the development validation summary digest. Status is approved_final_freeze; the recorded team confirmation reference is present, but its underlying document was not independently rehashed. The raw predictions and diagnostics files still were not supplied and those two hashes remain unverified. **NB22 independent text evaluation is approved and closed; the execution and voice acceptance gates remain separate.**
 
 Model: Qwen/Qwen3-VL-4B-Instruct; revision ebb281ec70b05090aa6165b016eac8ec08e71b17; predictor V4. Blind CSV columns: case_id,text,language. Private gold never enters Git. Prediction headers: case_id,predicted_skill,predicted_parameters_json,predicted_decision. Unknown is only an evaluation label. Known incomplete intents retain confirmed canonical skill and literals. Do not repair invalid predictions or tune on holdout. Report recognition, parameters, decision and joint accuracy with denominators by language; execution evaluation remains separate.
 
@@ -168,14 +168,14 @@ Interaction only:
 
 v0.4: set SKYGLIDE_A_ROOT and SKYGLIDE_C_ROOT to the compatible pinned worktrees, then run draft, repin and supervised tests documented in the contract directory. Verify exact git refs and dependency versions; never replace A/C modules from a different branch.
 
-To reproduce scoring privately, use the scorer's documented --gold, --predictions, --report and --verify-c options; do not invoke model inference again. Request the original freeze receipt to independently verify the run-manifest receipt hash. Keep private gold, inputs and predictions outside Git until disclosure is authorized. Publish aggregate metrics and sanitized failure categories only. No installation or microphone is required to verify these documents.
+To reproduce scoring privately, use the scorer's documented --gold, --predictions, --report and --verify-c options; do not invoke model inference again. The original approved receipt has been verified; retain the exact bytes privately and see the updated NB22 verification record. Keep private gold, inputs and predictions outside Git until disclosure is authorized. Publish aggregate metrics and sanitized failure categories only. No installation or microphone is required to verify these documents.
 
 ## Remaining release gates and limitations
 
-- B+D: NB22 scoring and publication complete; obtain original approved receipt matching the run-manifest digest and retain it as provenance. Raw predictions and diagnostics digests were supplied without source files.
+- B+D: NB22 scoring, publication and original freeze-receipt verification complete. Raw predictions and diagnostics digests were supplied without source files; retain this provenance limitation.
 - C+A+D: agree exact packages/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
 - A+C+D: current sequential Explorer acceptance with exact artifact evidence.
 - All: qualify reviewed learned-skill execution separately, preserve assisted/autonomous distinction and platform denominators.
-- D: final documentation checkpoint updated; append sanitized native returns and receipt verification when received. Team review/PR/release remains open. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.
+- D: final documentation checkpoint updated; append sanitized native returns when received. Team review/PR/release remains open. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.
 
 Documentation checksums are SHA-256 of UTF-8 file bytes with CRLF converted to LF. This explicitly accommodates Windows Git line ending conversion; no other canonicalization is used. Run the verifier to check the eight documented files. Historical JSONs are preserved.

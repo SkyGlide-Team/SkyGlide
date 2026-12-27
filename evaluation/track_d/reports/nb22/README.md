@@ -38,11 +38,26 @@ The scorer reports semantic recognition and policy decisions, NOT GUI execution,
 voice recognition, or production safety. In particular, ready does not authorize
 execution. Skills with pending runtime support must not be reported as executed.
 
+## Final freeze verification — 27 December 2026
+
+D received the original approved NB18 receipt separately after scoring.
+The exact file SHA-256 matches run_manifest.json:
+`5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980`.
+The receipt records approved_final_freeze, the original manifest digest, and
+agreement references. D checked the original manifest hash, all 11/11 frozen
+artifact hashes, all original manifest fields except approval metadata, and the
+development validation summary digest against the previously supplied B archive.
+Model revision, V4 predictor, generation, retrieval, output and runtime settings
+matched. The team confirmation reference is recorded; the underlying referenced
+confirmation document was not independently rehashed. B reports final-report
+update at 86df246. NB22 is approved for independent text recognition evaluation;
+metrics remain unchanged at 25d93a9. This is not an execution acceptance.
+
 ## Provenance limits
 
-The B run manifest contains the freeze-receipt, raw-prediction and diagnostic
-hashes; the corresponding files were not included in the returned ZIP, so these
-three hashes were not independently rechecked in this scoring run. The frozen
+The raw-prediction and diagnostic hashes in the original run manifest still lack
+their corresponding files for independent byte checks. The receipt was verified
+from supplied original bytes, not a fresh download of the GitHub blob. The frozen
 C policy matches the local pinned D manifest; live Git was not rechecked here.
 No retraining, tuning or rerun on the holdout was performed. Keep gold, blind
 commands and row-level predictions private. Only aggregate metrics and hashes are

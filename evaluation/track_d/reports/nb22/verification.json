@@ -19,14 +19,55 @@
   "invalid_reason_counts": {
     "decision_slot_consistency": 5
   },
-  "freeze_receipt_bytes_supplied": false,
+  "freeze_receipt_bytes_supplied": true,
   "raw_predictions_bytes_supplied": false,
   "diagnostics_bytes_supplied": false,
   "unverified_manifest_hashes": [
-    "freeze_receipt_sha256",
     "raw_predictions_sha256",
     "diagnostics_sha256"
   ],
   "predictions_modified": false,
-  "native_execution_evaluated": false
+  "native_execution_evaluated": false,
+  "freeze_receipt_verification": {
+    "status": "approved_independent_text_evaluation",
+    "receipt_source_commit_reported": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+    "B_report_update_commit_reported": "86df246",
+    "receipt_sha256": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+    "run_manifest_receipt_sha256_match": true,
+    "receipt_status": "approved_final_freeze",
+    "approval_date": "2026-12-27",
+    "original_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+    "original_manifest_sha256_match": true,
+    "original_manifest_fields_unchanged_excluding_approval_metadata": [
+      "artifact_commit",
+      "decision_policy_reference",
+      "development_validation",
+      "development_validation_reference",
+      "files",
+      "generation",
+      "gpu",
+      "independent_data_seen",
+      "model_id",
+      "model_revision",
+      "output_columns",
+      "prediction_policy",
+      "predictor",
+      "python_version",
+      "retrieval",
+      "runtime_versions"
+    ],
+    "frozen_files_verified": 11,
+    "frozen_files_expected": 11,
+    "development_validation_reference_hash_matches": true,
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "predictor": "v4",
+    "decision_policy_reference": "Track C e4023a6",
+    "team_confirmation_reference_recorded": true,
+    "team_confirmation_reference_content_independently_verified": false,
+    "remote_git_bytes_reverified": false,
+    "no_new_inference_or_training_performed_by_D": true,
+    "raw_predictions_and_diagnostics_hashes_not_independently_rechecked": true,
+    "execution_acceptance_included": false
+  }
 }

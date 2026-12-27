@@ -15,7 +15,7 @@
 | D09 | onset-to-freeze / overlap / echo / false STOP / provider drop / rollover / offline STOP | 22،31،42،45،61 | Partial | اختبارات SDK اصطناعية للقطع والخطأ، STOP القديم فعلي. قياس p50/p95 وعدد الاختبارات والفشل، وقف محلي بلا provider، وتجربة نفي «لا توقف» واسم «وقف» بالصوت. Manual arm ليس Duplex تلقائي | D+C |
 | D10 | حقوق نموذج بديل محلي ASR/TTS ومقارنة الصوت | 3،31 | Recommended research | لم تُنفذ مقارنة نهائية; النص وSTOP المحلي fallback. لا تدعي تشغيل ASR محلي | D |
 | D11 | Dataset مستقلة 100 أمر/لغات/مهارات، توافق وanti-leakage | Team Request 01،66 | Verified (preparation) | 100/100، 16 لكل مهارة ×5، 20 unknown؛ 40/20/20/20. 0 تطابق طبيعي مع 179 بصمة، ليس ضمان كل تسرب. Gold خاص | D |
-| D12 | Freeze وblind inference وSkill/Parameter/Decision evaluation | 41،66 + Team Request 01 | Verified (NB22 scoring); receipt pending | 100/100، Skill 87%، Parameters 79%، Decision 82%، Exact 76%؛ خمسة صفوف غير متسقة حسب سياسة C احتسبت أخطاء. رفع 25d93a9؛ C أبلغت تطابق 11 بصمة و9 locks؛ نحتاج ملف receipt الأصلي المطابق لبصمة manifest | B+C+D |
+| D12 | Freeze وblind inference وSkill/Parameter/Decision evaluation | 41،66 + Team Request 01 | Verified (NB22 text evaluation approved) | 100/100، Skill 87%، Parameters 79%، Decision 82%، Exact 76%؛ خمسة صفوف غير متسقة حسب سياسة C احتسبت أخطاء. رفع 25d93a9؛ تطابقت بصمة receipt الأصلية مع run_manifest و11/11 من الملفات المجمدة وبصمة manifest الأصلي؛ دون ادعاء قبول التنفيذ | B+C+D |
 | D13 | Canonical IDs وSkill schema وملفات Candidate | 23–25 + طلب الفريق | Partial | عقد v0.3 محفوظ، B يملك استخلاص ومراجعة candidates وC يملك compiler؛ لا تنفيذ لمرشح غير reviewed. قبول فيديو→مهارة→Host→أثر | B+C+D+A |
 | D14 | Explorer v0.4 create/search، approved scope، partial_creation | Team Request + 23–25 | Verified (contract software) | 92d9ef3 عقد ثابت؛ آخر فرع a343d79 إصلاح خصوصية فقط؛ pin 1b38422. 21+3 معاد تشغيلها، 13 pytest حسب نتيجة D السابقة؛ ليس إنتاجيًا | D |
 | D15 | قبول Explorer على Windows | Team Request + gates ص3 | Blocked | قبول A المحلي والمشترك المتفرق مُبلغ عنه؛ نحتاج تقرير النسخة المشتركة المتسلسلة من A/C؛ السيناريوهات الخمسة: stop-before-create، stop-after-create، correction، search، ambiguous. إرسال report من دون بيانات خاصة | C+A+D |
@@ -34,7 +34,8 @@
 - [x] حزمة C المرفوعة: 209/209 بصمة، 4/4 ملفات Node، 4/4 حالات EventHost برمجيًا، لا مشاركة شاشة في مسار الصوت.
 - [x] B وC أكدا اعتماد Freeze والسياسة. C وثّقت 11/11 و9 locks؛ D استلم predictions وrun_manifest وطابق input/gold/prediction hashes والمعرّفات، ونجحت اختبارات المصحح 8/8. رفع NB22 عند 25d93a9.
 - [x] مراجعة تقرير C للواجهة الموحدة Mac: تصحيح وSTOP وإلغاء ورفض 403 وNB20 مقيدة بعد restart؛ لا قبول صوتي حي أو full duplex أو تسجيل جديد.
-- [ ] B+D: استلام نسخة Freeze Receipt الأصلية المطابقة لبصمة run_manifest؛ لم تُرفق في ZIP. بصمتا raw predictions وdiagnostics معلنتان بلا ملفات للتحقق.
+- [x] B+D: استلام Freeze Receipt الأصلية والتحقق من SHA-256 المطابق لـrun_manifest و11/11 ملفًا مجمدًا وبصمة manifest الأصلي ومرجع التحقق التطويري. التقييم النصي NB22 معتمد؛ بصمتا raw predictions وdiagnostics لا تزالان معلنتين بلا ملفات للتحقق.
+- [x] نسخة D النظيفة 7985e47: 47/47 اختبارًا برمجيًا و8/8 تحقق بصمات الوثائق وصفر ملفات معدلة بحسب تشغيل أثير على Windows.
 - [x] تقرير A عند d9fc96a: Windows native rename، رفض التكرار والرفض وSTOP قبل Save دون كتابة، رفض الموافقة القديمة، تصحيح الاسم مع الحفاظ على الهوية والأب والأبناء المرتبين؛ موافقة آلية للاختبار، وليس تشغيل مرشح B المجمّع أو الصوت. D لم يعد التشغيل.
 - [x] تحقق من وجود إصلاح preflight عند 2b82eb1؛ لا يعد دليل نجاح Windows المتسلسل.
 - [x] أثير أكدت Push عند bcf4c0a ونسخة detached نظيفة وPASS 8/8.
