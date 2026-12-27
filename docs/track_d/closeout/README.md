@@ -96,6 +96,30 @@ The patch SHA-256 is `9f3d64c521d60a2685d752a73f7f9086c7c7e8f72bd81cc30e7b36bf10
 
 Do not reuse the modified temporary copy as an officially verified kit: its original manifest intentionally no longer matches after patching. C must integrate the review patch into controlled source, retain current privacy fixes and publish a rebuilt verified package. A should exercise the actual voice with local approval/STOP and return sanitized reports only. No model tuning or holdout reuse.
 
+## Transcript-first V2 — software hardening and latency (27 December 2026)
+
+D owner confirmed successful push of V1 review artifact at 72b41b2 and V2 at [b74d7f2](https://github.com/SkyGlide-Team/SkyGlide/tree/b74d7f2/handoff/track_d/transcript_first). The V2 branch contains a full ten-file review patch against the original older kit, plus the sanitized manual-arm latency report, not integrated product sources. Use V2 INSTEAD of V1 on a fresh verified original kit. The preceding mainline documentation checkpoint e3dbee9 and V2 artifact push are confirmed by the owner's terminal output, not independent remote retrieval.
+
+| Artifact | SHA-256 of supplied LF source bytes |
+|---|---|
+| SkyGlide_D_Transcript_First_Voice_v2.patch | `7e4c1250cd686e95f67bb8ad3e3243bf570696b4d3770f60b7d64a6de86efc20` |
+| SkyGlide_D_Manual_Arm_Latency.json | `fe9ab85dca962ebcb7b77db9e17c2d49a59941f11a0c168d03b9f22d2db068e7` |
+
+Windows Git reported LF-to-CRLF conversion warnings at staging; preserve original LF bytes for digest verification (or explicitly compare LF-normalized text). The remote bytes were not independently fetched. Do not modify the kit manifest to accept a patched checkout. C should integrate the changes into the current approved source, retain the later privacy fixes, publish new independent pins/digests and rebuild the official package.
+
+V2 added fixed clarification reasons for missing scope/name, ambiguous restore, negated STOP, wrong phase and no change. The phrase “خلاص وقف” creates a reviewed semantic cancellation candidate, NOT trusted immediate emergency STOP; physical local STOP is unchanged. Ambiguity and negation stay frozen with no automatic resume or executable proposal. Names are preserved literally. Recognition remains a narrow bookmark-folder grammar and is not a new five-skill model or update to NB18 V4/NB22.
+
+| V2 evidence | Result / boundary |
+|---|---|
+| Local review workspace JavaScript | 5/5 test files, no failures; armed transcript, revocation/startup, provider loss simulation, display capture denial, no raw transcript history on voice page. |
+| Local review workspace A/C/D Python | 10 printed checks passed, including active-task ambiguity/negation remains frozen, four EventHost fixture scenarios, blocked marker and opaque wire/action. Correction/stop-after each one mock Save; cancel/stop-before zero. Not native Windows results. |
+| Synthetic manual-arm timing | 100/100 separate fresh tasks each with pending Save, zero stale approvals accepted, zero Save starts and zero mock folders. p50 3.042 ms; p95 11.344 ms; max 17.884 ms. Includes local invocation, host view and actual stale-approval rejection; excludes browser/HTTP, ASR, actual speech onset, OS, provider and network. Below proposed Handbook p95 150 ms target for this *software analogue only*. |
+| Exploratory repeated corrections | A single long task reached needs_review before 100 repetitions; not counted as success or root-cause diagnosis. Fresh-task protocol has a separate denominator. |
+| Privacy negative test | Fictional marker in unsupported command: no candidate, provider call, response echo or captured HTTP logs. Supported synthetic literal remains in trusted local candidate/slot, not the IntentUpdate or Action. Raw transcript history removed from untrusted voice origin display. Not an audio-redaction system; consented spoken audio can reach Google before local parsing. No general guarantee for other logs, applications or sensitive spoken content. |
+| Actual V2 Windows / native voice acceptance | Pending; V1 owner Windows 5/5 remains historical evidence only. No V2 owner Windows rerun has been supplied. |
+
+V2 is a candidate artifact for review, not an accepted official voice package. A/C/D should test correction, speech cancellation, STOP before/after Save, ambiguity/negation, provider loss and consent revocation with synthetic inputs and independent artifact oracles, then report real onset-to-freeze and audio limitations. B's frozen NB22 results remain unchanged and closed.
+
 ## Unified Mac MVP — C acceptance update
 
 Source: owner-provided Git output of [ACCEPTANCE.md](https://github.com/SkyGlide-Team/SkyGlide/blob/4b350b6/integration/mvp/ACCEPTANCE.md) and [README.md](https://github.com/SkyGlide-Team/SkyGlide/blob/4b350b6/integration/mvp/README.md) at 4b350b6. These are C-reported results, not D reruns. The private Mac ZIP pins C core 1afb4c61ff1457ef0a6836e32dde2f657e7394f3 and application b784946b8add75dfff3fc05bd8d3f17146ab4f16. The documentation also states that Windows/Voice release packages retain D privacy commits bbd79b2 and a343d79; this does not establish that the separately supplied older voice ZIP was rebuilt. Do not substitute branch tips for package pins.
@@ -187,7 +211,7 @@ To reproduce scoring privately, use the scorer's documented --gold, --prediction
 ## Remaining release gates and limitations
 
 - B+D: NB22 scoring, publication and original freeze-receipt verification complete. Reproduction evidence independently checked at artifact level: original CSV and diagnostics digest match, regenerated raw matches its separate manifest. Original raw bytes remain unavailable; D did not rerun B inference.
-- C+A+D: review/rebuild the transcript-first candidate with current pins/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
+- C+A+D: review/rebuild the transcript-first V2 candidate (b74d7f2) with current pins/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
 - A+C+D: current sequential Explorer acceptance with exact artifact evidence.
 - All: qualify reviewed learned-skill execution separately, preserve assisted/autonomous distinction and platform denominators.
 - D: final documentation checkpoint updated; append sanitized native returns when received. Team review/PR/release remains open. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.
