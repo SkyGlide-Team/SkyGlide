@@ -1,0 +1,39 @@
+{
+  "scope": "offline review candidate only",
+  "artifact_commit": "b74d7f2",
+  "native_requested": false,
+  "official_release_accepted": false,
+  "pins": {
+    "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+    "c": "a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
+    "d": "54361e62e5ba09732359e19b4448c174d4ff6c4b"
+  },
+  "stages": {
+    "input_hashes": "PASS",
+    "original_manifest": "PASS",
+    "patch_check": "PASS",
+    "patch_apply": "PASS",
+    "node_regression": "PASS",
+    "eventhost_software": "PASS",
+    "manual_arm_latency": "PASS"
+  },
+  "passed": true,
+  "kit_sha256": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+  "patch_sha256_lf": "7e4c1250cd686e95f67bb8ad3e3243bf570696b4d3770f60b7d64a6de86efc20",
+  "manual_arm_latency": {
+    "measurement": "manual_arm_to_verified_stale_approval_rejection",
+    "backend": "A MockBookmarks + C EventHost + D SharedVoice",
+    "fresh_tasks": true,
+    "requested_trials": 100,
+    "completed_trials": 100,
+    "failed": 0,
+    "p50_ms": 2.624,
+    "p95_ms": 6.632,
+    "max_ms": 11.27,
+    "target_p95_ms": 150,
+    "target_met": true,
+    "save_starts": 0,
+    "native_or_live_speech": false,
+    "includes_host_view_and_stale_approval_check": true
+  }
+}
