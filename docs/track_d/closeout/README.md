@@ -2,7 +2,7 @@
 
 **Checkpoint: 27 December 2026 (Riyadh). Conditional supervised release candidate, not final acceptance.**
 
-This document supersedes the 26 December status summary. The historical JSON evidence files are retained unchanged. See [current release evidence](evidence/release_status_2026-12-27.json) and [Handbook checklist](CHECKLIST_AR.md). The original Handbook has 69 pages; its scope levels are proposed, not an official percentage rubric (p. 5).
+This document supersedes the earlier 27 December checkpoint following publication of NB22 and review of C's unified MVP acceptance evidence. The historical JSON evidence files are retained unchanged. See [current release evidence](evidence/release_status_2026-12-27.json) and [Handbook checklist](CHECKLIST_AR.md). The original Handbook has 69 pages; its scope levels are proposed, not an official percentage rubric (p. 5).
 
 ## Scope and architecture
 
@@ -31,9 +31,12 @@ These short commits were observed in the owner's successful Git fetch terminal o
 |---|---|---|
 | Handbook: docs/team-architecture-guide | [6605bfa](https://github.com/SkyGlide-Team/SkyGlide/commit/6605bfa) | Reference PDF |
 | A: track-a/localdive-integration | [24b07ba](https://github.com/SkyGlide-Team/SkyGlide/commit/24b07ba) | Supervised Chrome rename |
-| B: track-b-research-v06 | [99c9ecc](https://github.com/SkyGlide-Team/SkyGlide/commit/99c9ecc) | Final report, independent evaluation pending |
+| B: track-b-research-v06 | [99c9ecc](https://github.com/SkyGlide-Team/SkyGlide/commit/99c9ecc) | Last observed branch tip; NB22 has subsequently been scored by D |
 | C: track-c/shared-brain-next | [ee05e28](https://github.com/SkyGlide-Team/SkyGlide/commit/ee05e28) | Packaged Mac qualification and documentation |
-| D: track-d/interaction | [bbd79b2](https://github.com/SkyGlide-Team/SkyGlide/commit/bbd79b2) | Consent/capture race fix |
+| C: track-c/product-readiness | [12a147c](https://github.com/SkyGlide-Team/SkyGlide/commit/12a147c) | Inventory and verification documentation |
+| C: track-c/unified-mvp | [4b350b6](https://github.com/SkyGlide-Team/SkyGlide/commit/4b350b6) | Native Mac UI, restart and Calculator evidence |
+| D: track-d/interaction | [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/commit/25d93a9) | Published NB22 aggregate reports (previous closeout: 80f55c1) |
+| D: track-d/interaction privacy fix | [bbd79b2](https://github.com/SkyGlide-Team/SkyGlide/commit/bbd79b2) | Consent/capture race fix |
 | D: track-d/contracts-v04-draft | [a343d79](https://github.com/SkyGlide-Team/SkyGlide/commit/a343d79) | Backported consent and startup safeguards |
 
 Additional B references: freeze 947ec3e, joint freeze receipt [ab0826b](https://github.com/SkyGlide-Team/SkyGlide/commit/ab0826b387abd05154e7180f54ae2eb37c9337b4), evidence 304dc81, all reported by B. C RC a1bd299 preceded ee05e28. The owner's Git name-status diff a1bd299..ee05e28 lists only `docs/track_c/FINAL_ACCEPTANCE.md` and `integration/track_c_review/evidence/rc-rehearsal.json`; the user's current `VOICE.md` still states the older package pins below.
@@ -51,7 +54,7 @@ Additional B references: freeze 947ec3e, joint freeze receipt [ab0826b](https://
 | Contracts software | 23 Python unit tests + 6 holdout tests + 21 draft tests + 3 repin tests + 10 Node tests = 63/63. Rerun from supplied archive 92d9ef3 with reviewed privacy patch applied. v0.4 pinned A1b38422 and compatible C v0.3 base. Owner previously reported 13 supervised pytest cases passed; pytest unavailable here, so excluded from the 63. No production enablement. |
 | Shared Explorer | Historical software fixture 5/5; A reported 80/80 A/LocalDive tests, standalone Windows Explorer 7/7 and shared 5/5 individually. Sequential common Windows run not yet evidenced for the current release. |
 | Shared voice package | Uploaded SkyGlide-Voice.zip: 209/209 manifest files match, 4/4 Node test files, all four software EventHost scenarios pass. Literal/negation, audio-only and HTTP isolated-origin/stale/duplicate/STOP assertions pass. No real microphone, provider inference or Windows run in this audit. |
-| Independent dataset | 100 cases: five known skills x16, 20 unknown; ar-SA 40, ar 20, en 20, mul 20. Exact normalized overlap 0/179 B development hashes, not universal leakage proof. Gold schema valid (60 ready/20 clarify/20 unknown). No inference or execution accuracy yet. |
+| Independent dataset | 100 cases: five known skills x16, 20 unknown; ar-SA 40, ar 20, en 20, mul 20. Exact normalized overlap 0/179 B development hashes, not universal leakage proof. Gold schema valid (60 ready/20 clarify/20 unknown). NB22 independent text scoring published at 25d93a9; no execution accuracy claimed. |
 
 The 110 software tests are the sum of the two branch suites; they overlap in shared regressions and are not 110 independent scenarios. The earlier D voice candidate and its limited A/C fixture evidence remain in `evidence/voice_software.json`; not a published D voice mainline claim. Previous dated evidence retains its earlier state and pin values.
 
@@ -62,8 +65,8 @@ The supplied package SHA-256 is `d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b4
 | Component | Package pins | Latest observed branch |
 |---|---|---|
 | A | 24b07ba | 24b07ba |
-| C | a7a6ce6 | ee05e28 |
-| D | 54361e6 plus reviewed voice files | bbd79b2 |
+| C | a7a6ce6 | ee05e28 (shared brain); 4b350b6 (unified MVP) |
+| D | 54361e6 plus reviewed voice files | 25d93a9 (report); bbd79b2 (privacy code) |
 
 C's package includes a separate reviewed audio-only voice bridge, not a replacement for the current D branch. It does not contain the later generic preview capture fix. Confirm with C whether the pinned audio-only kit is the accepted release or a rebuilt kit is required. Keep it intact: its verifier checks all source bytes. Do not merge its files into D or modify its manifest to silence errors. Run only the approved disposable Chrome profile; never account-sync, use real names, disable foreground checks or bypass security controls.
 
@@ -76,11 +79,57 @@ C's package includes a separate reviewed audio-only voice bridge, not a replacem
 
 Use the package's `VOICE.md` and verified prerequisites. A/C/D coordinate the four real Windows runs and attach sanitized JSON, not audio or credentials. Voice source integration in D remains pending joint review. Real overlap, provider outage and timing acceptance remain open.
 
+## Unified Mac MVP — C acceptance update
+
+Source: owner-provided Git output of [ACCEPTANCE.md](https://github.com/SkyGlide-Team/SkyGlide/blob/4b350b6/integration/mvp/ACCEPTANCE.md) and [README.md](https://github.com/SkyGlide-Team/SkyGlide/blob/4b350b6/integration/mvp/README.md) at 4b350b6. These are C-reported results, not D reruns. The private Mac ZIP pins C core 1afb4c61ff1457ef0a6836e32dde2f657e7394f3 and application b784946b8add75dfff3fc05bd8d3f17146ab4f16. The documentation also states that Windows/Voice release packages retain D privacy commits bbd79b2 and a343d79; this does not establish that the separately supplied older voice ZIP was rebuilt. Do not substitute branch tips for package pins.
+
+| Native Mac console evidence reported by C | Result / scope |
+|---|---|
+| Arabic launcher and shutdown | Passed; untrusted origin/token rejected with HTTP 403 |
+| Text correction and revision-bound approval | Stale approval rejected; only revision 2 saved |
+| STOP before/after Save; cancel | Zero/one/zero writes respectively; revocation passed |
+| Restart and NB20 learned rename | Reviewed offline lab alias persisted; unknown alias rejected; identity, parent and ordered children preserved |
+| Calculator transfer | Results 22 and 13; obsolete step rejected; separate harness outside the console |
+| Voice | Transcript replay/software backend only; no configured provider key, actual audio or full duplex not tested |
+| Recording and learning | New recording not tested in MVP; arbitrary extraction unavailable; reviewed existing export only |
+
+C reports the approved freeze receipt matches 11 B manifest entries and nine C locks. D has not independently obtained the actual receipt bytes for the NB22 run-manifest hash. C's old statement that B inference/D scoring were pending is superseded by the published D NB22 report, not by a new execution run. The sequential Windows 3+5+7 and four native voice returns remain requested.
+
 ## Independent evaluation — NB22
 
-B reports joint approval recorded at ab0826b as `approved_final_freeze` with confirmation reference; rechecked 11/11 frozen files without modifying V4, model, prompts, retrieval or skill library. C approved policy ready/clarify/unknown; B confirms NB19–21 remain separate. Original technical freeze verification (11/11, 9/9 common C locks, 17 B tests) remains dated evidence; the current receipt contents were not independently downloaded. D owner reports she already sent the blind CSV; B acknowledges receipt/run separately. Await original predictions.csv and run_manifest.json before marking independent inference complete.
+B reports joint approval recorded at ab0826b as `approved_final_freeze` with confirmation reference; rechecked 11/11 frozen files without modifying V4, model, prompts, retrieval or skill library. C approved policy ready/clarify/unknown; B confirms NB19–21 remain separate. Original technical freeze verification (11/11, 9/9 common C locks, 17 B tests) remains dated evidence; the current receipt contents were not independently downloaded. D owner reports she already sent the blind CSV; B acknowledges receipt/run separately. D received the original predictions.csv and run_manifest.json, independently scored all 100 responses with the frozen C-aligned v3 policy (e4023a6), and the owner successfully pushed the six sanitized report files at [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/tree/25d93a9/evaluation/track_d/reports/nb22). The input, predictions and gold digests and all 100 case IDs match. Eight scorer tests passed. The exact approved receipt, raw predictions and diagnostics files corresponding to three declared hashes were not included in the returned ZIP; those three hashes remain unverified by D. C's document corroborates the freeze checks but is not the receipt itself.
 
 Model: Qwen/Qwen3-VL-4B-Instruct; revision ebb281ec70b05090aa6165b016eac8ec08e71b17; predictor V4. Blind CSV columns: case_id,text,language. Private gold never enters Git. Prediction headers: case_id,predicted_skill,predicted_parameters_json,predicted_decision. Unknown is only an evaluation label. Known incomplete intents retain confirmed canonical skill and literals. Do not repair invalid predictions or tune on holdout. Report recognition, parameters, decision and joint accuracy with denominators by language; execution evaluation remains separate.
+
+| Metric | NB22 |
+|---|---:|
+| Skill recognition | 87/100 |
+| Parameter grounding | 79/100 |
+| Decision accuracy | 82/100 |
+| Joint exact match | 76/100 |
+| Known joint exact match | 56/80 |
+| Unknown joint exact match | 20/20 |
+| Exact ready precision | 46/54 (85.19%) |
+| False-ready among non-ready gold cases | 4/40 (10%) |
+| Ready coverage | 54/100 |
+
+| Language | N | Skill | Parameters | Decision | Joint exact |
+|---|---:|---:|---:|---:|---:|
+| Saudi Arabic (ar-SA) | 40 | 90% | 85% | 85% | 82.5% |
+| Arabic (ar) | 20 | 85% | 80% | 80% | 75% |
+| English (en) | 20 | 75% | 75% | 75% | 70% |
+| Mixed (mul) | 20 | 95% | 70% | 85% | 70% |
+
+| Skill | Exact / N |
+|---|---:|
+| bookmarks.create_folder | 13/16 |
+| bookmarks.add_bookmark | 12/16 |
+| bookmarks.search | 13/16 |
+| files.create_folder | 11/16 |
+| files.find_file | 7/16 |
+| unknown | 20/20 |
+
+B submitted 54 ready, 19 clarify and 27 unknown, with zero invalid rows under its submission validation. The strict C policy counted five cases invalid for clarify despite complete required slot keys. The five remain in the 100-case denominator and are incorrect; no predictions were edited. A ready decision is not an approval to execute. The four false-ready decisions are a safety-relevant semantic limitation, not evidence of unauthorized native effects. No model tuning or rerun on the holdout. See [NB22 report](../../../evaluation/track_d/reports/nb22/README.md) for detailed provenance and limitations.
 
 ## Reproduce offline (from the matching branch)
 
@@ -100,14 +149,14 @@ Interaction only:
 
 v0.4: set SKYGLIDE_A_ROOT and SKYGLIDE_C_ROOT to the compatible pinned worktrees, then run draft, repin and supervised tests documented in the contract directory. Verify exact git refs and dependency versions; never replace A/C modules from a different branch.
 
-After receipt verification and predictions delivery, use scorer's documented --gold, --predictions, --report and --verify-c options. Keep private gold, inputs and predictions outside Git until disclosure is authorized. Publish aggregate metrics and sanitized failure categories only. No installation or microphone is required to verify these documents.
+To reproduce scoring privately, use the scorer's documented --gold, --predictions, --report and --verify-c options; do not invoke model inference again. Request the original freeze receipt to independently verify the run-manifest receipt hash. Keep private gold, inputs and predictions outside Git until disclosure is authorized. Publish aggregate metrics and sanitized failure categories only. No installation or microphone is required to verify these documents.
 
 ## Remaining release gates and limitations
 
-- B+D: receive predictions and run manifest; verify freeze reference/digests and score independently.
-- C+A+D: agree package pins; perform four native voice trials plus offline STOP and revocation checks.
+- B+D: NB22 scoring and publication complete; obtain original approved receipt matching the run-manifest digest and retain it as provenance. Raw predictions and diagnostics digests were supplied without source files.
+- C+A+D: agree exact packages/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
 - A+C+D: current sequential Explorer acceptance with exact artifact evidence.
 - All: qualify reviewed learned-skill execution separately, preserve assisted/autonomous distinction and platform denominators.
-- D: update final metrics, limitations, reproduction and PR after each result. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.
+- D: final documentation checkpoint updated; append sanitized native returns and receipt verification when received. Team review/PR/release remains open. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.
 
 Documentation checksums are SHA-256 of UTF-8 file bytes with CRLF converted to LF. This explicitly accommodates Windows Git line ending conversion; no other canonicalization is used. Run the verifier to check the eight documented files. Historical JSONs are preserved.

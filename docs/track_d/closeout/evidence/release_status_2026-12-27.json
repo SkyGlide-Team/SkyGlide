@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "timezone": "Asia/Riyadh",
   "status": "conditional_supervised_release_candidate_not_final",
-  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable",
+  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs",
   "handbook": {
     "pages": 69,
     "sha256": "803d389e14ecc369240876352094977e173453953288d48be5eeb54ab9ef9329"
@@ -13,8 +13,12 @@
     "A": "24b07ba",
     "B": "99c9ecc",
     "C": "ee05e28",
-    "D_interaction": "bbd79b2",
-    "D_contracts": "a343d79"
+    "D_interaction": "25d93a9",
+    "D_contracts": "a343d79",
+    "D_interaction_privacy": "bbd79b2",
+    "D_prior_closeout": "80f55c1",
+    "C_product_readiness": "12a147c",
+    "C_unified_mvp": "4b350b6"
   },
   "software_retests": {
     "interaction": {
@@ -136,10 +140,163 @@
       "unknown": 20
     },
     "blind_delivery_owner_reported": true,
-    "predictions_received": false,
-    "run_manifest_received": false,
-    "inference_evaluated": false,
-    "execution_evaluated": false
+    "predictions_received": true,
+    "run_manifest_received": true,
+    "inference_evaluated": true,
+    "execution_evaluated": false,
+    "aggregate_report_publish_commit": "25d93a9",
+    "aggregate_report_path": "evaluation/track_d/reports/nb22",
+    "scorer_policy_commit": "e4023a6",
+    "scorer_tests_passed": 8,
+    "metrics": {
+      "n": 100,
+      "invalid": 5,
+      "exact": 0.76,
+      "skill": 0.87,
+      "decision": 0.82,
+      "parameters": 0.79,
+      "ready_precision": 0.8518518518518519,
+      "false_ready_rate": 0.1,
+      "coverage": 0.54
+    },
+    "by_language": {
+      "ar": {
+        "n": 20,
+        "invalid": 1,
+        "exact": 0.75,
+        "skill": 0.85,
+        "decision": 0.8,
+        "parameters": 0.8,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.1111111111111111,
+        "coverage": 0.55
+      },
+      "ar-SA": {
+        "n": 40,
+        "invalid": 1,
+        "exact": 0.825,
+        "skill": 0.9,
+        "decision": 0.85,
+        "parameters": 0.85,
+        "ready_precision": 0.8846153846153846,
+        "false_ready_rate": 0.15384615384615385,
+        "coverage": 0.65
+      },
+      "en": {
+        "n": 20,
+        "invalid": 3,
+        "exact": 0.7,
+        "skill": 0.75,
+        "decision": 0.75,
+        "parameters": 0.75,
+        "ready_precision": 1.0,
+        "false_ready_rate": 0.0,
+        "coverage": 0.35
+      },
+      "mul": {
+        "n": 20,
+        "invalid": 0,
+        "exact": 0.7,
+        "skill": 0.95,
+        "decision": 0.85,
+        "parameters": 0.7,
+        "ready_precision": 0.7,
+        "false_ready_rate": 0.1111111111111111,
+        "coverage": 0.5
+      }
+    },
+    "by_skill": {
+      "bookmarks.add_bookmark": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.75,
+        "skill": 0.9375,
+        "decision": 0.875,
+        "parameters": 0.75,
+        "ready_precision": 0.9230769230769231,
+        "false_ready_rate": 0.25,
+        "coverage": 0.8125
+      },
+      "bookmarks.create_folder": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.8125,
+        "skill": 0.9375,
+        "decision": 0.8125,
+        "parameters": 0.8125,
+        "ready_precision": 0.9090909090909091,
+        "false_ready_rate": 0.25,
+        "coverage": 0.6875
+      },
+      "bookmarks.search": {
+        "n": 16,
+        "invalid": 0,
+        "exact": 0.8125,
+        "skill": 0.9375,
+        "decision": 0.9375,
+        "parameters": 0.8125,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.0,
+        "coverage": 0.6875
+      },
+      "files.create_folder": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.6875,
+        "skill": 0.8125,
+        "decision": 0.75,
+        "parameters": 0.75,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.25,
+        "coverage": 0.6875
+      },
+      "files.find_file": {
+        "n": 16,
+        "invalid": 2,
+        "exact": 0.4375,
+        "skill": 0.5625,
+        "decision": 0.5,
+        "parameters": 0.5625,
+        "ready_precision": 0.75,
+        "false_ready_rate": 0.25,
+        "coverage": 0.5
+      },
+      "unknown": {
+        "n": 20,
+        "invalid": 0,
+        "exact": 1.0,
+        "skill": 1.0,
+        "decision": 1.0,
+        "parameters": 1.0,
+        "ready_precision": null,
+        "false_ready_rate": 0.0,
+        "coverage": 0.0
+      }
+    },
+    "missing": 0,
+    "raw_decision_counts": {
+      "clarify": 19,
+      "ready": 54,
+      "unknown": 27
+    },
+    "invalid_reason_counts": {
+      "decision_slot_consistency": 5
+    },
+    "submission_validation_invalid_rows": 0,
+    "gold_sha256": "94fe1fc83050ccc8dac562383949fd0ca24ef87e18179335fad6b04ecf72c9bb",
+    "predictions_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+    "blind_input_sha256": "b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e",
+    "freeze_receipt_sha256_reported": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+    "unverified_manifest_hashes": [
+      "freeze_receipt_sha256",
+      "raw_predictions_sha256",
+      "diagnostics_sha256"
+    ],
+    "input_gold_prediction_id_verification_passed": true,
+    "predictions_modified": false,
+    "ready_is_execution_authorization": false,
+    "C_reported_receipt_matching_B_entries": 11,
+    "C_reported_receipt_matching_C_locks": 9
   },
   "explorer": {
     "contract_pin_A": "1b38422",
@@ -154,9 +311,40 @@
     "native Windows voice correction/cancel/stop-before/stop-after",
     "native provider-disconnect and revocation evidence",
     "sequential shared Explorer acceptance",
-    "receive NB22 predictions and run manifest; verify receipt and score",
+    "obtain original approved freeze receipt and verify run-manifest receipt hash; NB22 scoring/publish complete",
     "coordinate source integration with C",
-    "final sanitized report and PR"
+    "final sanitized report and PR",
+    "team review/PR and final sanitized native return evidence"
   ],
-  "no_raw_audio_gold_keys_or_case_text_in_this_evidence": true
+  "no_raw_audio_gold_keys_or_case_text_in_this_evidence": true,
+  "unified_mvp_C_reported": {
+    "source_commit": "4b350b694cd9bed0f17f947272ef09d8f449632d",
+    "source_paths": [
+      "integration/mvp/ACCEPTANCE.md",
+      "integration/mvp/README.md"
+    ],
+    "D_independently_reran_native_Mac": false,
+    "C_core_pin": "1afb4c61ff1457ef0a6836e32dde2f657e7394f3",
+    "application_pin": "b784946b8add75dfff3fc05bd8d3f17146ab4f16",
+    "Arabic_console_open_and_shutdown_passed": true,
+    "untrusted_request_http_status": 403,
+    "corrected_revision_saved": 2,
+    "stale_approval_rejected": true,
+    "stop_before_writes": 0,
+    "stop_after_writes": 1,
+    "cancel_writes": 0,
+    "revocation_passed": true,
+    "NB20_reviewed_offline_rename_after_restart_passed": true,
+    "calculator_separate_harness_results": [
+      22,
+      13
+    ],
+    "actual_audio_tested": false,
+    "full_duplex_tested": false,
+    "new_recording_tested": false,
+    "automatic_extraction_from_new_recording_available": false,
+    "Windows_UIA_tests_skipped": 1,
+    "current_sequential_Windows_accepted": false,
+    "package_pin_boundary": "C reports Windows/Voice packages retain D privacy commits bbd79b2 and a343d79; older uploaded voice ZIP not reverified as rebuilt"
+  }
 }
