@@ -2,7 +2,7 @@
 
 **Owner:** Lujain Alrushoud (Track B — AI Brain / Skill Learning)  
 **Date:** 27 December 2026  
-**Status:** Report prepared for final acceptance; independent evaluation and shared execution acceptance are pending.  
+**Status:** Track B independent evaluation completed and scored by Track D; shared runtime/candidate acceptance remains separately tracked.  
 **Scope:** Intent and skill recognition, parameter grounding, learning from demonstrations, semantic skill memory and evidence handoff. Track B does not claim ownership of Track A adapters, Track C orchestration or Track D independent scoring.
 
 ## 1. Executive summary
@@ -11,7 +11,7 @@ SkyGlide is an Arabic-first, multilingual, privacy-aware computer-use agent. Tra
 
 The research progressed from semantic grounding and action constraints to comparative VLM experiments, persistent skill memory, multilingual recognition, canonical skill handoff, and human-demonstration learning. The selected recognition configuration is NB18 V4 (Qwen3-VL-4B-Instruct). Its development validation achieved 9/10 complete cases; a separately tested guard achieved 10/10 but was not selected for the frozen evaluation. These are development results, not independent accuracy.
 
-A joint C/D freeze is documented. The five-skill evaluation catalog, prompt, model revision, prediction policy and inference path remain locked. The 100-command blind evaluation is awaiting Track D input delivery. NB20 and NB21 are separate research experiments, not changes to the frozen catalog.
+A joint C/D freeze is documented. The five-skill evaluation catalog, prompt, model revision, prediction policy and inference path remain locked. The 100-command blind evaluation (NB22) completed using frozen NB18 V4 and was independently scored by Track D: 87% skill recognition and 76% joint exact match. NB20 and NB21 are separate research experiments, not changes to the frozen catalog.
 
 ## 2. System design and responsibilities
 
@@ -126,7 +126,7 @@ Track D reported verification of 11/11 freeze hashes, 9/9 shared C files, 17/17 
 
 Known skill with incomplete parameters: retain its ID and confirmed partial values, decision clarify. Ambiguous app scope: clarify without inventing a skill. Unsupported intent: unknown. The frozen receipt and its file hashes are authoritative.
 
-## 6. Independent evaluation — final fields pending D
+## 6. Independent evaluation — NB22 final results
 
 **Protocol:** 100 commands; 80 known (16 per canonical skill), 20 unknown, across ar-SA, ar, en and mul. Track D holds reference labels and performs independent scoring. Track B receives only input rows using the approved intake contract and must not tune, retrain, change prompts/library, or selectively rerun failed cases.
 
@@ -144,19 +144,31 @@ Follow the runner's documented flags and local model availability; verify hashes
 
 | Final result | Value |
 |---|---|
-| Input receipt and SHA256 | PENDING — D input delivery |
-| Run manifest and predictions SHA256 | PENDING — frozen run |
-| Cases processed / total | PENDING / 100 |
-| Intent & skill recognition | PENDING — D scorer |
-| Full parameter grounding (complete commands) | PENDING — D scorer |
-| Decision accuracy and clarification/unknown handling | PENDING — D scorer |
-| Overall joint exact-match success, if in D scorer | PENDING — D scorer |
-| Per-skill / language metrics, denominators | PENDING — as reported by D |
-| Independent scorer report + commit | PENDING |
-| Execution success | Not part of this recognition evaluation |
+| Cases processed | 100/100; 0 invalid rows at export |
+| Skill Recognition | 87% |
+| Parameter Grounding | 79% |
+| Decision Accuracy | 82% |
+| Joint Exact Match | 76% |
+| Saudi Dialect Exact Match | 82.5% |
+| Unknown Recognition | 100% (20/20) |
+| Decision distribution (predictions) | 54 ready, 19 clarify, 27 unknown |
+| Execution success | Not measured in NB22 |
+| Independent scorer report | [Track D NB22 results, commit 25d93a9](https://github.com/SkyGlide-Team/SkyGlide/tree/25d93a9/evaluation/track_d/reports/nb22) |
 
-Copy D's metric definitions and denominators verbatim from its final scorer summary. Do not substitute development metrics. No independent score is claimed until the blind run and scoring are complete.
+Track D reports five decision/parameter consistency violations counted as errors without modifying predictions. The reported parameter grounding denominator is not independently confirmed in this report; percentages are reproduced as supplied by Track D. Export validity (zero invalid rows) does not imply semantic correctness or policy consistency.
 
+**Run provenance (SHA-256):**
+
+| Artifact | SHA-256 |
+|---|---|
+| Original approved freeze receipt | `5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980` |
+| Blind input | `b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e` |
+| Predictions | `b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4` |
+| Raw predictions | `9b41b8e0b98c37dd03c31f6e78992781e44a377a2c0166227ccd66b5c37a710e` |
+| Diagnostics | `6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b` |
+
+The frozen runner completed with return code 0 and status blind_predictions_complete. The local original receipt SHA-256 matches the run manifest. Track D has requested the original receipt for independent hash verification. No post-evaluation model, prompt, catalog, or prediction modifications are claimed. NB20/NB21 remain separate.
+ 
 ## 7. Candidate final acceptance and ownership
 
 All five NB19 v3 candidates are documented with digest-bound semantic review drafts; they remain execution-blocked until independently accepted. NB20's isolated compiler test has its own separate scope.
@@ -169,7 +181,7 @@ All five NB19 v3 candidates are documented with digest-bound semantic review dra
 | files.create_folder | Approved folder_lab; separate select/fill/confirm approval; exact path/count; STOP partial_creation; distinguish observed from inferred | A/C |
 | files.find_file | Approved search_lab; exact identity/scope, zero/partial cases, no Enter on ambiguity, optional Enter separately approved | A/C |
 
-Track B supplies the evidence index, corrections and semantic review drafts, and assists integration when needed. Track A owns native/adapters capability proof; Track C owns ReviewedMeaning, compiler/registry/runtime release, and shared session integration; Track D owns blind dataset/scorer and user interaction. No B-only report can sign off the other tracks' responsibilities.
+Track B supplies the evidence index, corrections and semantic review drafts, and assists integration when needed. Track A owns native/adapters capability proof; Track C owns ReviewedMeaning, compiler/registry/runtime release, and shared session integration; Track D owns blind dataset/scorer and user interaction. No B-only report can sign off the other tracks' responsibilities. Track D reports successful NB20 Windows rename, correction, stale-approval rejection and STOP checks with automated test approvals. Execution of the compiled B candidate in the shared path still requires review; these checks do not establish autonomous Learn by Watching acceptance.
 
 ## 8. Final closure checklist
 
@@ -178,12 +190,12 @@ Track B supplies the evidence index, corrections and semantic review drafts, and
 - [x] Document NB20/NB21 separately from NB18.
 - [x] Obtain joint C/D freeze and verify frozen file hashes.
 - [x] Provide candidate-specific evidence and limitations in the acceptance addendum.
-- [ ] Receive D unlabeled input and verify intake.
-- [ ] Run V4 once as specified; send predictions.csv and run_manifest.json, record output hashes.
-- [ ] Receive D's independent scoring and populate Section 6.
+- [x] Receive D unlabeled input and verify intake.
+- [x] Complete frozen V4 inference; D received predictions and scored all 100 cases; record output hashes.
+- [x] Receive D's independent scoring and populate Section 6.
 - [ ] Record C's independent review and A/C shared Windows safety/acceptance status or explicitly document outstanding blocked skills.
 - [ ] Record source-demonstration identity/provenance clarification if available; otherwise retain null and describe limitation.
-- [ ] Attach final scorer/acceptance commit references and mark report final only after required approvals.
+- [x] Attach final independent scorer reference. If shared runtime approval is outstanding, retain explicit scope limitations.
 
 **Closure criterion:** Independent results are reproducible and scored by D, frozen artifacts remain unchanged, scope and limitations are explicit, and shared execution approval is only claimed for capabilities actually accepted by A/C. If a dependency remains pending at submission, report it as pending rather than claiming completion.
 
@@ -199,4 +211,4 @@ Track B supplies the evidence index, corrections and semantic review drafts, and
 - [B final acceptance source index 304dc81](https://github.com/SkyGlide-Team/SkyGlide/commit/304dc81)
 - [D v0.4 validator update 92d9ef3](https://github.com/SkyGlide-Team/SkyGlide/commit/92d9ef3)
 
-**Prepared by Track B.** The development and demonstration results above come from saved artifacts and reported experiment outputs; external team checks are attributed to their respective tracks. Final independent evaluation and approval entries are intentionally unfilled.
+**Prepared by Track B.** The development and demonstration results above come from saved artifacts and reported experiment outputs; external team checks are attributed to their respective tracks. Independent scoring is complete; outstanding shared runtime acceptance and source-provenance limitations remain explicit.
