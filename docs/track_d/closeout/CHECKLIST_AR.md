@@ -19,7 +19,7 @@
 | D13 | Canonical IDs وSkill schema وملفات Candidate | 23–25 + طلب الفريق | Partial | عقد v0.3 محفوظ، B يملك استخلاص ومراجعة candidates وC يملك compiler؛ لا تنفيذ لمرشح غير reviewed. قبول فيديو→مهارة→Host→أثر | B+C+D+A |
 | D14 | Explorer v0.4 create/search، approved scope، partial_creation | Team Request + 23–25 | Verified (contract software) | 92d9ef3 عقد ثابت؛ آخر فرع a343d79 إصلاح خصوصية فقط؛ pin 1b38422. 21+3 معاد تشغيلها، 13 pytest حسب نتيجة D السابقة؛ ليس إنتاجيًا | D |
 | D15 | قبول Explorer على Windows | Team Request + gates ص3 | Blocked | قبول A المحلي والمشترك المتفرق مُبلغ عنه؛ نحتاج تقرير النسخة المشتركة المتسلسلة من A/C؛ السيناريوهات الخمسة: stop-before-create، stop-after-create، correction، search، ambiguous. إرسال report من دون بيانات خاصة | C+A+D |
-| D16 | Arabic transfer + تعلم طريقة من فيديو | 3،5،40–41،66 | Unverified (shared) | C أبلغت NB20 rename مراجعة ومقيدة في offline lab على Mac مع بقاء الهوية بعد restart؛ لا دليل تنفيذ تلقائي لكل المرشحين ولا تعميم. NB21 assisted فقط؛ افصل human/agent وassisted/autonomous | A+B+C+D |
+| D16 | Arabic transfer + تعلم طريقة من فيديو | 3،5،40–41،66 | Partial (scoped native) | C أبلغت NB20 مراجعة ومقيدة على Mac؛ A أبلغت نجاح تكامل rename على Windows عند d9fc96a مع C e4023a6 وD 754811a واختيارات موافقة آلية في الاختبار. مرشح B المجمّع لم يُنفذ في هذا المشغّل، وتسجيل rename في wire catalog وواجهة D ما زالا للمراجعة. لا تعميم؛ NB21 assisted فقط | A+B+C+D |
 | D17 | macOS/Windows parity | 3،5 | Partial (shared extension) | C أبلغت قبول Mac النصي وSTOP والإلغاء وNB20 ضمن نطاق مقيد؛ Windows المتسلسل والصوت الحي لم يُقبلا بعد؛ لا ادعاء parity | A+C+D |
 | D18 | توثيق التشغيل والأدلة المنقحة وPR والإصدار | 4–5،42–46،66 | Partial | التوثيق السابق 80f55c1 ونتائج NB22 عند 25d93a9؛ التحديث الحالي يدمج الأدلة مع القيود؛ تحقق clean checkout وتقرير القبول الجماعي ثم نشر الأدلة المتبقية فقط | All |
 
@@ -35,6 +35,9 @@
 - [x] B وC أكدا اعتماد Freeze والسياسة. C وثّقت 11/11 و9 locks؛ D استلم predictions وrun_manifest وطابق input/gold/prediction hashes والمعرّفات، ونجحت اختبارات المصحح 8/8. رفع NB22 عند 25d93a9.
 - [x] مراجعة تقرير C للواجهة الموحدة Mac: تصحيح وSTOP وإلغاء ورفض 403 وNB20 مقيدة بعد restart؛ لا قبول صوتي حي أو full duplex أو تسجيل جديد.
 - [ ] B+D: استلام نسخة Freeze Receipt الأصلية المطابقة لبصمة run_manifest؛ لم تُرفق في ZIP. بصمتا raw predictions وdiagnostics معلنتان بلا ملفات للتحقق.
+- [x] تقرير A عند d9fc96a: Windows native rename، رفض التكرار والرفض وSTOP قبل Save دون كتابة، رفض الموافقة القديمة، تصحيح الاسم مع الحفاظ على الهوية والأب والأبناء المرتبين؛ موافقة آلية للاختبار، وليس تشغيل مرشح B المجمّع أو الصوت. D لم يعد التشغيل.
+- [x] تحقق من وجود إصلاح preflight عند 2b82eb1؛ لا يعد دليل نجاح Windows المتسلسل.
+- [x] أثير أكدت Push عند bcf4c0a ونسخة detached نظيفة وPASS 8/8.
 - [ ] C: تثبيت الإصدارات النهائية المعتمدة لحزمة الصوت، أو تأكيد قصد الإصدارات الحالية الأقدم؛ توافق SHA256 مع بصمة المرسل. لا تعديل داخل الحزمة.
 - [ ] A/C/D: أربع حالات صوت Windows وSTOP عند انقطاع المزود واختبار سحب الإذن حيًا؛ تقرير Explorer المتسلسل الخماسي.
 - [x] B+D: حساب NB22 النهائي مع Gold الخاص ونشر المجاميع فقط؛ لا تغيير نموذج أو توقعات أو إعادة تشغيل على holdout.

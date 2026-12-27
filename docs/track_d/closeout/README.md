@@ -35,7 +35,10 @@ These short commits were observed in the owner's successful Git fetch terminal o
 | C: track-c/shared-brain-next | [ee05e28](https://github.com/SkyGlide-Team/SkyGlide/commit/ee05e28) | Packaged Mac qualification and documentation |
 | C: track-c/product-readiness | [12a147c](https://github.com/SkyGlide-Team/SkyGlide/commit/12a147c) | Inventory and verification documentation |
 | C: track-c/unified-mvp | [4b350b6](https://github.com/SkyGlide-Team/SkyGlide/commit/4b350b6) | Native Mac UI, restart and Calculator evidence |
-| D: track-d/interaction | [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/commit/25d93a9) | Published NB22 aggregate reports (previous closeout: 80f55c1) |
+| A integration: integration/nb20-rename-approval | [d9fc96a](https://github.com/SkyGlide-Team/SkyGlide/commit/d9fc96a) | Reported native scoped rename and local approval |
+| Windows preflight: fix/windows-stream-preflight-clock | [2b82eb1](https://github.com/SkyGlide-Team/SkyGlide/commit/2b82eb1) | Synthetic timestamps fix; full run pending |
+| D: track-d/interaction | [bcf4c0a](https://github.com/SkyGlide-Team/SkyGlide/commit/bcf4c0a) | Owner confirmed push and clean detached worktree; 8/8 documentation checks |
+| D: NB22 report | [25d93a9](https://github.com/SkyGlide-Team/SkyGlide/commit/25d93a9) | Published aggregate reports |
 | D: track-d/interaction privacy fix | [bbd79b2](https://github.com/SkyGlide-Team/SkyGlide/commit/bbd79b2) | Consent/capture race fix |
 | D: track-d/contracts-v04-draft | [a343d79](https://github.com/SkyGlide-Team/SkyGlide/commit/a343d79) | Backported consent and startup safeguards |
 
@@ -94,6 +97,22 @@ Source: owner-provided Git output of [ACCEPTANCE.md](https://github.com/SkyGlide
 | Recording and learning | New recording not tested in MVP; arbitrary extraction unavailable; reviewed existing export only |
 
 C reports the approved freeze receipt matches 11 B manifest entries and nine C locks. D has not independently obtained the actual receipt bytes for the NB22 run-manifest hash. C's old statement that B inference/D scoring were pending is superseded by the published D NB22 report, not by a new execution run. The sequential Windows 3+5+7 and four native voice returns remain requested.
+
+## Windows NB20 shared local approval — A acceptance update
+
+Source: owner-provided Git output from [d9fc96a](https://github.com/SkyGlide-Team/SkyGlide/commit/d9fc96a57479ad6f40956d382f34371f0ab16ede), [report](https://github.com/SkyGlide-Team/SkyGlide/blob/d9fc96a/integration/nb20_rename/windows_acceptance_report.json) and [integration README](https://github.com/SkyGlide-Team/SkyGlide/blob/d9fc96a/integration/nb20_rename/README.md). The report states native=true, automated_test_approval=true, passed=true and stage=verified. This is reported native evidence; D did not rerun it. The runner used C e4023a65037933a278da777f41bf75c66db6f5be and D 754811a08e3bc87da4914c8eba9731a689a3a3c5, not the current D documentation checkpoint bcf4c0a.
+
+| Scenario | Reported result |
+|---|---|
+| Duplicate destination | No approval, no write |
+| Denied approval | No write |
+| STOP before Save | No write |
+| Stale approval after correction | Rejected |
+| Corrected rename | Initial count 1; old and draft counts 0; new count 1; same parent, same folder identity, same ordered children; verified independently via Chrome Bookmarks store |
+
+The entry point uses explicitly selected rename and quoted Arabic text, D TaskSlots, opaque references, C EventHost/RuntimeDriver and D LocalControl.approve with a scoped rename-aware supervisor. The runner synthesizes operator approvals under test; it is not a human-approval UX trial. The existing public v0.3 and supervised Explorer v0.4 contracts do not define rename. Production wire registration, D app approval view and use of B's compiled research candidate remain pending C/D review; therefore this is a bounded A/C/D native integration proof, **not proof that the B-compiled skill ran end-to-end**. Keep NB18/NB22 separate.
+
+The other branch [2b82eb1](https://github.com/SkyGlide-Team/SkyGlide/commit/2b82eb18f8091e9e8fe9a700864032d77473fbdb) changes synthetic stream timestamps in `integration/track_c_review/window_checks.py` (one file, 10 added and 2 removed lines per owner Git stat). The commit is a preflight fix, not a passing full sequential Windows report. No merge or new run is asserted here.
 
 ## Independent evaluation — NB22
 

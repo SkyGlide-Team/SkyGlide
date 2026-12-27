@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "timezone": "Asia/Riyadh",
   "status": "conditional_supervised_release_candidate_not_final",
-  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs",
+  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs; owner push/worktree verification at bcf4c0a and owner Git outputs of native NB20 acceptance report, README and clock-fix stat",
   "handbook": {
     "pages": 69,
     "sha256": "803d389e14ecc369240876352094977e173453953288d48be5eeb54ab9ef9329"
@@ -13,12 +13,15 @@
     "A": "24b07ba",
     "B": "99c9ecc",
     "C": "ee05e28",
-    "D_interaction": "25d93a9",
+    "D_interaction": "bcf4c0a",
     "D_contracts": "a343d79",
     "D_interaction_privacy": "bbd79b2",
     "D_prior_closeout": "80f55c1",
     "C_product_readiness": "12a147c",
-    "C_unified_mvp": "4b350b6"
+    "C_unified_mvp": "4b350b6",
+    "D_nb22_report": "25d93a9",
+    "A_nb20_integration": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
+    "windows_preflight_fix": "2b82eb18f8091e9e8fe9a700864032d77473fbdb"
   },
   "software_retests": {
     "interaction": {
@@ -346,5 +349,47 @@
     "Windows_UIA_tests_skipped": 1,
     "current_sequential_Windows_accepted": false,
     "package_pin_boundary": "C reports Windows/Voice packages retain D privacy commits bbd79b2 and a343d79; older uploaded voice ZIP not reverified as rebuilt"
+  },
+  "D_submission_checkpoint": {
+    "commit": "bcf4c0a",
+    "owner_push_confirmed": true,
+    "owner_detached_worktree_clean": true,
+    "owner_documentation_checksums_passed": 8
+  },
+  "NB20_Windows_A_reported": {
+    "source_commit": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
+    "source_report": "integration/nb20_rename/windows_acceptance_report.json",
+    "C_pin": "e4023a65037933a278da777f41bf75c66db6f5be",
+    "D_pin": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "D_independently_reran_native": false,
+    "native": true,
+    "automated_test_approval": true,
+    "passed": true,
+    "stage": "verified",
+    "duplicate": "no_approval_no_write",
+    "denied": "no_write",
+    "stop_before_save": "no_write",
+    "stale_approval": "rejected",
+    "correction": {
+      "initial_name_count": 1,
+      "old_name_count": 0,
+      "draft_name_count": 0,
+      "new_name_count": 1,
+      "same_parent": true,
+      "same_identity": true,
+      "same_ordered_children": true,
+      "verified_via": "chrome_bookmarks_store"
+    },
+    "B_compiled_candidate_execution_verified": false,
+    "production_wire_registration_pending": true,
+    "D_app_rename_approval_view_pending": true,
+    "native_voice_evaluated": false
+  },
+  "Windows_preflight_fix": {
+    "source_commit": "2b82eb18f8091e9e8fe9a700864032d77473fbdb",
+    "path": "integration/track_c_review/window_checks.py",
+    "insertions": 10,
+    "deletions": 2,
+    "full_sequential_acceptance_verified": false
   }
 }
