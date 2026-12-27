@@ -18,7 +18,7 @@ flowchart LR
  D -->|"Local approval / reject / STOP"| C
  B["B: reviewed skill candidate and evidence"] --> C
  D -->|"Opt-in synthetic audio only"| G["Gemini Live"]
- G -->|"Untrusted intent proposal"| D
+ G -->|"Untrusted transcript (candidate) / legacy proposal"| D
 ```
 
 A cloud model never authorizes an action. The packaged voice rehearsal is manually armed, audio-only, and requires an approved foreground Chrome window. It is not automatic full duplex, arbitrary desktop execution, or B's learned skill. Cloud audio is not local-only. No automatic sensitive-region redaction is claimed.
@@ -80,7 +80,21 @@ C's package includes a separate reviewed audio-only voice bridge, not a replacem
 | stop-before | Trusted local STOP at pending action; zero Save |
 | stop-after | Trusted local STOP after succeeded; one Save; “تم الحفظ قبل الإيقاف” |
 
-Use the package's `VOICE.md` and verified prerequisites. A/C/D coordinate the four real Windows runs and attach sanitized JSON, not audio or credentials. Voice source integration in D remains pending joint review. Real overlap, provider outage and timing acceptance remain open.
+Use the package's `VOICE.md` and verified prerequisites. A/C/D coordinate the four real Windows runs and attach sanitized JSON, not audio or credentials. Voice source integration in the official release remains pending joint review. Real overlap, provider outage and timing acceptance remain open.
+
+## Transcript-first supervised voice — review candidate (27 December 2026)
+
+D prepared a six-file patch against the exact older audio-only kit identified above, not against the published interaction branch. D parses a final user transcript from a manually armed turn locally with a bounded literal grammar; the dedicated shared-voice session no longer declares the Gemini function tool. Model function calls cannot stage requests. The server accepts transcript-only requests for review, consumes an epoch at most once, rejects stale/duplicate turns and keeps local authenticated approval, slot binding, foreground restrictions and STOP. The legacy demo broker and frozen NB18 V4/NB22 evaluation are unchanged. The scope is bookmarks.create_folder, correction of its requested name and semantic cancellation, not the five-skill voice catalog. Gemini still receives explicitly consented synthetic audio; this is not a local ASR or automatic duplex claim.
+
+The patch SHA-256 is `9f3d64c521d60a2685d752a73f7f9086c7c7e8f72bd81cc30e7b36bf1092427f`. The owner reported successful publication of the patch artifact (not the integrated sources) on [track-d/transcript-first](https://github.com/SkyGlide-Team/SkyGlide/tree/track-d/transcript-first), at `handoff/track_d/transcript_first/SkyGlide_D_Transcript_First_Voice.patch`. Exact remote commit/hash was not independently retrieved. The four source/test paths missing from the public interaction checkout prevented direct application there; no forced application or manifest bypass was used.
+
+| Evidence | Result |
+|---|---|
+| Review workspace, patched disposable kit | 5/5 Node test files; seven printed Python integration checks including four EventHost mock-native scenarios. Correction/stop-after: one Save; cancel/stop-before: zero Save. No actual OS input, provider or microphone. |
+| D owner, Windows, verified original kit then patched separate copy | PATCH APPLIED; 5/5 Node test files, zero failures, including final armed transcript independent of tools, revocation races, unexpected-video rejection and provider-error/disconnect simulations. Windows Python scenario output was not supplied in the final terminal excerpt. |
+| Official updated package and real audio | Pending C review/rebuild with approved pins and sender digest; A/C/D native Windows correction/cancel/stop-before/stop-after, provider loss, consent and artifact evidence pending. No claim of final voice acceptance. |
+
+Do not reuse the modified temporary copy as an officially verified kit: its original manifest intentionally no longer matches after patching. C must integrate the review patch into controlled source, retain current privacy fixes and publish a rebuilt verified package. A should exercise the actual voice with local approval/STOP and return sanitized reports only. No model tuning or holdout reuse.
 
 ## Unified Mac MVP — C acceptance update
 
@@ -173,7 +187,7 @@ To reproduce scoring privately, use the scorer's documented --gold, --prediction
 ## Remaining release gates and limitations
 
 - B+D: NB22 scoring, publication and original freeze-receipt verification complete. Reproduction evidence independently checked at artifact level: original CSV and diagnostics digest match, regenerated raw matches its separate manifest. Original raw bytes remain unavailable; D did not rerun B inference.
-- C+A+D: agree exact packages/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
+- C+A+D: review/rebuild the transcript-first candidate with current pins/digests; perform four native voice trials plus offline STOP and revocation checks. Mac text/replay evidence is not Windows audio acceptance.
 - A+C+D: current sequential Explorer acceptance with exact artifact evidence.
 - All: qualify reviewed learned-skill execution separately, preserve assisted/autonomous distinction and platform denominators.
 - D: final documentation checkpoint updated; append sanitized native returns when received. Team review/PR/release remains open. Do not claim production readiness, automatic redaction, automatic full duplex, Mac parity or autonomous learned-skill execution without relevant evidence.

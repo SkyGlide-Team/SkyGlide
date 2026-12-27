@@ -395,7 +395,7 @@
     "native Windows voice correction/cancel/stop-before/stop-after",
     "native provider-disconnect and revocation evidence",
     "sequential shared Explorer acceptance",
-    "coordinate source integration with C",
+    "C review/integrate transcript-first source, retain latest privacy safeguards, rebuild and verify official release; patch artifact only published",
     "final sanitized report and PR",
     "team review/PR and final sanitized native return evidence"
   ],
@@ -479,5 +479,49 @@
     "insertions": 10,
     "deletions": 2,
     "full_sequential_acceptance_verified": false
+  },
+  "transcript_first_voice_candidate": {
+    "status": "software_verified_review_candidate_not_native_accepted",
+    "base_package_sha256": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+    "base_package_pins": {
+      "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+      "c": "a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
+      "d": "54361e62e5ba09732359e19b4448c174d4ff6c4b"
+    },
+    "patch_sha256": "9f3d64c521d60a2685d752a73f7f9086c7c7e8f72bd81cc30e7b36bf1092427f",
+    "patch_changed_files": 6,
+    "artifact_branch": "track-d/transcript-first",
+    "artifact_path": "handoff/track_d/transcript_first/SkyGlide_D_Transcript_First_Voice.patch",
+    "owner_push_reported": true,
+    "remote_commit_independently_verified": false,
+    "source_integrated_into_interaction": false,
+    "scope": [
+      "bookmarks.create_folder",
+      "pre-save name correction",
+      "semantic cancellation"
+    ],
+    "local_parser": "bounded explicit literal grammar; one final armed transcript per epoch; no model function proposal accepted",
+    "trusted_controls_preserved": [
+      "local review",
+      "authenticated approval",
+      "revision/epoch binding",
+      "foreground scope",
+      "local STOP"
+    ],
+    "review_workspace_node_files_passed": 5,
+    "review_workspace_python_printed_checks_passed": 7,
+    "review_workspace_eventhost_fixture_save_starts": {
+      "correction": 1,
+      "cancel": 0,
+      "stop-before": 0,
+      "stop-after": 1
+    },
+    "windows_owner_patch_applied": true,
+    "windows_owner_node_files_passed": 5,
+    "windows_owner_node_failed": 0,
+    "windows_owner_python_output_in_final_excerpt": false,
+    "actual_provider_audio_or_native_acceptance_verified": false,
+    "official_rebuild_pending": true,
+    "nb22_frozen_configuration_or_metrics_changed": false
   }
 }
