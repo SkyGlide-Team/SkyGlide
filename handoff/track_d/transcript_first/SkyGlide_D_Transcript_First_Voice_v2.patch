@@ -1,0 +1,738 @@
+diff --git a/tests/track_d/TRANSCRIPT_FIRST_V2.md b/tests/track_d/TRANSCRIPT_FIRST_V2.md
+new file mode 100644
+index 0000000..e58e637
+--- /dev/null
++++ b/tests/track_d/TRANSCRIPT_FIRST_V2.md
+@@ -0,0 +1,23 @@
++# Transcript-first v2 — supervised candidate, 27 December 2026
++
++Apply this full patch to a fresh verified copy of the original SkyGlide-Voice kit, not on top of v1 and not directly to the published interaction branch. Original kit SHA-256:
++d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf.
++Original pins A24b07ba, Ca7a6ce6, D54361e6 + reviewed local voice source.
++Track D v1 review artifact was owner-confirmed at 72b41b2 on track-d/transcript-first.
++
++Changes:
++- Scope-explicit bookmark creation, literal correction and semantic cancellation, including "خلاص وقف". The spoken cancellation is still a locally reviewed candidate, not an automatically trusted STOP.
++- Missing application/scope/name, ambiguous restore, negated STOP, no-change and wrong-phase return fixed clarification codes. No old approval or task is automatically resumed.
++- Raw transcript history removed from the voice origin display; authenticated local candidate review still displays literal names.
++- A fictional privacy marker test checks blocked command, no candidate, no provider call, no marker in response or captured server logs. A separate supported synthetic literal is shown in local review/slot, not carried in IntentUpdate or Action. Audio remains opt-in cloud input; this is NOT a redaction engine or proof that private spoken content cannot reach Google.
++
++Run from the patched d directory, with the pinned a and c beside it:
++```powershell
++node --test tests/track_d/test_transcript_first.mjs tests/track_d/test_shared_voice_audio_only.mjs tests/track_d/test_supervised_voice_startup.mjs tests/track_d/test_privacy_gate.mjs tests/track_d/test_startup_cancel.mjs
++& $py -B -X utf8 tests/track_d/check_shared_voice.py --a-root ../a --c-root ../c
++& $py -B -X utf8 tests/track_d/measure_input_freeze.py --a-root ../a --c-root ../c --report ../manual_arm_latency.json
++```
++
++Review environment results: 5/5 Node test files; ten printed Python integration checks, including correction/cancel/STOP-before/STOP-after with A mock. Synthetic interruption latency, 100 independent fresh tasks and pending Save proposals. Zero stale approvals accepted, zero Save starts and zero folders. p50 3.042 ms, p95 11.344 ms, max 17.884 ms. Measures local manual-arm invocation through host view and actual stale-approval rejection; excludes browser/HTTP, microphone, ASR, speech onset, OS, network and provider delays. Below Handbook's proposed 150 ms threshold only for this software analogue. An initial exploratory repeated-corrections run on one task reached needs_review before completing 100; not counted as success and not a diagnosis of root cause. Independent-task protocol reports its own denominator.
++
++No actual desktop input or cloud inference. No five-skill voice coverage, automatic duplex, native latency or final voice acceptance claim. C must integrate against latest approved sources, retain newer privacy controls, rebuild the official manifest and A/C/D must perform native trials. Keep NB22 frozen. No raw recordings, keys, gold, or private case text in reports. Original verified kit must remain intact; a modified review copy intentionally no longer matches its old manifest.
+diff --git a/tests/track_d/check_shared_voice.py b/tests/track_d/check_shared_voice.py
+index ae74560..55c6aff 100644
+--- a/tests/track_d/check_shared_voice.py
++++ b/tests/track_d/check_shared_voice.py
+@@ -16,7 +16,7 @@ def main():
+     p=argparse.ArgumentParser();p.add_argument("--a-root",type=Path,required=True);p.add_argument("--c-root",type=Path,required=True);a=p.parse_args()
+     a.a_root=a.a_root.resolve();a.c_root=a.c_root.resolve()
+     sys.path[:0]=[str(Path(__file__).resolve().parents[2]),str(a.a_root),str(a.c_root),str(a.a_root/"tests")]
+-    from track_d.shared_voice import compose,literal
++    from track_d.shared_voice import compose,literal,proposal_from_transcript,ClarificationRequired
+     from track_d.local_control import APPROVAL_IDENTITY
+     from track_d.approval import approval_decision
+     from test_runtime import MockBookmarks
+@@ -27,24 +27,47 @@ def main():
+     reject(lambda:literal({"update_type":"cancel","skill_id":"bookmarks.create_folder","folder_name":""},"لا توقف"))
+     reject(lambda:literal({"update_type":"new","skill_id":"bookmarks.create_folder","folder_name":"غير منطوق"},"سوي مجلد في المفضلة اسمه آخر"))
+     assert literal({"update_type":"modify","skill_id":"bookmarks.create_folder","folder_name":"وقف"},"سمّه وقف")==("modify","وقف")
+-    print("PASS literal grounding, negation and literal STOP contrast")
++    for text in ("مرحبا","لا توقف","سو لي مجلد","سوي مجلد في المفضلة اسمه كذا",
++                 "افتح ملف","لا تسوي مجلد في المفضلة اسمه اختبار",
++                 "سوي مجلد في المفضلة اسمه اختبار وبعدين احذفه"):
++        reject(lambda:proposal_from_transcript(text))
++    assert proposal_from_transcript("  سوي مجلد في المفضلة اسمه مصادر التعلم")["folder_name"]=="مصادر التعلم"
++    assert proposal_from_transcript("سو لي مجلد بالمفضلة باسم محاضرات")["folder_name"]=="محاضرات"
++    assert proposal_from_transcript("ألغي المهمة")["update_type"]=="cancel"
++    assert proposal_from_transcript("خلاص وقف")["update_type"]=="cancel"
++    for phrase,reason in (("سو مجلد اسمه دراستي","missing_scope"),("خله مثل أول","ambiguous_restore"),
++                          ("لا توقف","negated_stop"),("سمّه","missing_name")):
++        try:proposal_from_transcript(phrase)
++        except ClarificationRequired as exc:assert exc.reason==reason
++        else:raise AssertionError("expected clarification")
++    print("PASS local transcript grammar, literal grounding, negation and literal STOP contrast")
+     for scenario in ("correction","cancel","stop-before","stop-after"):
+         with tempfile.TemporaryDirectory() as tmp:
+             backend=MockBookmarks();v,starts,brain=compose(a.a_root,a.c_root,backend,Path(tmp)/"brain.sqlite")
+             try:
+                 def stage(kind,name,text):
+                     e=v.arm()["epoch"];v.claim("voice-test")
+-                    return e,v.stage("voice-test",e,dict(update_type=kind,skill_id="bookmarks.create_folder",folder_name=name),text)
++                    return e,v.stage_transcript("voice-test",e,text)
+                 old_epoch,_=stage("new","مختبر أول","سوي مجلد في المفضلة اسمه مختبر أول")
+                 assert v.host.view().approval_proposal is None and not starts
+-                reject(lambda:v.stage("voice-test",old_epoch,dict(update_type="new",skill_id="bookmarks.create_folder",folder_name="غير"),"سوي مجلد في المفضلة اسمه غير"))
++                reject(lambda:v.stage_transcript("voice-test",old_epoch,"سوي مجلد في المفضلة اسمه غير"))
+                 v.commit(v.status()["candidate"]["id"]);old=wait(v,"approval")
+                 identity={k:old[k] for k in APPROVAL_IDENTITY}
+                 if scenario=="cancel":
+-                    stage("cancel","","ألغ المهمة")
++                    stage("cancel","","خلاص وقف")
++                    assert v.host.view().status!="cancelled" and not v.slots.closed
+                     v.commit(v.status()["candidate"]["id"]);assert v.host.view().status=="cancelled"
+                     assert v.slots.closed
+                 else:
++                    if scenario=="correction":
++                        for phrase,reason in (("خله مثل أول","ambiguous_restore"),("لا توقف","negated_stop")):
++                            e=v.arm()["epoch"];v.claim("voice-test")
++                            try:v.stage_transcript("voice-test",e,phrase)
++                            except ClarificationRequired as exc:assert exc.reason==reason
++                            else:raise AssertionError("must clarify without dispatch")
++                            assert v.status()["candidate"] is None and not v.slots.closed
++                            reject(lambda:v.approve(identity,True))
++                        print("PASS ambiguous/negated active task stays frozen; no automatic resume")
+                     stage("modify","مختبر نهائي","لا، سمّه مختبر نهائي")
+                     reject(lambda:v.approve(identity,True))
+                     v.commit(v.status()["candidate"]["id"]);fresh=wait(v,"approval")
+@@ -74,6 +97,10 @@ def main():
+     import json
+     from track_d.shared_voice_http import TrustedHandler,VoiceHandler
+     from track_d import live_app_server as broker
++    cfg={"model":"test","tools":[broker.INTENT_TOOL],"system_instruction":"original","store":False}
++    voice_cfg=VoiceHandler.session_payload(None,cfg)
++    assert "tools" not in voice_cfg and cfg["tools"] and voice_cfg["store"] is False
++    assert broker.Handler.session_payload(None,cfg)==cfg
+     from track_d.intent_bridge import TaskSlots
+     with tempfile.TemporaryDirectory() as tmp:
+         backend=MockBookmarks();v,starts,brain=compose(a.a_root,a.c_root,backend,Path(tmp)/"brain.sqlite")
+@@ -87,7 +114,9 @@ def main():
+                 if token:h["X-Local-Control"]=token
+                 try:
+                     with urlopen(Request(origin+path,json.dumps(body).encode(),h),timeout=5) as r:return r.status,json.load(r)
+-                except HTTPError as e:return e.code,None
++                except HTTPError as e:
++                    try:return e.code,json.load(e)
++                    except ValueError:return e.code,None
+             try:
+                 with urlopen(q+"/",timeout=5) as response:
+                     assert response.headers["Permissions-Policy"]=="display-capture=()"
+@@ -107,16 +136,59 @@ def main():
+                 assert post(l,"/control/arm",{},local.token)[0]==200
+                 _,e=post(q,"/input_started",{"interactionId":"test"})
+                 payload={"interactionId":"test","inputEpoch":e["inputEpoch"],
+-                         "proposal":{"update_type":"new","skill_id":"bookmarks.create_folder","folder_name":"تجربة"},
+                          "userText":"سوي مجلد في المفضلة اسمه تجربة"}
+-                assert post(q,"/intent",payload)[0]==200
++                assert post(q,"/intent",{**payload,"proposal":{"folder_name":"invented"}})[0]==409
++                # Negative test: a fictional marker in an unsupported command must not
++                # echo, stage, call the provider, or appear in HTTP diagnostics.
++                from unittest.mock import patch
++                from contextlib import redirect_stdout,redirect_stderr
++                from io import StringIO
++                marker="SYNTHETIC_PRIVATE_MARKER_6432"
++                captured=StringIO()
++                with patch.object(broker,"google_post",side_effect=AssertionError("unexpected external call")) as external:
++                    with redirect_stdout(captured),redirect_stderr(captured):
++                        code,data=post(q,"/intent",{**payload,"userText":"افتح كلمة المرور "+marker})
++                        assert code==409 and data=={"error":"clarify","reason":"explicit_request_required"}
++                        assert marker not in json.dumps(data) and marker not in captured.getvalue()
++                        assert v.status()["candidate"] is None and not starts
++                    assert external.call_count==0
++                print("PASS blocked synthetic marker: no candidate, provider call, echo or captured logs")
++                assert post(q,"/intent",payload)[0]==409 # invalid turn also consumed
++                assert post(l,"/control/arm",{},local.token)[0]==200
++                _,e=post(q,"/input_started",{"interactionId":"test"})
++                assert post(q,"/intent",payload)[0]==409 # stale epoch
++                payload["inputEpoch"]=e["inputEpoch"]
++                code,data=post(q,"/intent",{**payload,"userText":"سو مجلد اسمه دراستي"})
++                assert code==409 and data=={"error":"clarify","reason":"missing_scope"}
++                assert v.status()["clarification"]=="missing_scope" and v.status()["candidate"] is None
++                assert not starts
++                assert post(l,"/control/arm",{},local.token)[0]==200
++                _,e=post(q,"/input_started",{"interactionId":"test"})
++                payload["inputEpoch"]=e["inputEpoch"]
++                payload["userText"]="سوي مجلد في المفضلة اسمه "+marker
++                code,data=post(q,"/intent",payload)
++                assert code==200 and marker not in json.dumps(data)
++                assert v.status()["candidate"]["name"]==marker
+                 assert post(q,"/intent",payload)[0]==409
+                 assert not starts and v.slots.revision==0
++                # Inspect the actual D->C envelope at the boundary, not a fabricated fixture.
++                messages=[]
++                original=v.bridge.c.submit_intent
++                def record(message,*,input_epoch):
++                    messages.append(message)
++                    return original(message,input_epoch=input_epoch)
++                v.bridge.c.submit_intent=record
+                 assert post(l,"/control/commit",{"id":v.status()["candidate"]["id"]},local.token)[0]==200
+-                wait(v,"approval")
++                action=wait(v,"approval")
++                assert len(messages)==1 and marker not in json.dumps(messages)
++                assert marker not in json.dumps(action)
++                assert v.slots.current_value("folder_name")==marker
++                print("PASS literal kept in trusted local review/slot; opaque wire and action")
+                 assert v.trusted_stop is None
+                 assert post(l,"/control/stop",{},local.token)[0]==200
+                 assert v.trusted_stop["before_status"]=="action_pending" and v.trusted_stop["result"]["gate_closed"]
++                assert post(q,"/intent",payload)[0]==409
++                assert post(l,"/control/arm",{},local.token)[0]==409
+                 assert not any(op=="save" and started for op,_,started in starts)
+                 print("PASS HTTP isolated origins; stale/duplicate rejection; candidate review; trusted STOP")
+             finally:
+diff --git a/tests/track_d/measure_input_freeze.py b/tests/track_d/measure_input_freeze.py
+new file mode 100644
+index 0000000..ab15124
+--- /dev/null
++++ b/tests/track_d/measure_input_freeze.py
+@@ -0,0 +1,63 @@
++"""Measure manual-arm -> verified stale-approval invalidation on the real C host with A mock.
++No cloud, OS input, microphone or native timing claim. All samples are synthetic.
++"""
++import argparse,json,math,sys,tempfile,time
++from pathlib import Path
++from check_shared_voice import wait
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument("--a-root",type=Path,required=True)
++    p.add_argument("--c-root",type=Path,required=True)
++    p.add_argument("--trials",type=int,default=100)
++    p.add_argument("--report",type=Path)
++    a=p.parse_args()
++    if not 100<=a.trials<=1000: p.error("use 100–1000 trials")
++    ar,cr=a.a_root.resolve(),a.c_root.resolve()
++    sys.path[:0]=[str(Path(__file__).resolve().parents[2]),str(ar),str(cr),str(ar/"tests")]
++    from track_d.shared_voice import compose
++    from track_d.approval import approval_decision
++    from test_runtime import MockBookmarks
++    samples=[];failures=0;save_starts=0
++    # Fresh disposable task per measured injection; do not reuse a task after
++    # safety/step budgets trigger review. The target is an isolated pending Save.
++    for i in range(a.trials):
++        with tempfile.TemporaryDirectory() as tmp:
++            backend=MockBookmarks();v,starts,brain=compose(ar,cr,backend,Path(tmp)/"brain.sqlite")
++            try:
++                e=v.arm()["epoch"];v.claim("synthetic")
++                v.stage_transcript("synthetic",e,"سوي مجلد في المفضلة اسمه قياس")
++                v.commit(v.status()["candidate"]["id"])
++                pending=wait(v,"approval")
++                stale=approval_decision(pending,approved=True)
++                v.approved[pending["action_id"]]=stale
++                t=time.perf_counter_ns()
++                e=v.arm()["epoch"]
++                after=v.host.view()
++                # Exercise the real C approval gate, not just a hidden UI button.
++                accepted=v.host.approve(stale)
++                elapsed=(time.perf_counter_ns()-t)/1e6
++                if accepted or after.approval_proposal is not None or after.input_epoch!=e:
++                    failures+=1
++                else:
++                    samples.append(elapsed)
++                stopped=v.stop()
++                save_starts+=sum(op=="save" and bool(started) for op,_,started in starts)
++                assert not backend.read().folder_names and stopped["gate_closed"]
++            finally:
++                assert v.close()
++                if hasattr(brain,"close"):brain.close()
++        if failures:break
++    ordered=sorted(samples)
++    pct=lambda q:round(ordered[max(0,math.ceil(len(ordered)*q)-1)],3) if ordered else None
++    report={"measurement":"manual_arm_to_verified_stale_approval_rejection",
++            "backend":"A MockBookmarks + C EventHost + D SharedVoice",
++            "fresh_tasks":True,"requested_trials":a.trials,"completed_trials":len(samples),"failed":failures,
++            "p50_ms":pct(.50),"p95_ms":pct(.95),"max_ms":round(max(samples),3) if samples else None,
++            "target_p95_ms":150,"target_met":bool(len(samples)==a.trials and not failures and pct(.95)<150),
++            "save_starts":save_starts,"native_or_live_speech":False,
++            "includes_host_view_and_stale_approval_check":True}
++    print(json.dumps(report,ensure_ascii=False,indent=2))
++    if a.report:a.report.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
++    if failures or len(samples)!=a.trials or save_starts:raise SystemExit(1)
++if __name__=="__main__":main()
+diff --git a/tests/track_d/test_transcript_first.mjs b/tests/track_d/test_transcript_first.mjs
+new file mode 100644
+index 0000000..fffae75
+--- /dev/null
++++ b/tests/track_d/test_transcript_first.mjs
+@@ -0,0 +1,81 @@
++import assert from "node:assert/strict";
++import {readFileSync} from "node:fs";
++import {test} from "node:test";
++const source=readFileSync("track_d/live_ui/supervised_voice.js","utf8")
++  .replace('import("https://esm.sh/@google/genai@3.11.0")',"globalThis.loadSDK()");
++const tick=()=>new Promise(r=>setImmediate(r));
++test("final armed user transcript stages once, independently of tool calls",async()=>{
++  const nodes=new Map(), requests=[], sent=[], queue=[];
++  let wake, finished=false, stops=0, epoch=0;
++  const el=id=>{
++    if(!nodes.has(id)){
++      const handlers={};
++      nodes.set(id,{checked:false,disabled:false,textContent:"",addEventListener(n,f){(handlers[n]??=[]).push(f)},pause(){},
++        fire(n){return Promise.all((handlers[n]??[]).map(f=>f()))}});
++    }
++    return nodes.get(id);
++  };
++  globalThis.document={querySelector:el};
++  globalThis.window={addEventListener(){}};
++  Object.defineProperty(globalThis,"navigator",{configurable:true,value:{mediaDevices:{
++    getUserMedia:async()=>({getTracks:()=>[{kind:"audio",stop(){stops++}}]})
++  }}});
++  globalThis.MediaStream=class{constructor(t){this.t=t}getTracks(){return this.t}};
++  globalThis.fetch=async(url,options)=>{
++    requests.push([url,JSON.parse(options.body)]);
++    if(url==="/intent" && JSON.parse(options.body).userText.includes("SYNTHETIC_PRIVATE_MARKER"))
++      return {ok:false,json:async()=>({error:"clarify",reason:"missing_scope"})};
++    return {ok:true,json:async()=>url==="/session"?{interactionId:"test",authToken:"test",model:"test"}
++      :url==="/input_started"?{inputEpoch:++epoch}:url==="/intent"?{intentUpdate:{update_type:"new",skill_id:"bookmarks.create_folder",parameters:{}}}
++      :{stop:{message:"closed"}}};
++  };
++  const connection={
++    async *receive(){while(!finished){if(!queue.length)await new Promise(r=>wake=r);while(queue.length)yield queue.shift()}},
++    async send(e){sent.push(e)},
++    async complete(){finished=true;wake?.()}
++  };
++  globalThis.loadSDK=async()=>({GoogleGenAI:class{interactions={connect:async()=>connection}},InteractionWebRTCTransport:class{}});
++  const emit=async(...events)=>{queue.push(...events);wake?.();await tick();await tick()};
++  const start=(id,source)=>({event_type:"output.transcript.start",transcript_id:id,source});
++  const delta=(id,text,transcription_type="final")=>({event_type:"output.transcript.delta",transcript_id:id,text,transcription_type});
++  const stop=id=>({event_type:"output.transcript.stop",transcript_id:id});
++  const transcript=(id,who,text)=>[start(id,who),delta(id,text),stop(id)];
++  const intents=()=>requests.filter(([url])=>url==="/intent").map(([,body])=>body);
++  await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
++  el("#cloud-consent").checked=true;
++  await el("#start").fire("click");
++  await emit(...transcript("unarmed","user","سوي مجلد في المفضلة اسمه قديم"));
++  assert.equal(intents().length,0);
++  await el("#input-start").fire("click");
++  await emit(...transcript("assistant","model","سوي مجلد في المفضلة اسمه خطأ"));
++  assert.equal(intents().length,0);
++  await emit({event_type:"function_call",name:"propose_user_intent",call_id:"invented",arguments:{folder_name:"invented"}});
++  assert.equal(intents().length,0);
++  assert.equal(sent[0].result.reason,"local_transcript_only");
++  await emit(start("user","user"),delta("user","interim","interim"),delta("user","سوي مجلد في المفضلة "),delta("user","اسمه مصادر التعلم"),stop("user"),stop("user"));
++  assert.deepEqual(intents(),[{interactionId:"test",inputEpoch:1,userText:"سوي مجلد في المفضلة اسمه مصادر التعلم"}]);
++  await emit(...transcript("second","user","ألغ المهمة"));
++  assert.equal(intents().length,1);
++  await el("#input-start").fire("click");
++  await emit(start("stale","user"),delta("stale","ألغ المهمة"));
++  await el("#input-start").fire("click");
++  await emit(stop("stale"));
++  assert.equal(intents().length,1);
++  await emit(...transcript("correction","user","لا، سمّه مراجع"));
++  assert.equal(intents()[1].inputEpoch,3);
++  await el("#input-start").fire("click");
++  const marker="SYNTHETIC_PRIVATE_MARKER";
++  await emit(...transcript("blocked","user","سو مجلد اسمه "+marker));
++  assert.equal(intents().length,3);
++  assert.match(el("#status").textContent,/حددي الوجهة/);
++  assert.ok(!el("#log").textContent.includes(marker));
++  assert.ok(!el("#intents").textContent.includes(marker));
++  assert.ok(!el("#status").textContent.includes(marker));
++  assert.ok(!JSON.stringify(sent).includes(marker));
++  assert.ok(requests.every(([url])=>url.startsWith("/"))); // intercepted local requests, no model call
++  await el("#stop").fire("click");
++  await emit(...transcript("late","user","ألغ المهمة"));
++  assert.equal(intents().length,3);
++  assert.equal(stops,1);
++  assert.equal(requests.filter(([u])=>u==="/stop").length,1);
++});
+diff --git a/track_d/live_app_server.py b/track_d/live_app_server.py
+index 829e55c..1e2259e 100644
+--- a/track_d/live_app_server.py
++++ b/track_d/live_app_server.py
+@@ -173,6 +173,9 @@ class Handler(BaseHTTPRequestHandler):
+         self.end_headers()
+         self.wfile.write(data)
+ 
++    def session_payload(self,payload):
++        return payload
++
+     def do_POST(self):
+         if not self._valid_host() or self.headers.get("Origin") != self._local_origin():
+             self.reply(403, {"error": "local_origin_required"})
+@@ -276,7 +279,7 @@ class Handler(BaseHTTPRequestHandler):
+             self.reply(503, {"error": "Set GEMINI_API_KEY locally before starting."})
+             return
+         try:
+-            interaction = google_post(API, {
++            interaction = google_post(API, self.session_payload({
+                 "model": model, "store": False,
+                 "system_instruction": (
+                     "You are SkyGlide's Arabic voice interface. Speak in Saudi Arabic, one short sentence. "
+@@ -300,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
+                 ),
+                 "tools": [INTENT_TOOL],
+                 "generation_config": {"thinking_level": "low"},
+-            }, key)
++            }), key)
+             token = google_post(f"{API}/{interaction['id']}/auth_tokens", {}, key)
+             # The external SDK never receives a real host or its control token.
+             with TASKS_LOCK:
+diff --git a/track_d/live_ui/shared_voice_control.js b/track_d/live_ui/shared_voice_control.js
+index 0c13a78..5c07db1 100644
+--- a/track_d/live_ui/shared_voice_control.js
++++ b/track_d/live_ui/shared_voice_control.js
+@@ -1,4 +1,13 @@
+ const $=id=>document.getElementById(id),token=document.querySelector('meta[name="local-control-token"]').content;
++const clarificationText={
++ missing_scope:"حددي الوجهة: هل تقصدين المفضلة؟",
++ missing_name:"ما الاسم الجديد؟",
++ ambiguous_restore:"أي اسم تريدين استعادته؟ اذكريه صراحة.",
++ negated_stop:"لم يُلغ الطلب؛ الحفظ لا يُستأنف تلقائيًا.",
++ wrong_task_phase:"راجعي حالة المهمة قبل إصدار طلب جديد.",
++ no_change:"الاسم لم يتغير.",
++ explicit_request_required:"قولي أمرًا واحدًا واضحًا."
++};
+ const fields=["session_id","task_id","intent_revision","plan_revision","action_id","observation_id","approval_id"];
+ let view=null,busy=false,stopped=false,seq=0;
+ async function request(path,body={}){
+@@ -11,7 +20,8 @@ async function refresh(){
+  $("state").textContent="حالة C: "+data.status+" · revision "+data.intent_revision+(data.requires_reconciliation?" · الأثر غير مؤكد":"");
+  if(data.stop){$("result").textContent=data.stop.message;stopped=!!data.stop.gate_closed;}
+  if(data.status==="cancelled")stopped=true;
+- $("candidate").textContent=data.candidate?("النص: "+data.candidate.text+"\nالنية: "+data.candidate.kind+"\nالاسم: "+data.candidate.name):"لا يوجد اقتراح بانتظار الاعتماد.";
++ $("candidate").textContent=data.candidate?("النص: "+data.candidate.text+"\nالنية: "+data.candidate.kind+"\nالاسم: "+data.candidate.name):(Object.hasOwn(clarificationText,data.clarification)?
++   clarificationText[data.clarification]+" سلّحي دورًا جديدًا.":"لا يوجد اقتراح بانتظار الاعتماد.");
+  $("details").textContent=data.approval?("الإجراء: "+data.approval.op+"\nالمجلد: "+data.approval.folder_name):"لا توجد موافقة معلقة.";
+  $("arm").disabled=busy||stopped||data.status==="succeeded";$("commit").disabled=busy||stopped||!data.candidate;
+  $("approve").disabled=busy||stopped||!data.approval?.can_approve;$("deny").disabled=busy||stopped||!data.approval;
+diff --git a/track_d/live_ui/supervised_voice.html b/track_d/live_ui/supervised_voice.html
+index b1ef01d..d755a5f 100644
+--- a/track_d/live_ui/supervised_voice.html
++++ b/track_d/live_ui/supervised_voice.html
+@@ -13,7 +13,7 @@ main{background:white;padding:26px;border-radius:16px}button{font:inherit;paddin
+ <label><input id="cloud-consent" type="checkbox"> أوافق على إرسال صوت المايك إلى Google خلال هذه الجلسة</label>
+ <button id="start">بدء المحادثة</button><button id="input-start" hidden disabled>سأتكلم الآن</button><button id="stop" disabled>وقف وإنهاء الجلسة</button>
+ <p id="status">غير متصل</p><audio id="reply" autoplay></audio>
+-<h2>النص المباشر (تجريبي)</h2><div id="log" aria-live="polite"></div>
++<h2>حالة استقبال الصوت (تجريبي)</h2><div id="log" aria-live="polite"></div>
+ <h2>حالة فهم الطلب</h2><div id="intents" aria-live="polite"></div>
+ <small>هذه جلسة صوتية تجريبية فقط. لا ترسل شاشة الجهاز. النص والاسم قد يصلان إلى Google؛ استخدمي بيانات تجريبية.</small>
+ </main><script type="module" src="/app.js"></script></html>
+diff --git a/track_d/live_ui/supervised_voice.js b/track_d/live_ui/supervised_voice.js
+index 0e99949..5f6339f 100644
+--- a/track_d/live_ui/supervised_voice.js
++++ b/track_d/live_ui/supervised_voice.js
+@@ -17,12 +17,8 @@ let media = null;
+ let interactionId = null;
+ let hostConnected = false;
+ let inputEpoch = null;
+-let inputPromise = null;
+ let inputGeneration = 0;
+-let lastUserText = null;
+-let pendingCall = null, usedTurn = false, callTimer = null;
+-function clearTurn(){pendingCall=null;usedTurn=false;if(callTimer)clearTimeout(callTimer);callTimer=null;}
+-function tryPair(){if(!pendingCall || !lastUserText || usedTurn)return; const e=pendingCall, t=lastUserText; pendingCall=null;lastUserText=null;usedTurn=true;clearTimeout(callTimer);void handleFunctionCall(e,t,inputGeneration);}
++let usedTurn = false;
+ const transcripts = new Map();
+ 
+ function show(message) { status.textContent = message; }
+@@ -31,44 +27,50 @@ function endTracks() {
+   media = null;
+ }
+ function notifyInputStarted() {
+-  if (!interactionId) return;
++  if (!interactionId || !session || !cloudConsent.checked || ending) return;
+   const generation = ++inputGeneration;
+-  clearTurn();
++  usedTurn = false;
+   const id = interactionId;
+-  lastUserText = null;
+   transcripts.clear();
+   inputEpoch = null;
+-  inputPromise = fetch("/input_started", {method:"POST",headers:{"Content-Type":"application/json"},
++  return fetch("/input_started", {method:"POST",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({interactionId})}).then(async response => {
+       const result = await response.json();
+       if (!response.ok) throw new Error(result.error || "input_start_failed");
+       if (generation === inputGeneration && id === interactionId) {inputEpoch = result.inputEpoch;show("الدور جاهز؛ تحدثي الآن");}
+-  }).catch(() => show("تعذر تسجيل بداية الكلام؛ استخدمي STOP عند الحاجة."));
++  }).catch(() => {if (generation === inputGeneration && id === interactionId) show("تعذر تسجيل بداية الكلام؛ استخدمي STOP عند الحاجة.");});
+ }
+ inputStart.addEventListener("click", notifyInputStarted);
+ window.addEventListener("message",e=>{if(e.origin!=="http://127.0.0.1:8766"||e.source!==parent)return;if(e.data?.kind==="arm") notifyInputStarted();if(e.data?.kind==="stop") void end();});
+-async function handleFunctionCall(event, userText, generation) {
+-  let result;
++async function submitTranscript(userText, generation, turnEpoch, id) {
++  const active = () => session && cloudConsent.checked && !ending &&
++    generation === inputGeneration && id === interactionId && inputEpoch === turnEpoch;
+   try {
+-    if (inputPromise) await inputPromise;
+-    if (!interactionId || generation !== inputGeneration) throw new Error("stale_user_input");
++    if (!active()) return;
+     const response = await fetch("/intent", {method:"POST",headers:{"Content-Type":"application/json"},
+-      body:JSON.stringify({interactionId,inputEpoch,userText,proposal:event.arguments})});
+-    result = await response.json();
++      body:JSON.stringify({interactionId:id,inputEpoch:turnEpoch,userText})});
++    const result = await response.json();
++    if (!active()) return;
++    if (!response.ok && result.error === "clarify") {
++      const questions = {
++        missing_scope:"هل تقصدين مجلدًا في المفضلة؟ حددي الوجهة والاسم.",
++        missing_name:"ما الاسم الجديد؟",
++        ambiguous_restore:"أي اسم تريدين؟ اذكريه صراحة.",
++        negated_stop:"لم يُلغ الطلب. راجعي النية من جديد؛ لن يُستأنف الحفظ تلقائيًا.",
++        wrong_task_phase:"لا توجد مهمة مناسبة لهذا الطلب؛ راجعي حالة المهمة.",
++        no_change:"الاسم لم يتغير. اذكري الاسم المطلوب صراحة.",
++        explicit_request_required:"قولي أمرًا واحدًا واضحًا لإنشاء مجلد في المفضلة أو تصحيحه أو إلغائه."
++      };
++      show((Object.hasOwn(questions,result.reason)?questions[result.reason]:"لم يُسجّل الطلب.")+" سلّحي دورًا جديدًا.");
++      return;
++    }
+     if (!response.ok) throw new Error(result.error || "invalid_intent");
+     const msg = result.intentUpdate;
+     show("اقتراح بانتظار المراجعة المحلية؛ لم يبدأ التنفيذ");
+     intents.textContent += `${msg.update_type} · ${msg.skill_id} · ${JSON.stringify(msg.parameters)}\n`;
+-  } catch (error) {
+-    result = {status:"rejected",reason:/^[a-z_]{1,80}$/.test(error.message) ? error.message : "request_failed"};
+-    const guidance = error.message === "missing_new_name" ? "قولي الاسم الجديد، مثل: سمّه مراجع." :
+-      error.message === "task_not_started" ? "ابدئي بطلب إنشاء مجلد جديد كاملًا." : "لم يُسجّل الطلب.";
+-    intents.textContent += `${guidance} [${/^[a-z_]{1,80}$/.test(error.message) ? error.message : "request_failed"}]\n`;
+-    show(guidance);
+-  }
+-  if (session && generation === inputGeneration) {
+-    await session.send({event_type:"function_result",call_id:event.call_id,name:event.name,
+-      is_error:result.status==="rejected",result:{status:result.status,reason:result.reason||""}}).catch(() => {});
++  } catch {
++    if (!active()) return;
++    show("لم يُسجّل الطلب. سلّحي دورًا جديدًا وقولي أمرًا واضحًا.");
+   }
+ }
+ let ending = false;
+@@ -83,7 +85,7 @@ async function closeSession() {
+   ending = true;
+   stop.disabled = true;
+   inputStart.disabled = true;
+-  clearTurn(); lastUserText = null; inputGeneration++; inputEpoch = null; transcripts.clear();
++  usedTurn = true; inputGeneration++; inputEpoch = null; transcripts.clear();
+   // The trusted STOP request goes out before waiting for Gemini or its transport.
+   const current = session; session = null;
+   const id = interactionId;
+@@ -164,8 +166,9 @@ start.addEventListener("click", async () => {
+         for await (const event of connected.receive()) {
+           if (session !== connected || epoch !== startEpoch) break;
+           if (event.event_type === "output.transcript.start") {
+-            if (event.source === "user") lastUserText = null;
+-            transcripts.set(event.transcript_id,{source:event.source||"model",parts:[],generation:inputGeneration});
++            if (transcripts.has(event.transcript_id)) continue;
++            transcripts.set(event.transcript_id,{source:event.source||"model",parts:[],
++              generation:inputGeneration,turnEpoch:inputEpoch});
+           }
+           else if (event.event_type === "output.transcript.delta" && event.transcription_type !== "interim" && event.text)
+             transcripts.get(event.transcript_id)?.parts.push(event.text);
+@@ -173,13 +176,21 @@ start.addEventListener("click", async () => {
+             const item=transcripts.get(event.transcript_id);
+             if (item) {
+               const utterance = item.parts.join("");
+-              log.textContent += `${item.source === "user" ? "أنت" : "SkyGlide"}: ${utterance}\n`;
+-              if (item.source === "user" && item.generation === inputGeneration && inputEpoch!==null && !usedTurn) {lastUserText = utterance;tryPair();}
++              // No raw text history on the untrusted voice origin. The trusted
++              // local candidate view displays the literal only for review.
++              log.textContent = item.source === "user" ? "استُقبل نص نهائي؛ راجعي الطلب محليًا." : "استُقبل رد صوتي.";
+               transcripts.delete(event.transcript_id);
++              if (item.source === "user" && item.generation === inputGeneration &&
++                  item.turnEpoch !== null && item.turnEpoch === inputEpoch &&
++                  !usedTurn && utterance.trim() && cloudConsent.checked) {
++                usedTurn = true;
++                void submitTranscript(utterance, inputGeneration, inputEpoch, interactionId);
++              }
+             }
+-          } else if (event.event_type === "function_call" && event.name === "propose_user_intent") {
+-            if(inputEpoch===null || usedTurn || pendingCall){void connected.send({event_type:"function_result",call_id:event.call_id,name:event.name,is_error:true,result:{status:"rejected",reason:"arm_required"}}).catch(()=>{});continue;}
+-            pendingCall=event;const g=inputGeneration;callTimer=setTimeout(()=>{if(g===inputGeneration && pendingCall===event){pendingCall=null;usedTurn=true;void handleFunctionCall(event,null,g);}},5000);tryPair();
++          } else if (event.event_type === "function_call") {
++            // No model tool call can stage a task. Reply defensively if one arrives.
++            void connected.send({event_type:"function_result",call_id:event.call_id,name:event.name,
++              is_error:true,result:{status:"rejected",reason:"local_transcript_only"}}).catch(()=>{});
+           } else if (event.event_type === "error") { show("خطأ في جلسة Gemini؛ إيقاف المهمة"); break; }
+         }
+       } catch { if (session === connected) show("انقطع اتصال Gemini"); }
+diff --git a/track_d/shared_voice.py b/track_d/shared_voice.py
+index e430365..0c3ae1f 100644
+--- a/track_d/shared_voice.py
++++ b/track_d/shared_voice.py
+@@ -16,27 +16,56 @@ from track_d.approval import approval_decision
+ 
+ def ident(prefix):return prefix+"_"+uuid4().hex[:20]
+ 
+-def literal(proposal,text):
+-    if not isinstance(proposal,dict) or set(proposal)!={"update_type","skill_id","folder_name"}:
+-        raise ValueError("invalid_fields")
+-    if proposal["skill_id"]!="bookmarks.create_folder" or not isinstance(text,str) or not 0<len(text.strip())<=1024:
++_NEW = r"(?:سوي|سوّي|سو|أنشئ|انشئ)(?: لي)? مجلد(?:ًا|ا)? (?:في المفضلة|بالمفضلة) (?:اسمه|باسم|سمه|سمّه) (.+)"
++_MODIFY = r"(?:لا[،,]?\s+)?(?:سمه|سمّه|سميه|خل اسمه|غير الاسم إلى|غيّر الاسم إلى) (.+)"
++_CANCEL = r"(?:(?:ألغِ?|ألغي|الغ|الغي|إلغاء|كنسل) المهمة|خلاص وقف|خلاص توقف|وقف المهمة|توقف عن المهمة)[،.!؟ ]*|cancel the task[.! ]*"
++
++class ClarificationRequired(ValueError):
++    """Only fixed reason codes cross the untrusted HTTP boundary."""
++    def __init__(self, reason):
++        super().__init__(reason)
++        self.reason=reason
++
++_MISSING_SCOPE = r"(?:سوي|سوّي|سو|أنشئ|انشئ)(?: لي)? مجلد(?:ًا|ا)?(?: (?:اسمه|باسم|سمه|سمّه)(?: .+)?)?[.،؟ ]*"
++_AMBIGUOUS_RESTORE = r"(?:لا[،,]?\s+)?(?:خله مثل أول|خلّه مثل أول|رجعه مثل أول|رجّعه مثل أول|ارجع للاسم الأول)[.،؟ ]*"
++_NEGATED_STOP = r"لا\s+(?:توقف|توقّف|توقف المهمة|توقف عن المهمة|توقف الآن|تكنسل)[.،!؟ ]*"
++
++
++def proposal_from_transcript(text):
++    """Bounded local grammar; never consult model tool arguments or prior names."""
++    if not isinstance(text,str) or not 0<len(text.strip())<=1024:
+         raise ValueError("unsupported_or_missing_transcript")
+-    kind,name=proposal["update_type"],proposal["folder_name"]
+-    if not isinstance(name,str):raise ValueError("invalid_name")
+     text=text.strip()
+-    if kind=="cancel" and not name and re.fullmatch(r"(?:ألغِ?|الغ|إلغاء|كنسل) المهمة[،.!؟ ]*|cancel the task[.! ]*",text,re.I):
+-        return kind,name
+-    if kind=="new":
+-        pattern=r"(?:سوي|سوّي|سو|أنشئ|انشئ) مجلد(?:ًا)? (?:في المفضلة|بالمفضلة) (?:اسمه|باسم|سمه|سمّه) (.+)"
+-    elif kind=="modify":
+-        pattern=r"(?:لا[،,]?\s+)?(?:سمه|سمّه|سميه|خل اسمه|غير الاسم إلى|غيّر الاسم إلى) (.+)"
+-    else:raise ValueError("explicit_request_required")
+-    match=re.fullmatch(pattern,text)
+-    if (not match or match.group(1)!=name or not name.strip() or len(name)>128
+-        or any(ord(c)<32 or ord(c)==127 for c in name)
+-        or name.strip() in {"اسم","اسمه","المجلد","الاسم","نفسه","كذا","الأول","السابق"}):
++    if re.fullmatch(_NEGATED_STOP,text):
++        raise ClarificationRequired("negated_stop")
++    if re.fullmatch(_AMBIGUOUS_RESTORE,text):
++        raise ClarificationRequired("ambiguous_restore")
++    if re.fullmatch(_MISSING_SCOPE,text):
++        raise ClarificationRequired("missing_scope")
++    if re.fullmatch(r"(?:لا[،,]?\s+)?(?:سمه|سمّه|سميه|خل اسمه|غير الاسم إلى|غيّر الاسم إلى)[.،؟ ]*",text):
++        raise ClarificationRequired("missing_name")
++    if re.fullmatch(_CANCEL,text,re.I):
++        kind,name="cancel",""
++    else:
++        kind,name=None,None
++        for label,pattern in (("new",_NEW),("modify",_MODIFY)):
++            match=re.fullmatch(pattern,text)
++            if match:
++                kind,name=label,match.group(1)
++                break
++        if (kind is None or not name.strip() or len(name)>128
++            or any(ord(c)<32 or ord(c)==127 for c in name)
++            or name.strip() in {"اسم","اسمه","المجلد","الاسم","نفسه","كذا","الأول","السابق"}
++            or re.search(r"[؟?!؛;]|(?:^|\s)(?:وبعدين|وبعدها|وبعد كذا|ثم|ولا لا)(?:\s|$)",name)):
++            raise ClarificationRequired("explicit_request_required")
++    return {"update_type":kind,"skill_id":"bookmarks.create_folder","folder_name":name}
++
++def literal(proposal,text):
++    """Compatibility check for existing internal rehearsal callers."""
++    expected=proposal_from_transcript(text)
++    if not isinstance(proposal,dict) or proposal!=expected:
+         raise ValueError("explicit_literal_required")
+-    return kind,name
++    return expected["update_type"],expected["folder_name"]
+ 
+ class SharedVoice:
+     def __init__(self,host,slots,runtime,binding_ready,evidence,approved,foreground=lambda:True):
+@@ -44,12 +73,12 @@ class SharedVoice:
+         self.evidence=evidence;self.approved=approved;self.foreground=foreground
+         self.bridge=LiveBridge(EventHostPort(host),session_id=slots.session_id,task_id=slots.task_id,slots=slots)
+         self.control=LocalControl(self.bridge)
+-        self.lock=Lock();self.epoch=None;self.candidate=None;self.voice_id=None;self.claimed=False
++        self.lock=Lock();self.epoch=None;self.candidate=None;self.voice_id=None;self.claimed=False;self.consumed=False;self.clarification=None
+         self.stopped=Event();self.accepted_names=[];self.semantic_cancelled=False;self.trusted_stop=None
+     def arm(self):
+         with self.lock:
+             if self.stopped.is_set() or self.slots.closed or self.host.view().status=="succeeded":raise ValueError("task_closed")
+-            self.candidate=None;self.claimed=False
++            self.candidate=None;self.claimed=False;self.consumed=False;self.clarification=None
+             self.epoch=self.bridge.input_started()
+             return {"epoch":self.epoch}
+     def claim(self,interaction_id):
+@@ -57,15 +86,30 @@ class SharedVoice:
+             if self.stopped.is_set() or self.epoch is None or self.claimed:raise ValueError("arm_required")
+             self.claimed=True;self.voice_id=interaction_id
+             return self.epoch
++    def stage_transcript(self,interaction_id,epoch,text):
++        return self._stage(interaction_id,epoch,text,None)
+     def stage(self,interaction_id,epoch,proposal,text):
+-        kind,name=literal(proposal,text)
++        # Retain internal rehearsal API; the HTTP voice route never accepts proposals.
++        return self._stage(interaction_id,epoch,text,proposal)
++    def _stage(self,interaction_id,epoch,text,proposal):
+         with self.lock:
+             if (self.stopped.is_set() or not self.claimed or interaction_id!=self.voice_id
+-                or type(epoch) is not int or epoch!=self.epoch or self.candidate is not None):
++                or type(epoch) is not int or epoch!=self.epoch or self.consumed or self.candidate is not None):
+                 raise ValueError("stale_or_duplicate_turn")
++            self.consumed=True
++            try:
++                derived=proposal_from_transcript(text)
++            except ClarificationRequired as exc:
++                self.clarification=exc.reason
++                raise
++            if proposal is not None:literal(proposal,text)
++            kind,name=derived["update_type"],derived["folder_name"]
+             if (kind=="new" and self.slots.revision!=0) or (kind in {"modify","cancel"} and self.slots.revision==0):
+-                raise ValueError("wrong_task_phase")
+-            if kind=="modify" and name==self.slots.current_value("folder_name"):raise ValueError("no_change")
++                self.clarification="wrong_task_phase"
++                raise ClarificationRequired(self.clarification)
++            if kind=="modify" and name==self.slots.current_value("folder_name"):
++                self.clarification="no_change"
++                raise ClarificationRequired(self.clarification)
+             self.candidate={"id":ident("candidate"),"epoch":epoch,"kind":kind,"name":name,"text":text.strip()}
+             return {"status":"review_required","intentUpdate":{"update_type":kind,"skill_id":"bookmarks.create_folder","parameters":{}}}
+     def _wait_focus(self):
+@@ -104,7 +148,10 @@ class SharedVoice:
+             finally:self.binding_ready.set()
+     def status(self):
+         state=self.control.status()
+-        with self.lock:state["candidate"]=None if self.stopped.is_set() else deepcopy(self.candidate);state["armed"]=not self.stopped.is_set() and self.epoch is not None
++        with self.lock:
++            state["candidate"]=None if self.stopped.is_set() else deepcopy(self.candidate)
++            state["clarification"]=None if self.stopped.is_set() else self.clarification
++            state["armed"]=not self.stopped.is_set() and self.epoch is not None and not self.consumed
+         return state
+     def approve(self,identity,approved):
+         if type(approved) is not bool or not isinstance(identity,dict) or set(identity)!=set(APPROVAL_IDENTITY):
+diff --git a/track_d/shared_voice_http.py b/track_d/shared_voice_http.py
+index 5015f1e..cd8d784 100644
+--- a/track_d/shared_voice_http.py
++++ b/track_d/shared_voice_http.py
+@@ -4,6 +4,7 @@ from pathlib import Path
+ from threading import Thread
+ import json,secrets
+ from track_d import live_app_server as broker
++from track_d.shared_voice import ClarificationRequired
+ 
+ HERE=Path(__file__).parent/"live_ui"
+ VOICE="http://127.0.0.1:8765"
+@@ -25,6 +26,19 @@ def send(h,status,data,mime="application/json",csp=None):
+     h.send_header("Content-Length",str(len(data)));h.end_headers();h.wfile.write(data)
+ 
+ class VoiceHandler(broker.Handler):
++    def session_payload(self,payload):
++        # Only this supervised voice origin uses transcript-first recognition.
++        # The legacy demo broker retains its own configuration.
++        return {**{k:v for k,v in payload.items() if k!="tools"},
++                "system_instruction": (
++                    "You are SkyGlide's audio interface, not the task executor. "
++                    "Speak in Saudi Arabic. Keep replies to at most one short neutral sentence. "
++                    "For commands, say only: راجعي الطلب في لوحة التحكم. "
++                    "Do not invent names, ask the user to perform the task manually, or claim "
++                    "that any request was accepted, saved, cancelled or executed. "
++                    "The local controller determines all task and approval status."
++                )}
++
+     def do_GET(self):
+         if not self._valid_host():return self.send_error(403)
+         files={"/":("supervised_voice.html","text/html; charset=utf-8"),
+@@ -46,8 +60,8 @@ class VoiceHandler(broker.Handler):
+             v=self.server.voice
+             if self.path=="/input_started" and set(body)=={"interactionId"}:
+                 result={"inputEpoch":v.claim(sid),"hostConnected":False}
+-            elif self.path=="/intent" and set(body)=={"interactionId","inputEpoch","proposal","userText"}:
+-                result=v.stage(sid,body["inputEpoch"],body["proposal"],body["userText"])
++            elif self.path=="/intent" and set(body)=={"interactionId","inputEpoch","userText"}:
++                result=v.stage_transcript(sid,body["inputEpoch"],body["userText"])
+             elif self.path=="/stop" and set(body)=={"interactionId"}:
+                 # Closing the voice leg may stop execution, never start/approve it.
+                 result={"stop":v.stop(),"status":"local_session_closed","c_connected":True}
+@@ -56,6 +70,7 @@ class VoiceHandler(broker.Handler):
+                     if slots:slots.close()
+             else:raise ValueError("invalid_fields")
+             self.reply(200,result)
++        except ClarificationRequired as exc:self.reply(409,{"error":"clarify","reason":exc.reason})
+         except (KeyError,ValueError,TypeError):self.reply(409,{"error":"review_or_turn_required"})
+         except Exception:self.reply(503,{"error":"stop_and_check_host"})
+ 

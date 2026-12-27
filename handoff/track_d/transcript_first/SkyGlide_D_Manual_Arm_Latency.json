@@ -1,0 +1,16 @@
+{
+  "measurement": "manual_arm_to_verified_stale_approval_rejection",
+  "backend": "A MockBookmarks + C EventHost + D SharedVoice",
+  "fresh_tasks": true,
+  "requested_trials": 100,
+  "completed_trials": 100,
+  "failed": 0,
+  "p50_ms": 3.042,
+  "p95_ms": 11.344,
+  "max_ms": 17.884,
+  "target_p95_ms": 150,
+  "target_met": true,
+  "save_starts": 0,
+  "native_or_live_speech": false,
+  "includes_host_view_and_stale_approval_check": true
+}
