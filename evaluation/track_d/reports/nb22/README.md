@@ -55,9 +55,9 @@ metrics remain unchanged at 25d93a9. This is not an execution acceptance.
 
 ## Provenance limits
 
-The raw-prediction and diagnostic hashes in the original run manifest still lack
-their corresponding files for independent byte checks. The receipt was verified
-from supplied original bytes, not a fresh download of the GitHub blob. The frozen
+B reported a separate reproducibility run at [9c77a60](https://github.com/SkyGlide-Team/SkyGlide/commit/9c77a609f84e32c0d490cec708139f5e022ee48a). D verified the supplied ZIP without rerunning the model: predictions.csv is byte-identical to the original scored predictions (100 cases), partial_diagnostics.jsonl matches the original manifest digest (7 rows), and all three reproduction artifact digests match the reproduction manifest. The regenerated raw JSONL has 100 unique case IDs and its 100 projected predictions match the CSV exactly. Input and freeze receipt digests are unchanged. The original and reproduction run manifests differ only in raw_predictions_sha256.
+
+The regenerated raw hash differs from the original, whose bytes remain unavailable. This is evidence of repeatability of the scored outputs, not byte-identical raw model output or proof of the cause of raw-byte differences. The original scored run, score and manifest remain unchanged. D did not independently run B's model. The receipt was verified from supplied original bytes, not a fresh download of the GitHub blob. The frozen
 C policy matches the local pinned D manifest; live Git was not rechecked here.
 No retraining, tuning or rerun on the holdout was performed. Keep gold, blind
 commands and row-level predictions private. Only aggregate metrics and hashes are
