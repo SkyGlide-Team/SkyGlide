@@ -1,0 +1,32 @@
+{
+  "scope": "independent text recognition; not execution or full freeze attestation",
+  "b_reported_approved_freeze_commit": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+  "c_policy_commit": "e4023a6",
+  "c_policy_lf_sha256": "7a11e60f0030df9cfe732edeb3422dabcbd59497775ff96859d863137c92aa13",
+  "c_policy_matches_local_pinned_manifest": true,
+  "live_git_reverified": false,
+  "scorer_tests_passed": 8,
+  "zip_crc_ok": true,
+  "rows": 100,
+  "unique_matching_case_ids": 100,
+  "missing": 0,
+  "blind_input_sha256_matches_manifest": true,
+  "blind_projection_matches_gold": true,
+  "predictions_sha256_matches_manifest": true,
+  "gold_sha256_matches_frozen_manifest": true,
+  "policy_valid_rows": 95,
+  "policy_invalid_rows": 5,
+  "invalid_reason_counts": {
+    "decision_slot_consistency": 5
+  },
+  "freeze_receipt_bytes_supplied": false,
+  "raw_predictions_bytes_supplied": false,
+  "diagnostics_bytes_supplied": false,
+  "unverified_manifest_hashes": [
+    "freeze_receipt_sha256",
+    "raw_predictions_sha256",
+    "diagnostics_sha256"
+  ],
+  "predictions_modified": false,
+  "native_execution_evaluated": false
+}
