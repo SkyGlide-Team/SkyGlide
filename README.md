@@ -9,11 +9,33 @@
 <a href="https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Desktop-Source.zip">Source code</a>
 </p>
 
-> This repository is private. Sign in to GitHub with an account that has access before you use the download links.
+> SkyGlide is open source under the [MIT License](LICENSE). Downloading and cloning need no GitHub account.
 
 ![SkyGlide Workspace](desktop/docs/images/workspace-home.png)
 
-**Contents:** [Overview](#overview) · [Install](#install) · [Add your API key](#add-your-api-key) · [Use SkyGlide](#use-skyglide) · [Excel demonstration](#excel-demonstration) · [How it works](#how-it-works) · [Contributions](#what-the-team-built) · [Privacy](#privacy-and-security) · [Tests](#test-results) · [Limitations](#known-limitations) · [Troubleshooting](#troubleshooting) · [Build from source](#build-from-source) · [Research handbook](#research-and-engineering-handbook)
+**Contents:** [Quick Start](#quick-start) · [Overview](#overview) · [Install](#install) · [Add your API key](#add-your-api-key) · [Use SkyGlide](#use-skyglide) · [Excel demonstration](#excel-demonstration) · [How it works](#how-it-works) · [Contributions](#what-the-team-built) · [Privacy](#privacy-and-security) · [Tests](#test-results) · [Limitations](#known-limitations) · [Troubleshooting](#troubleshooting) · [Build from source](#build-from-source) · [License](#license) · [Research handbook](#research-and-engineering-handbook)
+
+## Quick Start
+
+**Use the app (64-bit Windows 10 or 11)**
+
+1. Download [`SkyGlide-Windows-Setup.exe`](https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Windows-Setup.exe) and open it.
+2. Start **SkyGlide** from the desktop shortcut. The Workspace and the Island open together.
+3. Teach a first skill with the [Excel demonstration](#excel-demonstration). No API key is needed for it. For voice and Live Execution, [add your own key](#add-your-api-key).
+
+**Get the code**
+
+```bash
+git clone https://github.com/SkyGlide-Team/SkyGlide.git
+```
+
+The clone includes the full history and every research branch. List them with `git branch -r`, and see [Build from source](#build-from-source) to run the app from code.
+
+**Check a download (optional).** In PowerShell, compare the result with [`SHA256SUMS.txt`](https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SHA256SUMS.txt):
+
+```powershell
+Get-FileHash .\SkyGlide-Windows-Setup.exe -Algorithm SHA256
+```
 
 ## Overview
 
@@ -316,7 +338,7 @@ Version 0.1.0, tested on 30 December 2026 on one Windows 11 computer, using the 
 | Problem | Try this |
 |---|---|
 | "Windows protected your PC" | The build is unsigned. Choose **More info > Run anyway** if it came from this repository |
-| Download shows "404" | Sign in to GitHub with an account that can see this repository |
+| Download shows "404" | Open the [latest release](https://github.com/SkyGlide-Team/SkyGlide/releases/latest) and choose the file under **Assets** |
 | Provider says "Not configured" | Check that the file is `%APPDATA%\skyglide\.env`, then quit from the tray and restart |
 | Voice does not start | Check the key, the voice permission, and Windows **Settings > Privacy > Microphone** |
 | `Ctrl+Alt+Space` does nothing | Another program uses it. Press the wave button instead |
@@ -329,7 +351,8 @@ Version 0.1.0, tested on 30 December 2026 on one Windows 11 computer, using the 
 You need Windows, [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io).
 
 ```powershell
-cd desktop
+git clone https://github.com/SkyGlide-Team/SkyGlide.git
+cd SkyGlide\desktop
 pnpm install
 pnpm start            # run from source
 pnpm test             # unit tests
@@ -349,11 +372,18 @@ For development, copy `.env.example` to `.env`. More detail is in [`desktop/docs
 | [`desktop/`](desktop) | The Windows application, tests and packaging |
 | [`docs/`](docs) | Research, architecture and evaluation handbook |
 
+## License
+
+The team's original work is released under the [MIT License](LICENSE), Copyright (c) 2026 SkyGlide Team. You may use, change and share it, including commercially, if you keep the copyright notice. It comes with no warranty.
+
+- **Third-party work keeps its own license.** `vendor/localdive`, found in the Track A and integration branches, is [LocalDive](https://github.com/EschatiaLabs/localdive) under Apache-2.0. The app's npm packages, Electron and Chromium keep theirs. Models and datasets named in the handbook have separate terms.
+- **The SkyGlide name and logo** are not covered by the MIT License.
+
 ---
 
 # Research and engineering handbook
 
-*The team's original README follows, unchanged. It describes the research tracks and the proposed wider system. Some parts, such as Qwen, SQLite and macOS support, are not in the desktop application above.*
+*The team's original README follows, with only its final status line updated. It describes the research tracks and the proposed wider system. Some parts, such as Qwen, SQLite and macOS support, are not in the desktop application above.*
 
 **An Arabic-first desktop agent that learns a user's method from video, adapts it to a new request and checks the result.**
 
@@ -478,4 +508,4 @@ Treat these as work packages. Re-estimate after the first native capture and the
 
 **Team** · Wiam · Lujain · Leen · Atheer
 
-Private research project under active development.
+Open-source research project under active development.
