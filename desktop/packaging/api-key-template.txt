@@ -1,0 +1,5 @@
+# SkyGlide key file for this Windows user only. Do not share it.
+# 1. Paste your own Gemini key after the equals sign, with no spaces or quotes.
+# 2. Save and close this file.
+# 3. Quit SkyGlide from its tray icon and start it again.
+GEMINI_API_KEY=

@@ -1,0 +1,11 @@
+# SkyGlide desktop app: nothing private and nothing generated is committed.
+node_modules/
+artifacts/
+release/
+dist/
+.env
+.env.*
+!.env.example
+provider-location.txt
+skyglide-data/
+*.log

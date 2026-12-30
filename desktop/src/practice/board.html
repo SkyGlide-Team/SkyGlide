@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>SkyGlide Practice Board</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 14px "Segoe UI", sans-serif; color: #241c33; background: #f6f3fa; height: 100vh; display: grid; grid-template: 56px 1fr / 210px 1fr }
+  header { grid-column: 1/3; display: flex; gap: 10px; align-items: center; padding: 0 16px; background: #fff; border-bottom: 1px solid #e2dbea }
+  header b { flex: 1 } header small { color: #776c86; font-weight: 400; margin-inline-start: 8px }
+  button { font: inherit; padding: 7px 13px; border: 1px solid #cdc2da; border-radius: 8px; background: #fff; cursor: pointer }
+  button:hover { background: #f1eaf8 } button.primary { background: #6b2f7d; border-color: #6b2f7d; color: #fff }
+  button:disabled { opacity: .5 }
+  nav { padding: 12px; border-inline-end: 1px solid #e2dbea }
+  nav div { padding: 9px 11px; border-radius: 8px; cursor: pointer } nav div[aria-selected=true] { background: #eadff1; font-weight: 600 }
+  main { padding: 20px; overflow: auto } ul { list-style: none; padding: 0; margin: 0 }
+  li { padding: 10px 12px; background: #fff; border: 1px solid #e8e1ef; border-radius: 9px; margin-bottom: 7px } li::before { content: "📁 " }
+  #menu { position: absolute; top: 50px; inset-inline-end: 16px; background: #fff; border: 1px solid #d9cfe4; border-radius: 10px; padding: 6px; box-shadow: 0 8px 26px #0002; display: grid; z-index: 3 }
+  #menu button { border: 0; text-align: start } [hidden] { display: none !important }
+  dialog { border: 0; border-radius: 14px; padding: 22px; width: 340px; box-shadow: 0 16px 50px #0004 }
+  input { font: inherit; width: 100%; padding: 9px; border: 1px solid #cdc2da; border-radius: 8px; margin: 6px 0 16px }
+  #inline { display: flex; gap: 8px; margin-bottom: 14px } #inline input { margin: 0 }
+  .row { display: flex; gap: 8px; justify-content: flex-end }
+</style>
+</head>
+<body>
+<header role="toolbar" aria-label="Board toolbar">
+  <b>Practice Board <small>offline practice data</small></b>
+  <button id="quick">New folder</button>
+  <button id="organize" aria-haspopup="menu">Organize</button>
+</header>
+<div id="menu" role="menu" hidden>
+  <button role="menuitem" id="addFolder">Add folder</button>
+  <button role="menuitem" id="sort">Sort by name</button>
+</div>
+<nav role="tree" id="tree"></nav>
+<main>
+  <div id="inline" hidden>
+    <input id="inlineName" aria-label="Folder name" dir="auto"><button id="create" class="primary">Create</button>
+  </div>
+  <ul id="list"></ul>
+</main>
+<dialog id="dialog" aria-labelledby="dlgTitle">
+  <h3 id="dlgTitle" style="margin-top:0">Add folder</h3>
+  <label for="name">Name</label><input id="name" dir="auto">
+  <div class="row"><button id="cancel">Cancel</button><button id="save" class="primary">Save</button></div>
+</dialog>
+<script src="board.js"></script>
+</body>
+</html>
