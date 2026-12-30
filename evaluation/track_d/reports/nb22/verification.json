@@ -1,0 +1,110 @@
+{
+  "scope": "independent text recognition; not execution or full freeze attestation",
+  "b_reported_approved_freeze_commit": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+  "c_policy_commit": "e4023a6",
+  "c_policy_lf_sha256": "7a11e60f0030df9cfe732edeb3422dabcbd59497775ff96859d863137c92aa13",
+  "c_policy_matches_local_pinned_manifest": true,
+  "live_git_reverified": false,
+  "scorer_tests_passed": 8,
+  "zip_crc_ok": true,
+  "rows": 100,
+  "unique_matching_case_ids": 100,
+  "missing": 0,
+  "blind_input_sha256_matches_manifest": true,
+  "blind_projection_matches_gold": true,
+  "predictions_sha256_matches_manifest": true,
+  "gold_sha256_matches_frozen_manifest": true,
+  "policy_valid_rows": 95,
+  "policy_invalid_rows": 5,
+  "invalid_reason_counts": {
+    "decision_slot_consistency": 5
+  },
+  "freeze_receipt_bytes_supplied": true,
+  "raw_predictions_bytes_supplied": false,
+  "diagnostics_bytes_supplied": false,
+  "unverified_manifest_hashes": [
+    "raw_predictions_sha256"
+  ],
+  "predictions_modified": false,
+  "native_execution_evaluated": false,
+  "freeze_receipt_verification": {
+    "status": "approved_independent_text_evaluation",
+    "receipt_source_commit_reported": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+    "B_report_update_commit_reported": "86df246",
+    "receipt_sha256": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+    "run_manifest_receipt_sha256_match": true,
+    "receipt_status": "approved_final_freeze",
+    "approval_date": "2026-12-27",
+    "original_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+    "original_manifest_sha256_match": true,
+    "original_manifest_fields_unchanged_excluding_approval_metadata": [
+      "artifact_commit",
+      "decision_policy_reference",
+      "development_validation",
+      "development_validation_reference",
+      "files",
+      "generation",
+      "gpu",
+      "independent_data_seen",
+      "model_id",
+      "model_revision",
+      "output_columns",
+      "prediction_policy",
+      "predictor",
+      "python_version",
+      "retrieval",
+      "runtime_versions"
+    ],
+    "frozen_files_verified": 11,
+    "frozen_files_expected": 11,
+    "development_validation_reference_hash_matches": true,
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "predictor": "v4",
+    "decision_policy_reference": "Track C e4023a6",
+    "team_confirmation_reference_recorded": true,
+    "team_confirmation_reference_content_independently_verified": false,
+    "remote_git_bytes_reverified": false,
+    "no_new_inference_or_training_performed_by_D": true,
+    "execution_acceptance_included": false,
+    "raw_predictions_and_diagnostics_hashes_not_independently_rechecked_at_receipt_verification": true
+  },
+  "reproducibility_verification": {
+    "status": "reproduction_predictions_byte_identical",
+    "B_reproduction_commit_reported": "9c77a609f84e32c0d490cec708139f5e022ee48a",
+    "original_scored_run_replaced": false,
+    "input_and_freeze_receipt_digests_unchanged": true,
+    "artifacts": {
+      "predictions.csv": {
+        "original_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+        "reproduction_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+        "matches_original_digest": true,
+        "matches_reproduction_manifest": true
+      },
+      "raw_predictions.jsonl": {
+        "original_sha256": "9b41b8e0b98c37dd03c31f6e78992781e44a377a2c0166227ccd66b5c37a710e",
+        "reproduction_sha256": "6dff5849a7cabe4581a48d3d49ddd45091ace597949c0c0e0c8ef97f1c50b36f",
+        "matches_original_digest": false,
+        "matches_reproduction_manifest": true
+      },
+      "partial_diagnostics.jsonl": {
+        "original_sha256": "6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b",
+        "reproduction_sha256": "6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b",
+        "matches_original_digest": true,
+        "matches_reproduction_manifest": true
+      }
+    },
+    "all_3_reproduction_artifact_hashes_verified": true,
+    "predictions_exact_bytes_compared": true,
+    "original_diagnostics_digest_verified": true,
+    "original_raw_predictions_bytes_available": false,
+    "raw_reproduction_projected_matches": 100,
+    "raw_reproduction_rows": 100,
+    "diagnostic_rows": 7,
+    "reproduction_manifest_sha256": "b9f26fe2fffcbca1c2ab7150f2af2ad66a79a222564d000c6c65d0fb7662f514",
+    "reproduction_comparison_sha256": "0c1ee665b3d8567b827d5d61566d3f733ab811aacf90e326dd77c639dce4cf3b",
+    "reproduction_bundle_sha256": "3c61dc5d5e03ea6412a6c2fb1b852c912ef1ebb55e7289f6a15a533f6480287a",
+    "D_independently_reran_model": false,
+    "execution_evaluated": false
+  }
+}

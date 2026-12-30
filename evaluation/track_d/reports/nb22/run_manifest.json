@@ -1,0 +1,13 @@
+{
+  "status": "blind_predictions_complete",
+  "rows": 100,
+  "invalid_rows": 0,
+  "predictions_filename": "predictions.csv",
+  "predictions_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+  "raw_predictions_sha256": "9b41b8e0b98c37dd03c31f6e78992781e44a377a2c0166227ccd66b5c37a710e",
+  "diagnostics_sha256": "6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b",
+  "freeze_receipt_sha256": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+  "blind_input_sha256": "b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e",
+  "recognition_scored": false,
+  "execution_performed": false
+}

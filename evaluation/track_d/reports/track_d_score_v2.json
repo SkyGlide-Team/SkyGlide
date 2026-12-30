@@ -1,0 +1,722 @@
+{
+  "summary": {
+    "n": 100,
+    "exact": 80,
+    "by_language": {
+      "ar": {
+        "n": 40,
+        "exact": 35
+      },
+      "ar-SA": {
+        "n": 40,
+        "exact": 26
+      },
+      "mul": {
+        "n": 20,
+        "exact": 19
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "D001",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D002",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D003",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D004",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D005",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D006",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D007",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D008",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D009",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D010",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D011",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D012",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D013",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D014",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D015",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D016",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D017",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D018",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D019",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D020",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D021",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D022",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D023",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D024",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D025",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D026",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D027",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D028",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D029",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D030",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D031",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D032",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D033",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D034",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D035",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D036",
+      "language": "ar",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D037",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D038",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D039",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D040",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D041",
+      "language": "ar",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D042",
+      "language": "ar",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D043",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D044",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D045",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D046",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D047",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D048",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D049",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D050",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D051",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D052",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D053",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D054",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D055",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D056",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D057",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D058",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D059",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D060",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D061",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D062",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D063",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D064",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D065",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D066",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D067",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D068",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D069",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D070",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D071",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D072",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D073",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D074",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D075",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D076",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D077",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D078",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D079",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D080",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D081",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D082",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D083",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D084",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D085",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D086",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D087",
+      "language": "ar",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D088",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D089",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": false,
+      "parameters_exact": false
+    },
+    {
+      "case_id": "D090",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D091",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D092",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D093",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D094",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D095",
+      "language": "mul",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D096",
+      "language": "ar",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D097",
+      "language": "ar",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D098",
+      "language": "ar-SA",
+      "exact": true,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D099",
+      "language": "ar-SA",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": true
+    },
+    {
+      "case_id": "D100",
+      "language": "mul",
+      "exact": false,
+      "skill_correct": true,
+      "parameters_exact": true
+    }
+  ]
+}

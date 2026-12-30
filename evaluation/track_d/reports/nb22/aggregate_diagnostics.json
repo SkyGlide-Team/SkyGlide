@@ -1,0 +1,95 @@
+{
+  "by_skill": {
+    "bookmarks.add_bookmark": {
+      "n": 16,
+      "invalid": 1,
+      "exact": 0.75,
+      "skill": 0.9375,
+      "decision": 0.875,
+      "parameters": 0.75,
+      "ready_precision": 0.9230769230769231,
+      "false_ready_rate": 0.25,
+      "coverage": 0.8125
+    },
+    "bookmarks.create_folder": {
+      "n": 16,
+      "invalid": 1,
+      "exact": 0.8125,
+      "skill": 0.9375,
+      "decision": 0.8125,
+      "parameters": 0.8125,
+      "ready_precision": 0.9090909090909091,
+      "false_ready_rate": 0.25,
+      "coverage": 0.6875
+    },
+    "bookmarks.search": {
+      "n": 16,
+      "invalid": 0,
+      "exact": 0.8125,
+      "skill": 0.9375,
+      "decision": 0.9375,
+      "parameters": 0.8125,
+      "ready_precision": 0.8181818181818182,
+      "false_ready_rate": 0.0,
+      "coverage": 0.6875
+    },
+    "files.create_folder": {
+      "n": 16,
+      "invalid": 1,
+      "exact": 0.6875,
+      "skill": 0.8125,
+      "decision": 0.75,
+      "parameters": 0.75,
+      "ready_precision": 0.8181818181818182,
+      "false_ready_rate": 0.25,
+      "coverage": 0.6875
+    },
+    "files.find_file": {
+      "n": 16,
+      "invalid": 2,
+      "exact": 0.4375,
+      "skill": 0.5625,
+      "decision": 0.5,
+      "parameters": 0.5625,
+      "ready_precision": 0.75,
+      "false_ready_rate": 0.25,
+      "coverage": 0.5
+    },
+    "unknown": {
+      "n": 20,
+      "invalid": 0,
+      "exact": 1.0,
+      "skill": 1.0,
+      "decision": 1.0,
+      "parameters": 1.0,
+      "ready_precision": null,
+      "false_ready_rate": 0.0,
+      "coverage": 0.0
+    }
+  },
+  "raw_decision_counts": {
+    "clarify": 19,
+    "ready": 54,
+    "unknown": 27
+  },
+  "decision_confusion_valid_or_invalid": {
+    "ready": {
+      "ready": 50,
+      "clarify": 2,
+      "invalid": 4,
+      "unknown": 4
+    },
+    "clarify": {
+      "clarify": 12,
+      "ready": 4,
+      "unknown": 3,
+      "invalid": 1
+    },
+    "unknown": {
+      "unknown": 20
+    }
+  },
+  "invalid_reason_counts": {
+    "decision_slot_consistency": 5
+  }
+}

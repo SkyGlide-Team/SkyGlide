@@ -1,0 +1,71 @@
+{
+  "source_versions": {
+    "D": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "A": "1b384228e8a37458f80b30102ee16197f641ca6b",
+    "C": "e4023a65037933a278da777f41bf75c66db6f5be"
+  },
+  "scope": "A existing software fixture, C real EventHost and D coordinator, synthetic transcripts",
+  "checks": {
+    "correction": {
+      "passed": true,
+      "save_starts": 1
+    },
+    "cancel": {
+      "passed": true,
+      "save_starts": 0
+    },
+    "stop-before": {
+      "passed": true,
+      "save_starts": 0
+    },
+    "stop-after": {
+      "passed": true,
+      "save_starts": 1,
+      "message": "تم الحفظ قبل الإيقاف"
+    },
+    "literal_grounding": true,
+    "http_isolated_origins": true,
+    "old_approval_rejected": true,
+    "trusted_local_stop": true,
+    "candidate_review_required": true,
+    "voice_only_page": true,
+    "display_capture_policy_denied": true,
+    "no_consent_no_microphone": true,
+    "unexpected_non_audio_tracks_rejected": true,
+    "provider_error_attempts_stop_software": true,
+    "provider_disconnect_attempts_stop_software": true
+  },
+  "existing_python_tests": {
+    "passed": 23,
+    "failed": 0,
+    "scope": "supplied D snapshot supplemented with existing local prior dataset reader and development fixtures; not a fresh complete current Git checkout"
+  },
+  "node_test_files": {
+    "passed": 4,
+    "failed": 0
+  },
+  "catalog_note": "C ZIP omitted intent_catalog.v1.json; software tests used earlier C 2df9cb5 copy; path not changed in available git diff.",
+  "native_windows_verified": false,
+  "live_gemini_verified": false,
+  "learned_B_skill_verified": false,
+  "explorer_v04_voice_verified": false,
+  "pushed": false,
+  "limitations": [
+    "No cloud inference, Windows native session or real network outage executed.",
+    "Audio may contain sensitive data; only synthetic speech approved.",
+    "Legacy demo screen redaction not implemented.",
+    "C catalog reused from earlier source; require full pinned checkout for Windows.",
+    "A front-window requirement retained; supervised/manual arm only."
+  ],
+  "fixture_files_added_for_local_test_only": [
+    "evaluation/track_d/validate_independent_dataset.py",
+    "evaluation/track_d/commands_v2.json",
+    "evaluation/track_d/interaction_cases.json"
+  ],
+  "tested_files_sha256": {
+    "track_d/live_ui/supervised_voice.js": "05e488f692af7b62803d00ea66bd305a39e80dcd6fd19c0df63ec8c70b23cb81",
+    "track_d/shared_voice_http.py": "457ede613e7a7ef26b4114da0e61992135ba625a7abc309f27c3294eb0feddaf",
+    "tests/track_d/run_shared_voice_windows.py": "96366d85fef3bce10b41502e9aeaf9119abbb8b87723ee21b45b69e3be350b99",
+    "tests/track_d/test_shared_voice_audio_only.mjs": "414c193f9f748600e9b744f626a69a25aadd31dde147353ff9119575f4327855"
+  }
+}

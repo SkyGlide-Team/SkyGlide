@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Riyadh",
+  "status": "conditional_supervised_release_candidate_not_final",
+  "source_scope": "user Git archives with reviewed privacy patch applied, user terminal output, user team messages, uploaded voice ZIP; remote TLS unavailable; NB22 original return and independent score; owner Git push and C unified MVP acceptance/readme outputs; owner push/worktree verification at bcf4c0a and owner Git outputs of native NB20 acceptance report, README and clock-fix stat; approved original receipt supplied separately, exact hash and frozen archive verified; owner clean-worktree test outputs; B-reported reproduction bundle independently byte-checked and compared with original scored artifacts",
+  "handbook": {
+    "pages": 69,
+    "sha256": "803d389e14ecc369240876352094977e173453953288d48be5eeb54ab9ef9329"
+  },
+  "observed_remote_tips": {
+    "handbook": "6605bfa",
+    "main": "ce0a075",
+    "A": "24b07ba",
+    "B": "99c9ecc",
+    "C": "ee05e28",
+    "D_interaction": "a54a45f",
+    "D_contracts": "a343d79",
+    "D_interaction_privacy": "bbd79b2",
+    "D_prior_closeout": "80f55c1",
+    "C_product_readiness": "12a147c",
+    "C_unified_mvp": "4b350b6",
+    "D_nb22_report": "25d93a9",
+    "A_nb20_integration": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
+    "windows_preflight_fix": "2b82eb18f8091e9e8fe9a700864032d77473fbdb",
+    "B_report_update_reported": "86df246",
+    "B_reproduction_commit_reported": "9c77a609f84e32c0d490cec708139f5e022ee48a"
+  },
+  "software_retests": {
+    "interaction": {
+      "python_unit": 23,
+      "holdout": 6,
+      "v3_scorer": 8,
+      "node": 10,
+      "total": 47,
+      "failed": 0
+    },
+    "contracts": {
+      "python_unit": 23,
+      "holdout": 6,
+      "draft": 21,
+      "repin": 3,
+      "node": 10,
+      "total": 63,
+      "failed": 0
+    },
+    "shared_tests_counted_in_both_branches": true,
+    "source_base_interaction": "54361e6",
+    "source_base_contracts": "92d9ef3",
+    "latest_privacy_patch_applied_locally": true,
+    "latest_remote_bytes_verified": false,
+    "supervised_pytest_previous_owner_passed": 13,
+    "supervised_pytest_rerun": false
+  },
+  "privacy_windows_owner": {
+    "interaction_commit": "bbd79b2",
+    "contracts_commit": "a343d79",
+    "interaction_node_pass": 10,
+    "contracts_node_pass": 10,
+    "failed": 0,
+    "native_live_media_acceptance": false
+  },
+  "historical_native_stop": {
+    "A": "6062472",
+    "C": "9933de9",
+    "reports": [
+      {
+        "path": "evaluation/track_d/reports/native_stop/D_stop_after_windows_final.json",
+        "sha256_lf": "d57f322eb4a013eec01d37b27a1e421d0c168ece275a888e31b42b1471bbab9e",
+        "scenario": "stop-after-save",
+        "passed": true,
+        "save_starts": 1,
+        "new_folder_count": 1,
+        "old_folder_count": 0,
+        "same_event_host": true,
+        "gate_closed": true,
+        "unreconciled": false
+      },
+      {
+        "path": "evaluation/track_d/reports/native_stop/D_stop_before_windows_final.json",
+        "sha256_lf": "79ea764abe93273c2dc85dff9925e41e16d6e81358ff45b0ac253dc9a291c249",
+        "scenario": "stop-before-save",
+        "passed": true,
+        "save_starts": 0,
+        "new_folder_count": 0,
+        "old_folder_count": 0,
+        "same_event_host": true,
+        "gate_closed": true,
+        "unreconciled": false
+      }
+    ],
+    "live_voice": false,
+    "video_derived_skill": false
+  },
+  "voice_package": {
+    "sha256": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+    "manifest_files_verified": 209,
+    "pins": {
+      "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+      "c": "a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
+      "d": "54361e62e5ba09732359e19b4448c174d4ff6c4b"
+    },
+    "node_test_files_passed": 4,
+    "eventhost_software_scenarios": {
+      "correction": 1,
+      "cancel": 0,
+      "stop-before": 0,
+      "stop-after": 1
+    },
+    "literal_negation_http_audio_only_checks_passed": true,
+    "latest_d_privacy_commit_in_package": false,
+    "sender_digest_independently_confirmed": false,
+    "native_live_audio_acceptance": false,
+    "provider_inference_run": false,
+    "package_pin_approval_pending": true
+  },
+  "independent_evaluation": {
+    "B_freeze_base": "947ec3e",
+    "B_receipt_commit_reported": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+    "B_evidence_reported": "304dc81",
+    "receipt_status_reported": "approved_final_freeze",
+    "team_confirmation_reference_reported_present": true,
+    "receipt_independently_read": true,
+    "C_policy_approval_reported": true,
+    "B_frozen_files_reported_verified": 11,
+    "prior_technical_verification_common_C_locks": 9,
+    "B_software_tests_previous": 17,
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "predictor": "V4",
+    "rows": 100,
+    "known": 80,
+    "unknown": 20,
+    "language_counts": {
+      "ar-SA": 40,
+      "ar": 20,
+      "en": 20,
+      "mul": 20
+    },
+    "exact_normalized_overlap": 0,
+    "development_hashes": 179,
+    "gold_valid": true,
+    "gold_decision_counts": {
+      "ready": 60,
+      "clarify": 20,
+      "unknown": 20
+    },
+    "blind_delivery_owner_reported": true,
+    "predictions_received": true,
+    "run_manifest_received": true,
+    "inference_evaluated": true,
+    "execution_evaluated": false,
+    "aggregate_report_publish_commit": "25d93a9",
+    "aggregate_report_path": "evaluation/track_d/reports/nb22",
+    "scorer_policy_commit": "e4023a6",
+    "scorer_tests_passed": 8,
+    "metrics": {
+      "n": 100,
+      "invalid": 5,
+      "exact": 0.76,
+      "skill": 0.87,
+      "decision": 0.82,
+      "parameters": 0.79,
+      "ready_precision": 0.8518518518518519,
+      "false_ready_rate": 0.1,
+      "coverage": 0.54
+    },
+    "by_language": {
+      "ar": {
+        "n": 20,
+        "invalid": 1,
+        "exact": 0.75,
+        "skill": 0.85,
+        "decision": 0.8,
+        "parameters": 0.8,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.1111111111111111,
+        "coverage": 0.55
+      },
+      "ar-SA": {
+        "n": 40,
+        "invalid": 1,
+        "exact": 0.825,
+        "skill": 0.9,
+        "decision": 0.85,
+        "parameters": 0.85,
+        "ready_precision": 0.8846153846153846,
+        "false_ready_rate": 0.15384615384615385,
+        "coverage": 0.65
+      },
+      "en": {
+        "n": 20,
+        "invalid": 3,
+        "exact": 0.7,
+        "skill": 0.75,
+        "decision": 0.75,
+        "parameters": 0.75,
+        "ready_precision": 1.0,
+        "false_ready_rate": 0.0,
+        "coverage": 0.35
+      },
+      "mul": {
+        "n": 20,
+        "invalid": 0,
+        "exact": 0.7,
+        "skill": 0.95,
+        "decision": 0.85,
+        "parameters": 0.7,
+        "ready_precision": 0.7,
+        "false_ready_rate": 0.1111111111111111,
+        "coverage": 0.5
+      }
+    },
+    "by_skill": {
+      "bookmarks.add_bookmark": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.75,
+        "skill": 0.9375,
+        "decision": 0.875,
+        "parameters": 0.75,
+        "ready_precision": 0.9230769230769231,
+        "false_ready_rate": 0.25,
+        "coverage": 0.8125
+      },
+      "bookmarks.create_folder": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.8125,
+        "skill": 0.9375,
+        "decision": 0.8125,
+        "parameters": 0.8125,
+        "ready_precision": 0.9090909090909091,
+        "false_ready_rate": 0.25,
+        "coverage": 0.6875
+      },
+      "bookmarks.search": {
+        "n": 16,
+        "invalid": 0,
+        "exact": 0.8125,
+        "skill": 0.9375,
+        "decision": 0.9375,
+        "parameters": 0.8125,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.0,
+        "coverage": 0.6875
+      },
+      "files.create_folder": {
+        "n": 16,
+        "invalid": 1,
+        "exact": 0.6875,
+        "skill": 0.8125,
+        "decision": 0.75,
+        "parameters": 0.75,
+        "ready_precision": 0.8181818181818182,
+        "false_ready_rate": 0.25,
+        "coverage": 0.6875
+      },
+      "files.find_file": {
+        "n": 16,
+        "invalid": 2,
+        "exact": 0.4375,
+        "skill": 0.5625,
+        "decision": 0.5,
+        "parameters": 0.5625,
+        "ready_precision": 0.75,
+        "false_ready_rate": 0.25,
+        "coverage": 0.5
+      },
+      "unknown": {
+        "n": 20,
+        "invalid": 0,
+        "exact": 1.0,
+        "skill": 1.0,
+        "decision": 1.0,
+        "parameters": 1.0,
+        "ready_precision": null,
+        "false_ready_rate": 0.0,
+        "coverage": 0.0
+      }
+    },
+    "missing": 0,
+    "raw_decision_counts": {
+      "clarify": 19,
+      "ready": 54,
+      "unknown": 27
+    },
+    "invalid_reason_counts": {
+      "decision_slot_consistency": 5
+    },
+    "submission_validation_invalid_rows": 0,
+    "gold_sha256": "94fe1fc83050ccc8dac562383949fd0ca24ef87e18179335fad6b04ecf72c9bb",
+    "predictions_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+    "blind_input_sha256": "b9c4192f7f373b5d68f0edfbeb91ab41d6b09b6d73c4d1b343fd0712af9d9b9e",
+    "freeze_receipt_sha256_reported": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+    "unverified_manifest_hashes": [
+      "raw_predictions_sha256"
+    ],
+    "input_gold_prediction_id_verification_passed": true,
+    "predictions_modified": false,
+    "ready_is_execution_authorization": false,
+    "C_reported_receipt_matching_B_entries": 11,
+    "C_reported_receipt_matching_C_locks": 9,
+    "final_text_evaluation_approved": true,
+    "freeze_receipt_verification": {
+      "status": "approved_independent_text_evaluation",
+      "receipt_source_commit_reported": "ab0826b387abd05154e7180f54ae2eb37c9337b4",
+      "B_report_update_commit_reported": "86df246",
+      "receipt_sha256": "5f30d2815d51693f7ef0a71d5f2efdd0690c4d5d91b1f3aa76e05ea64a466980",
+      "run_manifest_receipt_sha256_match": true,
+      "receipt_status": "approved_final_freeze",
+      "approval_date": "2026-12-27",
+      "original_manifest_sha256": "2b3a54cf2a19e7b09ae3b2243f6ef0a40e4f8df42b35f1a8eaa80bf14f1311bf",
+      "original_manifest_sha256_match": true,
+      "original_manifest_fields_unchanged_excluding_approval_metadata": [
+        "artifact_commit",
+        "decision_policy_reference",
+        "development_validation",
+        "development_validation_reference",
+        "files",
+        "generation",
+        "gpu",
+        "independent_data_seen",
+        "model_id",
+        "model_revision",
+        "output_columns",
+        "prediction_policy",
+        "predictor",
+        "python_version",
+        "retrieval",
+        "runtime_versions"
+      ],
+      "frozen_files_verified": 11,
+      "frozen_files_expected": 11,
+      "development_validation_reference_hash_matches": true,
+      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "predictor": "v4",
+      "decision_policy_reference": "Track C e4023a6",
+      "team_confirmation_reference_recorded": true,
+      "team_confirmation_reference_content_independently_verified": false,
+      "remote_git_bytes_reverified": false,
+      "no_new_inference_or_training_performed_by_D": true,
+      "execution_acceptance_included": false,
+      "raw_predictions_and_diagnostics_hashes_not_independently_rechecked_at_receipt_verification": true
+    },
+    "reproducibility_verification": {
+      "status": "reproduction_predictions_byte_identical",
+      "B_reproduction_commit_reported": "9c77a609f84e32c0d490cec708139f5e022ee48a",
+      "original_scored_run_replaced": false,
+      "input_and_freeze_receipt_digests_unchanged": true,
+      "artifacts": {
+        "predictions.csv": {
+          "original_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+          "reproduction_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+          "matches_original_digest": true,
+          "matches_reproduction_manifest": true
+        },
+        "raw_predictions.jsonl": {
+          "original_sha256": "9b41b8e0b98c37dd03c31f6e78992781e44a377a2c0166227ccd66b5c37a710e",
+          "reproduction_sha256": "6dff5849a7cabe4581a48d3d49ddd45091ace597949c0c0e0c8ef97f1c50b36f",
+          "matches_original_digest": false,
+          "matches_reproduction_manifest": true
+        },
+        "partial_diagnostics.jsonl": {
+          "original_sha256": "6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b",
+          "reproduction_sha256": "6ca0909d4c6342cf55dcbfef9125b6da5ed8bc7d75dab481df2919144869037b",
+          "matches_original_digest": true,
+          "matches_reproduction_manifest": true
+        }
+      },
+      "all_3_reproduction_artifact_hashes_verified": true,
+      "predictions_exact_bytes_compared": true,
+      "original_diagnostics_digest_verified": true,
+      "original_raw_predictions_bytes_available": false,
+      "raw_reproduction_projected_matches": 100,
+      "raw_reproduction_rows": 100,
+      "diagnostic_rows": 7,
+      "reproduction_manifest_sha256": "b9f26fe2fffcbca1c2ab7150f2af2ad66a79a222564d000c6c65d0fb7662f514",
+      "reproduction_comparison_sha256": "0c1ee665b3d8567b827d5d61566d3f733ab811aacf90e326dd77c639dce4cf3b",
+      "reproduction_bundle_sha256": "3c61dc5d5e03ea6412a6c2fb1b852c912ef1ebb55e7289f6a15a533f6480287a",
+      "D_independently_reran_model": false,
+      "execution_evaluated": false
+    }
+  },
+  "explorer": {
+    "contract_pin_A": "1b38422",
+    "production_enabled": false,
+    "owner_A_standalone_windows_pass": 7,
+    "owner_A_shared_individual_pass": 5,
+    "owner_A_automated_tests_pass": 80,
+    "sequential_current_shared_native_accepted": false
+  },
+  "open_gates": [
+    "confirm voice package release pins",
+    "native Windows voice correction/cancel/stop-before/stop-after",
+    "native provider-disconnect and revocation evidence",
+    "sequential shared Explorer acceptance",
+    "C review/integrate transcript-first V2 source, retain latest privacy safeguards, rebuild and verify official release; patch artifact only published",
+    "final sanitized report and PR",
+    "team review/PR and final sanitized native return evidence"
+  ],
+  "no_raw_audio_gold_keys_or_case_text_in_this_evidence": true,
+  "unified_mvp_C_reported": {
+    "source_commit": "4b350b694cd9bed0f17f947272ef09d8f449632d",
+    "source_paths": [
+      "integration/mvp/ACCEPTANCE.md",
+      "integration/mvp/README.md"
+    ],
+    "D_independently_reran_native_Mac": false,
+    "C_core_pin": "1afb4c61ff1457ef0a6836e32dde2f657e7394f3",
+    "application_pin": "b784946b8add75dfff3fc05bd8d3f17146ab4f16",
+    "Arabic_console_open_and_shutdown_passed": true,
+    "untrusted_request_http_status": 403,
+    "corrected_revision_saved": 2,
+    "stale_approval_rejected": true,
+    "stop_before_writes": 0,
+    "stop_after_writes": 1,
+    "cancel_writes": 0,
+    "revocation_passed": true,
+    "NB20_reviewed_offline_rename_after_restart_passed": true,
+    "calculator_separate_harness_results": [
+      22,
+      13
+    ],
+    "actual_audio_tested": false,
+    "full_duplex_tested": false,
+    "new_recording_tested": false,
+    "automatic_extraction_from_new_recording_available": false,
+    "Windows_UIA_tests_skipped": 1,
+    "current_sequential_Windows_accepted": false,
+    "package_pin_boundary": "C reports Windows/Voice packages retain D privacy commits bbd79b2 and a343d79; older uploaded voice ZIP not reverified as rebuilt"
+  },
+  "D_submission_checkpoint": {
+    "commit": "7985e47",
+    "owner_push_confirmed": true,
+    "owner_detached_worktree_clean": true,
+    "owner_documentation_checksums_passed": 8,
+    "owner_clean_worktree_software_tests": {
+      "python_unit": 23,
+      "holdout": 6,
+      "v3_scorer": 8,
+      "node": 10,
+      "total": 47,
+      "failed": 0
+    }
+  },
+  "NB20_Windows_A_reported": {
+    "source_commit": "d9fc96a57479ad6f40956d382f34371f0ab16ede",
+    "source_report": "integration/nb20_rename/windows_acceptance_report.json",
+    "C_pin": "e4023a65037933a278da777f41bf75c66db6f5be",
+    "D_pin": "754811a08e3bc87da4914c8eba9731a689a3a3c5",
+    "D_independently_reran_native": false,
+    "native": true,
+    "automated_test_approval": true,
+    "passed": true,
+    "stage": "verified",
+    "duplicate": "no_approval_no_write",
+    "denied": "no_write",
+    "stop_before_save": "no_write",
+    "stale_approval": "rejected",
+    "correction": {
+      "initial_name_count": 1,
+      "old_name_count": 0,
+      "draft_name_count": 0,
+      "new_name_count": 1,
+      "same_parent": true,
+      "same_identity": true,
+      "same_ordered_children": true,
+      "verified_via": "chrome_bookmarks_store"
+    },
+    "B_compiled_candidate_execution_verified": false,
+    "production_wire_registration_pending": true,
+    "D_app_rename_approval_view_pending": true,
+    "native_voice_evaluated": false
+  },
+  "Windows_preflight_fix": {
+    "source_commit": "2b82eb18f8091e9e8fe9a700864032d77473fbdb",
+    "path": "integration/track_c_review/window_checks.py",
+    "insertions": 10,
+    "deletions": 2,
+    "full_sequential_acceptance_verified": false
+  },
+  "transcript_first_voice_candidate": {
+    "status": "software_verified_review_candidate_not_native_accepted",
+    "base_package_sha256": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+    "base_package_pins": {
+      "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+      "c": "a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
+      "d": "54361e62e5ba09732359e19b4448c174d4ff6c4b"
+    },
+    "patch_sha256": "9f3d64c521d60a2685d752a73f7f9086c7c7e8f72bd81cc30e7b36bf1092427f",
+    "patch_changed_files": 6,
+    "artifact_branch": "track-d/transcript-first",
+    "artifact_path": "handoff/track_d/transcript_first/SkyGlide_D_Transcript_First_Voice.patch",
+    "owner_push_reported": true,
+    "remote_commit_independently_verified": false,
+    "source_integrated_into_interaction": false,
+    "scope": [
+      "bookmarks.create_folder",
+      "pre-save name correction",
+      "semantic cancellation"
+    ],
+    "local_parser": "bounded explicit literal grammar; one final armed transcript per epoch; no model function proposal accepted",
+    "trusted_controls_preserved": [
+      "local review",
+      "authenticated approval",
+      "revision/epoch binding",
+      "foreground scope",
+      "local STOP"
+    ],
+    "review_workspace_node_files_passed": 5,
+    "review_workspace_python_printed_checks_passed": 7,
+    "review_workspace_eventhost_fixture_save_starts": {
+      "correction": 1,
+      "cancel": 0,
+      "stop-before": 0,
+      "stop-after": 1
+    },
+    "windows_owner_patch_applied": true,
+    "windows_owner_node_files_passed": 5,
+    "windows_owner_node_failed": 0,
+    "windows_owner_python_output_in_final_excerpt": false,
+    "actual_provider_audio_or_native_acceptance_verified": false,
+    "official_rebuild_pending": true,
+    "nb22_frozen_configuration_or_metrics_changed": false,
+    "owner_reported_commit": "72b41b2"
+  },
+  "transcript_first_voice_v2": {
+    "status": "software_verified_review_artifact_native_acceptance_pending",
+    "owner_reported_interaction_doc_commit": "e3dbee9",
+    "owner_reported_artifact_commit": "b74d7f2",
+    "commit_remote_bytes_verified": false,
+    "branch": "track-d/transcript-first",
+    "base_package_pins": {
+      "a": "24b07ba202d24b4b0ec2dd04821bdd3202900766",
+      "c": "a7a6ce6a955785ee0a48e8a6bbccd2b2e22a6c71",
+      "d": "54361e62e5ba09732359e19b4448c174d4ff6c4b"
+    },
+    "base_package_sha256": "d6b1abdb53ea30a1f9df4afa67251f5402a6a4b3fcb19b46264b8b7dcd9411bf",
+    "patch_path": "handoff/track_d/transcript_first/SkyGlide_D_Transcript_First_Voice_v2.patch",
+    "patch_sha256_lf_source": "7e4c1250cd686e95f67bb8ad3e3243bf570696b4d3770f60b7d64a6de86efc20",
+    "artifact_report_path": "handoff/track_d/transcript_first/SkyGlide_D_Manual_Arm_Latency.json",
+    "artifact_report_sha256_lf_source": "fe9ab85dca962ebcb7b77db9e17c2d49a59941f11a0c168d03b9f22d2db068e7",
+    "full_patch_changed_files": 10,
+    "replaces_v1_not_incremental": true,
+    "owner_windows_git_line_ending_warning": true,
+    "review_workspace_node_files_passed": 5,
+    "review_workspace_python_printed_checks_passed": 10,
+    "review_workspace_eventhost_mock_save_starts": {
+      "correction": 1,
+      "cancel": 0,
+      "stop-before": 0,
+      "stop-after": 1
+    },
+    "manual_arm_latency": {
+      "measurement": "manual_arm_to_verified_stale_approval_rejection",
+      "backend": "A MockBookmarks + C EventHost + D SharedVoice",
+      "fresh_tasks": true,
+      "requested_trials": 100,
+      "completed_trials": 100,
+      "failed": 0,
+      "p50_ms": 3.042,
+      "p95_ms": 11.344,
+      "max_ms": 17.884,
+      "target_p95_ms": 150,
+      "target_met": true,
+      "save_starts": 0,
+      "native_or_live_speech": false,
+      "includes_host_view_and_stale_approval_check": true
+    },
+    "exploratory_single_task_repeat": "needs_review_before_completion_not_counted",
+    "manual_arm_not_live_onset": true,
+    "clarification_codes_no_automatic_resume": true,
+    "spoken_cancel_requires_local_review": true,
+    "physical_stop_independent": true,
+    "synthetic_marker_blocked_no_candidate_no_provider_call_no_response_echo_no_captured_logs": true,
+    "supported_literal_in_local_slot_not_intentupdate_or_action": true,
+    "raw_transcript_history_removed_from_voice_origin": true,
+    "actual_audio_redaction_or_native_acceptance_verified": false,
+    "v2_windows_owner_tests_supplied": false,
+    "official_source_integration_rebuild_pending": true,
+    "nb22_changed": false
+  }
+}

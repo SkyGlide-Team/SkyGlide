@@ -1,0 +1,188 @@
+[
+  {
+    "case_id": "H01",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "خطة معرض العلوم"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "خطة معرض العلوم"
+      }
+    }
+  },
+  {
+    "case_id": "H02",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "ملخص_الرحلة"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "ملخص_الرحلة"
+      }
+    }
+  },
+  {
+    "case_id": "H03",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "نتائج_الربع"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "نتائج_الربع"
+      }
+    }
+  },
+  {
+    "case_id": "H04",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "D3:D9"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "D3:D9"
+      }
+    }
+  },
+  {
+    "case_id": "H05",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "جدة"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "جدة"
+      }
+    }
+  },
+  {
+    "case_id": "H06",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    }
+  },
+  {
+    "case_id": "H07",
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    }
+  },
+  {
+    "case_id": "H08",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "نسخة_مؤقتة.txt"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "نسخة_مؤقتة.txt"
+      }
+    }
+  },
+  {
+    "case_id": "H09",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "موعد الاجتماع"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "موعد الاجتماع"
+      }
+    }
+  },
+  {
+    "case_id": "H10",
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "تأكيد الحجز"
+      }
+    },
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "تأكيد الحجز"
+      }
+    }
+  }
+]
