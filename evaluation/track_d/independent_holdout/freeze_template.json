@@ -1,0 +1,8 @@
+{
+  "freeze_status": "pending_owner_confirmation",
+  "tracks": {
+    "B": {"commit": null, "model_id": null, "model_revision": null, "prompt_sha256": null, "skill_library_sha256": null, "retrieval_config_sha256_or_na": null, "inference_settings": null, "owner_confirmed": false},
+    "C": {"commit": null, "model_id": null, "model_revision": null, "prompt_sha256": null, "catalog_sha256": null, "inference_settings": null, "owner_confirmed": false},
+    "D": {"commit": null, "model_id": null, "model_revision": null, "prompt_sha256": null, "catalog_sha256": null, "inference_settings": null, "owner_confirmed": false}
+  }
+}

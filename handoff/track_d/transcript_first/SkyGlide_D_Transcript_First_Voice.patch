@@ -1,0 +1,438 @@
+diff --git a/tests/track_d/check_shared_voice.py b/tests/track_d/check_shared_voice.py
+index ae74560..02e8d38 100644
+--- a/tests/track_d/check_shared_voice.py
++++ b/tests/track_d/check_shared_voice.py
+@@ -16,7 +16,7 @@ def main():
+     p=argparse.ArgumentParser();p.add_argument("--a-root",type=Path,required=True);p.add_argument("--c-root",type=Path,required=True);a=p.parse_args()
+     a.a_root=a.a_root.resolve();a.c_root=a.c_root.resolve()
+     sys.path[:0]=[str(Path(__file__).resolve().parents[2]),str(a.a_root),str(a.c_root),str(a.a_root/"tests")]
+-    from track_d.shared_voice import compose,literal
++    from track_d.shared_voice import compose,literal,proposal_from_transcript
+     from track_d.local_control import APPROVAL_IDENTITY
+     from track_d.approval import approval_decision
+     from test_runtime import MockBookmarks
+@@ -27,17 +27,24 @@ def main():
+     reject(lambda:literal({"update_type":"cancel","skill_id":"bookmarks.create_folder","folder_name":""},"لا توقف"))
+     reject(lambda:literal({"update_type":"new","skill_id":"bookmarks.create_folder","folder_name":"غير منطوق"},"سوي مجلد في المفضلة اسمه آخر"))
+     assert literal({"update_type":"modify","skill_id":"bookmarks.create_folder","folder_name":"وقف"},"سمّه وقف")==("modify","وقف")
+-    print("PASS literal grounding, negation and literal STOP contrast")
++    for text in ("مرحبا","لا توقف","سو لي مجلد","سوي مجلد في المفضلة اسمه كذا",
++                 "افتح ملف","لا تسوي مجلد في المفضلة اسمه اختبار",
++                 "سوي مجلد في المفضلة اسمه اختبار وبعدين احذفه"):
++        reject(lambda:proposal_from_transcript(text))
++    assert proposal_from_transcript("  سوي مجلد في المفضلة اسمه مصادر التعلم")["folder_name"]=="مصادر التعلم"
++    assert proposal_from_transcript("سو لي مجلد بالمفضلة باسم محاضرات")["folder_name"]=="محاضرات"
++    assert proposal_from_transcript("ألغي المهمة")["update_type"]=="cancel"
++    print("PASS local transcript grammar, literal grounding, negation and literal STOP contrast")
+     for scenario in ("correction","cancel","stop-before","stop-after"):
+         with tempfile.TemporaryDirectory() as tmp:
+             backend=MockBookmarks();v,starts,brain=compose(a.a_root,a.c_root,backend,Path(tmp)/"brain.sqlite")
+             try:
+                 def stage(kind,name,text):
+                     e=v.arm()["epoch"];v.claim("voice-test")
+-                    return e,v.stage("voice-test",e,dict(update_type=kind,skill_id="bookmarks.create_folder",folder_name=name),text)
++                    return e,v.stage_transcript("voice-test",e,text)
+                 old_epoch,_=stage("new","مختبر أول","سوي مجلد في المفضلة اسمه مختبر أول")
+                 assert v.host.view().approval_proposal is None and not starts
+-                reject(lambda:v.stage("voice-test",old_epoch,dict(update_type="new",skill_id="bookmarks.create_folder",folder_name="غير"),"سوي مجلد في المفضلة اسمه غير"))
++                reject(lambda:v.stage_transcript("voice-test",old_epoch,"سوي مجلد في المفضلة اسمه غير"))
+                 v.commit(v.status()["candidate"]["id"]);old=wait(v,"approval")
+                 identity={k:old[k] for k in APPROVAL_IDENTITY}
+                 if scenario=="cancel":
+@@ -74,6 +81,10 @@ def main():
+     import json
+     from track_d.shared_voice_http import TrustedHandler,VoiceHandler
+     from track_d import live_app_server as broker
++    cfg={"model":"test","tools":[broker.INTENT_TOOL],"system_instruction":"original","store":False}
++    voice_cfg=VoiceHandler.session_payload(None,cfg)
++    assert "tools" not in voice_cfg and cfg["tools"] and voice_cfg["store"] is False
++    assert broker.Handler.session_payload(None,cfg)==cfg
+     from track_d.intent_bridge import TaskSlots
+     with tempfile.TemporaryDirectory() as tmp:
+         backend=MockBookmarks();v,starts,brain=compose(a.a_root,a.c_root,backend,Path(tmp)/"brain.sqlite")
+@@ -107,8 +118,14 @@ def main():
+                 assert post(l,"/control/arm",{},local.token)[0]==200
+                 _,e=post(q,"/input_started",{"interactionId":"test"})
+                 payload={"interactionId":"test","inputEpoch":e["inputEpoch"],
+-                         "proposal":{"update_type":"new","skill_id":"bookmarks.create_folder","folder_name":"تجربة"},
+                          "userText":"سوي مجلد في المفضلة اسمه تجربة"}
++                assert post(q,"/intent",{**payload,"proposal":{"folder_name":"invented"}})[0]==409
++                assert post(q,"/intent",{**payload,"userText":"مرحبا"})[0]==409
++                assert post(q,"/intent",payload)[0]==409 # invalid turn also consumed
++                assert post(l,"/control/arm",{},local.token)[0]==200
++                _,e=post(q,"/input_started",{"interactionId":"test"})
++                assert post(q,"/intent",payload)[0]==409 # stale epoch
++                payload["inputEpoch"]=e["inputEpoch"]
+                 assert post(q,"/intent",payload)[0]==200
+                 assert post(q,"/intent",payload)[0]==409
+                 assert not starts and v.slots.revision==0
+@@ -117,6 +134,8 @@ def main():
+                 assert v.trusted_stop is None
+                 assert post(l,"/control/stop",{},local.token)[0]==200
+                 assert v.trusted_stop["before_status"]=="action_pending" and v.trusted_stop["result"]["gate_closed"]
++                assert post(q,"/intent",payload)[0]==409
++                assert post(l,"/control/arm",{},local.token)[0]==409
+                 assert not any(op=="save" and started for op,_,started in starts)
+                 print("PASS HTTP isolated origins; stale/duplicate rejection; candidate review; trusted STOP")
+             finally:
+diff --git a/tests/track_d/test_transcript_first.mjs b/tests/track_d/test_transcript_first.mjs
+new file mode 100644
+index 0000000..fb3f453
+--- /dev/null
++++ b/tests/track_d/test_transcript_first.mjs
+@@ -0,0 +1,69 @@
++import assert from "node:assert/strict";
++import {readFileSync} from "node:fs";
++import {test} from "node:test";
++const source=readFileSync("track_d/live_ui/supervised_voice.js","utf8")
++  .replace('import("https://esm.sh/@google/genai@3.11.0")',"globalThis.loadSDK()");
++const tick=()=>new Promise(r=>setImmediate(r));
++test("final armed user transcript stages once, independently of tool calls",async()=>{
++  const nodes=new Map(), requests=[], sent=[], queue=[];
++  let wake, finished=false, stops=0, epoch=0;
++  const el=id=>{
++    if(!nodes.has(id)){
++      const handlers={};
++      nodes.set(id,{checked:false,disabled:false,textContent:"",addEventListener(n,f){(handlers[n]??=[]).push(f)},pause(){},
++        fire(n){return Promise.all((handlers[n]??[]).map(f=>f()))}});
++    }
++    return nodes.get(id);
++  };
++  globalThis.document={querySelector:el};
++  globalThis.window={addEventListener(){}};
++  Object.defineProperty(globalThis,"navigator",{configurable:true,value:{mediaDevices:{
++    getUserMedia:async()=>({getTracks:()=>[{kind:"audio",stop(){stops++}}]})
++  }}});
++  globalThis.MediaStream=class{constructor(t){this.t=t}getTracks(){return this.t}};
++  globalThis.fetch=async(url,options)=>{
++    requests.push([url,JSON.parse(options.body)]);
++    return {ok:true,json:async()=>url==="/session"?{interactionId:"test",authToken:"test",model:"test"}
++      :url==="/input_started"?{inputEpoch:++epoch}:url==="/intent"?{intentUpdate:{update_type:"new",skill_id:"bookmarks.create_folder",parameters:{}}}
++      :{stop:{message:"closed"}}};
++  };
++  const connection={
++    async *receive(){while(!finished){if(!queue.length)await new Promise(r=>wake=r);while(queue.length)yield queue.shift()}},
++    async send(e){sent.push(e)},
++    async complete(){finished=true;wake?.()}
++  };
++  globalThis.loadSDK=async()=>({GoogleGenAI:class{interactions={connect:async()=>connection}},InteractionWebRTCTransport:class{}});
++  const emit=async(...events)=>{queue.push(...events);wake?.();await tick();await tick()};
++  const start=(id,source)=>({event_type:"output.transcript.start",transcript_id:id,source});
++  const delta=(id,text,transcription_type="final")=>({event_type:"output.transcript.delta",transcript_id:id,text,transcription_type});
++  const stop=id=>({event_type:"output.transcript.stop",transcript_id:id});
++  const transcript=(id,who,text)=>[start(id,who),delta(id,text),stop(id)];
++  const intents=()=>requests.filter(([url])=>url==="/intent").map(([,body])=>body);
++  await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
++  el("#cloud-consent").checked=true;
++  await el("#start").fire("click");
++  await emit(...transcript("unarmed","user","سوي مجلد في المفضلة اسمه قديم"));
++  assert.equal(intents().length,0);
++  await el("#input-start").fire("click");
++  await emit(...transcript("assistant","model","سوي مجلد في المفضلة اسمه خطأ"));
++  assert.equal(intents().length,0);
++  await emit({event_type:"function_call",name:"propose_user_intent",call_id:"invented",arguments:{folder_name:"invented"}});
++  assert.equal(intents().length,0);
++  assert.equal(sent[0].result.reason,"local_transcript_only");
++  await emit(start("user","user"),delta("user","interim","interim"),delta("user","سوي مجلد في المفضلة "),delta("user","اسمه مصادر التعلم"),stop("user"),stop("user"));
++  assert.deepEqual(intents(),[{interactionId:"test",inputEpoch:1,userText:"سوي مجلد في المفضلة اسمه مصادر التعلم"}]);
++  await emit(...transcript("second","user","ألغ المهمة"));
++  assert.equal(intents().length,1);
++  await el("#input-start").fire("click");
++  await emit(start("stale","user"),delta("stale","ألغ المهمة"));
++  await el("#input-start").fire("click");
++  await emit(stop("stale"));
++  assert.equal(intents().length,1);
++  await emit(...transcript("correction","user","لا، سمّه مراجع"));
++  assert.equal(intents()[1].inputEpoch,3);
++  await el("#stop").fire("click");
++  await emit(...transcript("late","user","ألغ المهمة"));
++  assert.equal(intents().length,2);
++  assert.equal(stops,1);
++  assert.equal(requests.filter(([u])=>u==="/stop").length,1);
++});
+diff --git a/track_d/live_app_server.py b/track_d/live_app_server.py
+index 829e55c..1e2259e 100644
+--- a/track_d/live_app_server.py
++++ b/track_d/live_app_server.py
+@@ -173,6 +173,9 @@ class Handler(BaseHTTPRequestHandler):
+         self.end_headers()
+         self.wfile.write(data)
+ 
++    def session_payload(self,payload):
++        return payload
++
+     def do_POST(self):
+         if not self._valid_host() or self.headers.get("Origin") != self._local_origin():
+             self.reply(403, {"error": "local_origin_required"})
+@@ -276,7 +279,7 @@ class Handler(BaseHTTPRequestHandler):
+             self.reply(503, {"error": "Set GEMINI_API_KEY locally before starting."})
+             return
+         try:
+-            interaction = google_post(API, {
++            interaction = google_post(API, self.session_payload({
+                 "model": model, "store": False,
+                 "system_instruction": (
+                     "You are SkyGlide's Arabic voice interface. Speak in Saudi Arabic, one short sentence. "
+@@ -300,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
+                 ),
+                 "tools": [INTENT_TOOL],
+                 "generation_config": {"thinking_level": "low"},
+-            }, key)
++            }), key)
+             token = google_post(f"{API}/{interaction['id']}/auth_tokens", {}, key)
+             # The external SDK never receives a real host or its control token.
+             with TASKS_LOCK:
+diff --git a/track_d/live_ui/supervised_voice.js b/track_d/live_ui/supervised_voice.js
+index 0e99949..ada6532 100644
+--- a/track_d/live_ui/supervised_voice.js
++++ b/track_d/live_ui/supervised_voice.js
+@@ -17,12 +17,8 @@ let media = null;
+ let interactionId = null;
+ let hostConnected = false;
+ let inputEpoch = null;
+-let inputPromise = null;
+ let inputGeneration = 0;
+-let lastUserText = null;
+-let pendingCall = null, usedTurn = false, callTimer = null;
+-function clearTurn(){pendingCall=null;usedTurn=false;if(callTimer)clearTimeout(callTimer);callTimer=null;}
+-function tryPair(){if(!pendingCall || !lastUserText || usedTurn)return; const e=pendingCall, t=lastUserText; pendingCall=null;lastUserText=null;usedTurn=true;clearTimeout(callTimer);void handleFunctionCall(e,t,inputGeneration);}
++let usedTurn = false;
+ const transcripts = new Map();
+ 
+ function show(message) { status.textContent = message; }
+@@ -31,44 +27,37 @@ function endTracks() {
+   media = null;
+ }
+ function notifyInputStarted() {
+-  if (!interactionId) return;
++  if (!interactionId || !session || !cloudConsent.checked || ending) return;
+   const generation = ++inputGeneration;
+-  clearTurn();
++  usedTurn = false;
+   const id = interactionId;
+-  lastUserText = null;
+   transcripts.clear();
+   inputEpoch = null;
+-  inputPromise = fetch("/input_started", {method:"POST",headers:{"Content-Type":"application/json"},
++  return fetch("/input_started", {method:"POST",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({interactionId})}).then(async response => {
+       const result = await response.json();
+       if (!response.ok) throw new Error(result.error || "input_start_failed");
+       if (generation === inputGeneration && id === interactionId) {inputEpoch = result.inputEpoch;show("الدور جاهز؛ تحدثي الآن");}
+-  }).catch(() => show("تعذر تسجيل بداية الكلام؛ استخدمي STOP عند الحاجة."));
++  }).catch(() => {if (generation === inputGeneration && id === interactionId) show("تعذر تسجيل بداية الكلام؛ استخدمي STOP عند الحاجة.");});
+ }
+ inputStart.addEventListener("click", notifyInputStarted);
+ window.addEventListener("message",e=>{if(e.origin!=="http://127.0.0.1:8766"||e.source!==parent)return;if(e.data?.kind==="arm") notifyInputStarted();if(e.data?.kind==="stop") void end();});
+-async function handleFunctionCall(event, userText, generation) {
+-  let result;
++async function submitTranscript(userText, generation, turnEpoch, id) {
++  const active = () => session && cloudConsent.checked && !ending &&
++    generation === inputGeneration && id === interactionId && inputEpoch === turnEpoch;
+   try {
+-    if (inputPromise) await inputPromise;
+-    if (!interactionId || generation !== inputGeneration) throw new Error("stale_user_input");
++    if (!active()) return;
+     const response = await fetch("/intent", {method:"POST",headers:{"Content-Type":"application/json"},
+-      body:JSON.stringify({interactionId,inputEpoch,userText,proposal:event.arguments})});
+-    result = await response.json();
++      body:JSON.stringify({interactionId:id,inputEpoch:turnEpoch,userText})});
++    const result = await response.json();
++    if (!active()) return;
+     if (!response.ok) throw new Error(result.error || "invalid_intent");
+     const msg = result.intentUpdate;
+     show("اقتراح بانتظار المراجعة المحلية؛ لم يبدأ التنفيذ");
+     intents.textContent += `${msg.update_type} · ${msg.skill_id} · ${JSON.stringify(msg.parameters)}\n`;
+-  } catch (error) {
+-    result = {status:"rejected",reason:/^[a-z_]{1,80}$/.test(error.message) ? error.message : "request_failed"};
+-    const guidance = error.message === "missing_new_name" ? "قولي الاسم الجديد، مثل: سمّه مراجع." :
+-      error.message === "task_not_started" ? "ابدئي بطلب إنشاء مجلد جديد كاملًا." : "لم يُسجّل الطلب.";
+-    intents.textContent += `${guidance} [${/^[a-z_]{1,80}$/.test(error.message) ? error.message : "request_failed"}]\n`;
+-    show(guidance);
+-  }
+-  if (session && generation === inputGeneration) {
+-    await session.send({event_type:"function_result",call_id:event.call_id,name:event.name,
+-      is_error:result.status==="rejected",result:{status:result.status,reason:result.reason||""}}).catch(() => {});
++  } catch {
++    if (!active()) return;
++    show("لم يُسجّل الطلب. سلّحي دورًا جديدًا وقولي أمرًا واضحًا.");
+   }
+ }
+ let ending = false;
+@@ -83,7 +72,7 @@ async function closeSession() {
+   ending = true;
+   stop.disabled = true;
+   inputStart.disabled = true;
+-  clearTurn(); lastUserText = null; inputGeneration++; inputEpoch = null; transcripts.clear();
++  usedTurn = true; inputGeneration++; inputEpoch = null; transcripts.clear();
+   // The trusted STOP request goes out before waiting for Gemini or its transport.
+   const current = session; session = null;
+   const id = interactionId;
+@@ -164,8 +153,9 @@ start.addEventListener("click", async () => {
+         for await (const event of connected.receive()) {
+           if (session !== connected || epoch !== startEpoch) break;
+           if (event.event_type === "output.transcript.start") {
+-            if (event.source === "user") lastUserText = null;
+-            transcripts.set(event.transcript_id,{source:event.source||"model",parts:[],generation:inputGeneration});
++            if (transcripts.has(event.transcript_id)) continue;
++            transcripts.set(event.transcript_id,{source:event.source||"model",parts:[],
++              generation:inputGeneration,turnEpoch:inputEpoch});
+           }
+           else if (event.event_type === "output.transcript.delta" && event.transcription_type !== "interim" && event.text)
+             transcripts.get(event.transcript_id)?.parts.push(event.text);
+@@ -174,12 +164,18 @@ start.addEventListener("click", async () => {
+             if (item) {
+               const utterance = item.parts.join("");
+               log.textContent += `${item.source === "user" ? "أنت" : "SkyGlide"}: ${utterance}\n`;
+-              if (item.source === "user" && item.generation === inputGeneration && inputEpoch!==null && !usedTurn) {lastUserText = utterance;tryPair();}
+               transcripts.delete(event.transcript_id);
++              if (item.source === "user" && item.generation === inputGeneration &&
++                  item.turnEpoch !== null && item.turnEpoch === inputEpoch &&
++                  !usedTurn && utterance.trim() && cloudConsent.checked) {
++                usedTurn = true;
++                void submitTranscript(utterance, inputGeneration, inputEpoch, interactionId);
++              }
+             }
+-          } else if (event.event_type === "function_call" && event.name === "propose_user_intent") {
+-            if(inputEpoch===null || usedTurn || pendingCall){void connected.send({event_type:"function_result",call_id:event.call_id,name:event.name,is_error:true,result:{status:"rejected",reason:"arm_required"}}).catch(()=>{});continue;}
+-            pendingCall=event;const g=inputGeneration;callTimer=setTimeout(()=>{if(g===inputGeneration && pendingCall===event){pendingCall=null;usedTurn=true;void handleFunctionCall(event,null,g);}},5000);tryPair();
++          } else if (event.event_type === "function_call") {
++            // No model tool call can stage a task. Reply defensively if one arrives.
++            void connected.send({event_type:"function_result",call_id:event.call_id,name:event.name,
++              is_error:true,result:{status:"rejected",reason:"local_transcript_only"}}).catch(()=>{});
+           } else if (event.event_type === "error") { show("خطأ في جلسة Gemini؛ إيقاف المهمة"); break; }
+         }
+       } catch { if (session === connected) show("انقطع اتصال Gemini"); }
+diff --git a/track_d/shared_voice.py b/track_d/shared_voice.py
+index e430365..9bb16a4 100644
+--- a/track_d/shared_voice.py
++++ b/track_d/shared_voice.py
+@@ -16,27 +16,37 @@ from track_d.approval import approval_decision
+ 
+ def ident(prefix):return prefix+"_"+uuid4().hex[:20]
+ 
+-def literal(proposal,text):
+-    if not isinstance(proposal,dict) or set(proposal)!={"update_type","skill_id","folder_name"}:
+-        raise ValueError("invalid_fields")
+-    if proposal["skill_id"]!="bookmarks.create_folder" or not isinstance(text,str) or not 0<len(text.strip())<=1024:
++_NEW = r"(?:سوي|سوّي|سو|أنشئ|انشئ)(?: لي)? مجلد(?:ًا|ا)? (?:في المفضلة|بالمفضلة) (?:اسمه|باسم|سمه|سمّه) (.+)"
++_MODIFY = r"(?:لا[،,]?\s+)?(?:سمه|سمّه|سميه|خل اسمه|غير الاسم إلى|غيّر الاسم إلى) (.+)"
++_CANCEL = r"(?:ألغِ?|ألغي|الغ|الغي|إلغاء|كنسل) المهمة[،.!؟ ]*|cancel the task[.! ]*"
++
++def proposal_from_transcript(text):
++    """Bounded local grammar; never consult model tool arguments or prior names."""
++    if not isinstance(text,str) or not 0<len(text.strip())<=1024:
+         raise ValueError("unsupported_or_missing_transcript")
+-    kind,name=proposal["update_type"],proposal["folder_name"]
+-    if not isinstance(name,str):raise ValueError("invalid_name")
+     text=text.strip()
+-    if kind=="cancel" and not name and re.fullmatch(r"(?:ألغِ?|الغ|إلغاء|كنسل) المهمة[،.!؟ ]*|cancel the task[.! ]*",text,re.I):
+-        return kind,name
+-    if kind=="new":
+-        pattern=r"(?:سوي|سوّي|سو|أنشئ|انشئ) مجلد(?:ًا)? (?:في المفضلة|بالمفضلة) (?:اسمه|باسم|سمه|سمّه) (.+)"
+-    elif kind=="modify":
+-        pattern=r"(?:لا[،,]?\s+)?(?:سمه|سمّه|سميه|خل اسمه|غير الاسم إلى|غيّر الاسم إلى) (.+)"
+-    else:raise ValueError("explicit_request_required")
+-    match=re.fullmatch(pattern,text)
+-    if (not match or match.group(1)!=name or not name.strip() or len(name)>128
+-        or any(ord(c)<32 or ord(c)==127 for c in name)
+-        or name.strip() in {"اسم","اسمه","المجلد","الاسم","نفسه","كذا","الأول","السابق"}):
++    if re.fullmatch(_CANCEL,text,re.I):
++        kind,name="cancel",""
++    else:
++        kind,name=None,None
++        for label,pattern in (("new",_NEW),("modify",_MODIFY)):
++            match=re.fullmatch(pattern,text)
++            if match:
++                kind,name=label,match.group(1)
++                break
++        if (kind is None or not name.strip() or len(name)>128
++            or any(ord(c)<32 or ord(c)==127 for c in name)
++            or name.strip() in {"اسم","اسمه","المجلد","الاسم","نفسه","كذا","الأول","السابق"}
++            or re.search(r"[؟?!؛;]|(?:^|\s)(?:وبعدين|وبعدها|وبعد كذا|ثم|ولا لا)(?:\s|$)",name)):
++            raise ValueError("explicit_literal_required")
++    return {"update_type":kind,"skill_id":"bookmarks.create_folder","folder_name":name}
++
++def literal(proposal,text):
++    """Compatibility check for existing internal rehearsal callers."""
++    expected=proposal_from_transcript(text)
++    if not isinstance(proposal,dict) or proposal!=expected:
+         raise ValueError("explicit_literal_required")
+-    return kind,name
++    return expected["update_type"],expected["folder_name"]
+ 
+ class SharedVoice:
+     def __init__(self,host,slots,runtime,binding_ready,evidence,approved,foreground=lambda:True):
+@@ -44,12 +54,12 @@ class SharedVoice:
+         self.evidence=evidence;self.approved=approved;self.foreground=foreground
+         self.bridge=LiveBridge(EventHostPort(host),session_id=slots.session_id,task_id=slots.task_id,slots=slots)
+         self.control=LocalControl(self.bridge)
+-        self.lock=Lock();self.epoch=None;self.candidate=None;self.voice_id=None;self.claimed=False
++        self.lock=Lock();self.epoch=None;self.candidate=None;self.voice_id=None;self.claimed=False;self.consumed=False
+         self.stopped=Event();self.accepted_names=[];self.semantic_cancelled=False;self.trusted_stop=None
+     def arm(self):
+         with self.lock:
+             if self.stopped.is_set() or self.slots.closed or self.host.view().status=="succeeded":raise ValueError("task_closed")
+-            self.candidate=None;self.claimed=False
++            self.candidate=None;self.claimed=False;self.consumed=False
+             self.epoch=self.bridge.input_started()
+             return {"epoch":self.epoch}
+     def claim(self,interaction_id):
+@@ -57,12 +67,20 @@ class SharedVoice:
+             if self.stopped.is_set() or self.epoch is None or self.claimed:raise ValueError("arm_required")
+             self.claimed=True;self.voice_id=interaction_id
+             return self.epoch
++    def stage_transcript(self,interaction_id,epoch,text):
++        return self._stage(interaction_id,epoch,text,None)
+     def stage(self,interaction_id,epoch,proposal,text):
+-        kind,name=literal(proposal,text)
++        # Retain internal rehearsal API; the HTTP voice route never accepts proposals.
++        return self._stage(interaction_id,epoch,text,proposal)
++    def _stage(self,interaction_id,epoch,text,proposal):
+         with self.lock:
+             if (self.stopped.is_set() or not self.claimed or interaction_id!=self.voice_id
+-                or type(epoch) is not int or epoch!=self.epoch or self.candidate is not None):
++                or type(epoch) is not int or epoch!=self.epoch or self.consumed or self.candidate is not None):
+                 raise ValueError("stale_or_duplicate_turn")
++            self.consumed=True
++            derived=proposal_from_transcript(text)
++            if proposal is not None:literal(proposal,text)
++            kind,name=derived["update_type"],derived["folder_name"]
+             if (kind=="new" and self.slots.revision!=0) or (kind in {"modify","cancel"} and self.slots.revision==0):
+                 raise ValueError("wrong_task_phase")
+             if kind=="modify" and name==self.slots.current_value("folder_name"):raise ValueError("no_change")
+diff --git a/track_d/shared_voice_http.py b/track_d/shared_voice_http.py
+index 5015f1e..b55a743 100644
+--- a/track_d/shared_voice_http.py
++++ b/track_d/shared_voice_http.py
+@@ -25,6 +25,19 @@ def send(h,status,data,mime="application/json",csp=None):
+     h.send_header("Content-Length",str(len(data)));h.end_headers();h.wfile.write(data)
+ 
+ class VoiceHandler(broker.Handler):
++    def session_payload(self,payload):
++        # Only this supervised voice origin uses transcript-first recognition.
++        # The legacy demo broker retains its own configuration.
++        return {**{k:v for k,v in payload.items() if k!="tools"},
++                "system_instruction": (
++                    "You are SkyGlide's audio interface, not the task executor. "
++                    "Speak in Saudi Arabic. Keep replies to at most one short neutral sentence. "
++                    "For commands, say only: راجعي الطلب في لوحة التحكم. "
++                    "Do not invent names, ask the user to perform the task manually, or claim "
++                    "that any request was accepted, saved, cancelled or executed. "
++                    "The local controller determines all task and approval status."
++                )}
++
+     def do_GET(self):
+         if not self._valid_host():return self.send_error(403)
+         files={"/":("supervised_voice.html","text/html; charset=utf-8"),
+@@ -46,8 +59,8 @@ class VoiceHandler(broker.Handler):
+             v=self.server.voice
+             if self.path=="/input_started" and set(body)=={"interactionId"}:
+                 result={"inputEpoch":v.claim(sid),"hostConnected":False}
+-            elif self.path=="/intent" and set(body)=={"interactionId","inputEpoch","proposal","userText"}:
+-                result=v.stage(sid,body["inputEpoch"],body["proposal"],body["userText"])
++            elif self.path=="/intent" and set(body)=={"interactionId","inputEpoch","userText"}:
++                result=v.stage_transcript(sid,body["inputEpoch"],body["userText"])
+             elif self.path=="/stop" and set(body)=={"interactionId"}:
+                 # Closing the voice leg may stop execution, never start/approve it.
+                 result={"stop":v.stop(),"status":"local_session_closed","c_connected":True}

@@ -1,0 +1,61 @@
+{
+  "protocol_version": "D-independent-text-v3",
+  "status": "aligned_to_C_policy; team_freeze_pending; inference_not_run",
+  "c_commit": "e4023a6",
+  "c_policy_lf_sha256": "7a11e60f0030df9cfe732edeb3422dabcbd59497775ff96859d863137c92aa13",
+  "audited_b_commit": "fdb350037ad1ea99f49b0c2f8d4d2604b7d13cb3",
+  "b_exclusion_sha256": "c89724bdbd512ab9ccbc089909c1057cd417cc1f817552219e01a67ea52871d9",
+  "b_exclusion_unique_hashes": 179,
+  "normalized_overlap": 0,
+  "v2_gold_sha256": "03fd06f748c747e0b5075d009cd3e09137e13340de8ea3a7f80d8670599404af",
+  "gold_sha256": "94fe1fc83050ccc8dac562383949fd0ca24ef87e18179335fad6b04ecf72c9bb",
+  "rows": 100,
+  "catalog": {
+    "bookmarks.create_folder": [
+      "folder_name"
+    ],
+    "bookmarks.add_bookmark": [
+      "bookmark_name",
+      "url"
+    ],
+    "bookmarks.search": [
+      "query"
+    ],
+    "files.create_folder": [
+      "folder_name"
+    ],
+    "files.find_file": [
+      "filename"
+    ]
+  },
+  "language_counts": {
+    "en": 20,
+    "ar": 20,
+    "mul": 20,
+    "ar-SA": 40
+  },
+  "skill_counts": {
+    "bookmarks.search": 16,
+    "bookmarks.add_bookmark": 16,
+    "files.create_folder": 16,
+    "unknown": 20,
+    "bookmarks.create_folder": 16,
+    "files.find_file": 16
+  },
+  "decision_counts": {
+    "clarify": 20,
+    "ready": 60,
+    "unknown": 20
+  },
+  "partial_known_clarify_count": 4,
+  "text_changes": 0,
+  "case_id_changes": 0,
+  "decision_label_changes": 80,
+  "parameter_label_changes": 4,
+  "ambiguous_destination_unknown_cases": 0,
+  "limitations": [
+    "Exact normalized overlap check only for latest 179 B hashes; prior lexical/semantic screen against available earlier corpora, not proof of no paraphrase leakage.",
+    "C policy snapshot copied from user-provided Git output; verify pinned Git bytes locally before team freeze.",
+    "No model inference, no native execution, no freeze certification."
+  ]
+}

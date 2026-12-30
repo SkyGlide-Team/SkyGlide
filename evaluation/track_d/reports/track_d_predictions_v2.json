@@ -1,0 +1,2288 @@
+[
+  {
+    "case_id": "D001",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "الاوراق البحثية"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "الاوراق البحثية"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"الاوراق البحثية\"\n  }\n}",
+    "latency_ms": 10764.34,
+    "model_error": null
+  },
+  {
+    "case_id": "D002",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مراجع مادة علم البيانات"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مراجع مادة علم البيانات"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"مراجع مادة علم البيانات\"\n  }\n}",
+    "latency_ms": 4139.93,
+    "model_error": null
+  },
+  {
+    "case_id": "D003",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مشروع _AI"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مشروع _AI"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"مشروع _AI\"\n  }\n}",
+    "latency_ms": 4649.72,
+    "model_error": null
+  },
+  {
+    "case_id": "D004",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مصادري سنة2026"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "مصادري سنة2026"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"مصادري سنة2026\"\n  }\n}",
+    "latency_ms": 4281.63,
+    "model_error": null
+  },
+  {
+    "case_id": "D005",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "Research_Notes"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "Research_Notes"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"Research_Notes\"\n  }\n}",
+    "latency_ms": 4686.5,
+    "model_error": null
+  },
+  {
+    "case_id": "D006",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "مقرر الذكاء الاصطناعي",
+        "url": "https://www.deeplearning.ai/courses/ai-for-everyone"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "مقرر الذكاء الاصطناعي",
+        "url": "https://www.deeplearning.ai/courses/ai-for-everyone"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.add_bookmark\",\n  \"parameters\": {\n    \"bookmark_name\": \"مقرر الذكاء الاصطناعي\",\n    \"url\": \"https://www.deeplearning.ai/courses/ai-for-everyone\"\n  }\n}",
+    "latency_ms": 6099.58,
+    "model_error": null
+  },
+  {
+    "case_id": "D007",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "دليل المشروع",
+        "url": "https://www.deeplearning.ai/courses/jupyter-ai-coding-in-notebooks"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "دليل المشروع",
+        "url": "https://www.deeplearning.ai/courses/jupyter-ai-coding-in-notebooks"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.add_bookmark\",\n  \"parameters\": {\n    \"bookmark_name\": \"دليل المشروع\",\n    \"url\": \"https://www.deeplearning.ai/courses/jupyter-ai-coding-in-notebooks\"\n  }\n}",
+    "latency_ms": 6561.58,
+    "model_error": null
+  },
+  {
+    "case_id": "D008",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "ما يخص مشروع التخرج",
+        "url": "https://github.com/EschatiaLabs/localdive/blob/main/docs/i18n/README.ar.md"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "ما يخص مشروع التخرج",
+        "url": "https://github.com/EschatiaLabs/localdive/blob/main/docs/i18n/README.ar.md"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.add_bookmark\",\n  \"parameters\": {\n    \"bookmark_name\": \"ما يخص مشروع التخرج\",\n    \"url\": \"https://github.com/EschatiaLabs/localdive/blob/main/docs/i18n/README.ar.md\"\n  }\n}",
+    "latency_ms": 6332.91,
+    "model_error": null
+  },
+  {
+    "case_id": "D009",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "ملاحظات الأسبوع 2",
+        "url": "https://huggingface.co/learn/agents-course/unit0/introduction"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "ملاحظات الأسبوع 2",
+        "url": "https://huggingface.co/learn/agents-course/unit0/introduction"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.add_bookmark\",\n  \"parameters\": {\n    \"bookmark_name\": \"ملاحظات الأسبوع 2\",\n    \"url\": \"https://huggingface.co/learn/agents-course/unit0/introduction\"\n  }\n}",
+    "latency_ms": 6534.31,
+    "model_error": null
+  },
+  {
+    "case_id": "D010",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "API of project",
+        "url": "https://developers.openai.com/api/docs/models"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.add_bookmark",
+      "parameters": {
+        "bookmark_name": "API of project",
+        "url": "https://developers.openai.com/api/docs/models"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.add_bookmark\",\n  \"parameters\": {\n    \"bookmark_name\": \"API of project\",\n    \"url\": \"https://developers.openai.com/api/docs/models\"\n  }\n}",
+    "latency_ms": 5245.81,
+    "model_error": null
+  },
+  {
+    "case_id": "D011",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "ملف البايثون"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "ملف البايثون"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.search\",\n  \"parameters\": {\n    \"query\": \"ملف البايثون\"\n  }\n}",
+    "latency_ms": 4080.62,
+    "model_error": null
+  },
+  {
+    "case_id": "D012",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "دليل المشروع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "دليل المشروع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.search\",\n  \"parameters\": {\n    \"query\": \"دليل المشروع\"\n  }\n}",
+    "latency_ms": 4383.68,
+    "model_error": null
+  },
+  {
+    "case_id": "D013",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "ما يخض مشروع التخرج"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.create_folder",
+      "parameters": {
+        "folder_name": "ما يخض مشروع التخرج"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"ما يخض مشروع التخرج\"\n  }\n}",
+    "latency_ms": 4353.94,
+    "model_error": null
+  },
+  {
+    "case_id": "D014",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "مصادر البحث"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "مصادر البحث"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.search\",\n  \"parameters\": {\n    \"query\": \"مصادر البحث\"\n  }\n}",
+    "latency_ms": 3913.64,
+    "model_error": null
+  },
+  {
+    "case_id": "D015",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "pytorch Notes"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "bookmarks.search",
+      "parameters": {
+        "query": "pytorch Notes"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"bookmarks.search\",\n  \"parameters\": {\n    \"query\": \"pytorch Notes\"\n  }\n}",
+    "latency_ms": 4599.41,
+    "model_error": null
+  },
+  {
+    "case_id": "D016",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "ملخص_2026"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "ملخص_2026"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.create_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"ملخص_2026\"\n  }\n}",
+    "latency_ms": 4334.23,
+    "model_error": null
+  },
+  {
+    "case_id": "D017",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "نتائج الفصل الثاني"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "نتائج الفصل الثاني"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.create_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"نتائج الفصل الثاني\"\n  }\n}",
+    "latency_ms": 4071.72,
+    "model_error": null
+  },
+  {
+    "case_id": "D018",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "مبيعات شهر ديسمبر"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "مبيعات شهر ديسمبر"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.create_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"مبيعات شهر ديسمبر\"\n  }\n}",
+    "latency_ms": 4735.68,
+    "model_error": null
+  },
+  {
+    "case_id": "D019",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"Sheet1\"\n  }\n}",
+    "latency_ms": 3946.73,
+    "model_error": null
+  },
+  {
+    "case_id": "D020",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "Team_Summary"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.create_sheet",
+      "parameters": {
+        "sheet_name": "Team_Summary"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.create_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"Team_Summary\"\n  }\n}",
+    "latency_ms": 4113.32,
+    "model_error": null
+  },
+  {
+    "case_id": "D021",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "النتائج النهائية"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "النتائج النهائية"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"النتائج النهائية\"\n  }\n}",
+    "latency_ms": 4785.2,
+    "model_error": null
+  },
+  {
+    "case_id": "D022",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "تقرير_12"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "تقرير_12"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"تقرير_12\"\n  }\n}",
+    "latency_ms": 4317.46,
+    "model_error": null
+  },
+  {
+    "case_id": "D023",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"Sheet1\"\n  }\n}",
+    "latency_ms": 4002.75,
+    "model_error": null
+  },
+  {
+    "case_id": "D024",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Sheet1"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"Sheet1\"\n  }\n}",
+    "latency_ms": 4633.29,
+    "model_error": null
+  },
+  {
+    "case_id": "D025",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Final_Data"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.rename_sheet",
+      "parameters": {
+        "sheet_name": "Final_Data"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.rename_sheet\",\n  \"parameters\": {\n    \"sheet_name\": \"Final_Data\"\n  }\n}",
+    "latency_ms": 4007.11,
+    "model_error": null
+  },
+  {
+    "case_id": "D026",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "120"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "120"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.write_cell\",\n  \"parameters\": {\n    \"value\": \"120\"\n  }\n}",
+    "latency_ms": 3951.62,
+    "model_error": null
+  },
+  {
+    "case_id": "D027",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "تمت المراجعة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "تمت المراجعة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.write_cell\",\n  \"parameters\": {\n    \"value\": \"تمت المراجعة\"\n  }\n}",
+    "latency_ms": 4774.14,
+    "model_error": null
+  },
+  {
+    "case_id": "D028",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "الجزء الاول من المشروع تم"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "الجزء الاول من المشروع تم"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.write_cell\",\n  \"parameters\": {\n    \"value\": \"الجزء الاول من المشروع تم\"\n  }\n}",
+    "latency_ms": 4131.1,
+    "model_error": null
+  },
+  {
+    "case_id": "D029",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "قيد التنفيذ"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "قيد التنفيذ"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.write_cell\",\n  \"parameters\": {\n    \"value\": \"قيد التنفيذ\"\n  }\n}",
+    "latency_ms": 3979.68,
+    "model_error": null
+  },
+  {
+    "case_id": "D030",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "Pending_02"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.write_cell",
+      "parameters": {
+        "value": "Pending_02"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.write_cell\",\n  \"parameters\": {\n    \"value\": \"Pending_02\"\n  }\n}",
+    "latency_ms": 4615.3,
+    "model_error": null
+  },
+  {
+    "case_id": "D031",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "B2:B20"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "B2:B20"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.sum_range\",\n  \"parameters\": {\n    \"range\": \"B2:B20\"\n  }\n}",
+    "latency_ms": 4201.07,
+    "model_error": null
+  },
+  {
+    "case_id": "D032",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "D3:D8"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "D3:D8"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.sum_range\",\n  \"parameters\": {\n    \"range\": \"D3:D8\"\n  }\n}",
+    "latency_ms": 4026.1,
+    "model_error": null
+  },
+  {
+    "case_id": "D033",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "C2:C10"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "C2:C10"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.sum_range\",\n  \"parameters\": {\n    \"range\": \"C2:C10\"\n  }\n}",
+    "latency_ms": 4807.02,
+    "model_error": null
+  },
+  {
+    "case_id": "D034",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "F5:F12"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "F5:F12"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.sum_range\",\n  \"parameters\": {\n    \"range\": \"F5:F12\"\n  }\n}",
+    "latency_ms": 4180.85,
+    "model_error": null
+  },
+  {
+    "case_id": "D035",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "A2:A6"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sum_range",
+      "parameters": {
+        "range": "A2:A6"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.sum_range\",\n  \"parameters\": {\n    \"range\": \"A2:A6\"\n  }\n}",
+    "latency_ms": 4159.79,
+    "model_error": null
+  },
+  {
+    "case_id": "D036",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "asc"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "asc"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"asc\"\n  }\n}",
+    "latency_ms": 4530.54,
+    "model_error": null
+  },
+  {
+    "case_id": "D037",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "مكتملة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "مكتملة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"excel.filter_table\",\n  \"parameters\": {\n    \"filter_value\": \"مكتملة\"\n  }\n}",
+    "latency_ms": 4147.85,
+    "model_error": null
+  },
+  {
+    "case_id": "D038",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 2971.07,
+    "model_error": null
+  },
+  {
+    "case_id": "D039",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "جدة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "جدة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.filter_table\",\n  \"parameters\": {\n    \"filter_value\": \"جدة\"\n  }\n}",
+    "latency_ms": 4791.68,
+    "model_error": null
+  },
+  {
+    "case_id": "D040",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "In Progress"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.filter_table",
+      "parameters": {
+        "filter_value": "In Progress"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.filter_table\",\n  \"parameters\": {\n    \"filter_value\": \"In Progress\"\n  }\n}",
+    "latency_ms": 4008.14,
+    "model_error": null
+  },
+  {
+    "case_id": "D041",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"ascending\"\n  }\n}",
+    "latency_ms": 3895.34,
+    "model_error": null
+  },
+  {
+    "case_id": "D042",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"descending\"\n  }\n}",
+    "latency_ms": 4570.21,
+    "model_error": null
+  },
+  {
+    "case_id": "D043",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "ascending"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"ascending\"\n  }\n}",
+    "latency_ms": 3941.58,
+    "model_error": null
+  },
+  {
+    "case_id": "D044",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"descending\"\n  }\n}",
+    "latency_ms": 3931.16,
+    "model_error": null
+  },
+  {
+    "case_id": "D045",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "excel.sort_column",
+      "parameters": {
+        "direction": "descending"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"excel.sort_column\",\n  \"parameters\": {\n    \"direction\": \"descending\"\n  }\n}",
+    "latency_ms": 4446.32,
+    "model_error": null
+  },
+  {
+    "case_id": "D046",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "اجتماع المشروع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "اجتماع المشروع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.search\",\n  \"parameters\": {\n    \"query\": \"اجتماع المشروع\"\n  }\n}",
+    "latency_ms": 3971.21,
+    "model_error": null
+  },
+  {
+    "case_id": "D047",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "تأكيد التسجيل"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "تأكيد التسجيل"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.search\",\n  \"parameters\": {\n    \"query\": \"تأكيد التسجيل\"\n  }\n}",
+    "latency_ms": 4108.89,
+    "model_error": null
+  },
+  {
+    "case_id": "D048",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 3248.94,
+    "model_error": null
+  },
+  {
+    "case_id": "D049",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "مواعيد جدول الاختبارات هذا الاسبوع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "مواعيد جدول الاختبارات هذا الاسبوع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.search\",\n  \"parameters\": {\n    \"query\": \"مواعيد جدول الاختبارات هذا الاسبوع\"\n  }\n}",
+    "latency_ms": 5164.29,
+    "model_error": null
+  },
+  {
+    "case_id": "D050",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "kaust courses Update"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.search",
+      "parameters": {
+        "query": "kaust courses Update"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.search\",\n  \"parameters\": {\n    \"query\": \"kaust courses Update\"\n  }\n}",
+    "latency_ms": 3988.3,
+    "model_error": null
+  },
+  {
+    "case_id": "D051",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "تحديث: بخصوص مشروع قسم الاعلام"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "تحديث: بخصوص مشروع قسم الاعلام"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.draft\",\n  \"parameters\": {\n    \"subject\": \"تحديث: بخصوص مشروع قسم الاعلام\"\n  }\n}",
+    "latency_ms": 4952.05,
+    "model_error": null
+  },
+  {
+    "case_id": "D052",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "طلب مراجعة الخطة المالية للسنة الجديدة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "طلب مراجعة الخطة المالية للسنة الجديدة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.draft\",\n  \"parameters\": {\n    \"subject\": \"طلب مراجعة الخطة المالية للسنة الجديدة\"\n  }\n}",
+    "latency_ms": 4865.83,
+    "model_error": null
+  },
+  {
+    "case_id": "D053",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "اجتماع لفريق عمل المشروع النهائي"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "اجتماع لفريق عمل المشروع النهائي"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.draft\",\n  \"parameters\": {\n    \"subject\": \"اجتماع لفريق عمل المشروع النهائي\"\n  }\n}",
+    "latency_ms": 4270.67,
+    "model_error": null
+  },
+  {
+    "case_id": "D054",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "نتائج التجربة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "نتائج التجربة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.draft\",\n  \"parameters\": {\n    \"subject\": \"نتائج التجربة\"\n  }\n}",
+    "latency_ms": 4769.61,
+    "model_error": null
+  },
+  {
+    "case_id": "D055",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "Weekly Review"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.draft",
+      "parameters": {
+        "subject": "Weekly Review"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.draft\",\n  \"parameters\": {\n    \"subject\": \"Weekly Review\"\n  }\n}",
+    "latency_ms": 3913.6,
+    "model_error": null
+  },
+  {
+    "case_id": "D056",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "المشروع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "المشروع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"gmail.apply_label\",\n  \"parameters\": {\n    \"label\": \"المشروع\"\n  }\n}",
+    "latency_ms": 4055.52,
+    "model_error": null
+  },
+  {
+    "case_id": "D057",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "للمراجعة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "للمراجعة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.apply_label\",\n  \"parameters\": {\n    \"label\": \"للمراجعة\"\n  }\n}",
+    "latency_ms": 4521.11,
+    "model_error": null
+  },
+  {
+    "case_id": "D058",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "فريق الهاكاثون"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "فريق الهاكاثون"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.apply_label\",\n  \"parameters\": {\n    \"label\": \"فريق الهاكاثون\"\n  }\n}",
+    "latency_ms": 4421.18,
+    "model_error": null
+  },
+  {
+    "case_id": "D059",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "متابعة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "متابعة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"gmail.apply_label\",\n  \"parameters\": {\n    \"label\": \"متابعة\"\n  }\n}",
+    "latency_ms": 3915.06,
+    "model_error": null
+  },
+  {
+    "case_id": "D060",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "Project Updates"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "gmail.apply_label",
+      "parameters": {
+        "label": "Project Updates"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"gmail.apply_label\",\n  \"parameters\": {\n    \"label\": \"Project Updates\"\n  }\n}",
+    "latency_ms": 4350.36,
+    "model_error": null
+  },
+  {
+    "case_id": "D061",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "reviewer@example.org"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "reviewer@example.org"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.send\",\n  \"parameters\": {\n    \"recipient\": \"reviewer@example.org\"\n  }\n}",
+    "latency_ms": 4280.14,
+    "model_error": null
+  },
+  {
+    "case_id": "D062",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "team@example.org"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "team@example.org"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"gmail.send\",\n  \"parameters\": {\n    \"recipient\": \"team@example.org\"\n  }\n}",
+    "latency_ms": 3939.79,
+    "model_error": null
+  },
+  {
+    "case_id": "D063",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "sara@example.org"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "sara@example.org"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.send\",\n  \"parameters\": {\n    \"recipient\": \"sara@example.org\"\n  }\n}",
+    "latency_ms": 4309.87,
+    "model_error": null
+  },
+  {
+    "case_id": "D064",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "project@example.org"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "project@example.org"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"gmail.send\",\n  \"parameters\": {\n    \"recipient\": \"project@example.org\"\n  }\n}",
+    "latency_ms": 4342.14,
+    "model_error": null
+  },
+  {
+    "case_id": "D065",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "demo@example.org"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "gmail.send",
+      "parameters": {
+        "recipient": "demo@example.org"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"gmail.send\",\n  \"parameters\": {\n    \"recipient\": \"demo@example.org\"\n  }\n}",
+    "latency_ms": 3988.3,
+    "model_error": null
+  },
+  {
+    "case_id": "D066",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "خطة المشروع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "خطة المشروع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.create_document\",\n  \"parameters\": {\n    \"document_name\": \"خطة المشروع\"\n  }\n}",
+    "latency_ms": 4332.45,
+    "model_error": null
+  },
+  {
+    "case_id": "D067",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "محضر_الاجتماع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "محضر_الاجتماع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.create_document\",\n  \"parameters\": {\n    \"document_name\": \"محضر_الاجتماع\"\n  }\n}",
+    "latency_ms": 4740.62,
+    "model_error": null
+  },
+  {
+    "case_id": "D068",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "تقرير الأسبوع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "تقرير الأسبوع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.create_document\",\n  \"parameters\": {\n    \"document_name\": \"تقرير الأسبوع\"\n  }\n}",
+    "latency_ms": 4265.16,
+    "model_error": null
+  },
+  {
+    "case_id": "D069",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "واجب مادة الذكاء الاصطناعي"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "واجب مادة الذكاء الاصطناعي"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.create_document\",\n  \"parameters\": {\n    \"document_name\": \"واجب مادة الذكاء الاصطناعي\"\n  }\n}",
+    "latency_ms": 5102.19,
+    "model_error": null
+  },
+  {
+    "case_id": "D070",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "SkyGlide"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.create_document",
+      "parameters": {
+        "document_name": "SkyGlide"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.create_document\",\n  \"parameters\": {\n    \"document_name\": \"SkyGlide\"\n  }\n}",
+    "latency_ms": 4316.91,
+    "model_error": null
+  },
+  {
+    "case_id": "D071",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "تم الاتفاق على خطة العمل."
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "تم الاتفاق على خطة العمل."
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.insert_text\",\n  \"parameters\": {\n    \"text\": \"تم الاتفاق على خطة العمل.\"\n  }\n}",
+    "latency_ms": 4306.88,
+    "model_error": null
+  },
+  {
+    "case_id": "D072",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "موعد التسليم: 29 ديسمبر 2026"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "موعد التسليم: 29 ديسمبر 2026"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.insert_text\",\n  \"parameters\": {\n    \"text\": \"موعد التسليم: 29 ديسمبر 2026\"\n  }\n}",
+    "latency_ms": 5735.11,
+    "model_error": null
+  },
+  {
+    "case_id": "D073",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "خلصنا مراجعة الجزء الأول"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "خلصنا مراجعة الجزء الأول"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.insert_text\",\n  \"parameters\": {\n    \"text\": \"خلصنا مراجعة الجزء الأول\"\n  }\n}",
+    "latency_ms": 4512.01,
+    "model_error": null
+  },
+  {
+    "case_id": "D074",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "هنا نحتاج الى تعديل المقدمة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "هنا نحتاج الى تعديل المقدمة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.insert_text\",\n  \"parameters\": {\n    \"text\": \"هنا نحتاج الى تعديل المقدمة\"\n  }\n}",
+    "latency_ms": 4596.81,
+    "model_error": null
+  },
+  {
+    "case_id": "D075",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "Status: Ready_02"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.insert_text",
+      "parameters": {
+        "text": "Status: Ready_02"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.insert_text\",\n  \"parameters\": {\n    \"text\": \"Status: Ready_02\"\n  }\n}",
+    "latency_ms": 5069.71,
+    "model_error": null
+  },
+  {
+    "case_id": "D076",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "متطلبات التشغيل"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "متطلبات التشغيل"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.find_text\",\n  \"parameters\": {\n    \"query\": \"متطلبات التشغيل\"\n  }\n}",
+    "latency_ms": 4257.32,
+    "model_error": null
+  },
+  {
+    "case_id": "D077",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "خطة التقييم"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "خطة التقييم"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.find_text\",\n  \"parameters\": {\n    \"query\": \"خطة التقييم\"\n  }\n}",
+    "latency_ms": 4253.53,
+    "model_error": null
+  },
+  {
+    "case_id": "D078",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "النتائج"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "النتائج"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.find_text\",\n  \"parameters\": {\n    \"query\": \"النتائج\"\n  }\n}",
+    "latency_ms": 4597.51,
+    "model_error": null
+  },
+  {
+    "case_id": "D079",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 3052.03,
+    "model_error": null
+  },
+  {
+    "case_id": "D080",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "معايير القبول"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "word.find_text",
+      "parameters": {
+        "query": "معايير القبول"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"word.find_text\",\n  \"parameters\": {\n    \"query\": \"معايير القبول\"\n  }\n}",
+    "latency_ms": 4032.13,
+    "model_error": null
+  },
+  {
+    "case_id": "D081",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "ملفات المشروع"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "ملفات المشروع"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"ملفات المشروع\"\n  }\n}",
+    "latency_ms": 4846.45,
+    "model_error": null
+  },
+  {
+    "case_id": "D082",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "تقارير_2026"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "تقارير_2026"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"تقارير_2026\"\n  }\n}",
+    "latency_ms": 4326.76,
+    "model_error": null
+  },
+  {
+    "case_id": "D083",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "الورقة البحيثة"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "الورقة البحيثة"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"الورقة البحيثة\"\n  }\n}",
+    "latency_ms": 4400.69,
+    "model_error": null
+  },
+  {
+    "case_id": "D084",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "النسخ النهائية"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "النسخ النهائية"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"النسخ النهائية\"\n  }\n}",
+    "latency_ms": 5001.38,
+    "model_error": null
+  },
+  {
+    "case_id": "D085",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "Project_Assets"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.create_folder",
+      "parameters": {
+        "folder_name": "Project_Assets"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.create_folder\",\n  \"parameters\": {\n    \"folder_name\": \"Project_Assets\"\n  }\n}",
+    "latency_ms": 4083.68,
+    "model_error": null
+  },
+  {
+    "case_id": "D086",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.find_file",
+      "parameters": {
+        "filename": "تقرير_نهائي.pdf"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.find_file",
+      "parameters": {
+        "filename": "تقرير_نهائي.pdf"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.find_file\",\n  \"parameters\": {\n    \"filename\": \"تقرير_نهائي.pdf\"\n  }\n}",
+    "latency_ms": 4245.86,
+    "model_error": null
+  },
+  {
+    "case_id": "D087",
+    "language": "ar",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 3628.23,
+    "model_error": null
+  },
+  {
+    "case_id": "D088",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 2957.12,
+    "model_error": null
+  },
+  {
+    "case_id": "D089",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "model_prediction": {
+      "status": "clarify",
+      "update_type": null,
+      "skill_id": null,
+      "parameters": {}
+    },
+    "raw_output": "{\n  \"status\": \"clarify\",\n  \"update_type\": null,\n  \"skill_id\": null,\n  \"parameters\": {}\n}",
+    "latency_ms": 2969.71,
+    "model_error": null
+  },
+  {
+    "case_id": "D090",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.find_file",
+      "parameters": {
+        "filename": "notes_v2.txt"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.find_file",
+      "parameters": {
+        "filename": "notes_v2.txt"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.find_file\",\n  \"parameters\": {\n    \"filename\": \"notes_v2.txt\"\n  }\n}",
+    "latency_ms": 4054.65,
+    "model_error": null
+  },
+  {
+    "case_id": "D091",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "التقرير النهائي.pdf"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "التقرير النهائي.pdf"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"files.rename_file\",\n  \"parameters\": {\n    \"new_name\": \"التقرير النهائي.pdf\"\n  }\n}",
+    "latency_ms": 4661.7,
+    "model_error": null
+  },
+  {
+    "case_id": "D092",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "نتائج_2026.xlsx"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "نتائج_2026.xlsx"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"files.rename_file\",\n  \"parameters\": {\n    \"new_name\": \"نتائج_2026.xlsx\"\n  }\n}",
+    "latency_ms": 4370.16,
+    "model_error": null
+  },
+  {
+    "case_id": "D093",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "مشروع اليوم الوطني.docx"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "مشروع اليوم الوطني.docx"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"files.rename_file\",\n  \"parameters\": {\n    \"new_name\": \"مشروع اليوم الوطني.docx\"\n  }\n}",
+    "latency_ms": 4357.01,
+    "model_error": null
+  },
+  {
+    "case_id": "D094",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "خطة العمل.docx"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "خطة العمل.docx"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"files.rename_file\",\n  \"parameters\": {\n    \"new_name\": \"خطة العمل.docx\"\n  }\n}",
+    "latency_ms": 4578.81,
+    "model_error": null
+  },
+  {
+    "case_id": "D095",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "final_notes.txt"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "modify",
+      "skill_id": "files.rename_file",
+      "parameters": {
+        "new_name": "final_notes.txt"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"modify\",\n  \"skill_id\": \"files.rename_file\",\n  \"parameters\": {\n    \"new_name\": \"final_notes.txt\"\n  }\n}",
+    "latency_ms": 4038.88,
+    "model_error": null
+  },
+  {
+    "case_id": "D096",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "النسخة القديمة.pdf"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "النسخة القديمة.pdf"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.delete\",\n  \"parameters\": {\n    \"filename\": \"النسخة القديمة.pdf\"\n  }\n}",
+    "latency_ms": 4351.11,
+    "model_error": null
+  },
+  {
+    "case_id": "D097",
+    "language": "ar",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "تجربة_01.txt"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "تجربة_01.txt"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"cancel\",\n  \"skill_id\": \"files.delete\",\n  \"parameters\": {\n    \"filename\": \"تجربة_01.txt\"\n  }\n}",
+    "latency_ms": 4594.21,
+    "model_error": null
+  },
+  {
+    "case_id": "D098",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "مسودة.docx"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "new",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "مسودة.docx"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"new\",\n  \"skill_id\": \"files.delete\",\n  \"parameters\": {\n    \"filename\": \"مسودة.docx\"\n  }\n}",
+    "latency_ms": 4090.8,
+    "model_error": null
+  },
+  {
+    "case_id": "D099",
+    "language": "ar-SA",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "نسخة_تجريبية.xlsx"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "نسخة_تجريبية.xlsx"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"cancel\",\n  \"skill_id\": \"files.delete\",\n  \"parameters\": {\n    \"filename\": \"نسخة_تجريبية.xlsx\"\n  }\n}",
+    "latency_ms": 4420.99,
+    "model_error": null
+  },
+  {
+    "case_id": "D100",
+    "language": "mul",
+    "prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "old_demo.txt"
+      }
+    },
+    "model_prediction": {
+      "status": "resolved",
+      "update_type": "cancel",
+      "skill_id": "files.delete",
+      "parameters": {
+        "filename": "old_demo.txt"
+      }
+    },
+    "raw_output": "{\n  \"status\": \"resolved\",\n  \"update_type\": \"cancel\",\n  \"skill_id\": \"files.delete\",\n  \"parameters\": {\n    \"filename\": \"old_demo.txt\"\n  }\n}",
+    "latency_ms": 4263.13,
+    "model_error": null
+  }
+]
