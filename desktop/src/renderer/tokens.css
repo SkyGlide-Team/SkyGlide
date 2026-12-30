@@ -1,0 +1,113 @@
+:root {
+  --sg-ref-plum: #170D2B;
+  --sg-ref-royal: #38205E;
+  --sg-ref-electric: #8A64C4;
+  --sg-ref-amethyst: #7952B3;
+  --sg-ref-orchid: #B59BE8;
+  --sg-ref-lavender: #B59BE8;
+  --sg-ref-pearl: #EEE5FF;
+  --sg-radius-control: 11px;
+  --sg-radius-tile: 12px;
+  --sg-radius-card: 18px;
+  --sg-radius-dialog: 26px;
+  --sg-radius-pill: 999px;
+  --sg-duration-hover: 120ms;
+  --sg-duration-panel: 200ms;
+  --sg-duration-loading: 1200ms;
+  --sg-duration-splash: 1560ms;
+  --sg-duration-listen: 1200ms;
+  --sg-space-4: 4px;
+  --sg-space-8: 8px;
+  --sg-space-12: 12px;
+  --sg-space-16: 16px;
+  --sg-space-20: 20px;
+  --sg-space-24: 24px;
+  --sg-space-32: 32px;
+  --sg-space-40: 40px;
+  --sg-space-48: 48px;
+  --sg-space-64: 64px;
+  --sg-weight-regular: 400;
+  --sg-weight-medium: 500;
+  --sg-weight-strong: 600;
+  --sg-leading-display: 1.25;
+  --sg-leading-body: 1.5;
+  --sg-leading-arabic: 1.6;
+  --sg-control-height: 44px;
+  --sg-control-focusRing: 2px;
+  --sg-control-outlineOffset: 3px;
+  --sg-layout-width: 1440px;
+  --sg-layout-height: 960px;
+  --sg-layout-sidebar: 252px;
+  --sg-layout-gutter: 20px;
+  --sg-ar-family: "Dubai", "Segoe UI", sans-serif;
+  --sg-ar-display: 42px;
+  --sg-ar-heading: 26px;
+  --sg-ar-body: 19px;
+  --sg-ar-button: 17px;
+  --sg-ar-caption: 15px;
+  --sg-en-family: "Segoe UI", system-ui, sans-serif;
+  --sg-en-display: 36px;
+  --sg-en-heading: 22px;
+  --sg-en-body: 16px;
+  --sg-en-button: 15px;
+  --sg-en-caption: 13px;
+  --sg-gradient-fold: linear-gradient(135deg, #38205E, #7952B3, #B59BE8);
+  --sg-gradient-dusk: linear-gradient(135deg, #170D2B, #38205E, #170D2B);
+  --sg-gradient-mist: linear-gradient(135deg, #FBF9FF, #EEE5FF, #FBF9FF);
+  --sg-gradient-glass: linear-gradient(135deg, #7952B3 0%, #38205E 36%, #170D2B 71%, #38205E 100%);
+}
+:root, [data-theme="light"] {
+  --sg-bg: #FAF8FF;
+  --sg-side: #F3EDFF;
+  --sg-card: #FFFFFF;
+  --sg-high: #F3EDFF;
+  --sg-line: #DED2F2;
+  --sg-text: #170D2B;
+  --sg-sub: #57536B;
+  --sg-hint: #67627B;
+  --sg-brand: #6840A3;
+  --sg-tint: #EEE5FF;
+  --sg-primary: #7952B3;
+  --sg-good: #00694C;
+  --sg-warn: #8B4B00;
+  --sg-bad: #B31E46;
+  --sg-info: #1A58A1;
+  --sg-focus: #7952B3;
+}
+[data-theme="dark"] {
+  --sg-bg: #170D2B;
+  --sg-side: #1C1134;
+  --sg-card: #23153F;
+  --sg-high: #2D1C4F;
+  --sg-line: #412A69;
+  --sg-text: #F8F4FF;
+  --sg-sub: #C9BCE4;
+  --sg-hint: #AC9DCB;
+  --sg-brand: #B59BE8;
+  --sg-tint: #38205E;
+  --sg-primary: #7952B3;
+  --sg-good: #6DE1BC;
+  --sg-warn: #FFCB77;
+  --sg-bad: #FF909E;
+  --sg-info: #8FBBFF;
+  --sg-focus: #EEE5FF;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+  --sg-duration-hover: 0ms;
+  --sg-duration-panel: 0ms;
+  --sg-duration-loading: 0ms;
+  --sg-duration-splash: 0ms;
+  --sg-duration-listen: 0ms;
+  }
+}
+
+:root {
+  --sg-assistant-w: 394px;
+  --sg-assistant-h: 70px;
+  --sg-panel-w: 440px;
+  --sg-panel-h: 256px;
+  --sg-target-min: 44px;
+  --sg-window-bar: 82px;
+  --sg-critical-fill: #B51E43;
+}

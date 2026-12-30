@@ -1,0 +1,13 @@
+SkyGlide for Windows
+
+1. Extract the whole ZIP first. Do not run SkyGlide from inside the ZIP.
+2. Open SkyGlide.exe. The Workspace and the floating Island open together.
+   Windows may warn about an unknown publisher, because this build is not digitally signed.
+3. For voice and Live Execution, open "Set API Key.cmd", paste your own Gemini key, save,
+   then quit SkyGlide from its tray icon and start it again.
+
+Teaching a skill and running saved skills work without a key.
+Your skills, history and settings are kept in %APPDATA%\skyglide on this computer.
+To close SkyGlide completely, right-click its tray icon and choose Quit.
+
+Full guide: https://github.com/SkyGlide-Team/SkyGlide#readme

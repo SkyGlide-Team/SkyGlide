@@ -1,4 +1,359 @@
-# SkyGlide
+<p align="center"><img src="desktop/docs/images/logo.png" width="130" alt="SkyGlide paper plane logo"></p>
+<h1 align="center">SkyGlide</h1>
+<p align="center"><b>Don't program it. Teach it.</b><br>An Arabic-first Windows assistant that learns a task by watching you do it once, then repeats it with new values.</p>
+
+<p align="center">
+<a href="https://github.com/SkyGlide-Team/SkyGlide/releases/latest"><b>⬇ Download the latest release</b></a><br>
+<a href="https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Windows-Setup.exe">Windows installer</a> ·
+<a href="https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Windows-Portable.zip">Portable ZIP</a> ·
+<a href="https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Desktop-Source.zip">Source code</a>
+</p>
+
+> This repository is private. Sign in to GitHub with an account that has access before you use the download links.
+
+![SkyGlide Workspace](desktop/docs/images/workspace-home.png)
+
+**Contents:** [Overview](#overview) · [Install](#install) · [Add your API key](#add-your-api-key) · [Use SkyGlide](#use-skyglide) · [Excel demonstration](#excel-demonstration) · [How it works](#how-it-works) · [Contributions](#what-the-team-built) · [Privacy](#privacy-and-security) · [Tests](#test-results) · [Limitations](#known-limitations) · [Troubleshooting](#troubleshooting) · [Build from source](#build-from-source) · [Research handbook](#research-and-engineering-handbook)
+
+## Overview
+
+Repeating the same desktop task usually means doing it by hand or writing a script. SkyGlide offers a third way: show it once. It records what you did, turns it into steps you can review, and runs those steps again with different values, by text or by voice, in Arabic or English.
+
+| Feature | What it does |
+|---|---|
+| **Learning by Watching** | Records one demonstration in any program and turns it into editable steps |
+| **Persistent skill library** | Saves reviewed skills on your computer, with versions |
+| **Reuse with new inputs** | Fills in new names, amounts, rows or sheets from your request |
+| **Excel automation** | Writes taught values and formulas by cell address, then reads them back |
+| **Live Execution** | Carries out new, untaught requests by looking at the current window |
+| **Live voice** | A continuous spoken conversation you can interrupt at any time |
+| **Workspace and Island** | A full window plus a small bar that stays on top; both open at startup |
+
+![The Island](desktop/docs/images/island.png)
+
+## Install
+
+**You need** 64-bit Windows 10 or 11, and about 500 MB of free space. Testing was done on Windows 11 only. Node.js, Python and other development tools are not needed.
+
+| Optional | Needed for |
+|---|---|
+| Desktop Microsoft Excel | Teaching and running Excel skills |
+| Google Chrome | Bookmark skills and the web search command |
+| Your own Gemini API key and internet | Voice and Live Execution |
+| A microphone | Voice |
+
+### Option A: installer (recommended)
+
+1. Download [`SkyGlide-Windows-Setup.exe`](https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Windows-Setup.exe).
+2. Open it. The build is not digitally signed, so Windows may show "Windows protected your PC". If you downloaded it from this repository, choose **More info**, then **Run anyway**.
+3. Choose **Next**, wait for it to finish, then **Finish**.
+
+It installs for your Windows account only and needs no administrator rights. It adds a desktop shortcut and a Start menu folder with **SkyGlide**, **Set API Key** and **Uninstall SkyGlide**.
+
+### Option B: portable
+
+1. Download [`SkyGlide-Windows-Portable.zip`](https://github.com/SkyGlide-Team/SkyGlide/releases/latest/download/SkyGlide-Windows-Portable.zip).
+2. Right-click it and choose **Extract All**. Do not run it from inside the ZIP.
+3. Open `SkyGlide.exe` in the extracted folder.
+
+The Workspace and the Island open together. Both options keep your data in `%APPDATA%\skyglide`, so every Windows account has its own skills, history and settings.
+
+**To update,** quit SkyGlide from its tray icon and run the new installer. **To uninstall,** use the Start menu entry. Your skills and key file stay in `%APPDATA%\skyglide` until you delete that folder.
+
+## Add your API key
+
+Teaching skills and running taught Excel skills work without a key. Voice and Live Execution need one. **Use your own key, and never commit or share it.**
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey). Google may charge for its use.
+2. Open **Start menu > SkyGlide > Set API Key**. In the portable version, open `Set API Key.cmd`.
+3. Notepad opens your private file, `%APPDATA%\skyglide\.env`. Paste the key after the equals sign and save:
+   ```
+   GEMINI_API_KEY=your-key-here
+   ```
+4. Right-click the SkyGlide tray icon, choose **Quit**, and start SkyGlide again.
+5. Open **Settings**. The **Provider** line should show `gemini`.
+
+| Before | After |
+|---|---|
+| ![No key](desktop/docs/images/settings-no-key.png) | ![Key ready](desktop/docs/images/settings-key-ready.png) |
+
+A key alone sends nothing. Press the shield on the Island to choose three separate permissions: sending your voice, acting on your computer, and what is sent from the screen.
+
+## Use SkyGlide
+
+**Start it** from the desktop shortcut. Closing the Workspace leaves the Island and tray icon running. Starting SkyGlide again brings the same Workspace back.
+
+**The interface starts in Arabic.** To change it, open the last item in the Workspace menu (الإعدادات, Settings) and choose **English**.
+
+| Action | How |
+|---|---|
+| Type a command | Write in the Island or Workspace and press Enter |
+| Talk | Press the wave button or `Ctrl+Alt+Space`; press it again to finish |
+| Dictate a command | Press the microphone, speak, press again, check the text, press Enter |
+| Interrupt | Speak, type, or say «وقفي» |
+| Stop the task | `Ctrl+Shift+Backspace` |
+| Focus the Island | `Ctrl+Shift+Space` |
+| Quit completely | Right-click the tray icon, then **Quit** |
+
+### Teach a skill
+
+1. Open **Learning by Watching** and choose **Any program**.
+2. Press **Start recording** and do the task once, at a normal pace.
+3. Press **Stop recording**.
+4. Review the steps. Mark what **changes each time**, remove anything you do not need, and give the skill a clear name.
+5. Press **Save skill**.
+
+![Reviewing recorded steps](desktop/docs/images/review-steps.png)
+
+### Reuse it with different values
+
+Name the skill and give the new values:
+
+- `Run the skill Monthly sales with the values January and 950`
+- `نفذي مهارة كشف مبيعات الشهر بالقيم يناير و 950`
+
+SkyGlide shows the plan with your values and waits for approval. If a value is missing, it asks.
+
+![Skill library](desktop/docs/images/skill-library.png)
+
+## Excel demonstration
+
+This takes about three minutes and needs desktop Excel, but no API key.
+
+1. Create a workbook. Put `Month`, `Amount` and `Total` in `A1:C1`, and the number `2` in `E1`. Save it and leave it open.
+2. In SkyGlide, choose **Learning by Watching > Any program > Start recording**.
+3. In Excel, type `December` in `A2`, `700` in `B2` and `=B2*$E$1` in `C2`. Press Enter after each, then `Ctrl+S`.
+4. Press **Stop recording**. The two typed values should be marked as changing. The formula stays part of the method.
+5. Name the skill `Monthly sales` and save it.
+6. Type `Run the skill Monthly sales with the values January and 950` and approve.
+7. Excel should show `January`, `950` and `1900`. SkyGlide reports the values it read back from the workbook.
+8. Add `in row 6` to the same request. The formula becomes `=B6*$E$1`: the relative reference moves and the fixed one stays.
+
+![Verified result in the Island](desktop/docs/images/excel-result.png)
+
+## How it works
+
+### Architecture
+
+This diagram shows the application in `desktop/`, not the wider research plan.
+
+```mermaid
+flowchart TB
+  subgraph PC["Your computer"]
+    UI["Workspace, Island and audio"]
+    subgraph MAIN["Electron main process"]
+      LIVE["Live conversation"]
+      TM["Task manager<br/>one task at a time"]
+      AG["Live agent<br/>look, decide, act, check"]
+      RP["Skill replay"]
+      REC["Recorder and learner"]
+      POL["Safety rules"]
+      PRO["Provider client"]
+    end
+    NH["Native host<br/>PowerShell and C#"]
+    ST[("Skills, runs, recordings<br/>JSON and JPEG")]
+    APPS["Windows programs and Excel"]
+    CH["Chrome in a separate profile"]
+  end
+  G["Google Gemini"]
+  UI --> LIVE
+  UI --> TM
+  UI --> REC
+  LIVE --> TM
+  LIVE <--> G
+  TM --> AG
+  TM --> RP
+  TM --> CH
+  AG --> POL
+  RP --> POL
+  POL --> NH
+  REC --> NH
+  NH --> APPS
+  AG --> PRO
+  REC --> PRO
+  PRO --> G
+  TM --> ST
+  REC --> ST
+```
+
+### Technology
+
+| Area | Used |
+|---|---|
+| Desktop | Electron 45, plain HTML, CSS and JavaScript |
+| Windows control | UI Automation, `SendInput`, input hooks, screen capture |
+| Excel | Excel's object model through COM; ExcelJS for the file-based rule skill |
+| Browser | Playwright Core and the Chrome DevTools Protocol |
+| Voice | Gemini Live over WebSocket, Web Audio |
+| Storage | Local JSON and JPEG files; no database and no SkyGlide server |
+
+### Gemini's role
+
+| Default model | Job | When |
+|---|---|---|
+| `gemini-live-1` | Hears you, speaks, and passes on requests | During a live conversation |
+| `gemini-3.5-flash` | Chooses the next action, checks the final screen, labels a recorded lesson | Live Execution, and after teaching if allowed |
+| `gemini-3.5-flash-lite` | Transcribes commands and writes short text | Voice, dictation and some direct commands |
+
+Gemini proposes; the app decides. Gemini Live has one tool, which passes a request to the task manager. It cannot click or open files itself. An OpenAI-compatible provider can be set up for text tasks, but it has not been tested with a real service and has no live voice.
+
+### Local and cloud
+
+| Stays on your computer | Sent to Gemini, only with your permission |
+|---|---|
+| Recording and building steps | Microphone audio during a live conversation |
+| Skill library, history and settings | Your request, recent conversation, saved skill names and example values |
+| Matching a request to a skill | Text and controls of the current window |
+| Replaying and checking Excel cells | A picture of that window, if you choose pictures |
+| Safety rules, stop and approval | After teaching: the steps, typed text and up to 8 pictures |
+
+### Learning by Watching
+
+```mermaid
+flowchart LR
+  A["You do the task once"] --> B["Clicks, keys, controls<br/>and Excel cell changes"]
+  B --> C["Steps built locally"]
+  C --> D["Optional: Gemini adds<br/>names and notes"]
+  D --> E["You review and edit"]
+  E --> F["Saved as a version"]
+```
+
+Steps are stored as controls and cells, not screen positions. It is not video learning: pictures are kept for your review. Gemini may label or group recorded steps, but the app rejects any step that was not recorded. Password fields are never recorded.
+
+### Dynamic Skill JSON
+
+A shortened example with fictional values:
+
+```json
+{
+  "name": "Monthly sales",
+  "goal": "workflow",
+  "versions": [{
+    "n": 1,
+    "params": [
+      { "name": "value1", "label": "Month", "type": "string", "required": true, "example": "December" }
+    ],
+    "steps": [
+      { "id": "s2", "action": "fill", "param": "value1", "required": true, "provenance": "observed",
+        "target": { "role": "DataItem", "name": "A2", "app": "EXCEL" },
+        "cell": { "sheet": "January", "kind": "text", "header": "Month" } },
+      { "id": "s4", "action": "fill", "required": true, "provenance": "observed",
+        "target": { "role": "DataItem", "name": "C2", "app": "EXCEL" },
+        "cell": { "sheet": "January", "kind": "formula", "formula": "=B2*$E$1", "refs": ["B2", "$E$1"] } }
+    ],
+    "digest": "<SHA-256 of this version>"
+  }]
+}
+```
+
+Each edit creates a new version. The digest detects a damaged or changed version; it is not a security signature. The shape is defined by `desktop/src/core/store.js` and `desktop/src/agent/workflow.js`.
+
+### Persistent Memory
+
+| Kept after a restart | Not kept |
+|---|---|
+| Skills and versions, task history, recordings, settings | The conversation: up to 6 recent items for 30 minutes, in memory only |
+
+### Finding, filling, running and checking a skill
+
+1. **Find.** The request is matched to skill names and aliases with Arabic-aware text matching. A tie asks you to choose.
+2. **Fill.** Named, quoted or listed values are read locally. Gemini helps only if something is missing and you allowed it.
+3. **Approve.** You see the plan. A correction cancels the earlier approval.
+4. **Run.** Excel cells are written by address. Other controls are found again by role and name. An unclear target is never guessed.
+5. **Check.** Written cells are read back from Excel. Bookmarks and files are also read back. For open-ended tasks, Gemini looks at the final screen, which is weaker evidence.
+
+## What the team built
+
+- **Reviewed method transfer.** One demonstration becomes an editable, versioned skill in which fixed steps and changing values are kept apart.
+- **Excel learning from the workbook itself,** including formulas, relative and fixed references, and reuse on other rows or sheets.
+- **Interruptible Arabic voice control.** Local speech detection pauses the work before the cloud replies, and a correction cancels an old approval.
+- **Results before claims.** The spoken answer comes from the task result, and a filter holds back success claims that contradict it.
+- **Research tracks** on computer use, skill learning, shared reasoning and Arabic interaction, with their own evidence in the [handbook below](#research-and-engineering-handbook).
+
+Gemini, Electron, Playwright and ExcelJS are third-party components. Learning from demonstrations is an established field; see the [prior work review](docs/RESEARCH_CONTRIBUTIONS.md).
+
+## Privacy and security
+
+- Every permission is off on a new profile, and withdrawing one takes effect at once.
+- Your key stays in your own file and is sent only to the provider. It is never included in a release.
+- Deleting, sending, buying and publishing wait for your approval. Terminals, password fields and system tools are refused. The filter works on control names, so an unusually named button can get past it.
+- **Skills, history and recordings are stored unencrypted** and do not expire. Recordings can be deleted in the Privacy center. Avoid teaching with confidential data.
+- Never commit `.env`, recordings or `skyglide-data`.
+
+## Test results
+
+Version 0.1.0, tested on 30 December 2026 on one Windows 11 computer, using the unpacked release files.
+
+| Area | Result | Evidence type |
+|---|---|---|
+| Unit tests | ✅ 122 of 122 | Automated |
+| Installer: install, shortcuts, single running copy, blocked while running, uninstall | ✅ Passed | Real installer; app started with an empty test profile |
+| First start: both windows open, empty library, every permission off | ✅ Passed | Empty test profile |
+| Own key file read; key not exposed to the interface | ✅ Passed | Fake key, not sent to Google |
+| Excel teaching and reuse | ✅ 6 of 6 checks | Real Excel, no model |
+| Excel file rule, both engines | ✅ 3 of 3 checks each | ExcelJS and real Excel |
+| Live Execution, correction, stop | ✅ 6 of 6 checks | Real Excel, **scripted model** |
+| Saved skill by Arabic voice | ✅ 3 of 3 checks | **Real Gemini**, synthesized speech, one run |
+| Untaught Excel task by Arabic voice, with correction and interruption | ✅ 7 of 7 checks | **Real Gemini**, synthesized speech, one run |
+| Permissions and lost connections | ✅ 9 of 9 checks | Local stand-in for Gemini |
+| Chrome bookmarks and practice board | ✅ 5 of 5 and 9 of 9 checks | Real Chrome; local practice page |
+| Island, branding, frosted glass, separate direct commands and skills | ✅ 14, 6, 4 and 3 checks | Real windows and screenshots |
+
+**Not tested:** a second computer, a separate Windows account, Windows 10, a person speaking into a physical microphone, spoken English commands, and a real OpenAI-compatible service. One passing run with real Gemini shows that a path works; it is not a success rate.
+
+## Known limitations
+
+- The app is not digitally signed, has no automatic updates and runs on Windows only.
+- Live Execution depends on the model. Its success rate across many tasks and programs has not been measured.
+- A skill comes from one demonstration. It has no loops or conditions, and does not learn scrolling.
+- Skills outside Excel may stop if a program hides its controls or changes their names.
+- Values written by an Excel skill may not be undoable with `Ctrl+Z`.
+- Programs running as administrator cannot be controlled.
+- Older Windows versions show a solid panel instead of frosted glass (Windows 11 22H2 or later is needed).
+
+## Troubleshooting
+
+| Problem | Try this |
+|---|---|
+| "Windows protected your PC" | The build is unsigned. Choose **More info > Run anyway** if it came from this repository |
+| Download shows "404" | Sign in to GitHub with an account that can see this repository |
+| Provider says "Not configured" | Check that the file is `%APPDATA%\skyglide\.env`, then quit from the tray and restart |
+| Voice does not start | Check the key, the voice permission, and Windows **Settings > Privacy > Microphone** |
+| `Ctrl+Alt+Space` does nothing | Another program uses it. Press the wave button instead |
+| Setup says SkyGlide is running | Quit it from the tray icon, then press **Retry** |
+| Excel is reported as busy | Finish editing the cell or close the open dialog |
+| Skill asks for a value | Use its label, quotation marks, or "with the values … and …" |
+
+## Build from source
+
+You need Windows, [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io).
+
+```powershell
+cd desktop
+pnpm install
+pnpm start            # run from source
+pnpm test             # unit tests
+pnpm run package      # portable folder in desktop/release
+```
+
+To make the ZIP and the installer, unpack [NSIS](https://nsis.sourceforge.io/Download) 3 and run:
+
+```powershell
+node scripts/make-release.js --build release\<folder> --nsis <path>\makensis.exe
+```
+
+For development, copy `.env.example` to `.env`. More detail is in [`desktop/docs/DESKTOP_APP.md`](desktop/docs/DESKTOP_APP.md).
+
+| Folder | Content |
+|---|---|
+| [`desktop/`](desktop) | The Windows application, tests and packaging |
+| [`docs/`](docs) | Research, architecture and evaluation handbook |
+
+---
+
+# Research and engineering handbook
+
+*The team's original README follows, unchanged. It describes the research tracks and the proposed wider system. Some parts, such as Qwen, SQLite and macOS support, are not in the desktop application above.*
 
 **An Arabic-first desktop agent that learns a user's method from video, adapts it to a new request and checks the result.**
 

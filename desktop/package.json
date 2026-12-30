@@ -1,0 +1,34 @@
+{
+  "name": "skyglide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SkyGlide - teach a desktop method once, reuse it with new values.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "package": "node scripts/package.js",
+    "start":"electron .",
+    "check": "node scripts/check-syntax.js",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.js practice",
+    "test:e2e:chrome": "node tests/e2e/run.js chrome",
+    "test:e2e:excel": "node tests/e2e/run.js excel",
+    "test:e2e:excel-native": "node tests/e2e/run.js excel-native",
+    "test:e2e:voice": "node tests/e2e/run.js voice",
+    "test:e2e:live": "node tests/e2e/run.js live",
+    "test:e2e:live-open": "node tests/e2e/run.js live-open",
+    "test:e2e:conversation": "node tests/e2e/run.js conversation",
+    "test:e2e:live-agent": "node tests/e2e/run.js live-agent",
+    "test:e2e:excel-skill": "node tests/e2e/run.js excel-skill",
+    "test:e2e:live-skill": "node tests/e2e/run.js live-skill",
+    "test:e2e:glass": "node tests/e2e/run.js glass",
+    "test:e2e:agent": "node tests/e2e/run.js agent",
+    "test:e2e:all":"node tests/e2e/run.js practice chrome excel"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "playwright-core": "^1.66.1"
+  }
+}
