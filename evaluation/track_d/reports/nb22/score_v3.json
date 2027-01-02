@@ -1,0 +1,65 @@
+{
+  "all": {
+    "n": 100,
+    "invalid": 5,
+    "exact": 0.76,
+    "skill": 0.87,
+    "decision": 0.82,
+    "parameters": 0.79,
+    "ready_precision": 0.8518518518518519,
+    "false_ready_rate": 0.1,
+    "coverage": 0.54
+  },
+  "by_language": {
+    "ar": {
+      "n": 20,
+      "invalid": 1,
+      "exact": 0.75,
+      "skill": 0.85,
+      "decision": 0.8,
+      "parameters": 0.8,
+      "ready_precision": 0.8181818181818182,
+      "false_ready_rate": 0.1111111111111111,
+      "coverage": 0.55
+    },
+    "ar-SA": {
+      "n": 40,
+      "invalid": 1,
+      "exact": 0.825,
+      "skill": 0.9,
+      "decision": 0.85,
+      "parameters": 0.85,
+      "ready_precision": 0.8846153846153846,
+      "false_ready_rate": 0.15384615384615385,
+      "coverage": 0.65
+    },
+    "en": {
+      "n": 20,
+      "invalid": 3,
+      "exact": 0.7,
+      "skill": 0.75,
+      "decision": 0.75,
+      "parameters": 0.75,
+      "ready_precision": 1.0,
+      "false_ready_rate": 0.0,
+      "coverage": 0.35
+    },
+    "mul": {
+      "n": 20,
+      "invalid": 0,
+      "exact": 0.7,
+      "skill": 0.95,
+      "decision": 0.85,
+      "parameters": 0.7,
+      "ready_precision": 0.7,
+      "false_ready_rate": 0.1111111111111111,
+      "coverage": 0.5
+    }
+  },
+  "missing": 0,
+  "gold_sha256": "94fe1fc83050ccc8dac562383949fd0ca24ef87e18179335fad6b04ecf72c9bb",
+  "predictions_sha256": "b8e08ea82cb60031aa97427ce5c58640d656393b70c3afea66e7b6c53d640fd4",
+  "c_commit": "e4023a6",
+  "freeze": "not certified by scorer; retain approved freeze manifest separately",
+  "scope": "text recognition only; no native execution"
+}

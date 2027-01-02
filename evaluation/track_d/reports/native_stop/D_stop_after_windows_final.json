@@ -1,0 +1,450 @@
+{
+  "mode": "windows_sandbox",
+  "synthetic_test_inputs": true,
+  "skill_source": "existing pre_save_correction fixture; not video-derived",
+  "contract_sha256": "d0a8bebaa011394b46723b0aa2c1ef10feb678ea9afed8bc5416eb68077ce915",
+  "events": [
+    {
+      "type": "start",
+      "action_id": "act_23a4a30ebef34522ad8a8323a2c44f08",
+      "op": "open_organize",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_23a4a30ebef34522ad8a8323a2c44f08",
+      "status": "success",
+      "observation_id": "obs_2bdadb4788f7418aa29ac9b23a3b4553",
+      "predicates": [
+        "menu_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_2b204b350229451fa897df06c439c4d2",
+      "op": "choose_add_folder",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_2b204b350229451fa897df06c439c4d2",
+      "status": "success",
+      "observation_id": "obs_7c569eae550147ddb0c79fbb5c12ea28",
+      "predicates": [
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_ad3edc0a064941f3bc0e686d522504b2",
+      "op": "fill_name",
+      "revision": 1,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_ad3edc0a064941f3bc0e686d522504b2",
+      "status": "success",
+      "observation_id": "obs_0de34ba579754a558042b0dc563d4718",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "stale_rejected",
+      "approval": true,
+      "action": true,
+      "old_intent_revision": 1
+    },
+    {
+      "type": "start",
+      "action_id": "act_2bdc5c5886714a4c9e3ca643d5bc0ef2",
+      "op": "fill_name",
+      "revision": 2,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_2bdc5c5886714a4c9e3ca643d5bc0ef2",
+      "status": "success",
+      "observation_id": "obs_44b50c4077aa43119a493680244aef33",
+      "predicates": [
+        "name_entered",
+        "folder_dialog_visible"
+      ]
+    },
+    {
+      "type": "start",
+      "action_id": "act_c6b6dce7b12e432cb94b5ef0ab2b5c02",
+      "op": "save",
+      "revision": 2,
+      "started": true,
+      "thread": "skyglide-c-task"
+    },
+    {
+      "type": "settlement",
+      "action_id": "act_c6b6dce7b12e432cb94b5ef0ab2b5c02",
+      "status": "success",
+      "observation_id": "obs_a5a767442d784efba344102cce83c389",
+      "predicates": [
+        "folder_exact_name"
+      ]
+    }
+  ],
+  "passed": true,
+  "llm_inference": false,
+  "d_integration": true,
+  "approved_test_skill": "a89335069c5a465af727b3bdcc933f9d5763a4a73440477fa5a6d1a3e3cc729f",
+  "scenario": "stop-after-save",
+  "scheduler": "EventHost",
+  "router": "instant_symbolic",
+  "router_traces": [
+    {
+      "route": "symbolic",
+      "candidates": 1,
+      "duration_ns": 801400,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 1,
+      "duration_ns": 380900,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 1,
+      "duration_ns": 659200,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 2,
+      "duration_ns": 382500,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 1,
+      "duration_ns": 528900,
+      "fallback": false,
+      "selected_index": null
+    },
+    {
+      "route": "symbolic",
+      "candidates": 2,
+      "duration_ns": 428000,
+      "fallback": false,
+      "selected_index": null
+    }
+  ],
+  "host_history": [
+    {
+      "sequence": 1,
+      "elapsed_ns": 1949900,
+      "kind": "state_changed",
+      "input_epoch": 0,
+      "intent_revision": 0,
+      "plan_revision": 0
+    },
+    {
+      "sequence": 2,
+      "elapsed_ns": 2466300,
+      "kind": "input_onset",
+      "input_epoch": 1,
+      "intent_revision": 0,
+      "plan_revision": 1
+    },
+    {
+      "sequence": 3,
+      "elapsed_ns": 10157900,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 0,
+      "plan_revision": 1
+    },
+    {
+      "sequence": 4,
+      "elapsed_ns": 18527500,
+      "kind": "intent_accepted",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 2
+    },
+    {
+      "sequence": 5,
+      "elapsed_ns": 97994800,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 3
+    },
+    {
+      "sequence": 6,
+      "elapsed_ns": 272888700,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 5
+    },
+    {
+      "sequence": 7,
+      "elapsed_ns": 272968000,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 5
+    },
+    {
+      "sequence": 8,
+      "elapsed_ns": 378574900,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 6
+    },
+    {
+      "sequence": 9,
+      "elapsed_ns": 556587100,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 8
+    },
+    {
+      "sequence": 10,
+      "elapsed_ns": 556654200,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 8
+    },
+    {
+      "sequence": 11,
+      "elapsed_ns": 662147500,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 9
+    },
+    {
+      "sequence": 12,
+      "elapsed_ns": 834951600,
+      "kind": "action_started",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 11
+    },
+    {
+      "sequence": 13,
+      "elapsed_ns": 835015200,
+      "kind": "state_changed",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 11
+    },
+    {
+      "sequence": 14,
+      "elapsed_ns": 939745400,
+      "kind": "effect_verified",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 12
+    },
+    {
+      "sequence": 15,
+      "elapsed_ns": 951887400,
+      "kind": "approval_required",
+      "input_epoch": 1,
+      "intent_revision": 1,
+      "plan_revision": 13
+    },
+    {
+      "sequence": 16,
+      "elapsed_ns": 14282279500,
+      "kind": "input_onset",
+      "input_epoch": 2,
+      "intent_revision": 1,
+      "plan_revision": 14
+    },
+    {
+      "sequence": 17,
+      "elapsed_ns": 14290552800,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 1,
+      "plan_revision": 14
+    },
+    {
+      "sequence": 18,
+      "elapsed_ns": 14297595000,
+      "kind": "intent_accepted",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 15
+    },
+    {
+      "sequence": 19,
+      "elapsed_ns": 14305489500,
+      "kind": "approval_rejected",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 15
+    },
+    {
+      "sequence": 20,
+      "elapsed_ns": 14387665300,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 16
+    },
+    {
+      "sequence": 21,
+      "elapsed_ns": 14560525100,
+      "kind": "action_started",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 18
+    },
+    {
+      "sequence": 22,
+      "elapsed_ns": 14560647300,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 18
+    },
+    {
+      "sequence": 23,
+      "elapsed_ns": 14664412400,
+      "kind": "effect_verified",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 19
+    },
+    {
+      "sequence": 24,
+      "elapsed_ns": 14677332600,
+      "kind": "approval_required",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 20
+    },
+    {
+      "sequence": 25,
+      "elapsed_ns": 28930729400,
+      "kind": "approval_accepted",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 20
+    },
+    {
+      "sequence": 26,
+      "elapsed_ns": 29138497600,
+      "kind": "action_started",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 21
+    },
+    {
+      "sequence": 27,
+      "elapsed_ns": 29138577900,
+      "kind": "state_changed",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 21
+    },
+    {
+      "sequence": 28,
+      "elapsed_ns": 29275019700,
+      "kind": "effect_verified",
+      "input_epoch": 2,
+      "intent_revision": 2,
+      "plan_revision": 22
+    },
+    {
+      "sequence": 29,
+      "elapsed_ns": 57638078600,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 30,
+      "elapsed_ns": 57638656900,
+      "kind": "state_changed",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 31,
+      "elapsed_ns": 98015907500,
+      "kind": "approval_rejected",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 32,
+      "elapsed_ns": 106116429400,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    },
+    {
+      "sequence": 33,
+      "elapsed_ns": 106116501300,
+      "kind": "stop",
+      "input_epoch": 3,
+      "intent_revision": 3,
+      "plan_revision": 23
+    }
+  ],
+  "old_approval_held_not_submitted": true,
+  "verified_before_stop": {
+    "task_status": "completed",
+    "new_folder_count": 1,
+    "old_folder_count": 0,
+    "actual_save_starts": 1
+  },
+  "local_stop": {
+    "gate_closed": true,
+    "requires_reconciliation": false,
+    "verified_before_stop": true,
+    "faulted": false,
+    "runtime_request": "not_needed",
+    "before_status": "succeeded",
+    "after_status": "cancelled",
+    "before_intent_revision": 2,
+    "after_intent_revision": 3,
+    "message": "تم الحفظ قبل الإيقاف"
+  },
+  "status_after_stop": "cancelled",
+  "same_event_host": true,
+  "stop_control": "D authenticated loopback UI /control/stop",
+  "operator_confirmed_display": true,
+  "approval_rejected_after_stop": true,
+  "action_rejected_after_stop": true,
+  "wire_status_after_stop": "cancelled",
+  "new_folder_count": 1,
+  "old_folder_count": 0,
+  "actual_save_starts": 1,
+  "final_task_status": "completed",
+  "host_closed_cleanly": true,
+  "unreconciled": false
+}

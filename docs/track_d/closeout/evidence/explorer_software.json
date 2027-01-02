@@ -1,0 +1,115 @@
+{
+  "native": false,
+  "cases": {
+    "stop-before-create": {
+      "state": "cancelled",
+      "stop_ms": 4.39,
+      "gate_closed": true,
+      "approvals": [],
+      "stale_rejected": false,
+      "frames": 3,
+      "semantic_samples": 2,
+      "routes": [
+        "symbolic",
+        "symbolic"
+      ],
+      "distinct_region_labels": 3,
+      "visual_refreshes": 0,
+      "coalesced": 0,
+      "exact_files": 0,
+      "folders": 0,
+      "passed": true
+    },
+    "stop-after-create": {
+      "state": "partial_creation",
+      "stop_ms": 0.18,
+      "gate_closed": true,
+      "approvals": [
+        "choose_new_folder"
+      ],
+      "stale_rejected": false,
+      "frames": 3,
+      "semantic_samples": 2,
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic"
+      ],
+      "distinct_region_labels": 3,
+      "visual_refreshes": 0,
+      "coalesced": 0,
+      "exact_files": 0,
+      "folders": 1,
+      "passed": true
+    },
+    "correction": {
+      "state": "completed",
+      "stop_ms": 60.57,
+      "gate_closed": true,
+      "approvals": [
+        "choose_new_folder",
+        "fill_folder_name",
+        "fill_folder_name",
+        "confirm_folder_name"
+      ],
+      "stale_rejected": true,
+      "frames": 7,
+      "semantic_samples": 3,
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic",
+        "instant",
+        "symbolic",
+        "instant"
+      ],
+      "distinct_region_labels": 4,
+      "visual_refreshes": 0,
+      "coalesced": 1,
+      "exact_files": 0,
+      "folders": 1,
+      "passed": true
+    },
+    "search": {
+      "state": "completed",
+      "stop_ms": 46.71,
+      "gate_closed": true,
+      "approvals": [],
+      "stale_rejected": false,
+      "frames": 4,
+      "semantic_samples": 2,
+      "routes": [
+        "symbolic",
+        "symbolic"
+      ],
+      "distinct_region_labels": 2,
+      "visual_refreshes": 0,
+      "coalesced": 1,
+      "exact_files": 1,
+      "folders": 1,
+      "passed": true
+    },
+    "ambiguous": {
+      "state": "cancelled",
+      "stop_ms": 0.15,
+      "gate_closed": true,
+      "approvals": [],
+      "stale_rejected": false,
+      "frames": 3,
+      "semantic_samples": 2,
+      "routes": [
+        "symbolic",
+        "symbolic",
+        "symbolic"
+      ],
+      "distinct_region_labels": 2,
+      "visual_refreshes": 0,
+      "coalesced": 1,
+      "exact_files": 2,
+      "folders": 1,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "stage": "ambiguous"
+}
