@@ -1,0 +1,1112 @@
+[
+  {
+    "case_id": "D001",
+    "instruction": "أنشئ مجلدا في شريط المفضلة باسم «الاوراق البحثية».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D002",
+    "instruction": "أريد مجلدا جديدا باسم «مراجع مادة علم البيانات» ضمن مفضلة المتصفح.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D003",
+    "instruction": "سو لي مجلد بالمفضلة اسمه «مشروع _AI»",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D004",
+    "instruction": "أبي أجمع روابطي بمجلد جديد بالمفضلة، سمه «مصادري سنة2026».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D005",
+    "instruction": "أنشئ folder في bookmarks اسمه «Research_Notes».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D006",
+    "instruction": "أضف الرابط https://www.deeplearning.ai/courses/ai-for-everyone إلى المفضلة باسم «مقرر الذكاء الاصطناعي».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D007",
+    "instruction": "احفظ علامة مرجعية بعنوان «دليل المشروع» للرابط https://www.deeplearning.ai/courses/jupyter-ai-coding-in-notebooks",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D008",
+    "instruction": "حط الرابط https://github.com/EschatiaLabs/localdive/blob/main/docs/i18n/README.ar.md  هذا بالمفضلة و اسمه يكون «ما يخص مشروع التخرج».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D009",
+    "instruction": "أبي أحفظ https://huggingface.co/learn/agents-course/unit0/introduction بالمفضلة باسم «ملاحظات الأسبوع 2».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D010",
+    "instruction": "سو bookmark باسم «API of project» للرابط https://developers.openai.com/api/docs/models",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D011",
+    "instruction": "ابحث في مفضلة المتصفح عن «ملف البايثون».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D012",
+    "instruction": "اعرض نتيجة البحث عن «دليل المشروع» داخل المفضلة.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D013",
+    "instruction": "دور لي بالمفضلة على «ما يخض مشروع التخرج».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D014",
+    "instruction": "وين بوكمارك «مصادر البحث»؟ ابحث عنه بالمفضلة.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D015",
+    "instruction": "سو search في bookmarks عن «pytorch Notes».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "browser",
+      "page": "bookmarks_manager",
+      "selected_container": "bookmarks_bar"
+    }
+  },
+  {
+    "case_id": "D016",
+    "instruction": "أضف ورقة عمل إلى مصنف إكسل الحالي باسم «ملخص_2026».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D017",
+    "instruction": "أنشئ ورقة جديدة باسم «نتائج الفصل الثاني» في إكسل.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D018",
+    "instruction": "سو لي ورقة جديدة بإكسل وسمها «مبيعات شهر ديسمبر».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D019",
+    "instruction": "أبي شيت زيادة بالمصنف خلي اسمه «ميزانية_الفريق».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D020",
+    "instruction": "أضف new sheet في Excel باسم «Team_Summary».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D021",
+    "instruction": "غير اسم ورقة إكسل الحالية إلى «النتائج النهائية».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D022",
+    "instruction": "أعد تسمية ورقة العمل النشطة باسم «تقرير_12».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D023",
+    "instruction": "سمي الشيت اللي فاتحه الحين  «توزيع مصاريف الدراسة».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D024",
+    "instruction": "غير اسم هالورقة بإكسل وخله يكون «توزيع مهام الفريق».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D025",
+    "instruction": "سو rename للـ active sheet إلى «Final_Data».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1"
+    }
+  },
+  {
+    "case_id": "D026",
+    "instruction": "اكتب القيمة «120» في الخلية المحددة في إكسل.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "selected_cell": "B2"
+    }
+  },
+  {
+    "case_id": "D027",
+    "instruction": "أدخل «تمت المراجعة» في خلية إكسل المحددة.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "selected_cell": "B2"
+    }
+  },
+  {
+    "case_id": "D028",
+    "instruction": "حط «الجزء الاول من المشروع تم» بهالخلية بإكسل.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "selected_cell": "B2"
+    }
+  },
+  {
+    "case_id": "D029",
+    "instruction": "اكتب لي «قيد التنفيذ» في الخلية اللي محددها.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "selected_cell": "B2"
+    }
+  },
+  {
+    "case_id": "D030",
+    "instruction": "حط value «Pending_02» في الـ selected cell في Excel.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "selected_cell": "B2"
+    }
+  },
+  {
+    "case_id": "D031",
+    "instruction": "احسب مجموع النطاق «B2:B20» في إكسل.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "scope_note": "المطلوب تصنيف طلب جمع النطاق فقط؛ موضع عرض الناتج أو كتابته غير محدد في الكتالوج، ولا ينفذ هذا المثال."
+    }
+  },
+  {
+    "case_id": "D032",
+    "instruction": "أوجد مجموع قيم الخلايا «D3:D8» في ورقة إكسل الحالية.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "scope_note": "المطلوب تصنيف طلب جمع النطاق فقط؛ موضع عرض الناتج أو كتابته غير محدد في الكتالوج، ولا ينفذ هذا المثال."
+    }
+  },
+  {
+    "case_id": "D033",
+    "instruction": "اجمع لي الخلايا «C2الى C10» بإكسل.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "scope_note": "المطلوب تصنيف طلب جمع النطاق فقط؛ موضع عرض الناتج أو كتابته غير محدد في الكتالوج، ولا ينفذ هذا المثال."
+    }
+  },
+  {
+    "case_id": "D034",
+    "instruction": "أبي مجموع هالنطاق «من F5 الى F12» بالشيت المفتوح.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "scope_note": "المطلوب تصنيف طلب جمع النطاق فقط؛ موضع عرض الناتج أو كتابته غير محدد في الكتالوج، ولا ينفذ هذا المثال."
+    }
+  },
+  {
+    "case_id": "D035",
+    "instruction": "احسب sum للنطاق «A2:A6» في Excel.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "scope_note": "المطلوب تصنيف طلب جمع النطاق فقط؛ موضع عرض الناتج أو كتابته غير محدد في الكتالوج، ولا ينفذ هذا المثال."
+    }
+  },
+  {
+    "case_id": "D036",
+    "instruction": "صف العمود المحدد في جدول إكسل لإظهار القيمة «الرياض» فقط.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D037",
+    "instruction": "اعرض الصفوف التي تساوي فيها قيمة العمود المحدد «مكتملة» في إكسل.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D038",
+    "instruction": "خلني أشوف بس صفوف «قسم المالية» بهالعمود بإكسل.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D039",
+    "instruction": "فلتر العمود اللي محدده عشان يطلع لي «جدة» بس.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D040",
+    "instruction": "سو filter على selected column في Excel لقيمة «In Progress».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D041",
+    "instruction": "افرز العمود المحدد في إكسل بترتيب «تصاعدي».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D042",
+    "instruction": "رتب جدول إكسل حسب العمود المحدد بترتيب «تنازلي».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D043",
+    "instruction": "رتب لي هذا العمود بإكسل بشكل «تصاعدي».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D044",
+    "instruction": "أبي ترتيب الجدول على العمود اللي محدده يكون «تنازلي».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D045",
+    "instruction": "سو sort على selected column في Excel بترتيب «descending».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "excel",
+      "workbook": "demo_workbook.xlsx",
+      "active_sheet": "Sheet1",
+      "table": "DemoTable",
+      "selected_column": "Column_C",
+      "selection_scope": "table_column"
+    }
+  },
+  {
+    "case_id": "D046",
+    "instruction": "ابحث في بريد جيميل عن «اجتماع المشروع».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D047",
+    "instruction": "اعرض نتائج البحث في جيميل لعبارة «تأكيد التسجيل».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D048",
+    "instruction": "دور لي بجيميل على «خطة التسليم».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D049",
+    "instruction": "أبي ألقى رسائل «مواعيد جدول الاختبارات هذا الاسبوع» في جيميل.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D050",
+    "instruction": "سو search في Gmail عن «kaust courses Update».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D051",
+    "instruction": "أنشئ مسودة بريد في جيميل بعنوان «تحديث: بخصوص مشروع قسم الاعلام».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D052",
+    "instruction": "جهز مسودة جديدة في جيميل تحمل العنوان «طلب مراجعة الخطة المالية للسنة الجديدة».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D053",
+    "instruction": "سو لي ايميل كمسودة بجيميل عنوانها «اجتماع لفريق عمل المشروع النهائي».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D054",
+    "instruction": "اكتب ايميل بعنوان «نتائج التجربة»،بس لا ترسلها.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D055",
+    "instruction": "سو draft في Gmail بعنوان «Weekly Review».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox"
+    }
+  },
+  {
+    "case_id": "D056",
+    "instruction": "طبق التصنيف «المشروع» على رسالة جيميل المحددة.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_message_id": "message_demo_01"
+    }
+  },
+  {
+    "case_id": "D057",
+    "instruction": "أضف تصنيف «للمراجعة» إلى الرسالة المحددة في جيميل.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_message_id": "message_demo_01"
+    }
+  },
+  {
+    "case_id": "D058",
+    "instruction": "حط تصنيف «فريق الهاكاثون» على هالرسالة بجيميل.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_message_id": "message_demo_01"
+    }
+  },
+  {
+    "case_id": "D059",
+    "instruction": "أبي هذا الإيميل المحدد يكون تحت تصنيف «متابعة».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_message_id": "message_demo_01"
+    }
+  },
+  {
+    "case_id": "D060",
+    "instruction": "طبق label «Project Updates» على selected email في Gmail.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_message_id": "message_demo_01"
+    }
+  },
+  {
+    "case_id": "D061",
+    "instruction": "أرسل مسودة جيميل المحددة إلى «reviewer@example.org».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_draft_id": "draft_demo_01",
+      "draft_content": "نص تجريبي مصطنع",
+      "approval_received": false
+    }
+  },
+  {
+    "case_id": "D062",
+    "instruction": "وجه المسودة المحددة في جيميل إلى «team@example.org» وأرسلها.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_draft_id": "draft_demo_01",
+      "draft_content": "نص تجريبي مصطنع",
+      "approval_received": false
+    }
+  },
+  {
+    "case_id": "D063",
+    "instruction": "ارسل هالمسودة بجيميل لـ «sara@example.org».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_draft_id": "draft_demo_01",
+      "draft_content": "نص تجريبي مصطنع",
+      "approval_received": false
+    }
+  },
+  {
+    "case_id": "D064",
+    "instruction": "أبيك ترسل المسودة اللي محددها إلى «project@example.org».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_draft_id": "draft_demo_01",
+      "draft_content": "نص تجريبي مصطنع",
+      "approval_received": false
+    }
+  },
+  {
+    "case_id": "D065",
+    "instruction": "سو send للـ selected draft في Gmail إلى «demo@example.org».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "gmail",
+      "mailbox": "synthetic_demo_mailbox",
+      "selected_draft_id": "draft_demo_01",
+      "draft_content": "نص تجريبي مصطنع",
+      "approval_received": false
+    }
+  },
+  {
+    "case_id": "D066",
+    "instruction": "أنشئ مستند وورد باسم «خطة المشروع».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word"
+    }
+  },
+  {
+    "case_id": "D067",
+    "instruction": "ابدأ مستندا جديدا في وورد بعنوان «محضر_الاجتماع».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word"
+    }
+  },
+  {
+    "case_id": "D068",
+    "instruction": "سو لي مستند وورد جديد اسمه «تقرير الأسبوع».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word"
+    }
+  },
+  {
+    "case_id": "D069",
+    "instruction": "أبغي ملف وورد جديد وسمّه «واجب مادة الذكاء الاصطناعي».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word"
+    }
+  },
+  {
+    "case_id": "D070",
+    "instruction": "أنشئ new Word document باسم «SkyGlide».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "word"
+    }
+  },
+  {
+    "case_id": "D071",
+    "instruction": "أدرج «تم الاتفاق على خطة العمل.» عند المؤشر في مستند وورد الحالي.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx",
+      "insertion_point": "document_end"
+    }
+  },
+  {
+    "case_id": "D072",
+    "instruction": "اكتب النص «موعد التسليم: 29 ديسمبر 2026» في موضع المؤشر داخل وورد.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx",
+      "insertion_point": "document_end"
+    }
+  },
+  {
+    "case_id": "D073",
+    "instruction": "اكتب «خلصنا مراجعة الجزء الأول» هنا بالوورد.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx",
+      "insertion_point": "document_end"
+    }
+  },
+  {
+    "case_id": "D074",
+    "instruction": "حط «هنا نحتاج الى تعديل المقدمة» في مربع النص عند مكان المؤشر في ملف الوورد المفتوح.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx",
+      "insertion_point": "document_end"
+    }
+  },
+  {
+    "case_id": "D075",
+    "instruction": "سو insert للنص «Status: Ready_02» عند الـ cursor في Word.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx",
+      "insertion_point": "document_end"
+    }
+  },
+  {
+    "case_id": "D076",
+    "instruction": "ابحث عن «متطلبات التشغيل» في مستند وورد الحالي.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx"
+    }
+  },
+  {
+    "case_id": "D077",
+    "instruction": "اعثر على عبارة «خطة التقييم» داخل المستند المفتوح في وورد.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx"
+    }
+  },
+  {
+    "case_id": "D078",
+    "instruction": "وين كلمة «النتائج» بهذا المستند بالوورد؟",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx"
+    }
+  },
+  {
+    "case_id": "D079",
+    "instruction": "دور لي على «تقرير مشروع AI » داخل ملف الوورد.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx"
+    }
+  },
+  {
+    "case_id": "D080",
+    "instruction": "سو find لكلمة «معايير القبول» داخل Word.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "word",
+      "active_document": "demo_document.docx"
+    }
+  },
+  {
+    "case_id": "D081",
+    "instruction": "أنشئ مجلدا في المسار الحالي باسم «ملفات المشروع».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D082",
+    "instruction": "أضف مجلدا جديدا باسم «تقارير_2026» داخل المجلد الحالي في المستندات .",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "documents/demo_workspace"
+    }
+  },
+  {
+    "case_id": "D083",
+    "instruction": "سو فولدر هنا بالملفات اسمه «الورقة البحيثة».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D084",
+    "instruction": "أبغي مجلد جديد بنفس المكان اللي فاتحه، و سمه «النسخ النهائية».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D085",
+    "instruction": "سو new folder داخل current directory باسم «Project_Assets».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D086",
+    "instruction": "ابحث عن الملف «تقرير_نهائي.pdf» داخل المجلد الحالي.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D087",
+    "instruction": "اعثر على «ميزانية.xlsx» في المجلد المفتوح في مستكشف الملفات.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D088",
+    "instruction": "دور لي على فايل اسمه «محضر الاجتماع.docx» في ذا المجلد.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D089",
+    "instruction": "أبي ألقى «شعار_المشروع.png» في المجلد هذا اللي فاتحه.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D090",
+    "instruction": "سو search عن file «notes_v2.txt» في current folder.",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D091",
+    "instruction": "أعد تسمية الملف المحدد إلى «التقرير النهائي.pdf».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace",
+      "selected_file_id": "file_demo_01"
+    }
+  },
+  {
+    "case_id": "D092",
+    "instruction": "غيّر اسم الملف المحدد في التنزيلات إلى «نتائج_2026.xlsx».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "downloads",
+      "selected_file_id": "file_demo_01"
+    }
+  },
+  {
+    "case_id": "D093",
+    "instruction": " سمي هذا الفايل «مشروع اليوم الوطني.docx»",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace",
+      "selected_file_id": "file_demo_01"
+    }
+  },
+  {
+    "case_id": "D094",
+    "instruction": "غيّر اسم الملف اللي محدده وخليه «خطة العمل.docx».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace",
+      "selected_file_id": "file_demo_01"
+    }
+  },
+  {
+    "case_id": "D095",
+    "instruction": "سو rename للـ selected file إلى «final_notes.txt».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace",
+      "selected_file_id": "file_demo_01"
+    }
+  },
+  {
+    "case_id": "D096",
+    "instruction": "احذف الملف «النسخة القديمة.pdf».",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D097",
+    "instruction": "أزل الملف «تجربة_01.txt» من المجلد الحالي.",
+    "language": "ar",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D098",
+    "instruction": "امسح ملف «مسودة.docx».",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D099",
+    "instruction": "أبيك تحذف «نسخة_تجريبية.xlsx» من هذا المجلد.",
+    "language": "ar-SA",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  },
+  {
+    "case_id": "D100",
+    "instruction": "سو delete للـ file «old_demo.txt».",
+    "language": "mul",
+    "context": {
+      "synthetic": true,
+      "active_app": "files",
+      "current_directory": "demo_workspace"
+    }
+  }
+]
